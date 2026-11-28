@@ -31,6 +31,18 @@ button or command:
 - **Tab Layout**: a single row, multiple rows, vertical on either side, and small tabs;
 - **Hide Sidebars and Panel**, **Zen Mode**, and **Reset Layout** to start over.
 
+### A server that is down is one error, not one per click
+
+When a database stops answering, PlumeSQL used to write a new error and open the Log every time
+something tried it again: each table you clicked, each return to the window. Now the first
+failure is the error, and every later attempt while the server stays down counts on that same
+entry (**×7**), with who tried and when listed under it.
+
+- A table you browse says since when the server is not answering and when it was tried last,
+  with **Try again**, **Open DDL** and **Show in Log** beside it.
+- The arrow keys in the object tree show the DDL while the server is down; a click still tries.
+- The first successful contact ends it: "reachable again" in the Log, and the error clears.
+
 ## Fixed
 
 - **No Docker volume left behind by a stopped tool.** Stopping psql, pg_dump or another client
