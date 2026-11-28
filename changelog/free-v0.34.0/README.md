@@ -94,6 +94,17 @@ different message gets an entry of its own.
   rest showed as code: 0.33.0's notes listed only Highlights and Diagrams. Code blocks are now
   recognized the way GitHub recognizes them, everywhere PlumeSQL shows Markdown and in the
   Markdown editor's highlighting.
+- **Reveal in Diagram's Highlight stays stopped.** After Reveal in Diagram (right click an object
+  in the object tree) and Stop Trace (Escape), showing another tab and coming back to the
+  diagram, or changing the theme, chose the card and highlighted its relations again. It stays
+  stopped now.
+- **Highlight and Focus stay on when you come back to a diagram.** Showing another tab and
+  coming back, or changing the theme, ended a diagram's Highlight or Focus. It stays on now,
+  with its options, while the diagram's tab is open. After a restart a diagram opens without it,
+  as before.
+- **The minimap can be seen in the light theme.** In the light theme, the minimap of a diagram,
+  and of a graph a result view draws, showed its cards in a color close to its background. The
+  cards stand out from it now, the part in view is outlined, and the minimap has a border.
 
 ## Tell us what you think
 
