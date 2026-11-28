@@ -1,6 +1,19 @@
 # PlumeSQL 0.34.0
 
 ## Highlights
+- **Comic strip balloons on diagrams:** a note can be a speech balloon or a thought balloon that
+  points at its table with a tail or a trail of bubbles.
+
+## Diagrams
+
+### Comic strip balloons
+
+A note on a diagram can be a **speech balloon** or a **thought balloon**: right click it, **Shape**.
+Attached to a table, a speech balloon points at it with its tail and a thought balloon with a
+trail of bubbles, in the note's own colors.
+
+- **Callout** is a new end for every note's connector: a plain sticky note gets a tail too.
+- Colors, borders, Sketch and the rest of a note's look work on balloons as on paper.
 
 ## What changed
 
@@ -45,6 +58,12 @@ entry (**×7**), with who tried and when listed under it.
 
 ## Fixed
 
+- **Select All selects what you are typing.** In the desktop app, Cmd+A in a diagram note, a
+  card's comment or the editor's Find box selected nothing. It selects that text now.
+- **Editor shortcuts stay where you press them.** Cmd+/, Cmd+D and the other editor shortcuts,
+  pressed in the result grid, the Log's filter or the Find box, used to jump into the SQL editor
+  and comment or change your query. They do nothing outside the editor now, as in VS Code; the
+  Edit menu's items still act on the editor when you click them.
 - **No Docker volume left behind by a stopped tool.** Stopping psql, pg_dump or another client
   tool that runs in Docker, or closing its tab, removed its container but left the container's
   data volume on the disk, one for every Stop. The volume goes with the container now.
