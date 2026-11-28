@@ -33,6 +33,9 @@ button or command:
 
 ## Fixed
 
+- **No Docker volume left behind by a stopped tool.** Stopping psql, pg_dump or another client
+  tool that runs in Docker, or closing its tab, removed its container but left the container's
+  data volume on the disk, one for every Stop. The volume goes with the container now.
 - **Release notes keep every section.** A line that began with a code span of backticks made
   the notes' contents stop there and showed everything after it as code: 0.33.0's notes listed
   Highlights and Diagrams alone. Markdown is read the way GitHub reads it now, in the release
