@@ -1,4 +1,4 @@
-// @description Who owns what: each object's @owner tag as a coloured badge, one colour per team
+// @description The team named in each object's @owner comment tag, as a badge in that team's colour
 
 // Write the team that owns a table at the end of its comment, `@owner: payments`, and every surface
 // that draws the model shows it as a badge, one colour per team, the same everywhere. Another tag
@@ -16,7 +16,7 @@ export default {
     {
       id: 'owners',
       label: 'Owners',
-      description: "Each object's owner from its comment's tag, one colour per team.",
+      description: "The team named in each object's @owner comment tag, as a badge in that team's colour.",
       annotate(objects, ctx) {
         const tag = String(ctx.options.tag || 'owner').trim()
         const chosen = Object.fromEntries(String(ctx.options.colors ?? '').split(',').map((p) => p.split('=').map((x) => x.trim())).filter((p) => p.length === 2 && PALETTE.includes(p[1])))

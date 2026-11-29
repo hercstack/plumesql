@@ -1629,7 +1629,11 @@ file); a grid or refactor extension's lenses and exports are not read.
 **The model.** Each part is handed `objects`, an array of `ModelObject`: the
 connection's relations (tables, partitioned tables, views, materialized views,
 foreign tables), routines (functions, procedures) and types, never their parts
-(an index or a constraint is a fact of its table). An object carries `ref`
+(an index or a constraint is a fact of its table). A lens is handed every such
+object outside the schemas that are not the user's (PostgreSQL's `pg_catalog`,
+`information_schema` and every other `pg_` schema, and the internal schemas of
+TimescaleDB, Citus and PostGIS); an export, the objects of its scope, the whole
+database without those schemas the same way. An object carries `ref`
 (its name for a mark and a selection: `schema.name`, a routine with its
 argument types, `schema.name(integer, text)`), `oid`, `schema`, `name`, `kind`
 (the dictionary's word), `comment` (as it will be: a pending one over the
@@ -1641,8 +1645,12 @@ references: its `columns`, `references` `{ schema, table, columns }`, and
 `name` only when the host can pair the constraint with it), `referencedBy`
 (the tables whose foreign keys reference it, with their columns), `indexes`
 (`name`, `keys`, `unique`, `method`) and `stats` (once the statistics were
-read: `rows` estimated, `bytes`, `seqScans`, `idxScans`, `lastRead`; absent
-otherwise, so a part MUST work without them); a routine's `routine`
+read: `rows`, the row count PostgreSQL estimated at its last ANALYZE or VACUUM;
+`bytes`, the size on disk with its indexes and TOAST; `seqScans` and
+`idxScans`, the sequential and index scans counted since the statistics were
+last reset; `lastRead`, the last scan's time, from PostgreSQL 16; a
+partitioned table's rows and bytes are its partitions' sum; absent otherwise,
+so a part MUST work without them); a routine's `routine`
 (`signature`, `returns`, `language`, `volatility`, `securityDefiner`); an
 enum's `values` in order, when the host has read them. A fact the host does
 not have is ABSENT, never guessed. `ctx` (`ModelContext`) carries `options`

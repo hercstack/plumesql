@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Personal data columns",
-  "description": "Marks columns tagged @pii, or whose names look like personal data: email, phone, iban, oib, jmbg",
+  "description": "Marks columns with a @pii tag in their comment, or whose name contains email, phone, iban, oib, jmbg or another word you list",
   "categories": [
     "Modeling"
   ],

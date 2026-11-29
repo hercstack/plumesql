@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Data modeling",
-  "description": "Marks on the model and its exports: missing keys, unindexed foreign keys, personal data, size, names, DBML, PlantUML, JSON Schema",
+  "description": "Marks missing primary keys, unindexed foreign keys, personal data, table sizes and naming, and exports DBML, PlantUML and JSON Schema",
   "categories": [
     "Packs"
   ],

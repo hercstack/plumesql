@@ -1,4 +1,4 @@
-// @description Columns that look like personal data, or are tagged @pii, marked where the model is drawn
+// @description Columns with a @pii tag in their comment, or whose name contains a word from a list (email, phone, iban...)
 
 // A column is marked when its comment carries a `@pii:` tag (`@pii: email`), or, unless you
 // switch that off (tagOnly), when its name contains one of the patterns: email, phone, iban, oib,
@@ -14,7 +14,7 @@ export default {
     {
       id: 'pii-columns',
       label: 'Personal data',
-      description: 'Columns tagged @pii, or whose names look like personal data.',
+      description: 'Columns with a @pii tag in their comment, or whose name contains a word of the patterns option.',
       annotate(objects, ctx) {
         const patterns = String(ctx.options.patterns ?? '').split(',').map((p) => p.trim().toLowerCase()).filter(Boolean)
         const tagOnly = ctx.options.tagOnly === 'yes'

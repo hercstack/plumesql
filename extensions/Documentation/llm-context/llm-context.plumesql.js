@@ -1,4 +1,4 @@
-// @description The model as a compact text for an AI tool: tables, columns, keys, relations, comments and tags
+// @description The database's structure as compact Markdown for an AI tool: columns, keys, references, indexes, enums, routines, comments
 
 // An AI tool answers questions about a database better with its model in front of it. This export
 // writes what a Database Dictionary holds in fewer words, one line per column: each table and view
@@ -18,7 +18,7 @@ export default {
     {
       id: 'llm-context',
       label: 'AI context',
-      description: 'A compact text of tables, columns, keys, relations, comments and tags for an AI tool.',
+      description: 'The structure of the database as compact Markdown for an AI tool, one line per column.',
       extension: 'md',
       export(objects) {
         const rel = objects.filter((o) => o.columns)
@@ -46,7 +46,7 @@ export default {
         }
         if (routines.length) {
           out.push('## Routines')
-          for (const r of routines) out.push('- ' + r.schema + '.' + r.routine.signature + ' returns ' + (r.routine.returns || 'void') + ', ' + [r.routine.language, r.routine.volatility, r.routine.securityDefiner ? 'security definer' : ''].filter(Boolean).join(', ') + said(r.comment))
+          for (const r of routines) out.push('- ' + r.schema + '.' + r.routine.signature + (r.kind === 'procedure' ? ' (procedure), ' : ' returns ' + (r.routine.returns || 'void') + ', ') + [r.routine.language, r.routine.volatility, r.routine.securityDefiner ? 'security definer' : ''].filter(Boolean).join(', ') + said(r.comment))
         }
         return { text: out.join('\n').replace(/\n+$/, '') + '\n', name: 'model' }
       }
@@ -68,6 +68,12 @@ export default {
       part: 'exports:llm-context',
       input: [{ ref: 'shop.v', oid: 1, schema: 'shop', name: 'v', kind: 'view', comment: null, tags: {}, columns: [{ name: 'a', type: 'text', notNull: false, default: null, comment: null, tags: {} }] }],
       expect: { text: /^# Database model\n\n0 tables, 1 view, 0 enums, 0 routines\.\n\n## shop\.v \(view\)\n- a text\n$/ }
+    },
+    {
+      name: 'a procedure returns nothing',
+      part: 'exports:llm-context',
+      input: [{ ref: 's.close_day()', oid: 1, schema: 's', name: 'close_day', kind: 'procedure', comment: null, tags: {}, routine: { signature: 'close_day()', returns: '', language: 'plpgsql', volatility: 'volatile', securityDefiner: false } }],
+      expect: { text: /\n- s\.close_day\(\) \(procedure\), plpgsql, volatile\n$/ }
     }
   ]
 }

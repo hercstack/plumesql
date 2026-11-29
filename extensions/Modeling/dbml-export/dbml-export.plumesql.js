@@ -1,4 +1,4 @@
-// @description The model as DBML for dbdiagram.io: tables, columns, keys, references and notes from comments
+// @description The tables as DBML for dbdiagram.io: columns, types, keys, NOT NULL, defaults, foreign keys and comments as notes
 
 // DBML (dbml.dbdiagram.io) is the text dbdiagram.io draws: each table with its columns, their types,
 // primary key, NOT NULL and defaults, its comment as a Note, and a Ref per foreign key. Paste it
@@ -15,7 +15,7 @@ export default {
     {
       id: 'dbml',
       label: 'DBML',
-      description: "dbdiagram.io's DBML: tables, columns, keys, references, notes from comments.",
+      description: "dbdiagram.io's DBML: tables, columns, keys, defaults, foreign keys, comments as notes.",
       extension: 'dbml',
       export(objects) {
         const tables = objects.filter((o) => o.columns && (o.kind === 'table' || o.kind === 'partitioned table'))
@@ -34,8 +34,11 @@ export default {
           if (words(t.comment)) out.push('', '  Note: ' + q(words(t.comment)))
           out.push('}', '')
         }
+        // A Ref only to a table the export holds: dbdiagram.io refuses one to a table it does not know.
+        const known = new Set(tables.map((t) => t.schema + '.' + t.name))
         for (const t of tables) {
           for (const fk of t.foreignKeys ?? []) {
+            if (!known.has(fk.references.schema + '.' + fk.references.table)) continue
             const from = fk.columns.length === 1 ? id(fk.columns[0]) : '(' + fk.columns.map(id).join(', ') + ')'
             const to = fk.references.columns.length === 1 ? id(fk.references.columns[0]) : '(' + fk.references.columns.map(id).join(', ') + ')'
             out.push('Ref: ' + id(t.schema) + '.' + id(t.name) + '.' + from + ' > ' + id(fk.references.schema) + '.' + id(fk.references.table) + '.' + to)
@@ -49,8 +52,14 @@ export default {
     {
       name: 'a table with its key, its note and its reference',
       part: 'exports:dbml',
-      input: [{ ref: 'shop.orders', oid: 1, schema: 'shop', name: 'orders', kind: 'table', comment: "The shop's orders.\n\n@owner: sales", tags: { owner: 'sales' }, primaryKey: ['id'], columns: [{ name: 'id', type: 'integer', notNull: true, default: null, comment: null, tags: {} }, { name: 'customer_id', type: 'integer', notNull: true, default: null, comment: null, tags: {} }, { name: 'status', type: 'character varying(20)', notNull: false, default: "'new'::character varying", comment: 'Where it stands.', tags: {} }], foreignKeys: [{ columns: ['customer_id'], references: { schema: 'shop', table: 'customers', columns: ['id'] } }] }],
-      expect: { text: /Table shop\.orders \{\n  id integer \[pk\]\n  customer_id integer \[not null\]\n  status "character varying\(20\)" \[default: `'new'::character varying`, note: 'Where it stands\.'\]\n\n  Note: 'The shop\\'s orders\.'\n\}\n\nRef: shop\.orders\.customer_id > shop\.customers\.id\n/ }
+      input: [{ ref: 'shop.orders', oid: 1, schema: 'shop', name: 'orders', kind: 'table', comment: "The shop's orders.\n\n@owner: sales", tags: { owner: 'sales' }, primaryKey: ['id'], columns: [{ name: 'id', type: 'integer', notNull: true, default: null, comment: null, tags: {} }, { name: 'customer_id', type: 'integer', notNull: true, default: null, comment: null, tags: {} }, { name: 'status', type: 'character varying(20)', notNull: false, default: "'new'::character varying", comment: 'Where it stands.', tags: {} }], foreignKeys: [{ columns: ['customer_id'], references: { schema: 'shop', table: 'customers', columns: ['id'] } }] }, { ref: 'shop.customers', oid: 2, schema: 'shop', name: 'customers', kind: 'table', comment: null, tags: {}, primaryKey: ['id'], columns: [{ name: 'id', type: 'integer', notNull: true, default: null, comment: null, tags: {} }] }],
+      expect: { text: /Table shop\.orders \{\n  id integer \[pk\]\n  customer_id integer \[not null\]\n  status "character varying\(20\)" \[default: `'new'::character varying`, note: 'Where it stands\.'\]\n\n  Note: 'The shop\\'s orders\.'\n\}\n\nTable shop\.customers \{\n  id integer \[pk\]\n\}\n\nRef: shop\.orders\.customer_id > shop\.customers\.id\n/ }
+    },
+    {
+      name: 'no Ref to a table the export does not hold',
+      part: 'exports:dbml',
+      input: [{ ref: 'shop.orders', oid: 1, schema: 'shop', name: 'orders', kind: 'table', comment: null, tags: {}, columns: [{ name: 'customer_id', type: 'integer', notNull: true, default: null, comment: null, tags: {} }], foreignKeys: [{ columns: ['customer_id'], references: { schema: 'shop', table: 'customers', columns: ['id'] } }] }],
+      expect: { text: 'Table shop.orders {\n  customer_id integer [not null]\n}\n' }
     }
   ]
 }

@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Documentation",
-  "description": "Comments as documentation: coverage, owners from tags, dbt sources and an AI context written from the database",
+  "description": "Marks undocumented tables and columns and each object's owner, and exports dbt sources, DBML and an AI context",
   "categories": [
     "Packs"
   ],

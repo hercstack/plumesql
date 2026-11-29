@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Size heatmap",
-  "description": "Tints each table by its size, rows or sequential scans against the largest, from the statistics",
+  "description": "Tints each table red by its size on disk with indexes and TOAST (or estimated rows, or sequential scans), darkest for the largest",
   "categories": [
     "Modeling"
   ],

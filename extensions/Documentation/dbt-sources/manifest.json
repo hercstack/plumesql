@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "dbt sources",
-  "description": "Writes dbt's sources.yml with descriptions from the comments and their tags as meta",
+  "description": "Writes a dbt sources.yml: a source per schema, each table's and column's description from its comment, comment tags as meta",
   "categories": [
     "Documentation"
   ],

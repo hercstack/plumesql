@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Documentation coverage",
-  "description": "Marks tables and columns without a comment, each table tinted by how much of it is undocumented",
+  "description": "Marks tables, views and columns with no comment, and tints each table and view grey by the share of its columns without one",
   "categories": [
     "Documentation"
   ],

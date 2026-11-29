@@ -1,4 +1,4 @@
-// @description Foreign keys no index leads with: a delete or an update of the referenced table scans the whole table
+// @description Foreign keys that no index starts with, so a delete from the referenced table reads the referencing table whole
 
 // When a row of `customers` is deleted (or its key updated), PostgreSQL checks `orders` for rows
 // that reference it. Without an index whose first columns are the foreign key's, that check reads
@@ -14,7 +14,7 @@ export default {
     {
       id: 'unindexed-foreign-keys',
       label: 'Foreign key without an index',
-      description: 'A foreign key no index starts with: a delete or an update of the referenced table reads this one whole.',
+      description: 'A foreign key that no index starts with: each delete from the referenced table, or change of its key, reads this table whole.',
       annotate(objects, ctx) {
         const minRows = Number(ctx.options.minRows) || 0
         const out = []

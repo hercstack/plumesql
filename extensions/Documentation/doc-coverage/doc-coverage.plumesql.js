@@ -1,4 +1,4 @@
-// @description Tables and columns without a comment, and how much of each table is documented
+// @description Tables, views and columns with no comment, each table and view tinted by the share of its columns without one
 
 // A comment is the knowledge of the database (what a table holds, what a column means) for the
 // next person and for the tools that read it. This lens marks a table or a view with no comment
@@ -18,7 +18,7 @@ export default {
     {
       id: 'doc-coverage',
       label: 'Documentation coverage',
-      description: 'Objects and columns without a comment; each table tinted by its undocumented share.',
+      description: 'Tables, views and columns with no comment; each table and view tinted grey by the share of its columns without one.',
       annotate(objects, ctx) {
         const ignore = String(ctx.options.ignore ?? '').split(',').filter((g) => g.trim()).map(glob)
         const cols = ctx.options.columns !== 'no'

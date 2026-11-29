@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Foreign key without an index",
-  "description": "Marks foreign keys no index starts with: deleting from the referenced table reads the whole table",
+  "description": "Marks foreign keys that no index starts with: each row deleted from the referenced table then reads the referencing table whole",
   "categories": [
     "Modeling"
   ],

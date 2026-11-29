@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Owners",
-  "description": "Shows each object's @owner tag as a badge, one colour per team, with a legend",
+  "description": "Shows the team named in each object's @owner comment tag as a badge on the object, each team in its own colour",
   "categories": [
     "Documentation"
   ],

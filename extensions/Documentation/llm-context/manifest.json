@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "AI context",
-  "description": "Writes the model as a compact text for an AI tool, from what a Database Dictionary holds: tables, keys, relations, comments",
+  "description": "Writes the database's structure as compact Markdown for an AI tool: columns, keys, references, indexes, enums, routines, comments",
   "categories": [
     "Documentation"
   ],

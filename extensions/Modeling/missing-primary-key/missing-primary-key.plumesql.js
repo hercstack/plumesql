@@ -1,4 +1,4 @@
-// @description Tables without a primary key, marked on diagrams, dictionaries and the object tree
+// @description Tables and partitioned tables that have no primary key
 
 // A table without a primary key cannot be replicated logically row by row, an ORM cannot address
 // its rows, and an UPDATE or a DELETE of one row has to say which by every column. This lens marks
@@ -10,7 +10,7 @@ export default {
     {
       id: 'missing-primary-key',
       label: 'Missing primary key',
-      description: 'Tables without a primary key: logical replication, ORMs and updates by row need one.',
+      description: 'Tables and partitioned tables that have no primary key.',
       annotate(objects) {
         return objects
           .filter((o) => (o.kind === 'table' || o.kind === 'partitioned table') && !o.primaryKey)

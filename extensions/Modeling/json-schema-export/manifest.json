@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "JSON Schema export",
-  "description": "Writes a JSON Schema of each table: types mapped, NOT NULL as required, enums as their labels",
+  "description": "Writes a JSON Schema object for each table and view: column types mapped, NOT NULL columns required, nullable ones allowing null",
   "categories": [
     "Modeling"
   ],

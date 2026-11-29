@@ -1,22 +1,22 @@
 # dbt sources
 
-Writes a [dbt](https://www.getdbt.com) `sources.yml` from the database: the sources, their tables and their columns, each description taken from its comment. The comments stay written once, in the database, and dbt's documentation follows them.
+Writes a [dbt](https://www.getdbt.com) `sources.yml` from the database: its schemas as sources, with their tables and columns, each description taken from the object's comment. The descriptions are written once, as comments in the database, and dbt's documentation is generated from them.
 
 ![Export as dbt sources over the shop schema: a new tab with version 2, a source shop, its tables with their descriptions and meta, and their columns](media/export.webp)
 
-Export as ▸ dbt sources over the shop schema, in a new tab named `sources.yml`.
+**Export as ▸ dbt sources** on the `shop` schema's row, opened in a new tab named `sources.yml`.
 
 ## What it writes
 
-- A source for each schema, with its tables, views, materialized views and foreign tables.
-- Each table's and column's `description`: its comment's words as plain text (Markdown's marks and links read as text, the lines joined).
-- A comment's tags as `meta` (`@owner: sales` becomes `owner: "sales"`).
+- **A source for each schema**, named after it, listing its tables, partitioned tables, views, materialized views and foreign tables.
+- **A `description` for each table and column that has a comment**: the comment on one line, as plain text. Markdown's marks are taken out: a heading's `#`, a quote's `>`, backticks, asterisks for bold and italic, and a link's address (its text stays). Underscores stay, so names such as `customer_id` read as written.
+- **The comment's tags as `meta`**: `@owner: sales` becomes `owner: "sales"`.
 
-Tests and freshness are dbt's to add.
+dbt's `tests`, `freshness` and `loaded_at_field` are not written: add them by hand.
 
 ## Example
 
-From a schema with `customers` and `orders`, `orders.customer_id` referencing `customers.id`:
+Exported from a schema `shop` with two tables, `customers` and `orders`, where `orders.customer_id` references `customers.id`, and an enum `order_state`:
 
 ```yaml
 version: 2
@@ -48,21 +48,25 @@ sources:
             description: "The sum of its lines, VAT included."
 ```
 
-## Where it is
+## Where to export from
 
-**Export as** offers it in four places, each over its own scope:
+**Export as** lists every installed export. Each place exports its own set of objects:
 
-- a diagram's **Copy and Save**: the chosen cards, else every card;
-- a Database Dictionary's right click: what the dictionary holds (once it is bound to a connection);
-- the object tree's connection and schema rows: the database or that schema;
-- the palette's **PlumeSQL: Export Model as…**: it asks for the export, then the whole database or a schema.
+| Where | What it exports |
+|---|---|
+| A diagram: right click a card or the canvas, **Copy and Save ▸ Export as** | the selected cards, or every card when none is selected |
+| A Database Dictionary bound to a connection: right click, **Export as** | the objects the dictionary holds |
+| The Objects tab: the connection's row | every object of the database, without PostgreSQL's own schemas and the internal schemas of TimescaleDB, Citus and PostGIS |
+| The Objects tab: a schema's row, or a folder of one kind under it | the schema's objects, or the objects of that kind |
+| The Objects tab: an object's row, **Dictionary ▸ Export as** | that object |
+| The palette: **PlumeSQL: Export Model as…** | it asks for the export, then for the whole database or one schema |
 
-The text opens as a new unsaved tab. Save it where you want it; the export writes no file itself.
+The text opens in a new unsaved tab. Save it where you want it: the export writes no file and changes nothing in the database.
 
 ## What it reads
 
-Relations, columns, comments and their tags. It runs in PlumeSQL's sandbox and reads only the model PlumeSQL hands it: no database, no network, no file.
+Tables, views, their columns, comments and the comments' tags. The extension runs in PlumeSQL's sandbox: it gets the model as PlumeSQL hands it to every model extension and cannot reach the database, the network or any file.
 
 ## Tests
 
-Its own tests run when its file is checked in the editor, on **PlumeSQL: Run Extension Tests**, and before an update installs a newer version, which a failing test keeps out.
+The extension carries its own tests. They run when you edit its file, when you run **PlumeSQL: Run Extension Tests** from the palette, and before an update installs a newer version: a newer version with a failing test is not installed.

@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "PlantUML export",
-  "description": "Writes the model as a PlantUML entity diagram for wikis and Confluence",
+  "description": "Writes the tables as a PlantUML entity diagram: columns, primary and foreign keys, crow's foot lines; for wikis and Confluence",
   "categories": [
     "Modeling"
   ],

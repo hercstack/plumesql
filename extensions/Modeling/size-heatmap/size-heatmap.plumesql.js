@@ -1,4 +1,4 @@
-// @description Tables tinted by their size, their rows or their sequential scans, from the statistics
+// @description Tables tinted red by size on disk with indexes and TOAST, or by estimated rows or sequential scans, darkest for the largest
 
 // The heat of a card says where its table stands between the smallest and the largest of those it
 // is given, on a logarithmic scale (a table a hundred times smaller still shows): the largest full,
@@ -16,8 +16,8 @@ export default {
   lenses: [
     {
       id: 'size-heatmap',
-      label: 'Size heat',
-      description: 'Each table tinted by its size, rows or sequential scans against the largest.',
+      label: 'Size heatmap',
+      description: 'Each table tinted red by its size on disk (or estimated rows, or sequential scans), darkest for the largest in the database.',
       annotate(objects, ctx) {
         const by = ['bytes', 'rows', 'seqScans'].includes(String(ctx.options.by)) ? String(ctx.options.by) : 'bytes'
         const values = objects.map((o) => [o, o.stats ? o.stats[by] : undefined]).filter(([, v]) => typeof v === 'number' && v > 0)

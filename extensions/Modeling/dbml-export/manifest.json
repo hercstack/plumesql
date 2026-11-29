@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "DBML export",
-  "description": "Writes the model as DBML for dbdiagram.io: tables, columns, keys, references, notes from comments",
+  "description": "Writes tables with their columns, keys, defaults, foreign keys and comments as DBML, the text dbdiagram.io draws diagrams from",
   "categories": [
     "Modeling"
   ],

@@ -1,17 +1,17 @@
 # Owners
 
-Shows who owns what. End a table's comment with the team that owns it, `@owner: payments`, and the table wears a badge of that name, one colour per team, the same on every surface.
+Shows which team owns each object. End an object's comment with a line `@owner: payments`, and the object carries a badge **payments**, each team in its own colour.
 
 ![The shop schema's diagram: customers carries an amber sales badge, orders a green payments badge, products a blue catalog badge; OrderItems and audit_log have no owner tag and carry none](media/diagram.webp)
 
-The shop's diagram with this lens on: `customers` belongs to sales, `orders` to payments, `products` to catalog. (The small chip under each comment is PlumeSQL's own way of showing a tag; the badge in the header is this lens.)
+The shop's diagram with this lens on: `customers` belongs to sales, `orders` to payments, `products` to catalog. (The small chip under each card's comment is how PlumeSQL shows any tag; the badge in the card's header is this lens.)
 
 ## What it marks
 
-- Each object whose comment carries the tag: a badge with the team's name in the team's colour, its tooltip saying *Owned by* the team.
-- The colours go to the teams in the order of their names, from accent, green, amber, violet, red and muted, unless `colors` sets them.
+- **Every object whose comment carries the tag**: tables, views, functions, procedures and types alike. The badge is the tag's value, and its text is *Owned by* and the team.
+- **The colours.** The teams are sorted by name, and the colours are given in that order: the theme's accent, green, amber, violet, red and muted, then again from accent for a seventh team. A team gets the same colour on every surface. A new team can move the colours of the teams sorted after it; the `colors` option fixes a team's colour.
 
-To say who owns a table:
+Say who owns a table in its comment, as the last line:
 
 ```sql
 comment on table shop.orders is 'An order as the shop takes it.
@@ -19,25 +19,23 @@ comment on table shop.orders is 'An order as the shop takes it.
 @owner: payments';
 ```
 
-## Where it shows
+## Where the marks show
 
-A lens's marks show wherever PlumeSQL draws the model, each surface with its own switch:
+- **On a diagram's cards**, while the diagram's **Show ▸ Lens Marks** is checked: a badge in the card's header, a mark at the end of a column's line, a tint over the card.
+- **In a Database Dictionary's preview**, when the dictionary is bound to a connection and its right click's **Lens Marks** is checked: a badge beside an object's comment and in a column's cell.
+- **In the Objects tab**, after an object's name, while the tab's menu has **Lens Marks** checked.
+- **In Properties**, on the object's page, under **Findings**: every mark on the object and its columns, each with its text and the name of the lens that made it.
 
-- on a diagram's cards: a badge in the header, a mark at the end of a column's line, a tint over the card (the diagram's **Show ▸ Lens Marks**);
-- in a Database Dictionary's preview, beside an object's comment and in a column's cell, once the dictionary is bound to a connection (its right click's **Lens Marks**);
-- in the object tree, after a row's name (its menu's **Lens Marks**);
-- on an object's Properties page, under **Findings**, each mark with its lens's name.
-
-Hover a mark for what it says. The marks are drawn, never written into a file or the database. **Settings ▸ Extensions ▸ Lenses shown** turns the lens off.
+Point at a badge or a mark to read its text. In the Objects tab and a dictionary's preview, a mark with no badge (a tint) shows as a dot, ●. The lens runs over every object of the connection; PostgreSQL's own schemas (`pg_catalog`, `information_schema` and the other `pg_` schemas) and the internal schemas of TimescaleDB, Citus and PostGIS are left out. The marks are drawn again when the DDL snapshot or the statistics are refreshed and when you edit a comment. They are drawn on screen only: nothing is written to a file or to the database. To turn the lens off, uncheck it in **Settings ▸ Extensions ▸ Lenses shown**.
 
 ## Options
 
 | Option | Default | What it does |
 |---|---|---|
-| `tag` | `owner` | The tag that names the owner, without its `@`. |
-| `colors` | (empty) | Your own colours, `team=colour` pairs separated by commas: `payments=green, sales=amber`. A colour is accent, green, amber, violet, red or muted. |
+| `tag` | `owner` | The tag that names the owner, without the `@`: `team` reads `@team: payments`. |
+| `colors` | empty | Fixed colours, as `team=colour` pairs separated by commas: `payments=green, sales=amber`. A colour is `accent`, `green`, `amber`, `violet`, `red` or `muted`. Write a team exactly as in its tags, in the same case. |
 
-Set them in your settings.json, each keyed by the extension and the option:
+Set an option in your global or workspace settings.json, under the extension's id and the option's name:
 
 ```json
 "editor.refactorOptions": {
@@ -47,8 +45,8 @@ Set them in your settings.json, each keyed by the extension and the option:
 
 ## What it reads
 
-Each object's comment's tags. It runs in PlumeSQL's sandbox and reads only the model PlumeSQL hands it: no database, no network, no file.
+The tags of each object's comment. The extension runs in PlumeSQL's sandbox: it gets the model as PlumeSQL hands it to every model extension and cannot reach the database, the network or any file.
 
 ## Tests
 
-Its own tests run when its file is checked in the editor, on **PlumeSQL: Run Extension Tests**, and before an update installs a newer version, which a failing test keeps out.
+The extension carries its own tests. They run when you edit its file, when you run **PlumeSQL: Run Extension Tests** from the palette, and before an update installs a newer version: a newer version with a failing test is not installed.

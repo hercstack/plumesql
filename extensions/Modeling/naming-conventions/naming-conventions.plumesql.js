@@ -1,4 +1,4 @@
-// @description Names off your convention: not snake_case, tables plural or singular, a missing prefix
+// @description Table and column names that are not snake_case; optionally table names not plural, not singular or without a prefix
 
 // Set the convention in the options: snake_case names (lowercase letters, digits and underscores,
 // which need no quotes in SQL), table names plural or singular (read by their last letter, an `s`:
@@ -16,7 +16,7 @@ export default {
     {
       id: 'naming-conventions',
       label: 'Naming conventions',
-      description: 'Tables and columns whose names break the convention set in the options.',
+      description: 'Table and column names that are not snake_case, and optionally table names not plural, not singular or without a prefix.',
       annotate(objects, ctx) {
         const snake = ctx.options.case !== 'any'
         const number = String(ctx.options.tables || 'any')

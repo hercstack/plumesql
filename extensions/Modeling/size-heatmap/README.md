@@ -1,34 +1,49 @@
 # Size heatmap
 
-Tints each table by where it stands between the smallest and the largest, so the tables that hold the data stand out on a diagram at a glance.
+Tints each table red by its size on disk, so the tables that take the most space stand out. By default the size is the table's total size on disk, its indexes and TOAST included. The `by` option can measure the estimated row count or the number of sequential scans instead.
 
-![The shop schema's diagram, each card tinted red: OrderItems, the largest, the most; orders and customers less; products lighter; audit_log, empty, faint](media/diagram.webp)
+![The shop schema's diagram, each card tinted red by its size on disk: OrderItems the darkest, then orders and customers, products lighter, audit_log the faintest](media/diagram.webp)
 
-The shop's diagram with this lens on, by size on disk: `OrderItems` is the largest and the reddest, `audit_log` the smallest and the faintest.
+The shop's diagram with this lens on, measuring size on disk: `OrderItems` takes the most space and `audit_log` the least.
+
+## What it measures
+
+| `by` | The number | Where PostgreSQL keeps it |
+|---|---|---|
+| `bytes` (default) | The size on disk: the table, its indexes and its TOAST | `pg_total_relation_size` |
+| `rows` | The estimated number of rows, as of the last ANALYZE or VACUUM (autovacuum's included) | `pg_class.reltuples` |
+| `seqScans` | How many times the table was read from start to end, since the statistics were last reset | `pg_stat_all_tables.seq_scan` |
+
+A partitioned table's size and rows are the sum of its partitions. A table that was never analyzed has no row estimate. A table whose number is zero, or missing, is not tinted.
+
+## How dark
+
+The scale runs from the smallest number to the largest among all the tables and materialized views of the database, not only the ones on the diagram. The largest gets the full colour and the smallest a tenth of it. The tables in between are placed on a logarithmic scale, so a table of 1 MB, halfway between 1 kB and 1 GB in powers of ten, gets a tint halfway between the smallest's and the largest's. On a linear scale only the largest tables would show.
+
+The text gives the table's number and the largest, for example *2.1 MB, the largest is 6.3 MB.* Sizes are in kB below 1 MB and in MB or GB above, counted in 1024s.
 
 ## What it marks
 
-- Each table the statistics have a number for: a red tint, full on the largest and faint on the smallest, on a logarithmic scale between them (a table a hundred times smaller than the largest still shows). Its tooltip, and its line under Findings, say its number and the largest's: *2.1 MB, the largest is 6.3 MB.*
-- Nothing until the statistics are read. The object tree reads them when it shows the connection; its **Refresh All Statistics** collects them again.
+Every object the statistics give a number above zero, which means tables, partitioned tables and materialized views. On a diagram its card is tinted red; in the Objects tab and a dictionary's preview it gets a red dot, ●, after its name. Its number is the dot's tooltip and its line under **Findings** in Properties (a card's tint has no tooltip). Views have no size and no row estimate, so they are never marked.
 
-## Where it shows
+Until the statistics have been collected, the lens marks nothing. The statistics are what the Objects tab shows beside each table. PlumeSQL collects them when the Objects tab shows the connection and again when they are older than an hour (the setting **Recollect statistics when older than**); **Refresh All Statistics** in the Objects tab's menu collects them at once.
 
-A lens's marks show wherever PlumeSQL draws the model, each surface with its own switch:
+## Where the marks show
 
-- on a diagram's cards: a badge in the header, a mark at the end of a column's line, a tint over the card (the diagram's **Show ▸ Lens Marks**);
-- in a Database Dictionary's preview, beside an object's comment and in a column's cell, once the dictionary is bound to a connection (its right click's **Lens Marks**);
-- in the object tree, after a row's name (its menu's **Lens Marks**);
-- on an object's Properties page, under **Findings**, each mark with its lens's name.
+- **On a diagram's cards**, while the diagram's **Show ▸ Lens Marks** is checked: a badge in the card's header, a mark at the end of a column's line, a tint over the card.
+- **In a Database Dictionary's preview**, when the dictionary is bound to a connection and its right click's **Lens Marks** is checked: a badge beside an object's comment and in a column's cell.
+- **In the Objects tab**, after an object's name, while the tab's menu has **Lens Marks** checked.
+- **In Properties**, on the object's page, under **Findings**: every mark on the object and its columns, each with its text and the name of the lens that made it.
 
-Hover a mark for what it says. The marks are drawn, never written into a file or the database. **Settings ▸ Extensions ▸ Lenses shown** turns the lens off.
+Point at a badge or a mark to read its text. In the Objects tab and a dictionary's preview, a mark with no badge (a tint) shows as a dot, ●. The lens runs over every object of the connection; PostgreSQL's own schemas (`pg_catalog`, `information_schema` and the other `pg_` schemas) and the internal schemas of TimescaleDB, Citus and PostGIS are left out. The marks are drawn again when the DDL snapshot or the statistics are refreshed and when you edit a comment. They are drawn on screen only: nothing is written to a file or to the database. To turn the lens off, uncheck it in **Settings ▸ Extensions ▸ Lenses shown**.
 
 ## Options
 
 | Option | Default | What it does |
 |---|---|---|
-| `by` | `bytes` | `bytes` (size on disk, indexes and TOAST included), `rows` (the estimated row count) or `seqScans` (sequential scans since the statistics were last reset). |
+| `by` | `bytes` | What the heat measures: `bytes`, `rows` or `seqScans`, as in the table above. |
 
-Set them in your settings.json, each keyed by the extension and the option:
+Set an option in your global or workspace settings.json, under the extension's id and the option's name:
 
 ```json
 "editor.refactorOptions": {
@@ -38,8 +53,8 @@ Set them in your settings.json, each keyed by the extension and the option:
 
 ## What it reads
 
-The statistics: each table's size, row estimate and sequential scans. It runs in PlumeSQL's sandbox and reads only the model PlumeSQL hands it: no database, no network, no file.
+The statistics: each table's size on disk, estimated row count and sequential scans. The extension runs in PlumeSQL's sandbox: it gets the model as PlumeSQL hands it to every model extension and cannot reach the database, the network or any file.
 
 ## Tests
 
-Its own tests run when its file is checked in the editor, on **PlumeSQL: Run Extension Tests**, and before an update installs a newer version, which a failing test keeps out.
+The extension carries its own tests. They run when you edit its file, when you run **PlumeSQL: Run Extension Tests** from the palette, and before an update installs a newer version: a newer version with a failing test is not installed.

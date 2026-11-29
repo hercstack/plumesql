@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Missing primary key",
-  "description": "Marks tables without a primary key on diagrams, dictionaries, the object tree and Properties",
+  "description": "Marks every table and partitioned table that has no primary key, on diagrams, Database Dictionaries, the Objects tab and Properties",
   "categories": [
     "Modeling"
   ],

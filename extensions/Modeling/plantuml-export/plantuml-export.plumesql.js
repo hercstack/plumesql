@@ -1,4 +1,4 @@
-// @description The model as a PlantUML entity diagram, for wikis and Confluence
+// @description The tables as a PlantUML entity diagram: columns, primary and foreign keys, crow's foot relationships
 
 // PlantUML (plantuml.com) draws entity diagrams from text, and wikis and Confluence render it: each
 // table an entity, its key columns above the line marked <<PK>>, the others below, a foreign key's
@@ -12,7 +12,7 @@ export default {
     {
       id: 'plantuml',
       label: 'PlantUML',
-      description: 'A PlantUML entity diagram of the tables and their relationships.',
+      description: 'A PlantUML entity diagram: tables, columns, primary and foreign keys, relationships.',
       extension: 'puml',
       export(objects) {
         const tables = objects.filter((o) => o.columns && (o.kind === 'table' || o.kind === 'partitioned table'))
