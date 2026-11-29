@@ -1,0 +1,120 @@
+# Extension points
+
+Every place an extension can change PlumeSQL, one entry per kind of extension and per part of a module. This file is generated from the registry the application ships, so it describes what a release reads; the specification each entry names is the authority.
+
+## Grid extensions
+
+### `rules`: rule (`grid.rules`)
+
+Reformats the result columns a match selects, or adds a computed column, through a formula called once per row with the row's values.
+
+- **File:** `<id>.plumesql.js`
+- **Types:** `GridRule`, `GridFn`, `ColumnMatch`, `GridContext`, `GridResult` (plumesql-extension.d.ts)
+- **Starter:** New Extension ▸ Grid extension, then a starting point (Blank, Booleans as Yes / No, Money ...)
+- **Runs in:** the sandboxed worker: no page, no network, no database, the module's closure kept between calls
+- **Limits:** each call is stopped after `extensions.runTimeoutMs` (2000 ms by default); a value arrives as the server's text (null for NULL); applies only where its scope or a script's `-- @extension` line attaches it
+- **Since:** PlumeSQL 0.21.0
+- **Specified in:** GRIDJSSPEC.md, section 2. What makes a rule
+
+### `views`: view (`grid.views`)
+
+A tab beside the result grid that draws the result (a chart, a map, a report) or computes a table of it that the grid shows.
+
+- **File:** `<id>.plumesql.js`
+- **Types:** `PlumeSQLView`, `RenderData`, `RenderContext`, `TableResult`, `FlowGraph` (plumesql-extension.d.ts)
+- **Starter:** New Extension ▸ Grid extension, then a chart or a report starting point
+- **Runs in:** a sandboxed iframe of its own (no access to the app), `render` drawing into it and `table` answering rows the app lists in its own grid
+- **Limits:** receives at most `extensions.viewRowCap` rows (2000 by default); libraries load only from `extensions.remoteScriptHosts`, map tiles only from `extensions.mapTileHosts` (both empty by default)
+- **Since:** PlumeSQL 0.21.0
+- **Specified in:** plumesql-extension.d.ts, `PlumeSQLView`
+
+### `inspectors`: inspector (`grid.inspectors`)
+
+A reader of one value of the columns it matches: a reading line, a few facts, a small sketch or the value decoded, which the app shows on the grid's hover card and the peek strip.
+
+- **File:** `<id>.plumesql.js`
+- **Types:** `PlumeSQLInspector`, `InspectContext`, `Inspection` (plumesql-extension.d.ts)
+- **Starter:** New Extension ▸ Grid extension, then Blank, with the shape from its specification
+- **Runs in:** the sandboxed worker: no page, no network, no database, the module's closure kept between calls
+- **Limits:** each call is stopped after `extensions.runTimeoutMs` (2000 ms by default); reads one value and answers facts; never changes the value
+- **Since:** PlumeSQL 0.22.0
+- **Specified in:** GRIDJSSPEC.md, section 11. Inspectors
+
+### `formats`: format (`grid.formats`)
+
+A shape for the result grid's Copy and Save, beside the app's own (tab and comma separated, JSON, a Markdown table).
+
+- **File:** `<id>.plumesql.js`
+- **Types:** `PlumeSQLFormat`, `FormatData`, `FormatContext` (plumesql-extension.d.ts)
+- **Starter:** New Extension ▸ Grid extension, then Blank, with the shape from its specification
+- **Runs in:** the sandboxed worker: no page, no network, no database, the module's closure kept between calls
+- **Limits:** each call is stopped after `extensions.runTimeoutMs` (2000 ms by default); answers text; the app writes the file or the clipboard
+- **Since:** PlumeSQL 0.22.0
+- **Specified in:** GRIDJSSPEC.md, section 13. Formats
+
+## Refactor extensions
+
+### `refactors`: refactor (`refactor.refactors`)
+
+A rewrite of the statement under the caret, or a new statement written from it, offered in the SQL editor's lightbulb; the user applies it.
+
+- **File:** `<id>.plumesql.js`
+- **Types:** `PlumeSQLRefactor`, `RefactorStatement`, `RefactorContext`, `RefactorOffer`, `RefactorOption` (plumesql-extension.d.ts)
+- **Starter:** New Extension ▸ Refactor extension (a soft delete rewrite to read and change)
+- **Runs in:** the sandboxed worker: no page, no network, no database, the module's closure kept between calls
+- **Limits:** each call is stopped after `extensions.runTimeoutMs` (2000 ms by default); asked on every caret move, so it answers from what it is given and cannot ask the server; a module that declares refactors declares nothing else
+- **Since:** PlumeSQL 0.23.0
+- **Specified in:** GRIDJSSPEC.md, section 14. Refactors
+
+## Query extensions
+
+### query extension (`query`)
+
+A saved query with its annotations: a dashboard, row buttons, a form, a button pinned to the toolbar; it runs SQL on the connection of the tab it runs in.
+
+- **File:** `<id>.plumesql.sql`
+- **Starter:** New Extension ▸ Query extension, then an example or the template
+- **Runs in:** the server, on the user's connection, as the annotations say
+- **Limits:** installs and updates only on the user's consent, which names what its statements can change; its SQL is what the file says; the Marketplace's review asks `@confirm` of a destructive statement
+- **Since:** PlumeSQL 0.21.0
+- **Specified in:** ACTIONSPEC.md, section 5.1 Query actions
+
+## Command extensions
+
+### command extension (`command`)
+
+A saved command that runs a program in a terminal tab, with the connection's parameters (and its password, when the file asks) in the program's environment.
+
+- **File:** `<id>.plumesql.run`
+- **Starter:** New Extension ▸ Command extension (the template)
+- **Runs in:** a terminal tab on the user's machine
+- **Limits:** installs and updates only on the user's consent, which names the program it starts; the password goes only into the environment (`@env`), never an argument; never installed as a dependency of another extension
+- **Since:** PlumeSQL 0.21.0
+- **Specified in:** ACTIONSPEC.md, section 5.2 Command actions
+
+## Theme extensions
+
+### theme extension (`theme`)
+
+Colors for the app's design tokens, perhaps the names of two faces and a shape: the whole window recolored, no code.
+
+- **File:** `<id>.plumesql-theme.json`
+- **Starter:** New Extension ▸ Theme extension (starts from the colors on screen)
+- **Runs in:** nothing: data the app reads
+- **Limits:** hex colors, face names and shape words only: no URL, no file to load
+- **Since:** PlumeSQL 0.22.0
+- **Specified in:** THEMES.md, section 1. The file
+
+## Packs
+
+### pack (`pack`)
+
+A set of other extensions installed together: its page's Install all installs the members still missing.
+
+- **File:** `manifest.json alone (its members by id)`
+- **Starter:** none: a pack is published in the Marketplace, not written in the app
+- **Runs in:** nothing: never installed itself
+- **Limits:** each member installs the way its own kind installs, a query or command member with its consent
+- **Since:** PlumeSQL 0.22.0
+- **Specified in:** CATALOG.md, section 4.6 Packs
+
