@@ -2,9 +2,9 @@
 
 Writes the tables as DBML, the text format [dbdiagram.io](https://dbdiagram.io) draws diagrams from. Paste it there, or keep it beside your code.
 
-![Export as DBML over the shop schema: a new tab with Table blocks for shop.OrderItems, shop.audit_log, shop.customers and shop.orders, their columns, notes and defaults](media/export.webp)
+![The Objects tab: a right click on the shop schema's row, Export as, DBML; a new tab named shop.dbml opens with the text](media/dbml-export.webp)
 
-**Export as ▸ DBML** on the `shop` schema's row, opened in a new tab.
+In the Objects tab, right click the `shop` schema and choose **Export as ▸ DBML**: the text opens in a new unsaved tab, `shop.dbml`.
 
 ## What it writes
 

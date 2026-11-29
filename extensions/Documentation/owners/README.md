@@ -2,9 +2,9 @@
 
 Shows which team owns each object. End an object's comment with a line `@owner: payments`, and the object carries a badge **payments**, each team in its own colour.
 
-![The shop schema's diagram: customers carries an amber sales badge, orders a green payments badge, products a blue catalog badge; OrderItems and audit_log have no owner tag and carry none](media/diagram.webp)
+![The shop schema's diagram: customers carries an amber sales badge, orders a green payments badge, products a blue catalog badge. The pointer rests on the sales badge, whose tooltip reads Owners: Owned by sales; then customers is chosen and Properties shows it under Findings](media/owners.webp)
 
-The shop's diagram with this lens on: `customers` belongs to sales, `orders` to payments, `products` to catalog. (The small chip under each card's comment is how PlumeSQL shows any tag; the badge in the card's header is this lens.)
+The shop's diagram with this lens on: `customers` belongs to sales, `orders` to payments, `products` to catalog. (The small chip under each card's comment is how PlumeSQL shows any tag; the badge in the card's header is this lens.) Pointing at a mark shows its text; choosing the card shows every mark on it under **Findings** in Properties.
 
 ## What it marks
 

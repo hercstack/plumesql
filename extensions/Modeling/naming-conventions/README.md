@@ -2,9 +2,9 @@
 
 Puts an amber **name** mark on table and column names that break the naming convention set in its options. By default it checks one thing: that names are snake_case.
 
-![The shop schema's diagram: the OrderItems card carries an amber name badge, and its productId and unitPrice columns an amber name mark; every other name is snake_case](media/diagram.webp)
+![The shop schema's diagram: OrderItems carries an amber name badge, and its productId and unitPrice columns a name mark. The pointer rests on productId's mark, whose tooltip reads Naming conventions: Not snake_case; then OrderItems is chosen and Properties lists the three under Findings](media/naming-conventions.webp)
 
-The shop's diagram with this lens on, with its default options: `OrderItems`, `productId` and `unitPrice` are not snake_case.
+The shop's diagram with this lens on, with its default options: `OrderItems`, `productId` and `unitPrice` are not snake_case. Pointing at a mark shows its text; choosing the card shows every mark on it under **Findings** in Properties.
 
 ## What it checks
 

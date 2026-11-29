@@ -2,9 +2,9 @@
 
 Tints each table red by its size on disk, so the tables that take the most space stand out. By default the size is the table's total size on disk, its indexes and TOAST included. The `by` option can measure the estimated row count or the number of sequential scans instead.
 
-![The shop schema's diagram, each card tinted red by its size on disk: OrderItems the darkest, then orders and customers, products lighter, audit_log the faintest](media/diagram.webp)
+![The shop schema's diagram, each card tinted red by its size on disk: OrderItems the darkest, audit_log the faintest. OrderItems is chosen, and Properties says under Findings 3.0 MB, the largest](media/size-heatmap.webp)
 
-The shop's diagram with this lens on, measuring size on disk: `OrderItems` takes the most space and `audit_log` the least.
+The shop's diagram with this lens on, measuring size on disk: `OrderItems` takes the most space and `audit_log` the least. A tint has no tooltip on a card: choosing the card shows its number under **Findings** in Properties.
 
 ## What it measures
 

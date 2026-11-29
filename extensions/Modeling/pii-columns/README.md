@@ -2,9 +2,9 @@
 
 Puts a violet **PII** mark on columns that hold personal data: columns whose comment carries a `@pii` tag, and columns whose names contain a word such as `email` or `phone`.
 
-![The shop schema's diagram: the customers card carries a violet PII 4 badge, and its email, first_name, last_name and phone columns each carry a violet PII mark](media/diagram.webp)
+![The shop schema's diagram: customers carries a violet PII 4 badge and its email, first_name, last_name and phone columns a PII mark. The pointer rests on a mark; then customers is chosen and Properties lists the four columns under Findings, email as tagged and the others by their names](media/pii-columns.webp)
 
-The shop's diagram with this lens on: `customers.email` has a `@pii` tag in its comment; `first_name`, `last_name` and `phone` are marked by their names. The badge **PII 4** on the card counts them.
+The shop's diagram with this lens on: `customers.email` has a `@pii` tag in its comment; `first_name`, `last_name` and `phone` are marked by their names. The badge **PII 4** on the card counts them. Pointing at a mark shows its text; choosing the card shows every mark on it under **Findings** in Properties.
 
 ## What it marks
 

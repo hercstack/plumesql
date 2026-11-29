@@ -2,9 +2,9 @@
 
 Puts an amber **no PK** badge on every table that has no primary key.
 
-![The shop schema's diagram: the cards of OrderItems and audit_log carry an amber no PK badge in their headers; customers, orders and products have primary keys and carry none](media/diagram.webp)
+![The shop schema's diagram: OrderItems and audit_log carry an amber no PK badge. The pointer rests on OrderItems' badge, whose tooltip reads Missing primary key: This table has no primary key; then OrderItems is chosen and Properties shows the same under Findings](media/missing-primary-key.webp)
 
-The shop's diagram with this lens on: `OrderItems` and `audit_log` have no primary key.
+The shop's diagram with this lens on: `OrderItems` and `audit_log` have no primary key. Pointing at a mark shows its text; choosing the card shows every mark on it under **Findings** in Properties.
 
 ## Why a table needs one
 

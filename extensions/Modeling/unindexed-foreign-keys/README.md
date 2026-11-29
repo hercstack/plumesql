@@ -2,9 +2,9 @@
 
 Puts an amber **no index** mark on a foreign key column when no index of its table starts with the foreign key's columns.
 
-![The shop schema's diagram: orders.customer_id, OrderItems.order_id and OrderItems.productId each carry an amber no index mark at the end of their line](media/diagram.webp)
+![The shop schema's diagram: orders.customer_id, OrderItems.order_id and OrderItems.productId carry an amber no index mark. The pointer rests on orders.customer_id's mark, whose tooltip names shop.customers; then orders is chosen and Properties shows the mark under Findings](media/unindexed-foreign-keys.webp)
 
-The shop's diagram with this lens on: `orders.customer_id`, `OrderItems.order_id` and `OrderItems.productId` are foreign keys, and no index starts with them.
+The shop's diagram with this lens on: `orders.customer_id`, `OrderItems.order_id` and `OrderItems.productId` are foreign keys, and no index starts with them. Pointing at a mark shows its text; choosing the card shows every mark on it under **Findings** in Properties.
 
 ## Why it matters
 

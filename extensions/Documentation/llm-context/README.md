@@ -2,9 +2,9 @@
 
 Writes the database's structure as compact Markdown to give an AI tool: one line per column, with its type, keys, references and the first line of its comment. Paste it where the tool reads its context, such as a project's instructions file.
 
-![Export as AI context over the shop schema: a new tab with # Database model, the counts, and a section per table with its comment, tags, columns, keys, references and the tables that reference it](media/export.webp)
+![The Objects tab: a right click on the shop schema's row, Export as, AI context; a new tab named model.md opens with the text](media/llm-context.webp)
 
-**Export as ▸ AI context** on the `shop` schema's row, opened in a new tab named `model.md`.
+In the Objects tab, right click the `shop` schema and choose **Export as ▸ AI context**: the text opens in a new unsaved tab, `model.md`.
 
 ## What it writes
 

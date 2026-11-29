@@ -2,9 +2,9 @@
 
 Marks the tables, views and columns that have no comment, and tints each table and view grey by the share of its columns without one. A comment (`COMMENT ON`) is where the database says what a table holds and what a column means, to the next person and to every tool that reads it.
 
-![The shop schema's diagram: the OrderItems and audit_log cards carry a no comment badge and a grey tint; every column without a comment carries a ? mark, the commented ones none](media/diagram.webp)
+![The shop schema's diagram: OrderItems and audit_log carry a no comment badge, and every column without a comment a ? mark. The pointer rests on a mark; then customers is chosen and Properties says under Findings that 4 of its 6 columns have no comment, and names them](media/doc-coverage.webp)
 
-The shop's diagram with this lens on: `OrderItems` and `audit_log` have no comment, and every column without one carries a **?**.
+The shop's diagram with this lens on: `OrderItems` and `audit_log` have no comment, and every column without one carries a **?**. Pointing at a mark shows its text; choosing the card shows every mark on it under **Findings** in Properties.
 
 ## What it marks
 

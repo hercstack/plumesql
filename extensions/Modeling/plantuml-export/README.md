@@ -2,9 +2,9 @@
 
 Writes the tables as a [PlantUML](https://plantuml.com) entity relationship diagram. Wikis that render PlantUML, Confluence among them, draw it from the text.
 
-![Export as PlantUML over the shop schema: a new tab with @startuml, an entity per table with its key columns above the line and the rest below, and the relationships](media/export.webp)
+![The Objects tab: a right click on the shop schema's row, Export as, PlantUML; a new tab named shop.puml opens with the text](media/plantuml-export.webp)
 
-**Export as ▸ PlantUML** on the `shop` schema's row, opened in a new tab.
+In the Objects tab, right click the `shop` schema and choose **Export as ▸ PlantUML**: the text opens in a new unsaved tab, `shop.puml`.
 
 ## What it writes
 

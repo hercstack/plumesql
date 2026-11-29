@@ -2,9 +2,9 @@
 
 Writes a JSON Schema for each table and view: an object whose properties are its columns. Use it to check rows an API sends or receives, or to generate types for a client.
 
-![Export as JSON Schema over the shop schema: a new tab with $defs and shop.OrderItems as an object, its properties typed, nullable ones allowing null, quantity required](media/export.webp)
+![The Objects tab: a right click on the shop schema's row, Export as, JSON Schema; a new tab named schema.json opens with the text](media/json-schema-export.webp)
 
-**Export as ▸ JSON Schema** on the `shop` schema's row, opened in a new tab named `schema.json`.
+In the Objects tab, right click the `shop` schema and choose **Export as ▸ JSON Schema**: the text opens in a new unsaved tab, `schema.json`.
 
 ## What it writes
 

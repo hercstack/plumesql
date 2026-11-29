@@ -2,9 +2,9 @@
 
 Writes a [dbt](https://www.getdbt.com) `sources.yml` from the database: its schemas as sources, with their tables and columns, each description taken from the object's comment. The descriptions are written once, as comments in the database, and dbt's documentation is generated from them.
 
-![Export as dbt sources over the shop schema: a new tab with version 2, a source shop, its tables with their descriptions and meta, and their columns](media/export.webp)
+![The Objects tab: a right click on the shop schema's row, Export as, dbt sources; a new tab named sources.yml opens with the text](media/dbt-sources.webp)
 
-**Export as ▸ dbt sources** on the `shop` schema's row, opened in a new tab named `sources.yml`.
+In the Objects tab, right click the `shop` schema and choose **Export as ▸ dbt sources**: the text opens in a new unsaved tab, `sources.yml`.
 
 ## What it writes
 
