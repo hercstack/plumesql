@@ -131,6 +131,19 @@ Colors for the app's design tokens, perhaps the names of two faces and a shape: 
 - **Since:** PlumeSQL 0.22.0
 - **Specified in:** THEMES.md, section 1. The file
 
+## Diagram style extensions
+
+### diagram style extension (`diagram-style`)
+
+A look database diagrams draw in: the notation, the lines, the canvas, the frames and how every object, kind and schema is shown, no code.
+
+- **File:** `<id>.plumesql-diagram-style.json`
+- **Starter:** New Extension ▸ Diagram style extension (starts from the diagram in front)
+- **Runs in:** nothing: data the app reads
+- **Limits:** hex colors and the listed words only: no URL, no file to load; under a diagram's own settings: what a diagram sets for itself wins
+- **Since:** PlumeSQL 0.34.0
+- **Specified in:** CATALOG.md, section 4.8 Diagram styles
+
 ## Packs
 
 ### pack (`pack`)

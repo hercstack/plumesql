@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "diagram-blueprint",
+  "kind": "diagram-style",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Blueprint",
+  "description": "A dark blue canvas with grid lines, light square cards and pale lines, like an engineering drawing",
+  "categories": [
+    "Diagram Styles"
+  ],
+  "tags": [
+    "blueprint",
+    "dark",
+    "blue",
+    "diagram",
+    "style"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "diagram-blueprint.plumesql-diagram-style.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

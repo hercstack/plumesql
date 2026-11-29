@@ -1,0 +1,5 @@
+{
+  "diagramStyle": 1,
+  "name": "Whiteboard",
+  "settings": {"sketch":true,"roughness":"normal","lines":"smooth","background":"none","canvas":"#fbfaf6","display":{"fill":"#ffffff","textColor":"#1f1f1f","border":"#2b2b2b","borderWidth":"2","header":"#f4f1e8","titleColor":"#111111","corners":"rounded"},"frame":{"fill":"#f6f3ea","border":"#6b6b6b","title":"#333333"},"fkLine":{"color":"#2b2b2b"},"depLine":{"color":"#777777"}}
+}

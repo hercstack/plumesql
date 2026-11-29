@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "diagram-print",
+  "kind": "diagram-style",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Print",
+  "description": "Black on white for documents and printing: no canvas pattern, no kind colors, icons or words, square black cards",
+  "categories": [
+    "Diagram Styles"
+  ],
+  "tags": [
+    "print",
+    "black and white",
+    "documentation",
+    "light",
+    "diagram",
+    "style"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "diagram-print.plumesql-diagram-style.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

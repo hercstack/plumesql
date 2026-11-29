@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "diagram-overview",
+  "kind": "diagram-style",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Overview",
+  "description": "Small cards for a large schema: key columns only, short type names, no NULL marks, small text, in the app theme's colors",
+  "categories": [
+    "Diagram Styles"
+  ],
+  "tags": [
+    "overview",
+    "large schema",
+    "compact",
+    "keys",
+    "diagram",
+    "style"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "diagram-overview.plumesql-diagram-style.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

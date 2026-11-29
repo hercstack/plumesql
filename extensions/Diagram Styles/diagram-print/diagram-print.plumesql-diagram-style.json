@@ -1,0 +1,5 @@
+{
+  "diagramStyle": 1,
+  "name": "Print",
+  "settings": {"notation":"crowsfoot","background":"none","canvas":"#ffffff","display":{"fill":"#ffffff","textColor":"#000000","border":"#000000","header":"#ffffff","titleColor":"#000000","kindIcon":false,"kindWord":false,"corners":"square"},"frame":{"fill":"#ffffff","border":"#999999","title":"#000000","borderStyle":"solid"},"fkLine":{"color":"#000000"},"depLine":{"color":"#666666","style":"dashed"}}
+}

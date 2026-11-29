@@ -66,7 +66,7 @@ const ID_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const RANGE_RE = /^>=(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const SPDX_RE = /^[A-Za-z0-9.+-]+$/
-const KINDS = { '.plumesql.sql': 'query', '.plumesql.run': 'command', '.plumesql.js': 'grid', '.plumesql-theme.json': 'theme', '.plumesql-pack.json': 'pack' }
+const KINDS = { '.plumesql.sql': 'query', '.plumesql.run': 'command', '.plumesql.js': 'grid', '.plumesql-theme.json': 'theme', '.plumesql-diagram-style.json': 'diagram-style', '.plumesql-pack.json': 'pack' }
 // A theme extension's file (PlumeSQL's docs/THEMES.md): the tokens a theme
 // may color, the four it must, and the sixteen ANSI colors it may give the
 // terminal. Every value a hex color, nothing else.
@@ -214,17 +214,23 @@ function collect(category, id) {
   // rule 3: kind, main file, files
   const present = walkFiles(dir).filter((f) => f !== 'manifest.json' && f !== 'README.md' && !f.startsWith('media/'))
   const mainExt = Object.keys(KINDS).find((ext) => present.includes(id + ext))
-  if (!mainExt) fail(where, `no main file ${id}.plumesql.sql, ${id}.plumesql.run, ${id}.plumesql.js or ${id}.plumesql-theme.json`)
+  if (!mainExt) fail(where, `no main file ${id}.plumesql.sql, ${id}.plumesql.run, ${id}.plumesql.js, ${id}.plumesql-theme.json or ${id}.plumesql-diagram-style.json`)
   // A .plumesql.js module is a grid extension, or a refactor or a model
   // extension when its manifest says so: the same kind of file, the kind the
   // manifest's.
   const fileKind = mainExt ? KINDS[mainExt] : undefined
   const kind = fileKind === 'grid' && (m.kind === 'refactor' || m.kind === 'model') ? m.kind : fileKind
   if (kind && m.kind !== kind) fail(where, `kind "${m.kind}" does not match the main file (${kind})`)
-  if (!['query', 'command', 'grid', 'refactor', 'model', 'theme', 'pack'].includes(m.kind)) fail(where, `kind must be query, command, grid, refactor, model, theme or pack`)
+  if (!['query', 'command', 'grid', 'refactor', 'model', 'theme', 'diagram-style', 'pack'].includes(m.kind)) fail(where, `kind must be query, command, grid, refactor, model, theme, diagram-style or pack`)
   // A model extension (lenses and exports) is read from PlumeSQL 0.34.0: an
   // older one skips the kind, so the manifest says so.
   if (m.kind === 'model' && !/^>=\s*(0\.(3[4-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a model extension needs "plumesql": ">=0.34.0"')
+  // rule 8j: a diagram style (catalog section 4.8) is its style file alone, read from 0.34.0.
+  if (m.kind === 'diagram-style') {
+    if (!/^>=\s*(0\.(3[4-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a diagram style extension needs "plumesql": ">=0.34.0"')
+    if (present.length !== 1) fail(where, 'a diagram style extension is its style file alone')
+    if ((m.dependencies ?? []).length || (m.externals ?? []).length) fail(where, 'a diagram style extension has no dependencies and no externals')
+  }
   // rule 3b: a pack is its member list alone, and no code (it names what it
   // installs; each member installs the way its own kind does)
   if (kind === 'pack' && present.length !== 1) fail(where, 'a pack is its pack file alone')
@@ -402,6 +408,7 @@ function collect(category, id) {
     fail(where, needs === '0.28.0' ? `a theme that names fonts or shape needs "plumesql": ">=0.28.0", not "${m.plumesql}"` : `a theme with shape.bevels needs "plumesql": ">=${needs}", not "${m.plumesql}"`)
   }
   else if (mainExt && kind === 'pack') members = readPack(join(dir, id + mainExt), where)
+  else if (mainExt && kind === 'diagram-style') checkDiagramStyle(join(dir, id + mainExt), where)
   else if (mainExt) checkHeaders(join(dir, id + mainExt), kind, where)
   if (kind === 'grid' || kind === 'refactor' || kind === 'model') {
     for (const f of present.filter((f) => f.endsWith('.js') && f !== id + mainExt)) checkHeaders(join(dir, f), 'helper', where + '/' + f)
@@ -442,6 +449,86 @@ function readPack(file, where) {
 // theme whose text reads under 4.5:1 on its background is a warning, not a stop.
 // Answers the release its fields need: 0.29.0 for shape.bevels, 0.28.0 for
 // any other fonts or shape field, null for neither.
+// rule 8j: a diagram style's file, as catalog section 4.8 lists it (the app's parser, lib/diagram.ts
+// readSettings, reads the same keys and values and leaves out any other).
+const DS_COLOR = /^#[0-9a-f]{3,8}$/i
+const DS_CHOICE = {
+  notation: ['crowsfoot', 'arrow', 'uml', 'none'], lines: ['routed', 'step', 'smooth', 'straight'], jumps: ['arc', 'gap', 'off'],
+  background: ['dots', 'lines', 'cross', 'none'], roughness: ['light', 'normal', 'strong']
+}
+const DS_DISPLAY_CHOICE = {
+  columns: ['none', 'keys', 'all'], columnOrder: ['table', 'keys', 'name'], nullability: ['off', 'mark', 'words'], commentLines: ['summary', '4', '8', 'all'],
+  titleWeight: ['auto', 'normal', 'bold'], titleAlign: ['left', 'center'], textSize: ['small', 'normal', 'large'], corners: ['square', 'rounded', 'round'],
+  opacity: ['100', '75', '50', '25'], routine: ['name', 'signature', 'details'], schemaName: ['auto', 'on', 'off'], borderWidth: ['1', '2', '3'], borderStyle: ['auto', 'solid', 'dashed', 'dotted']
+}
+const DS_DISPLAY_COLOR = ['color', 'header', 'titleColor', 'fill', 'textColor', 'border']
+const DS_DISPLAY_BOOL = ['kindIcon', 'kindWord', 'types', 'defaults', 'columnComments', 'comment', 'indexes', 'constraints', 'triggers', 'policies', 'stats', 'values', 'shortTypes', 'definition', 'collapsed', 'fkLines', 'depLines', 'sketch']
+function checkDiagramStyle(file, where) {
+  let doc
+  try {
+    doc = JSON.parse(readFileSync(file, 'utf8'))
+  } catch (err) {
+    return fail(where, `the style file is not JSON: ${err.message}`)
+  }
+  const obj = (v) => v && typeof v === 'object' && !Array.isArray(v)
+  if (!obj(doc)) return fail(where, 'the style file is not a JSON object')
+  for (const k of Object.keys(doc)) if (!['diagramStyle', 'name', 'settings'].includes(k)) fail(where, `the style file has an unknown field "${k}"`)
+  if (doc.diagramStyle !== 1) fail(where, 'the style file needs "diagramStyle": 1')
+  if (typeof doc.name !== 'string' || !doc.name.trim() || doc.name.length > 80) fail(where, 'the style file needs a "name" of 1 to 80 characters')
+  if (!obj(doc.settings)) return fail(where, '"settings" must be an object')
+  const bad = (path, why) => fail(where, `settings.${path}: ${why}`)
+  const display = (d, path) => {
+    if (!obj(d)) return bad(path, 'must be an object')
+    for (const [k, v] of Object.entries(d)) {
+      if (DS_DISPLAY_COLOR.includes(k)) { if (typeof v !== 'string' || !DS_COLOR.test(v)) bad(`${path}.${k}`, 'a hex color') }
+      else if (DS_DISPLAY_CHOICE[k]) { if (!DS_DISPLAY_CHOICE[k].includes(v)) bad(`${path}.${k}`, `one of ${DS_DISPLAY_CHOICE[k].join(', ')}`) }
+      else if (DS_DISPLAY_BOOL.includes(k)) { if (typeof v !== 'boolean') bad(`${path}.${k}`, 'true or false') }
+      else if (k === 'width') { if (typeof v !== 'number' || v < 120 || v > 800) bad(`${path}.${k}`, '120 to 800') }
+      else if (k === 'height') { if (typeof v !== 'number' || v < 40 || v > 3000) bad(`${path}.${k}`, '40 to 3000') }
+      else bad(`${path}.${k}`, 'not a key a style takes')
+    }
+  }
+  const frame = (f, path) => {
+    if (!obj(f)) return bad(path, 'must be an object')
+    for (const [k, v] of Object.entries(f)) {
+      if (['fill', 'border', 'title', 'titleFill'].includes(k)) { if (typeof v !== 'string' || !DS_COLOR.test(v)) bad(`${path}.${k}`, 'a hex color') }
+      else if (k === 'borderWidth') { if (!['1', '2', '3'].includes(v)) bad(`${path}.${k}`, '"1", "2" or "3"') }
+      else if (k === 'borderStyle') { if (!['solid', 'dashed', 'dotted'].includes(v)) bad(`${path}.${k}`, 'solid, dashed or dotted') }
+      else if (k === 'corners') { if (!['square', 'rounded', 'round'].includes(v)) bad(`${path}.${k}`, 'square, rounded or round') }
+      else if (k === 'titleWeight') { if (!['normal', 'bold'].includes(v)) bad(`${path}.${k}`, 'normal or bold') }
+      else if (k === 'sketch') { if (typeof v !== 'boolean') bad(`${path}.${k}`, 'true or false') }
+      else if (k === 'info') { if (!Array.isArray(v) || !v.every((x) => ['count', 'owner', 'privileges', 'comment', 'documented'].includes(x))) bad(`${path}.${k}`, 'a list of count, owner, privileges, comment, documented') }
+      else bad(`${path}.${k}`, "not a key a style's frame takes (a frame's box is one diagram's)")
+    }
+  }
+  const line = (l, path) => {
+    if (!obj(l)) return bad(path, 'must be an object')
+    for (const [k, v] of Object.entries(l)) {
+      if (['color', 'labelColor', 'labelFill'].includes(k)) { if (typeof v !== 'string' || !DS_COLOR.test(v)) bad(`${path}.${k}`, 'a hex color') }
+      else if (k === 'style') { if (!['solid', 'dashed', 'dotted'].includes(v)) bad(`${path}.${k}`, 'solid, dashed or dotted') }
+      else if (k === 'curve') { if (!DS_CHOICE.lines.includes(v)) bad(`${path}.${k}`, DS_CHOICE.lines.join(', ')) }
+      else if (k === 'width') { if (!['1', '2', '3'].includes(v)) bad(`${path}.${k}`, '"1", "2" or "3"') }
+      else if (k === 'attach') { if (!['column', 'card'].includes(v)) bad(`${path}.${k}`, 'column or card') }
+      else if (k === 'label') { if (!Array.isArray(v) || !v.every((x) => ['name', 'comment', 'columns', 'actions'].includes(x))) bad(`${path}.${k}`, 'a list of name, comment, columns, actions') }
+      else if (k === 'labelSize') { if (typeof v !== 'number' || v < 8 || v > 18) bad(`${path}.${k}`, '8 to 18') }
+      else if (k === 'labelTurn') { if (!['along', 'level'].includes(v)) bad(`${path}.${k}`, 'along or level') }
+      else if (k === 'sketch') { if (typeof v !== 'boolean') bad(`${path}.${k}`, 'true or false') }
+      else bad(`${path}.${k}`, "not a key a line's look takes")
+    }
+  }
+  for (const [k, v] of Object.entries(doc.settings)) {
+    if (DS_CHOICE[k]) { if (!DS_CHOICE[k].includes(v)) bad(k, `one of ${DS_CHOICE[k].join(', ')}`) }
+    else if (k === 'canvas') { if (typeof v !== 'string' || !DS_COLOR.test(v)) bad(k, 'a hex color') }
+    else if (k === 'sketch') { if (typeof v !== 'boolean') bad(k, 'true or false') }
+    else if (k === 'display') display(v, k)
+    else if (k === 'kinds' || k === 'schemas') { if (!obj(v)) bad(k, 'must be an object'); else for (const [n, d] of Object.entries(v)) display(d, `${k}.${n}`) }
+    else if (k === 'frame') frame(v, k)
+    else if (k === 'frames') { if (!obj(v)) bad(k, 'must be an object'); else for (const [n, f] of Object.entries(v)) frame(f, `frames.${n}`) }
+    else if (k === 'fkLine' || k === 'depLine') line(v, k)
+    else bad(k, 'not a key a style takes (a style holds the look alone: catalog section 4.8)')
+  }
+}
+
 function checkTheme(file, where) {
   let doc
   try {

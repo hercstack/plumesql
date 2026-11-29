@@ -33,10 +33,11 @@
     },
     {
       "name": "Modeling and documentation",
-      "description": "Read the database's model: marks on diagrams and dictionaries, and the model written for other tools",
+      "description": "Read the database's model: marks on diagrams and dictionaries, the model written for other tools, and diagram styles",
       "categories": [
         "Modeling",
-        "Documentation"
+        "Documentation",
+        "Diagram Styles"
       ]
     },
     {

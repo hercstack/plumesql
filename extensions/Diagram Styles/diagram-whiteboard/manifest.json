@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "diagram-whiteboard",
+  "kind": "diagram-style",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Whiteboard",
+  "description": "Everything drawn as by hand on an off-white board: white cards with dark two-pixel borders, smooth lines",
+  "categories": [
+    "Diagram Styles"
+  ],
+  "tags": [
+    "whiteboard",
+    "sketch",
+    "hand-drawn",
+    "light",
+    "diagram",
+    "style"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "diagram-whiteboard.plumesql-diagram-style.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

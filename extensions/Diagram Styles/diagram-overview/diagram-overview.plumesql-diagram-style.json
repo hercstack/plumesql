@@ -1,0 +1,5 @@
+{
+  "diagramStyle": 1,
+  "name": "Overview",
+  "settings": {"notation":"crowsfoot","display":{"columns":"keys","shortTypes":true,"nullability":"off","textSize":"small","kindWord":false}}
+}

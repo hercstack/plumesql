@@ -17,7 +17,7 @@ extensions/
   tools/execute.mjs               every .plumesql.sql executes on a PostgreSQL matrix
   <Category>/<id>/manifest.json   section 4
   groups.json                     the audience groups the categories belong to (4.2)
-  <Category>/<id>/<id>.plumesql.sql | <id>.plumesql.run | <id>.plumesql.js | <id>.plumesql-theme.json | <id>.plumesql-pack.json
+  <Category>/<id>/<id>.plumesql.sql | <id>.plumesql.run | <id>.plumesql.js | <id>.plumesql-theme.json | <id>.plumesql-diagram-style.json | <id>.plumesql-pack.json
   <Category>/<id>/*.js            helper modules a grid extension imports (optional)
   <Category>/<id>/README.md       the page the app renders in the detail view
   <Category>/<id>/media/*         screenshots, gifs, clips the README references
@@ -311,6 +311,70 @@ becomes incomplete again the moment a member is removed. The catalog
 carries a pack's `members` (section 5), so the panel and the page list
 them without a lock.
 
+### 4.8 Diagram styles
+
+A diagram style extension (`"kind": "diagram-style"`, PlumeSQL 0.34.0
+and later) is a LOOK database diagrams draw in: no code, no
+dependencies, no externals, its main file `<id>.plumesql-diagram-style.json`
+the directory's only file besides the manifest, the README and `media/`.
+A diagram names it by the extension's id (`"style": {"extension": "<id>"}`
+in the diagram's file), so a diagram shared with a team draws the same
+on every computer that has the extension installed, and in its own look
+on one that has not. Its settings stand UNDER the diagram's own: what a
+diagram sets for itself still wins. The same file kept beside a diagram
+in a repository, named by its path, is a style without the Marketplace.
+
+```json
+{
+  "diagramStyle": 1,
+  "name": "Blueprint",
+  "settings": {"notation":"crowsfoot","canvas":"#13315c","background":"lines","display":{"fill":"#163b6e","textColor":"#e8f0ff","border":"#9fc2ff"}}
+}
+```
+
+`diagramStyle` is the format's version, 1. `name` (1 to 80 characters)
+is what a diagram's Style section shows. `settings` takes these keys,
+each as a diagram's own settings take it; a key or a value not listed is
+left out when the style is read:
+
+| Key | Values |
+|---|---|
+| `notation` | `crowsfoot`, `arrow`, `uml`, `none` |
+| `lines` | `routed`, `step`, `smooth`, `straight` |
+| `jumps` | `arc`, `gap`, `off` |
+| `background` | `dots`, `lines`, `cross`, `none` |
+| `canvas` | a color under the pattern |
+| `sketch`, `roughness` | `true` or `false` (everything drawn as by hand); `light`, `normal`, `strong` |
+| `display` | how every object is shown, as below |
+| `kinds` | by a kind's word (`table`, `view`, `function`, `index`...), how every object of that kind is shown, as below |
+| `schemas` | by a schema's name, how every object of that schema is shown, as below |
+| `frame`, `frames` | every schema's frame, and one schema's by name: `fill`, `border`, `title`, `titleFill` (colors), `borderWidth` (`"1"` to `"3"`), `borderStyle` (`solid`, `dashed`, `dotted`), `corners` (`square`, `rounded`, `round`), `titleWeight` (`normal`, `bold`), `sketch`, `info` (a list of `count`, `owner`, `privileges`, `comment`, `documented`) |
+| `fkLine`, `depLine` | every foreign key line, every dependency line: `style` (`solid`, `dashed`, `dotted`), `curve` (`routed`, `step`, `smooth`, `straight`), `color`, `labelColor`, `labelFill` (colors), `width` (`"1"` to `"3"`), `attach` (`column`, `card`), `label` (a list of `name`, `comment`, `columns`, `actions`), `labelSize` (8 to 18), `labelTurn` (`along`, `level`), `sketch` |
+
+How an object is shown (`display`, a kind's, a schema's): its look,
+`header`, `color` (a band along the header), `titleColor`, `fill`,
+`textColor`, `border` (colors), `titleWeight` (`auto`, `normal`,
+`bold`), `titleAlign` (`left`, `center`), `borderWidth` (`"1"` to
+`"3"`), `borderStyle` (`auto`, `solid`, `dashed`, `dotted`), `textSize`
+(`small`, `normal`, `large`), `corners` (`square`, `rounded`, `round`),
+`opacity` (`"100"`, `"75"`, `"50"`, `"25"`), `width` (120 to 800 pixels),
+`height` (40 to 3000 pixels); and what it shows, `columns` (`none`,
+`keys`, `all`), `columnOrder` (`table`, `keys`, `name`), `nullability`
+(`off`, `mark`, `words`), `routine` (`name`, `signature`, `details`),
+`schemaName` (`auto`, `on`, `off`), `commentLines` (`summary`, `"4"`,
+`"8"`, `all`), and `true` or `false` for `kindIcon`, `kindWord`,
+`types`, `defaults`, `columnComments`, `comment`, `indexes`,
+`constraints`, `triggers`, `policies`, `stats`, `values`, `shortTypes`,
+`definition`, `collapsed`, `fkLines`, `depLines` and `sketch`.
+
+A color is a hex literal: `#rrggbb`, `#rgb`, or either with an alpha.
+Widths and opacities are strings, as written above.
+
+A style never says what a diagram holds, where its objects stand or how
+it is laid out, and its colors are its own, the same under every theme
+of the app: a style that sets a fill sets the text and the border that
+read on it too.
+
 ### 4.7 Rolling back
 
 An update keeps the version it replaces: its files move whole to
@@ -494,6 +558,11 @@ when:
    extension, is not a non-empty list of strings, lists one twice, or
    lists a word the validator does not know (`numbers` and `arrays`
    today);
+8j. a diagram style extension carries a file besides its style file,
+   lists a dependency or an external, asks for a PlumeSQL older than
+   0.34.0, or its style file breaks section 4.8 (not JSON, no
+   `diagramStyle: 1`, a key of `settings` or a value section 4.8 does
+   not list, a color that is not a hex literal, no `name`);
 9. `permissions` has an unknown key;
 10. reserved;
 11. a `.plumesql.sql` or `.plumesql.run` does not parse under the action

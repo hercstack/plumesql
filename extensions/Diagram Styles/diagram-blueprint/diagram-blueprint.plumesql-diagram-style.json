@@ -1,0 +1,5 @@
+{
+  "diagramStyle": 1,
+  "name": "Blueprint",
+  "settings": {"notation":"crowsfoot","lines":"step","background":"lines","canvas":"#12305a","display":{"fill":"#173d70","textColor":"#eaf2ff","border":"#9cc3ff","header":"#1d4a85","titleColor":"#ffffff","corners":"square"},"frame":{"fill":"#163a6a","border":"#9cc3ff","title":"#eaf2ff","borderStyle":"dashed"},"fkLine":{"color":"#cfe1ff"},"depLine":{"color":"#8fb3e8","style":"dotted"}}
+}

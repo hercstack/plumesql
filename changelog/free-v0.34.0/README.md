@@ -1,11 +1,16 @@
 # PlumeSQL 0.34.0
 
 ## Highlights
+- **Your database's structure for Claude Code and Cursor:** a built-in MCP server gives an AI
+  tool you run the tables, columns, keys, comments and DDL PlumeSQL has read, without contacting
+  the database.
 - **Model extensions:** a new kind of extension marks the database's model on diagram cards,
   in a Database Dictionary's preview, in the object tree and on Properties pages, or writes the
   model for another tool (DBML, PlantUML, dbt sources, JSON Schema).
 - **Tags in comments:** `@owner: payments` or `@pii: email` at the end of a comment shows as a
   chip wherever the comment shows, and a model extension can read it.
+- **Diagram styles:** a diagram's look saved as a style file that several diagrams draw in,
+  shared with your team in the repository, and four ready styles in the Marketplace.
 - **Six shapes on diagrams:** data store, service, queue, cloud, actor and decision, to draw
   what stands around the database.
 - **Comic strip balloons on diagrams:** a note can be a speech balloon or a thought balloon that
@@ -16,6 +21,28 @@
   in View ▸ Layout.
 - **One error for a server that is down:** while a database is not answering, the attempts to
   reach it are counted on one Log entry instead of adding an error each time.
+
+## AI: the MCP server
+
+PlumeSQL can now give an AI tool you run on your computer, such as Claude Code or Cursor, the
+structure of your databases as PlumeSQL last read it: the connections, and for each its schemas,
+tables, views, functions and types with their columns, keys, references, comments and DDL. The
+tool asks; PlumeSQL answers from what it already holds. It never contacts a database, runs no
+query and sends no rows.
+
+Turn it on in **Help ▸ AI** (or **PlumeSQL: AI** in the palette), on the **MCP server** page:
+
+- It listens on `127.0.0.1` at port 7434, which you can change, and answers only a client that
+  sends its token. The page shows the token and has **New Token**.
+- **Claude Code**: the page has the `claude mcp add` command to run once, with the address and the
+  token filled in. **Cursor**: the page has the entry to add to `~/.cursor/mcp.json`.
+- Connections of the **Production** group are left out unless you choose **Show**.
+- A connection is described only after PlumeSQL has read its structure, which happens the first
+  time you open it.
+
+The server is off until you turn it on. **AI features** on the AI page's Overview is one switch
+for PlumeSQL's AI features, today the MCP server: off, it stops the server, and the page then
+shows that switch alone.
 
 ## Diagrams
 
@@ -42,6 +69,43 @@ words, for a person or a role) and **Decision** (a diamond). A shape takes the n
 border, opacity, font and Sketch. Attached to something, it is joined by an arrow, like a sticky
 note; it has no tail. A diagram saved with a shape opens in an older PlumeSQL with that note as
 plain paper.
+
+### Style files
+
+A diagram's look can now live in a file of its own, `<name>.plumesql-diagram-style.json`, and
+several diagrams can draw in it. A style holds the notation, the line style, the canvas color
+and pattern, Sketch, the schemas' frames and how objects, kinds and schemas are shown and look.
+It does not hold the objects, their places or the layout.
+
+The **Style** section of a diagram's Properties (with nothing selected) has:
+
+- **Save Style As…** writes the diagram's look as a new style file next to the diagram, and the
+  diagram draws in it from then on. It never writes over a file that already exists.
+- **Use Style…** lists the style files anywhere in the diagram's workspace, or in its script
+  store when the diagram is kept there, and draws the diagram in the one you choose. The look the diagram had set
+  for itself is removed, so the style shows as it is; Undo brings it back.
+- **Update Style** writes what the diagram set for itself into its style file, so every diagram
+  that uses the style shows it.
+- **Detach** copies the style's look into the diagram and stops using the style.
+
+What a diagram sets for itself wins over its style, and the section says how many settings
+that is, with **Clear** to remove them. A diagram refers to its style by a path relative to the
+diagram, so a team that commits both sees the same look. When you change a style file in
+PlumeSQL, its diagrams redraw when you save it; when it changes outside PlumeSQL, they redraw
+when you come back to the window. Scripts and Workspace Scripts accept style files, and the
+Explorer lists them with the diagrams.
+
+A style can also be an extension. The Marketplace's new **Diagram Styles** category has four:
+
+- **Blueprint**: a dark blue canvas with grid lines, dark blue square cards and pale lines.
+- **Whiteboard**: everything drawn as by hand on an off-white board.
+- **Print**: black on white, without kind colors, icons or words, for documents.
+- **Overview**: only the key columns, with short type names and small text, for a large schema.
+
+**Use Style…** lists the installed diagram style extensions with the style files. A diagram that
+uses one names it by its id; someone who opens that diagram without the extension installed sees
+it in its own look, and the Style section offers **Show in Marketplace**. **New Extension ▸
+Diagram style extension** starts your own from the look of the diagram in front.
 
 ## Tags in comments
 
@@ -201,6 +265,9 @@ different message gets an entry of its own.
   coming back, or changing the theme, ended a diagram's Highlight or Focus. It stays on now,
   with its options, while the diagram's tab is open. After a restart a diagram opens without it,
   as before.
+- **A diagram's canvas color shows without a pattern.** With the canvas's **Background** set to
+  none, the **Color** set in the Canvas section of a diagram's Properties did not show, and the
+  canvas kept the theme's background. It shows now.
 - **The minimap can be seen in the light theme.** In the light theme, the minimap of a diagram,
   and of a graph a result view draws, showed its cards in a color close to its background. The
   cards stand out from it now, the part in view is outlined, and the minimap has a border.
