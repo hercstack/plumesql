@@ -1075,6 +1075,98 @@ interface PlumeSQLRefactor {
  * answers as ctx.inputs. A view declares inputs of its own. Annotate the export
  * with a JSDoc @type PlumeSQLExtension to type the formula and render callbacks. */
 /**
+ * One object of the MODEL a model extension's lens or export is handed (Lenses and exports): the
+ * database's relations, routines and types as facts, from the connection's dictionary, its
+ * statistics when read, and each comment as it will be. A fact the host does not have is
+ * absent, never guessed.
+ */
+interface ModelObject {
+  /** Its name for a mark and a selection: schema.name; a routine with its argument types. */
+  ref: string;
+  oid: number;
+  schema: string;
+  name: string;
+  /** What it is: table, view, materialized view, foreign table, function, procedure, type ... */
+  kind: string;
+  comment: string | null;
+  /** The comment's tags (its trailing "@key: value" lines), by key. */
+  tags: Record<string, string>;
+  columns?: ModelColumn[];
+  primaryKey?: string[];
+  /** One per table it references; name only when the host can pair it. */
+  foreignKeys?: { name?: string; columns: string[]; references: { schema: string; table: string; columns: string[] } }[];
+  referencedBy?: { schema: string; table: string; columns: string[] }[];
+  indexes?: { name: string; keys: string[]; unique: boolean; method: string }[];
+  /** The statistics when read: rows estimated, bytes, scans, the last read. Absent otherwise: a lens works without them. */
+  stats?: { rows?: number; bytes?: number; seqScans?: number; idxScans?: number; lastRead?: string };
+  routine?: { signature: string; returns: string; language: string; volatility: string; securityDefiner: boolean };
+  /** An enum's labels in order. */
+  values?: string[];
+}
+
+interface ModelColumn {
+  name: string;
+  type: string;
+  notNull: boolean;
+  default: string | null;
+  comment: string | null;
+  tags: Record<string, string>;
+}
+
+/** What a lens or an export is told besides the model. */
+interface ModelContext {
+  /** The module's options (the same declaration a refactor module's options have): the user's value or the default. */
+  options: Record<string, string | number>;
+  appVersion: string;
+  theme: 'dark' | 'light';
+  purpose: 'lens' | 'export';
+  /** For an export: the refs the gesture covers (a diagram's selection, a schema). */
+  selection?: string[];
+  log: (...args: unknown[]) => void;
+}
+
+/** One mark of a lens, read leniently: a mark naming no object of the model, an unknown color or a long string is dropped or cut, never an error. */
+interface LensMark {
+  /** The ref of the object it marks. */
+  object: string;
+  /** One of its columns, for a column's mark. */
+  column?: string;
+  /** At most 24 characters. */
+  badge?: string;
+  color?: 'accent' | 'muted' | 'text' | 'red' | 'amber' | 'green' | 'violet';
+  severity?: 'info' | 'warning' | 'problem';
+  /** At most 300 characters: its tooltip and its line in Properties. */
+  text?: string;
+  /** 0 to 1: a card's heat, in the mark's color. */
+  tint?: number;
+  /** A legend entry (a team, a kind). */
+  group?: string;
+}
+
+/** A LENS: marks laid over the model where the host draws it (a diagram's cards, a dictionary's preview, the object tree, Properties). */
+interface PlumeSQLLens {
+  /** Lowercase letters, digits and hyphens, unique in the module. */
+  id: string;
+  /** What the Lenses settings call it; its id when absent. */
+  label?: string;
+  description?: string;
+  annotate(objects: ModelObject[], ctx: ModelContext): LensMark[] | null | undefined | Promise<LensMark[] | null | undefined>;
+}
+
+/** An EXPORT: the model written as another tool's text (DBML, PlantUML, dbt's sources), opened as a new unsaved tab. */
+interface PlumeSQLExport {
+  id: string;
+  /** What Export as says; its id when absent. */
+  label?: string;
+  description?: string;
+  /** The file name's extension of what it writes (dbml, puml, yml). */
+  extension: string;
+  /** The editor language to open it in, when the extension does not say it. */
+  language?: string;
+  export(objects: ModelObject[], ctx: ModelContext): string | { text: string; name?: string } | Promise<string | { text: string; name?: string }>;
+}
+
+/**
  * One test of the module's own (Tests): run on the editor's check of the file, Run Extension
  * Tests and an update, never on an ordinary load. `part` names what it calls: `rules:1` or
  * `inspectors:1` by place from 1 (a rule that adds a column also `rules:<its column>`),
@@ -1094,4 +1186,4 @@ interface PlumeSQLTest {
 
 type PlumeSQLExtension =
   | GridRule[]
-  | { inputs?: ViewInput[]; rules?: GridRule[]; views?: PlumeSQLView[]; inspectors?: PlumeSQLInspector[]; formats?: PlumeSQLFormat[]; refactors?: PlumeSQLRefactor[]; options?: RefactorOption[]; tests?: PlumeSQLTest[] };
+  | { inputs?: ViewInput[]; rules?: GridRule[]; views?: PlumeSQLView[]; inspectors?: PlumeSQLInspector[]; formats?: PlumeSQLFormat[]; refactors?: PlumeSQLRefactor[]; options?: RefactorOption[]; tests?: PlumeSQLTest[]; lenses?: PlumeSQLLens[]; exports?: PlumeSQLExport[] };

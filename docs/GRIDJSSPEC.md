@@ -86,6 +86,13 @@ export interface GridExtensionFile {
   // Extension Tests and an update, never on an ordinary load. See GridTest
   // below and docs/GRIDJSSPEC.md, Tests.
   tests?: GridTest[]
+  // LENSES and EXPORTS of a model extension: marks laid over the database's
+  // model, and the model written as another tool's text. A module with
+  // either declares nothing else (rules, views, inspectors, formats,
+  // refactors). See GridLens and GridExport below and docs/GRIDJSSPEC.md,
+  // Lenses and exports.
+  lenses?: GridLens[]
+  exports?: GridExport[]
 }
 
 // spec: one option of a refactor module. `key` names it (letters, digits
@@ -625,6 +632,96 @@ export interface GridTest {
   input?: unknown
   options?: Record<string, string | number>
   expect?: unknown
+}
+
+// spec: one object of the MODEL a lens or an export is handed (docs/GRIDJSSPEC.md,
+// Lenses and exports): the database's relations, routines and types as facts,
+// from the connection's dictionary, its statistics when they were read, and
+// each comment as it will be (a pending one over the database's). `ref` names
+// it (schema.name; a routine with its argument types); a fact the host does
+// not have is absent, never guessed.
+export interface ModelObject {
+  ref: string
+  oid: number
+  schema: string
+  name: string
+  kind: string
+  comment: string | null
+  // The comment's tags (its trailing `@key: value` lines), by key.
+  tags: Record<string, string>
+  columns?: ModelColumn[]
+  primaryKey?: string[]
+  // One per table it references; `name` only when the host can pair it.
+  foreignKeys?: { name?: string; columns: string[]; references: { schema: string; table: string; columns: string[] } }[]
+  referencedBy?: { schema: string; table: string; columns: string[] }[]
+  indexes?: { name: string; keys: string[]; unique: boolean; method: string }[]
+  // The statistics when read (rows estimated, bytes, scans, the last read).
+  stats?: { rows?: number; bytes?: number; seqScans?: number; idxScans?: number; lastRead?: string }
+  routine?: { signature: string; returns: string; language: string; volatility: string; securityDefiner: boolean }
+  // An enum's labels in order.
+  values?: string[]
+}
+
+// spec: one column of a model object.
+export interface ModelColumn {
+  name: string
+  type: string
+  notNull: boolean
+  default: string | null
+  comment: string | null
+  tags: Record<string, string>
+}
+
+// spec: what a lens or an export is told besides the model: the module's
+// options, the app's version, the theme's base, what it is called for and,
+// for an export, the refs the gesture covers.
+export interface ModelContext {
+  options: Record<string, string | number>
+  appVersion: string
+  theme: 'dark' | 'light'
+  purpose: 'lens' | 'export'
+  selection?: string[]
+  log: (...args: unknown[]) => void
+}
+
+// spec: a LENS: marks it lays over the model where the host draws it (a
+// diagram's cards, a dictionary's preview, the object tree, Properties).
+export interface GridLens {
+  id: string
+  label?: string
+  description?: string
+  annotate: (objects: ModelObject[], ctx: ModelContext) => LensMark[] | null | undefined | Promise<LensMark[] | null | undefined>
+}
+
+// spec: one mark of a lens: on an object (`object`, its ref) or one of its
+// columns, a short `badge`, a `color` of the palette's names, a `severity`, a
+// `text` for its tooltip and Properties, a `tint` (0 to 1, a card's heat) and
+// a `group` (a legend entry). Read leniently: a mark naming no object of the
+// model, an unknown color, a long string are cut or dropped, never an error.
+export interface LensMark {
+  object: string
+  column?: string
+  badge?: string
+  color?: LensColor
+  severity?: 'info' | 'warning' | 'problem'
+  text?: string
+  tint?: number
+  group?: string
+}
+
+export type LensColor = 'accent' | 'muted' | 'text' | 'red' | 'amber' | 'green' | 'violet'
+
+// spec: an EXPORT: the model written as a text another tool reads (DBML,
+// PlantUML, dbt's sources), opened by the host as a new unsaved tab.
+export interface GridExport {
+  id: string
+  label?: string
+  description?: string
+  // The file name's extension of what it writes (`dbml`, `puml`, `yml`).
+  extension: string
+  // The editor language to open it in, when the extension does not say it.
+  language?: string
+  export: (objects: ModelObject[], ctx: ModelContext) => string | { text: string; name?: string } | Promise<string | { text: string; name?: string }>
 }
 ```
 
@@ -1516,3 +1613,91 @@ whose answer differs, FAILS with the path where it differs (`answer[0].title:
 expected "x", got "y"`) or what was thrown; what the part logs while it runs is
 kept with its result. A view is not tested this way (it draws, or answers
 through the paging of the whole result).
+
+### 16. Lenses and exports
+
+A module MAY declare `lenses` and `exports`: the parts of a MODEL extension,
+which reads the database's model rather than a result or a statement. A lens
+answers marks a host lays over the model where it draws it; an export answers
+the model written as another tool's text. **Alone in its module**, as
+refactors are: a module with lenses or exports declares nothing else (rules,
+views, inspectors, formats and refactors are not read beside them, and the
+editor's check of the file says so). In the Marketplace such a module is a
+MODEL extension (`"kind": "model"` in its manifest, the same `.plumesql.js`
+file); a grid or refactor extension's lenses and exports are not read.
+
+**The model.** Each part is handed `objects`, an array of `ModelObject`: the
+connection's relations (tables, partitioned tables, views, materialized views,
+foreign tables), routines (functions, procedures) and types, never their parts
+(an index or a constraint is a fact of its table). An object carries `ref`
+(its name for a mark and a selection: `schema.name`, a routine with its
+argument types, `schema.name(integer, text)`), `oid`, `schema`, `name`, `kind`
+(the dictionary's word), `comment` (as it will be: a pending one over the
+database's, `null` for none), `tags` (the comment's trailing `@key: value`
+lines, by key, the last of a key written twice), and by kind: a relation's
+`columns` (`name`, `type`, `notNull`, `default`, `comment`, `tags`),
+`primaryKey` (its columns in order), `foreignKeys` (one per table it
+references: its `columns`, `references` `{ schema, table, columns }`, and
+`name` only when the host can pair the constraint with it), `referencedBy`
+(the tables whose foreign keys reference it, with their columns), `indexes`
+(`name`, `keys`, `unique`, `method`) and `stats` (once the statistics were
+read: `rows` estimated, `bytes`, `seqScans`, `idxScans`, `lastRead`; absent
+otherwise, so a part MUST work without them); a routine's `routine`
+(`signature`, `returns`, `language`, `volatility`, `securityDefiner`); an
+enum's `values` in order, when the host has read them. A fact the host does
+not have is ABSENT, never guessed. `ctx` (`ModelContext`) carries `options`
+(the module's, declared as a refactor module's are, section 14, Options: the
+user's values or the defaults), `appVersion`, `theme` (the base, `dark` or
+`light`), `purpose` (`lens` or `export`), `selection` for an export (the refs
+the gesture covers) and `log`.
+
+**Lenses.** A lens is an object with an `id` (lowercase letters, digits and
+hyphens, unique in the module), an `annotate(objects, ctx)` function, and MAY
+carry a `label` (what the host's settings call it, at most 80 characters) and
+a `description` (at most 300). It answers an array of `LensMark`: `object`
+(the ref of an object of the model), `column` (one of its columns, for a
+column's mark), `badge` (at most 24 characters), `color` (one of `accent`,
+`muted`, `text`, `red`, `amber`, `green`, `violet`: the palette's names,
+never a color of its own), `severity` (`info`, `warning`, `problem`), `text`
+(at most 300 characters: its tooltip and its line in Properties), `tint` (0 to
+1: a card's heat in the mark's color) and `group` (a legend entry). The answer
+is read LENIENTLY: a mark naming no object of the model or no column of it is
+dropped, an unknown color or severity left out, a long string cut, a tint
+clamped, a mark with none of `badge`, `text`, `tint` or `group` dropped; at
+most 5,000 marks are read. A host runs a lens in the same sandbox as an
+inspector (no DOM, no network, no host interface), MAY return a promise, and
+bounds it (PlumeSQL: five times `extensions.runTimeoutMs`). It is asked when
+what it reads changes, never on a keystroke (PlumeSQL: the dictionary built
+anew, a pending comment, the statistics read, the lenses turned on or off and
+their options), and its marks are drawn at render time, NEVER written into a
+document: a Database Dictionary every teammate writes must come out the same
+bytes on every computer. PlumeSQL draws them on a diagram's cards (a badge in
+the header, a column's mark at the end of its line, the strongest tint as the
+card's heat; Show ▸ Lens Marks), in a Database Dictionary's preview (beside
+an object's comment and a column's; its menu's Lens Marks), in the object
+tree (after a row's name; its menu's Lens Marks) and on an object's
+Properties page (a Findings section, each mark with its lens's label), and
+turns each lens on and off in its settings (`lenses.disabled`, the Lenses
+shown checklist).
+
+**Exports.** An export is an object with an `id`, an `extension` (the file
+name's, `dbml`, `puml`, `yml`: letters, digits, `.`, `+` and `-`), an
+`export(objects, ctx)` function, and MAY carry a `label`, a `description` and
+a `language` (the editor language to open its text in, when the extension
+does not say it). It answers a string, or `{ text, name }` (`name` the file
+name's stem), at most 8,000,000 characters; anything else is no answer. The
+host opens the text as a NEW unsaved tab named by it, and the user saves it:
+the export itself writes no file. PlumeSQL offers every export under **Export
+as** on a diagram (Copy and Save: the chosen cards, else every card), a
+Database Dictionary's menu (what it holds), the object tree's connection and
+schema rows (that scope) and the palette's **Export Model as…** (it asks the
+export and the scope).
+
+**Failure.** A lens or an export that throws, rejects or runs out of time
+answers nothing, and the host logs it once per module version, naming the
+part and, when its stack passes through the module, the line, with the file
+one click away. Its `ctx.log` lines go to the Log as a formula's do. A test
+of the module's own (section 15) names a lens `lenses:<id>` and an export
+`exports:<id>`; its `input` is the model (an array of `ModelObject`, or
+`{ objects, selection }`), its `expect` compared with the marks as kept or the
+export's `{ text, name }`.

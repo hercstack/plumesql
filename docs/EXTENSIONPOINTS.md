@@ -66,6 +66,32 @@ A rewrite of the statement under the caret, or a new statement written from it, 
 - **Since:** PlumeSQL 0.23.0
 - **Specified in:** GRIDJSSPEC.md, section 14. Refactors
 
+## Model extensions
+
+### `lenses`: lens (`model.lenses`)
+
+Marks laid over the database's model (a badge, a column's mark, a tint, a group for a legend), drawn on a diagram's cards, in a Database Dictionary's preview, in the object tree and in Properties.
+
+- **File:** `<id>.plumesql.js`
+- **Types:** `PlumeSQLLens`, `ModelObject`, `ModelColumn`, `ModelContext`, `LensMark` (plumesql-extension.d.ts)
+- **Starter:** New Extension ▸ Model extension (a lens for tables without a primary key, with its tests)
+- **Runs in:** the sandboxed worker: no page, no network, no database, the module's closure kept between calls
+- **Limits:** each run is stopped after five times `extensions.runTimeoutMs`; runs when the dictionary, a pending comment, the statistics or the lenses change, never on a keystroke; its marks are drawn, never written into a document; a module with lenses or exports declares nothing else
+- **Since:** PlumeSQL 0.34.0
+- **Specified in:** GRIDJSSPEC.md, section 16. Lenses and exports
+
+### `exports`: export (`model.exports`)
+
+The database's model written as another tool's text (DBML, PlantUML, dbt's sources), opened as a new unsaved tab from Export as on a diagram, a Database Dictionary, the object tree and the palette.
+
+- **File:** `<id>.plumesql.js`
+- **Types:** `PlumeSQLExport`, `ModelObject`, `ModelColumn`, `ModelContext` (plumesql-extension.d.ts)
+- **Starter:** New Extension ▸ Model extension, then an export beside its lens
+- **Runs in:** the sandboxed worker: no page, no network, no database, the module's closure kept between calls
+- **Limits:** each run is stopped after five times `extensions.runTimeoutMs`; its text is at most 8,000,000 characters; it writes no file: the user saves the tab
+- **Since:** PlumeSQL 0.34.0
+- **Specified in:** GRIDJSSPEC.md, section 16. Lenses and exports
+
 ## Query extensions
 
 ### query extension (`query`)

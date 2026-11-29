@@ -215,12 +215,16 @@ function collect(category, id) {
   const present = walkFiles(dir).filter((f) => f !== 'manifest.json' && f !== 'README.md' && !f.startsWith('media/'))
   const mainExt = Object.keys(KINDS).find((ext) => present.includes(id + ext))
   if (!mainExt) fail(where, `no main file ${id}.plumesql.sql, ${id}.plumesql.run, ${id}.plumesql.js or ${id}.plumesql-theme.json`)
-  // A .plumesql.js module is a grid extension, or a refactor extension when
-  // its manifest says so: the same kind of file, the kind the manifest's.
+  // A .plumesql.js module is a grid extension, or a refactor or a model
+  // extension when its manifest says so: the same kind of file, the kind the
+  // manifest's.
   const fileKind = mainExt ? KINDS[mainExt] : undefined
-  const kind = fileKind === 'grid' && m.kind === 'refactor' ? 'refactor' : fileKind
+  const kind = fileKind === 'grid' && (m.kind === 'refactor' || m.kind === 'model') ? m.kind : fileKind
   if (kind && m.kind !== kind) fail(where, `kind "${m.kind}" does not match the main file (${kind})`)
-  if (!['query', 'command', 'grid', 'refactor', 'theme', 'pack'].includes(m.kind)) fail(where, `kind must be query, command, grid, refactor, theme or pack`)
+  if (!['query', 'command', 'grid', 'refactor', 'model', 'theme', 'pack'].includes(m.kind)) fail(where, `kind must be query, command, grid, refactor, model, theme or pack`)
+  // A model extension (lenses and exports) is read from PlumeSQL 0.34.0: an
+  // older one skips the kind, so the manifest says so.
+  if (m.kind === 'model' && !/^>=\s*(0\.(3[4-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a model extension needs "plumesql": ">=0.34.0"')
   // rule 3b: a pack is its member list alone, and no code (it names what it
   // installs; each member installs the way its own kind does)
   if (kind === 'pack' && present.length !== 1) fail(where, 'a pack is its pack file alone')
@@ -399,7 +403,7 @@ function collect(category, id) {
   }
   else if (mainExt && kind === 'pack') members = readPack(join(dir, id + mainExt), where)
   else if (mainExt) checkHeaders(join(dir, id + mainExt), kind, where)
-  if (kind === 'grid' || kind === 'refactor') {
+  if (kind === 'grid' || kind === 'refactor' || kind === 'model') {
     for (const f of present.filter((f) => f.endsWith('.js') && f !== id + mainExt)) checkHeaders(join(dir, f), 'helper', where + '/' + f)
   }
 
@@ -541,9 +545,9 @@ function checkHeaders(file, kind, where) {
       if (l.trim() === '') continue
       if (!/^\s*\/\//.test(l)) break
       const m = /^\s*\/\/\s*@([A-Za-z][\w-]*)/.exec(l)
-      if (m && (kind === 'grid' || kind === 'refactor') && !GRID_MARKERS.has(m[1])) fail(where, `line ${i + 1}: unknown marker // @${m[1]}`)
+      if (m && (kind === 'grid' || kind === 'refactor' || kind === 'model') && !GRID_MARKERS.has(m[1])) fail(where, `line ${i + 1}: unknown marker // @${m[1]}`)
     }
-    if ((kind === 'grid' || kind === 'refactor') && !/^\s*\/\/\s*@description\b/m.test(text)) fail(where, `a ${kind} extension carries a // @description marker`)
+    if ((kind === 'grid' || kind === 'refactor' || kind === 'model') && !/^\s*\/\/\s*@description\b/m.test(text)) fail(where, `a ${kind} extension carries a // @description marker`)
   }
 }
 
