@@ -1,6 +1,13 @@
 # PlumeSQL 0.34.0
 
 ## Highlights
+- **Model extensions:** a new kind of extension marks the database's model on diagram cards,
+  in a Database Dictionary's preview, in the object tree and on Properties pages, or writes the
+  model for another tool (DBML, PlantUML, dbt sources, JSON Schema).
+- **Tags in comments:** `@owner: payments` or `@pii: email` at the end of a comment shows as a
+  chip wherever the comment shows, and a model extension can read it.
+- **Six shapes on diagrams:** data store, service, queue, cloud, actor and decision, to draw
+  what stands around the database.
 - **Comic strip balloons on diagrams:** a note can be a speech balloon or a thought balloon that
   points at what it is attached to, with a tail or a trail of bubbles.
 - **A menu bar that fits beside the MacBook camera:** eight menus instead of eleven, with
@@ -25,6 +32,97 @@ font and Sketch work as they do on a note.
 - **Callout** is a new choice for a connector's **End** (right click ▸ Connector, or the
   Connector section of Properties). On a sticky note it draws a tail out of the note's edge
   instead of an arrow. Balloons have it unless you choose another End, such as **Arrow**.
+
+### Shapes for what stands around the database
+
+The same **Shape** has six more: **Data Store** (a drum, for another database), **Service** (a
+box with a header band, for an application), **Queue** (a pipe lying down, for Kafka, pgmq or
+LISTEN and NOTIFY), **Cloud** (for an external API or a SaaS), **Actor** (a figure beside the
+words, for a person or a role) and **Decision** (a diamond). A shape takes the note's colors,
+border, opacity, font and Sketch. Attached to something, it is joined by an arrow, like a sticky
+note; it has no tail. A diagram saved with a shape opens in an older PlumeSQL with that note as
+plain paper.
+
+## Tags in comments
+
+Lines like `@owner: payments` or `@pii: email` at the end of an object's or a column's comment
+are tags. PlumeSQL reads them from the last line up and stops at the first line that is not
+one, so a line in that form above other words, or inside a code block, stays text. The tags stay in the comment as you
+wrote them, so `COMMENT ON` carries them to the database, and PlumeSQL shows them as chips:
+
+- on a diagram card, in a row under the comment's words; right click a chip for **Remove Tag**;
+- under a column's line on a card, after the column's comment;
+- in a Properties page's **Comment** field, with **×** to remove one;
+- in the editor's hover, after the comment;
+- in a Database Dictionary's preview, under an object's comment and in a column's cell.
+
+## Model extensions
+
+A **model extension** is a new kind of extension that reads the database's model: its tables,
+views, functions and types with their columns, keys, foreign keys, indexes, comments and tags,
+and the statistics once you have collected them. It runs in the same sandbox as other
+extensions and reaches no database, network or file. It can have two kinds of part.
+
+- **A lens** puts marks on the model: a badge on a diagram card's header, a mark at the end of
+  a column's line, a tint over the card, the same badges in a bound Database Dictionary's
+  preview and after a row's name in the object tree, and a **Findings** section on the
+  object's Properties page. The marks are drawn on screen and never written into a file. Each
+  surface has its own **Lens Marks** switch (a diagram's Show menu, a dictionary's right click,
+  the object tree's menu), and **Settings ▸ Extensions ▸ Lenses shown** turns a lens off.
+- **An export** writes the model as another tool's text and opens it in a new unsaved tab named
+  after it, which you save where you want. **Export as** is in a diagram's Copy and Save (the
+  chosen cards, or every card), in a Database Dictionary's right click, on the object tree's
+  connection and schema rows, and in the palette as **PlumeSQL: Export Model as…**.
+
+**New Extension ▸ Model extension** starts one: a lens that marks tables without a primary key,
+with its tests. **PlumeSQL: Try Model Extension on…** runs a lens or an export of the extension
+in front over your connection's model and puts the answer in the Log, without drawing or
+opening anything. The format is in `docs/GRIDJSSPEC.md` (section 16) and every extension
+point in `docs/EXTENSIONPOINTS.md`.
+
+The Marketplace's **Data modeling** and **Documentation** packs hold the first model
+extensions: missing primary keys, foreign keys no index starts with, personal data columns,
+documentation coverage, a size heatmap, owners from tags and naming conventions, and exports to
+DBML, PlantUML, dbt sources and JSON Schema.
+
+## For extension authors
+
+### An extension's own tests
+
+A grid, refactor or model extension can list **tests** in its module: each names a part, what
+the part is given and what it should answer. A test passes when every key it names matches;
+other keys in the answer are ignored. The tests run in three places, and never when the
+extension simply loads:
+
+- when you edit the file, where a failing test is marked on its own line;
+- on **PlumeSQL: Run Extension Tests** in the palette, for the file in front or every loaded
+  extension, with the result in the Log and **Open at Line** on a failure;
+- before an update: a newer version whose test fails is not installed, and the Log names the
+  test.
+
+### Errors that say where
+
+When an inspector or a refactor of an extension fails, its Log entry names the extension and
+the part, says what the part was given (the statement, or the value and its column) and, when
+the error's stack passes through the extension's file, the line, with **Open at Line**. A
+refactor runs every time the cursor settles in a statement, so one slower than the new **Slow
+extension notice** setting (50 ms) on three calls is named in the Log once per version.
+
+## Settings and the console line
+
+- **The settings files explain their keys.** In the global and the workspace settings.json, a
+  key, commented out or not, says on hover what it does, its values, its default, where it can
+  be set and the version that added it. Keys the file does not set yet complete with their
+  defaults, and a choice's value completes from its options.
+- **`settings` on the console line** finds settings by a word (`settings.find("tab size")`),
+  describes one with its value now and where that value comes from
+  (`settings.get("editor.fontSize")`), lists what is not at its default (`settings.changed()`)
+  and hands out every setting as a JSON Schema (`settings.schema.copy()`). It changes nothing.
+- **`changeset(...)` on the console line** proposes changes to files and settings as one unit:
+  `.review()` opens a tab with each file's changes and each setting before and after, where
+  **Apply** writes them all, or none when one has changed since, and **Discard** sets them
+  aside. After Apply, the Log entry has **Revert**, which puts everything back while nothing
+  has changed since.
 
 ## What changed
 
