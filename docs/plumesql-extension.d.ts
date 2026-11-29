@@ -1074,6 +1074,24 @@ interface PlumeSQLRefactor {
  * may name one (match: { input: 'column' }), and every formula reads the
  * answers as ctx.inputs. A view declares inputs of its own. Annotate the export
  * with a JSDoc @type PlumeSQLExtension to type the formula and render callbacks. */
+/**
+ * One test of the module's own (Tests): run on the editor's check of the file, Run Extension
+ * Tests and an update, never on an ordinary load. `part` names what it calls: `rules:1` or
+ * `inspectors:1` by place from 1 (a rule that adds a column also `rules:<its column>`),
+ * `formats:<id>`, `refactors:<id>`. `input` is what the part would be handed (a rule's
+ * `{ value, row }`, an inspector's `{ value }`, a format's `{ columns, rows }`, a refactor's
+ * statement `{ text, tables, caret }`), `options` a refactor module's option values for the
+ * test. `expect` is compared structurally: the keys it names must match, others are free, a
+ * RegExp matches a string it finds in; without it the part must answer without throwing.
+ */
+interface PlumeSQLTest {
+  name: string;
+  part: string;
+  input?: unknown;
+  options?: Record<string, string | number>;
+  expect?: unknown;
+}
+
 type PlumeSQLExtension =
   | GridRule[]
-  | { inputs?: ViewInput[]; rules?: GridRule[]; views?: PlumeSQLView[]; inspectors?: PlumeSQLInspector[]; formats?: PlumeSQLFormat[]; refactors?: PlumeSQLRefactor[]; options?: RefactorOption[] };
+  | { inputs?: ViewInput[]; rules?: GridRule[]; views?: PlumeSQLView[]; inspectors?: PlumeSQLInspector[]; formats?: PlumeSQLFormat[]; refactors?: PlumeSQLRefactor[]; options?: RefactorOption[]; tests?: PlumeSQLTest[] };

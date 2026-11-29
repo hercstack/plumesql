@@ -82,6 +82,10 @@ export interface GridExtensionFile {
   // extension's page. See RefactorOption below and docs/GRIDJSSPEC.md,
   // Refactors.
   options?: RefactorOption[]
+  // TESTS: the module's own, run by the host on the editor's check, Run
+  // Extension Tests and an update, never on an ordinary load. See GridTest
+  // below and docs/GRIDJSSPEC.md, Tests.
+  tests?: GridTest[]
 }
 
 // spec: one option of a refactor module. `key` names it (letters, digits
@@ -605,6 +609,23 @@ export interface GridCellDescriptor {
 }
 
 export type GridClass = 'fmt-ok' | 'fmt-bad' | 'fmt-warn' | 'fmt-muted' | 'fmt-strong'
+
+// spec: one test of the module's own (docs/GRIDJSSPEC.md, Tests). `part` names
+// what it calls: `rules:<n>` or `inspectors:<n>` by place from 1 (a rule
+// that adds a column also `rules:<its column>`), `formats:<id>`,
+// `refactors:<id>`. `input` is what the host would hand that part (a rule's
+// value and row, an inspector's value, a format's columns and rows, a
+// refactor's statement), `options` a refactor module's option values for
+// this test, and `expect` what it should answer, compared structurally: the
+// keys it names must match, others are free, a RegExp matches a string it
+// finds in. Without `expect`, the part must answer without throwing.
+export interface GridTest {
+  name: string
+  part: string
+  input?: unknown
+  options?: Record<string, string | number>
+  expect?: unknown
+}
 ```
 
 ## Semantics
@@ -1452,3 +1473,46 @@ all the same.
 **Failure.** A refactor that throws, rejects or runs out of time offers
 nothing, and the host logs the failure once per module version, with the
 module one click away. Its `ctx.log` lines go to the Log as a formula's do.
+
+### 15. Tests
+
+A module MAY declare `tests` (an array of `GridTest`, at most 200 read): its
+own checks of its parts, which a host runs where it reads the module, when
+asked, and never on an ordinary load, so a test that hangs never holds the
+extension back from working. PlumeSQL runs them on the editor's check of the
+file (a failing test is marked on its own line, its `name:`), on **Run
+Extension Tests** (the file in front, or every loaded extension that declares
+tests; the answer is one Log entry) and before an UPDATE switches to a newer
+version: a newer version whose test fails is not installed, the installed one
+stays, and the Log names the test and why. A test entry carries:
+
+- `name`: what it checks, REQUIRED; an entry without one fails as such.
+- `part`: what it calls. `rules:<n>` and `inspectors:<n>` name an entry by
+  its place in its list, from 1 (a rule that adds a column also by that
+  column, `rules:total`); `formats:<id>` and `refactors:<id>` by id. A part
+  the module does not have fails the test, saying so.
+- `input`: what the host would hand the part. For a rule `{ value, row,
+  prevRow, column, i, count, inputs }` (each optional: `value` null, `row`
+  empty, `column` named after the column the rule adds or `value`, of type
+  `text`), called as the formula is with the host's `fmt`; for an inspector
+  `{ value, column, surface, theme }`; for a format `{ columns, rows,
+  purpose }`; for a refactor the statement (`{ text, caret, selection,
+  tables, query, ... }`, `caret` 0, `keyword` the text's first word and
+  `tables` empty unless given), with `serverVersion`, `queryPlace`,
+  `paramStyle` and `settings` (by name) beside it for the context.
+- `options`: a refactor module's option values for this test, over the
+  declared defaults (section 14, Options).
+- `expect`: what the part should answer, compared STRUCTURALLY with what the
+  host keeps of the answer (an inspector's answer as read, a refactor's offers
+  as kept, a rule's and a format's as returned): every key `expect` names must
+  match, keys it does not name are free, so a test does not break when a later
+  version answers more; an array matches an array of the same length item by
+  item; `null` matches null and undefined; a RegExp matches a string it finds
+  in. Without `expect`, the part must answer without throwing.
+
+Each test's answer is bounded by `extensions.runTimeoutMs`; the whole run by
+ten seconds, past which the run stops and says so. A test that throws, or
+whose answer differs, FAILS with the path where it differs (`answer[0].title:
+expected "x", got "y"`) or what was thrown; what the part logs while it runs is
+kept with its result. A view is not tested this way (it draws, or answers
+through the paging of the whole result).
