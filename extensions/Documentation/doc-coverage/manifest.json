@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "doc-coverage",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Documentation coverage",
+  "description": "Marks tables and columns without a comment, each table tinted by how much of it is undocumented",
+  "categories": [
+    "Documentation"
+  ],
+  "tags": [
+    "documentation",
+    "comments",
+    "coverage",
+    "data dictionary",
+    "lens",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "doc-coverage.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

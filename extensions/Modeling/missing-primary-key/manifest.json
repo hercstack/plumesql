@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "missing-primary-key",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Missing primary key",
+  "description": "Marks tables without a primary key on diagrams, dictionaries, the object tree and Properties",
+  "categories": [
+    "Modeling"
+  ],
+  "tags": [
+    "primary key",
+    "modeling",
+    "replication",
+    "lens",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "missing-primary-key.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

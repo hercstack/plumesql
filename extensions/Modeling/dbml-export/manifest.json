@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "dbml-export",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "DBML export",
+  "description": "Writes the model as DBML for dbdiagram.io: tables, columns, keys, references, notes from comments",
+  "categories": [
+    "Modeling"
+  ],
+  "tags": [
+    "dbml",
+    "dbdiagram",
+    "export",
+    "erd",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "dbml-export.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

@@ -32,6 +32,14 @@
       ]
     },
     {
+      "name": "Modeling and documentation",
+      "description": "Read the database's model: marks on diagrams and dictionaries, and the model written for other tools",
+      "categories": [
+        "Modeling",
+        "Documentation"
+      ]
+    },
+    {
       "name": "For everyone",
       "description": "Whatever you query: queries that return what you meant, how values read, how the app looks",
       "categories": [

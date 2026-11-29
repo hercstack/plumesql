@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "json-schema-export",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "JSON Schema export",
+  "description": "Writes a JSON Schema of each table: types mapped, NOT NULL as required, enums as their labels",
+  "categories": [
+    "Modeling"
+  ],
+  "tags": [
+    "json schema",
+    "api",
+    "openapi",
+    "export",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "json-schema-export.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

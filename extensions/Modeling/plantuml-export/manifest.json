@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "plantuml-export",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "PlantUML export",
+  "description": "Writes the model as a PlantUML entity diagram for wikis and Confluence",
+  "categories": [
+    "Modeling"
+  ],
+  "tags": [
+    "plantuml",
+    "uml",
+    "export",
+    "erd",
+    "confluence",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "plantuml-export.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

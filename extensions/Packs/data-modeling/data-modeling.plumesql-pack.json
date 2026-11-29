@@ -1,0 +1,12 @@
+{
+  "members": [
+    "missing-primary-key",
+    "unindexed-foreign-keys",
+    "pii-columns",
+    "size-heatmap",
+    "naming-conventions",
+    "dbml-export",
+    "plantuml-export",
+    "json-schema-export"
+  ]
+}

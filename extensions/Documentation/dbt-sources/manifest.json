@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "dbt-sources",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "dbt sources",
+  "description": "Writes dbt's sources.yml with descriptions from the comments and their tags as meta",
+  "categories": [
+    "Documentation"
+  ],
+  "tags": [
+    "dbt",
+    "sources",
+    "documentation",
+    "yaml",
+    "export",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "dbt-sources.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

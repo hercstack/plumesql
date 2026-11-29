@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "unindexed-foreign-keys",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Foreign key without an index",
+  "description": "Marks foreign keys no index starts with: deleting from the referenced table reads the whole table",
+  "categories": [
+    "Modeling"
+  ],
+  "tags": [
+    "foreign key",
+    "index",
+    "performance",
+    "delete",
+    "lens",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "unindexed-foreign-keys.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

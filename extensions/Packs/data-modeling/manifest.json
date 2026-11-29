@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "data-modeling",
+  "kind": "pack",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Data modeling",
+  "description": "Marks on the model and its exports: missing keys, unindexed foreign keys, personal data, size, names, DBML, PlantUML, JSON Schema",
+  "categories": [
+    "Packs"
+  ],
+  "tags": [
+    "modeling",
+    "erd",
+    "lenses",
+    "export",
+    "starter",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "data-modeling.plumesql-pack.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

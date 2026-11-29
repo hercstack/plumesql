@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "documentation",
+  "kind": "pack",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Documentation",
+  "description": "Comments as documentation: coverage, owners from tags, and dbt sources written from the database",
+  "categories": [
+    "Packs"
+  ],
+  "tags": [
+    "documentation",
+    "comments",
+    "dbt",
+    "owners",
+    "starter",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "documentation.plumesql-pack.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

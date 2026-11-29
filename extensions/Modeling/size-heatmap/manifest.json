@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "size-heatmap",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Size heatmap",
+  "description": "Tints each table by its size, rows or sequential scans against the largest, from the statistics",
+  "categories": [
+    "Modeling"
+  ],
+  "tags": [
+    "size",
+    "statistics",
+    "heatmap",
+    "storage",
+    "lens",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "size-heatmap.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

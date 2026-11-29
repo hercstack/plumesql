@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "owners",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "name": "Owners",
+  "description": "Shows each object's @owner tag as a badge, one colour per team, with a legend",
+  "categories": [
+    "Documentation"
+  ],
+  "tags": [
+    "owner",
+    "team",
+    "tags",
+    "documentation",
+    "lens",
+    "model"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "owners.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}
