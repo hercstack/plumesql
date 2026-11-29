@@ -83,7 +83,8 @@ point in `docs/EXTENSIONPOINTS.md`.
 The Marketplace's **Data modeling** and **Documentation** packs hold the first model
 extensions: missing primary keys, foreign keys no index starts with, personal data columns,
 documentation coverage, a size heatmap, owners from tags and naming conventions, and exports to
-DBML, PlantUML, dbt sources and JSON Schema.
+DBML, PlantUML, dbt sources, JSON Schema and **AI context**, a compact text of the model for an
+AI tool, which a bound Database Dictionary's Export as writes from what the dictionary holds.
 
 ## For extension authors
 

@@ -3,6 +3,7 @@
     "doc-coverage",
     "owners",
     "dbt-sources",
-    "dbml-export"
+    "dbml-export",
+    "llm-context"
   ]
 }

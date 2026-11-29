@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Documentation",
-  "description": "Comments as documentation: coverage, owners from tags, and dbt sources written from the database",
+  "description": "Comments as documentation: coverage, owners from tags, dbt sources and an AI context written from the database",
   "categories": [
     "Packs"
   ],
