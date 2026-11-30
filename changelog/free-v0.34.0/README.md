@@ -21,8 +21,10 @@
   in View ▸ Layout.
 - **One error for a server that is down:** while a database is not answering, the attempts to
   reach it are counted on one Log entry instead of adding an error each time.
-- **The console line connects and changes settings:** `connect("postgres://…")` makes a
-  connection in one line, and `settings.editor.fontSize = 15` changes a setting.
+- **The console line runs scripts and builds diagrams:** paste several lines and they run one
+  statement at a time; `diagram.new("shop", db.shop)` makes a diagram, and `diagram` does most
+  of what the canvas does. `connect("postgres://…")` makes a connection and `settings.editor.fontSize = 15`
+  changes a setting.
 
 ## AI: the MCP server
 
@@ -200,6 +202,36 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   where you choose: in the Vault, as a line in the workspace's `.env` file (which then holds the
   password in plain text), or nowhere. A new script opens on it. The Log and the console's
   history show a URL's password as `***`.
+- **Scripts on the console line.** Paste several lines, or press Shift+Enter for another one;
+  the line grows up to twelve lines. Enter runs them one statement at a time, in order, each with
+  its own answer in the Log, and the first that fails stops the rest. A statement may go over
+  several lines, and a line that starts with `.` continues the one before. A name declared with
+  `const`, `let` or `var` stays for the lines after it until the window reloads or PlumeSQL restarts. Up and Down
+  move inside the script before they reach the history, and the history keeps a script whole.
+  The Keyboard Shortcuts sheet has a group for the console line.
+- **Diagrams from the console line.** `diagram.new("shop", db.shop)` makes a diagram of the
+  connection of the tab in front, of the objects you name from `db`, saves it in the workspace
+  (or among your scripts when no folder is open), opens it, and the next line's `diagram` is
+  that diagram. With no diagram open, `diagram` now has `diagram.new(...)` alone, and anything else
+  says that no diagram is open; it was `null`. On a diagram, the line does most of what the
+  canvas does, each change one step of the diagram's Undo:
+  - move, size, lock and order cards, notes and areas (`moveTo`, `moveBy`, `resize`, `lock`,
+    `toFront`); an area moves with the cards and notes standing in it;
+  - align cards (`diagram.cards.filter(…).align("top")`);
+  - a note's shape and look (`look({ shape: "speech", color: "blue" })`), an area's title and look;
+    a value the diagram does not take is said, and nothing changes;
+  - insert a text, an area, a query card (not run) or a file's card (`text`, `area`, `query`,
+    `file`), duplicate a note;
+  - trace from a card with its options, or Focus (`trace({ depth: 1, focus: true })`);
+  - use, save, update or detach a style (`useStyle`, `saveStyleAs`, `updateStyle`,
+    `detachStyle`);
+  - copy or save the diagram as PNG, SVG or Mermaid (`copyAs`, `saveAs`; saving in the desktop
+    app), and Export as through a model extension (`exportAs("DBML")`);
+  - edit a table on its card: its comment, its columns, its primary key and a foreign key to
+    another card (`addColumn`, `setComment`, `primaryKey`, `reference` …). These go into the
+    pending changes, like an edit on the card, and nothing runs until you run the Changes script.
+
+  `help.diagram` lists everything, and completion offers each member as you type.
 - **`changeset(...)` on the console line** proposes changes to files and settings as one unit:
   `.review()` opens a tab with each file's changes and each setting before and after, where
   **Apply** writes them all, or none when one has changed since, and **Discard** sets them
@@ -275,6 +307,9 @@ diagram toolbar's **Layout Method** menu.
 
 ## Fixed
 
+- **`diagram.layout()` lays out once.** After `diagram.layout()` or `diagram.fit()` on the console
+  line, the diagram was laid out (or fitted) again each time its tab was shown again or the theme
+  changed, so cards moved by hand since went back. It happens once now.
 - **Typing in settings.json no longer fills the Log with errors.** PlumeSQL saves a settings file
   a second after you stop typing and applies it at once, so a line not finished yet was reported
   as an error at each pause (*Could not parse settings.json*), and with the Log's default
