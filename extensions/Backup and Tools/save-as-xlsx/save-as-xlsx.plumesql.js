@@ -15,8 +15,20 @@
 const NUMBER = /^(smallint|integer|bigint|numeric|decimal|real|double precision|int[248]?|float[48])$/i
 const FLOAT = /^(real|double precision|float[48])$/i
 const BOOLEAN = /^bool(ean)?$/i
+const DATE = /^date$/i
+const TIMESTAMP = /^timestamp( without time zone)?$/i
+const TIMESTAMPTZ = /^(timestamp with time zone|timestamptz)$/i
+const TIME = /^time( without time zone)?$/i
 const CELL_MAX = 32767
 const SHEET_MAX = 1048576
+
+// Cell styles, by their place in styles.xml's cellXfs; each date style is
+// a number format Excel shows a date number in.
+const PLAIN = 0, BOLD = 1, AS_DATE = 2, AS_TIMESTAMP = 3, AS_TIMESTAMP_MS = 4, AS_TIME = 5, AS_TIME_MS = 6
+const DATE_FORMATS = ['yyyy-mm-dd', 'yyyy-mm-dd hh:mm:ss', 'yyyy-mm-dd hh:mm:ss.000', 'hh:mm:ss', 'hh:mm:ss.000']
+// The column width each date style needs: Excel fills a date too wide for
+// its column with ####, where text would run on into the next cell.
+const DATE_WIDTHS = [12, 20, 24, 10, 14]
 
 const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
 const RELS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
@@ -26,7 +38,6 @@ const DECL = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
 
 /** Text as XML character data in ASCII alone. @param {string} s */
 const esc = (s) => {
-  if (s.length > CELL_MAX) s = s.slice(0, CELL_MAX)
   if (/^[ !#-%'-;=?-~]*$/.test(s)) return s
   let out = ''
   for (const ch of s) {
@@ -58,26 +69,93 @@ const digits = (v) => {
   return d.replace('.', '').replace(/^0+/, '').length
 }
 
-/** @param {string} ref @param {string} v @param {boolean} bold */
-const textCell = (ref, v, bold) =>
-  '<c r="' + ref + '" t="inlineStr"' + (bold ? ' s="1"' : '') + '><is><t' +
-  (/^\s|\s$|[\t\n\r]/.test(v) ? ' xml:space="preserve"' : '') + '>' + esc(v) + '</t></is></c>'
+/** A type as the header names it, without its modifiers: numeric(12,2) is numeric, timestamp(3) with time zone is timestamp with time zone. @param {string} type */
+const baseType = (type) => type.replace(/\(\s*\d+(\s*,\s*\d+)?\s*\)/g, '').replace(/\s+/g, ' ').trim()
 
-/** One value, a number or a boolean where the column's type says so. @param {string} ref @param {string | null} v @param {string} type */
-const valueCell = (ref, v, type) => {
+// Excel counts days from 1899-12-30, and counts a 29 February 1900 that
+// never was: from 1 March 1900 on, its date numbers are plain days, and an
+// earlier date stays text rather than land a day off.
+const EPOCH = Date.UTC(1899, 11, 30)
+const FIRST_DAY = Date.UTC(1900, 2, 1)
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/
+const ISO_TIMESTAMP = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})(\.\d+)?([+-]\d{2}(?::\d{2}){0,2})?$/
+const ISO_TIME = /^(\d{2}):(\d{2}):(\d{2})(\.\d+)?$/
+
+/** The date's Excel day number, or null for a date it cannot hold. @param {string} y @param {string} m @param {string} d */
+const dayNumber = (y, m, d) => {
+  const t = Date.UTC(+y, +m - 1, +d), back = new Date(t)
+  if (back.getUTCFullYear() !== +y || back.getUTCMonth() !== +m - 1 || back.getUTCDate() !== +d || t < FIRST_DAY) return null
+  return (t - EPOCH) / 86400000
+}
+
+/** The time as a fraction of a day, or null. @param {string} h @param {string} mi @param {string} s @param {string | undefined} frac */
+const dayFraction = (h, mi, s, frac) =>
+  +h > 23 || +mi > 59 || +s > 59 ? null : (+h * 3600 + +mi * 60 + +s + (frac ? Number('0' + frac) : 0)) / 86400
+
+/**
+ * A date, timestamp or time in PostgreSQL's ISO output as an Excel date
+ * number and the style that shows it, or null to keep the value as text
+ * (another DateStyle, BC, infinity, a year Excel has no number for). A
+ * timestamp with time zone keeps the wall clock the grid shows and drops
+ * the offset, since an Excel date has no time zone.
+ * @param {string} v @param {string} base
+ * @returns {{ serial: number, style: number } | null}
+ */
+const asDate = (v, base) => {
+  let m
+  if (DATE.test(base) && (m = ISO_DATE.exec(v))) {
+    const day = dayNumber(m[1], m[2], m[3])
+    return day === null ? null : { serial: day, style: AS_DATE }
+  }
+  const zoned = TIMESTAMPTZ.test(base)
+  if ((zoned || TIMESTAMP.test(base)) && (m = ISO_TIMESTAMP.exec(v)) && (zoned || !m[8])) {
+    const day = dayNumber(m[1], m[2], m[3]), part = dayFraction(m[4], m[5], m[6], m[7])
+    return day === null || part === null ? null : { serial: day + part, style: m[7] ? AS_TIMESTAMP_MS : AS_TIMESTAMP }
+  }
+  if (TIME.test(base) && (m = ISO_TIME.exec(v))) {
+    const part = dayFraction(m[1], m[2], m[3], m[4])
+    return part === null ? null : { serial: part, style: m[4] ? AS_TIME_MS : AS_TIME }
+  }
+  return null
+}
+
+/**
+ * Text, cut to the most an Excel cell holds; onCut hears of a cut.
+ * @param {string} ref @param {string} v @param {number} style @param {() => void} [onCut]
+ */
+const textCell = (ref, v, style, onCut) => {
+  if (v.length > CELL_MAX) {
+    v = v.slice(0, CELL_MAX)
+    if (onCut) onCut()
+  }
+  return '<c r="' + ref + '" t="inlineStr"' + (style ? ' s="' + style + '"' : '') + '><is><t' +
+    (/^\s|\s$|[\t\n\r]/.test(v) ? ' xml:space="preserve"' : '') + '>' + esc(v) + '</t></is></c>'
+}
+
+/**
+ * One value: a number, a boolean or a date where the column's type says so.
+ * @param {string} ref @param {string | null} v @param {string} type @param {() => void} onCut
+ * @param {(style: number) => void} onDate
+ */
+const valueCell = (ref, v, type, onCut, onDate) => {
   if (v === null || v === undefined) return ''
   v = String(v)
-  const base = type.split('(')[0].trim()
+  const base = baseType(type)
   if (BOOLEAN.test(base) && /^(t|f|true|false)$/.test(v)) return '<c r="' + ref + '" t="b"><v>' + (v[0] === 't' ? 1 : 0) + '</v></c>'
   // Excel keeps 15 significant digits: a wider numeric or bigint stays exact, as text.
   if (NUMBER.test(base) && v !== '' && v.trim() === v && Number.isFinite(Number(v)) && (FLOAT.test(base) || digits(v) <= 15))
     return '<c r="' + ref + '"><v>' + v + '</v></c>'
-  return textCell(ref, v, false)
+  const date = asDate(v, base)
+  if (date) {
+    onDate(date.style)
+    return '<c r="' + ref + '" s="' + date.style + '"><v>' + date.serial + '</v></c>'
+  }
+  return textCell(ref, v, PLAIN, onCut)
 }
 
-/** @param {string[]} rows @param {string} ref */
-const sheet = (rows, ref) =>
-  DECL + '<worksheet xmlns="' + NS + '"><dimension ref="' + ref + '"/><sheetData>' + rows.join('') + '</sheetData></worksheet>'
+/** @param {string[]} rows @param {string} ref @param {string} [widths] the <cols> element, when a column needs a width */
+const sheet = (rows, ref, widths = '') =>
+  DECL + '<worksheet xmlns="' + NS + '"><dimension ref="' + ref + '"/>' + widths + '<sheetData>' + rows.join('') + '</sheetData></worksheet>'
 
 /** @param {number} r @param {string[]} cells */
 const row = (r, cells) => '<row r="' + r + '">' + cells.join('') + '</row>'
@@ -158,20 +236,32 @@ const workbook = (data, ctx) => {
   if (!cols.length) throw new Error('The result has no columns to save.')
   if (data.rows.length > SHEET_MAX - 1) throw new Error('A sheet holds 1,048,575 rows below its header; this result has ' + data.rows.length + '.')
   const letters = cols.map((_, c) => colName(c))
-  const dataRows = [row(1, cols.map((c, i) => textCell(letters[i] + '1', c.name, true)))]
-  data.rows.forEach((r, i) => dataRows.push(row(i + 2, r.map((v, c) => valueCell(letters[c] + (i + 2), v, cols[c].type || '')))))
+  const dataRows = [row(1, cols.map((c, i) => textCell(letters[i] + '1', c.name, BOLD)))]
+  let cut = 0, firstCut = ''
+  const width = cols.map(() => 0)
+  data.rows.forEach((r, i) => dataRows.push(row(i + 2, r.map((v, c) => valueCell(letters[c] + (i + 2), v, cols[c].type || '', () => {
+    if (!cut++) firstCut = 'column ' + cols[c].name + ', row ' + (i + 1)
+  }, (style) => {
+    width[c] = Math.max(width[c], DATE_WIDTHS[style - AS_DATE])
+  })))))
+  const widths = width.some((w) => w > 0)
+    ? '<cols>' + width.map((w, c) => (w ? '<col min="' + (c + 1) + '" max="' + (c + 1) + '" width="' + w + '" customWidth="1"/>' : '')).join('') + '</cols>'
+    : ''
+  const limit = 'longer than the 32,767 characters an Excel cell holds'
+  if (cut === 1) ctx.log('The value in ' + firstCut + ', was ' + limit + ' and was cut to that length.')
+  else if (cut > 1) ctx.log(cut.toLocaleString('en-US') + ' values were ' + limit + ' and were cut to that length; the first is in ' + firstCut + '.')
 
   const now = new Date(), two = (/** @type {number} */ x) => String(x).padStart(2, '0')
   const when = now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate()) + ' ' +
     two(now.getHours()) + ':' + two(now.getMinutes()) + ':' + two(now.getSeconds())
-  const fieldRows = [row(1, [textCell('A1', 'field', true), textCell('B1', 'type', true)])]
-  cols.forEach((c, i) => fieldRows.push(row(i + 2, [textCell('A' + (i + 2), c.name, false), textCell('B' + (i + 2), c.type || '', false)])))
+  const fieldRows = [row(1, [textCell('A1', 'field', BOLD), textCell('B1', 'type', BOLD)])]
+  cols.forEach((c, i) => fieldRows.push(row(i + 2, [textCell('A' + (i + 2), c.name, PLAIN), textCell('B' + (i + 2), c.type || '', PLAIN)])))
   const facts = [['rows', String(data.rows.length)]]
   if (ctx.source) facts.push(['source', ctx.source.schema + '.' + ctx.source.table])
   facts.push(['exported', when])
   facts.forEach(([label, value], i) => {
     const r = cols.length + 3 + i
-    fieldRows.push(row(r, [textCell('A' + r, label, true), label === 'rows' ? '<c r="B' + r + '"><v>' + value + '</v></c>' : textCell('B' + r, value, false)]))
+    fieldRows.push(row(r, [textCell('A' + r, label, BOLD), label === 'rows' ? '<c r="B' + r + '"><v>' + value + '</v></c>' : textCell('B' + r, value, PLAIN)]))
   })
 
   const rel = (/** @type {string} */ id, /** @type {string} */ type, /** @type {string} */ target) =>
@@ -191,15 +281,19 @@ const workbook = (data, ctx) => {
     ['xl/_rels/workbook.xml.rels', DECL + '<Relationships xmlns="' + PKG + 'relationships">' +
       rel('rId1', 'worksheet', 'worksheets/sheet1.xml') + rel('rId2', 'worksheet', 'worksheets/sheet2.xml') + rel('rId3', 'styles', 'styles.xml') + '</Relationships>'],
     ['xl/styles.xml', DECL + '<styleSheet xmlns="' + NS + '">' +
+      '<numFmts count="' + DATE_FORMATS.length + '">' +
+      DATE_FORMATS.map((f, i) => '<numFmt numFmtId="' + (164 + i) + '" formatCode="' + f + '"/>').join('') + '</numFmts>' +
       '<fonts count="2">' + font(false) + font(true) + '</fonts>' +
       '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
       '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
       '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-      '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
-      '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
+      '<cellXfs count="' + (2 + DATE_FORMATS.length) + '"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+      DATE_FORMATS.map((_, i) => '<xf numFmtId="' + (164 + i) + '" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>').join('') +
+      '</cellXfs>' +
       '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
     ['xl/worksheets/sheet2.xml', sheet(fieldRows, 'A1:B' + (cols.length + 2 + facts.length))],
-    ['xl/worksheets/sheet1.xml', sheet(dataRows, 'A1:' + letters[letters.length - 1] + dataRows.length)]
+    ['xl/worksheets/sheet1.xml', sheet(dataRows, 'A1:' + letters[letters.length - 1] + dataRows.length, widths)]
   ])
 }
 
