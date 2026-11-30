@@ -239,10 +239,16 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   - `diagram.style.use`, `.saveAs`, `.update` and `.detach` work with its style; `copyAs` and
     `saveAs` copy or save it as PNG, SVG or Mermaid (saving in the desktop app), and
     `exportAs("DBML")` exports it through a model extension.
+  - `reveal()` brings a card, a note, an area or a list of them into sight without changing what
+    is chosen, and `diagram.reveal(…)` the elements you give it; `diagram.zoom = 150` (or
+    `zoomTo(150)`) sets the zoom, and `diagram.view` is where the canvas looks: change a part of
+    it (`diagram.view.zoom = 150`), or keep it (`const saved = diagram.view`) and go back there
+    later (`diagram.view = saved`).
 
   Names of 0.33.0 that changed: `diagram.note(…)` is `diagram.insert.note(…)`, `diagram.link(…)`
   is `diagram.insert.link(…)`, `diagram.import(…)` is `diagram.insert.mermaid(…)`, and a card's,
-  note's or area's look is read with `look()`. `help.diagram` lists everything in these groups,
+  note's or area's look is read with `look()`, and a card's `reveal()` no longer chooses the card
+(`select()` does). `help.diagram` lists everything in these groups,
   and completion offers each member as you type.
 - **`clear` on the console line** empties the Log, as the Clear button in the Log's bar does;
   `clear()` and `console.clear()` do the same.
