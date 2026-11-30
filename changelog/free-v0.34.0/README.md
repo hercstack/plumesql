@@ -332,6 +332,11 @@ chosen. A double click on its title row selects its objects; it opened the schem
 
 ## Fixed
 
+- **The console line on a diagram reads the diagram's connection.** With a diagram tab in front,
+  `\d`, `\conninfo` and the other psql commands on the console line said that no object
+  dictionary was loaded and that you were not connected, though the status bar named the
+  diagram's connection. They read the connection the diagram draws from now, and `tab.kind` says
+  `diagram` (or `markdown`, `data` …) for a file instead of `sql`.
 - **Changed connection settings that do not connect are an error.** When you save a connection's
   settings, PlumeSQL checks that they connect. A failure was written to the Log as information;
   it is an error now, with the server's words and **Edit connection**, as a failed **Test** is.
