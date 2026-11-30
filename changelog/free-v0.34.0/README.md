@@ -244,6 +244,8 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   is `diagram.insert.link(…)`, `diagram.import(…)` is `diagram.insert.mermaid(…)`, and a card's,
   note's or area's look is read with `look()`. `help.diagram` lists everything in these groups,
   and completion offers each member as you type.
+- **`clear` on the console line** empties the Log, as the Clear button in the Log's bar does;
+  `clear()` and `console.clear()` do the same.
 - **Go to Definition on the console line.** F12 (or Cmd+click on macOS, Ctrl+click elsewhere)
   on a global or one of its members (`diagram.layout`, `settings.find`) opens the console's types
   in a read-only tab, on the member's declaration with its description, one member a line. The
@@ -330,6 +332,13 @@ chosen. A double click on its title row selects its objects; it opened the schem
 
 ## Fixed
 
+- **Changed connection settings that do not connect are an error.** When you save a connection's
+  settings, PlumeSQL checks that they connect. A failure was written to the Log as information;
+  it is an error now, with the server's words and **Edit connection**, as a failed **Test** is.
+  With the Log's default settings, the Log opens to show it.
+- **The red count on the Log tab dismisses the errors.** A click on the red count of the Log tab in
+  the bottom panel only showed the Log; it dismisses the errors now, as a click on the count of
+  the Log button in the title bar does.
 - **A click on a card under a line chooses the card.** Where a line ran over a card (a chosen
   card's lines are drawn above the other cards, and Tree does not route lines around them), a
   click on that spot chose the line. It chooses the card now; a line you chose yourself still
