@@ -244,6 +244,10 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   is `diagram.insert.link(…)`, `diagram.import(…)` is `diagram.insert.mermaid(…)`, and a card's,
   note's or area's look is read with `look()`. `help.diagram` lists everything in these groups,
   and completion offers each member as you type.
+- **Go to Definition on the console line.** F12 (or Cmd+click on macOS, Ctrl+click elsewhere)
+  on a global or one of its members (`diagram.layout`, `settings.find`) opens the console's types
+  in a read-only tab, on the member's declaration with its description, one member a line. The
+  types follow what is on screen, and the tab shows them as they are when you press F12.
 - **`changeset(...)` on the console line** proposes changes to files and settings as one unit:
   `.review()` opens a tab with each file's changes and each setting before and after, where
   **Apply** writes them all, or none when one has changed since, and **Discard** sets them
