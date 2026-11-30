@@ -21,6 +21,8 @@
   in View ▸ Layout.
 - **One error for a server that is down:** while a database is not answering, the attempts to
   reach it are counted on one Log entry instead of adding an error each time.
+- **The console line connects and changes settings:** `connect("postgres://…")` makes a
+  connection in one line, and `settings.editor.fontSize = 15` changes a setting.
 
 ## AI: the MCP server
 
@@ -179,10 +181,25 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   key, commented out or not, says on hover what it does, its values, its default, where it can
   be set and the version that added it. Keys the file does not set yet complete with their
   defaults, and a choice's value completes from its options.
-- **`settings` on the console line** finds settings by a word (`settings.find("tab size")`),
-  describes one with its value now and where that value comes from
-  (`settings.get("editor.fontSize")`), lists what is not at its default (`settings.changed()`)
-  and hands out every setting as a JSON Schema (`settings.schema.copy()`). It changes nothing.
+- **`settings` on the console line** reads and changes every setting by its key, completed part
+  by part as you type. `settings.editor.fontSize` is the value in effect;
+  `settings.editor.fontSize = 15` writes it into the workspace settings, and
+  `delete settings.editor.fontSize` takes it out of them. A setting that exists only globally,
+  or a window with no workspace open, writes the global settings; an editor setting the file in
+  front has its own value for changes that value. `settings.global.…` and
+  `settings.workspace.…` read and write one settings file's own values. A value a setting does
+  not take is refused, and nothing changes. `settings.log` lists the `log` settings as a table.
+  `settings.find("tab size")` finds settings by a word, `settings.get("editor.fontSize")`
+  describes one with its value now and where that value comes from, `settings.changed()` lists
+  what is not at its default, and `settings.jsonSchema.copy()` copies every setting as a JSON
+  Schema.
+- **`connect(...)` on the console line** makes a connection in one line: paste a URL
+  (`connect("postgres://user@host:5432/database")`), or type `connect()` and answer its
+  questions about the host, port, user and database. A password the URL leaves out is asked in a
+  masked box. PlumeSQL checks that the server answers, asks for a name, then keeps the connection
+  where you choose: in the Vault, as a line in the workspace's `.env` file (which then holds the
+  password in plain text), or nowhere. A new script opens on it. The Log and the console's
+  history show a URL's password as `***`.
 - **`changeset(...)` on the console line** proposes changes to files and settings as one unit:
   `.review()` opens a tab with each file's changes and each setting before and after, where
   **Apply** writes them all, or none when one has changed since, and **Discard** sets them
@@ -237,7 +254,34 @@ different message gets an entry of its own.
 - The first successful contact ends the outage: the Log says the server is reachable again, and
   the error is dismissed.
 
+### Welcome introduces the Log
+
+The Welcome tab has a **Log** card under Connections. It says what the Log holds, how its button
+opens and closes it, and lists every global of the console line at its foot. **Open the Log**
+opens it with the cursor in the console line.
+
+The Log entry a first start writes about the four connection groups it creates (Production,
+Staging, Development and Local) had one **Open group** button, which opened Production. It has
+one button per group now: **Open Production group**, **Open Staging group**, **Open Development
+group** and **Open Local group**. An entry already in your Log names its button **Open Production
+group**.
+
+### A new diagram is laid out as a Tree
+
+**Settings ▸ Diagrams ▸ New diagrams ▸ Layout method** is **Tree** by default instead of
+**Layered**. A new diagram has the method written into its file, so everyone who opens it gets
+the same layout. A diagram made before keeps Layered. Layered is still in that setting and in a
+diagram toolbar's **Layout Method** menu.
+
 ## Fixed
+
+- **Typing in settings.json no longer fills the Log with errors.** PlumeSQL saves a settings file
+  a second after you stop typing and applies it at once, so a line not finished yet was reported
+  as an error at each pause (*Could not parse settings.json*), and with the Log's default
+  settings the Log opened each time. Now the file is saved automatically only once it reads
+  again and your edit adds no unknown key and no value its setting does not take; until then the tab keeps its
+  unsaved dot, whose tooltip says why. Cmd+S (Ctrl+S on Windows and Linux) still saves it as it
+  is.
 
 - **Select All selects the text you are typing.** In the desktop app on macOS and Linux, Cmd+A
   (Ctrl+A) in a diagram note, a card's comment, the editor's Find box and some other fields
