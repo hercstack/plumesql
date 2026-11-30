@@ -209,29 +209,41 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   `const`, `let` or `var` stays for the lines after it until the window reloads or PlumeSQL restarts. Up and Down
   move inside the script before they reach the history, and the history keeps a script whole.
   The Keyboard Shortcuts sheet has a group for the console line.
-- **Diagrams from the console line.** `diagram.new("shop", db.shop)` makes a diagram of the
-  connection of the tab in front, of the objects you name from `db`, saves it in the workspace
-  (or among your scripts when no folder is open), opens it, and the next line's `diagram` is
-  that diagram. With no diagram open, `diagram` now has `diagram.new(...)` alone, and anything else
-  says that no diagram is open; it was `null`. On a diagram, the line does most of what the
-  canvas does, each change one step of the diagram's Undo:
-  - move, size, lock and order cards, notes and areas (`moveTo`, `moveBy`, `resize`, `lock`,
-    `toFront`); an area moves with the cards and notes standing in it;
-  - align cards (`diagram.cards.filter(…).align("top")`);
-  - a note's shape and look (`look({ shape: "speech", color: "blue" })`), an area's title and look;
-    a value the diagram does not take is said, and nothing changes;
-  - insert a text, an area, a query card (not run) or a file's card (`text`, `area`, `query`,
-    `file`), duplicate a note;
-  - trace from a card with its options, or Focus (`trace({ depth: 1, focus: true })`);
-  - use, save, update or detach a style (`useStyle`, `saveStyleAs`, `updateStyle`,
-    `detachStyle`);
-  - copy or save the diagram as PNG, SVG or Mermaid (`copyAs`, `saveAs`; saving in the desktop
-    app), and Export as through a model extension (`exportAs("DBML")`);
-  - edit a table on its card: its comment, its columns, its primary key and a foreign key to
-    another card (`addColumn`, `setComment`, `primaryKey`, `reference` …). These go into the
-    pending changes, like an edit on the card, and nothing runs until you run the Changes script.
+- **Diagrams from the console line.** `diagram` follows one rule for what a call does: `add`
+  puts on the diagram what exists elsewhere, `insert` makes something new on it, and
+  `card.table` changes a table as pending changes. Each change is one step of the diagram's
+  Undo.
+  - `diagram.new("shop", db.shop)` makes a diagram of the connection of the tab in front, of the
+    objects you name from `db`, saves it in the workspace (or among your scripts when no folder is
+    open) and opens it; `diagram.open("shop")` opens one by its name, `diagram.list()` lists them.
+    The next line's `diagram` is the one made or opened. With no diagram open, `diagram` has
+    these three alone, and anything else says that no diagram is open; it was `null`.
+  - `diagram.add(...)` adds objects from `db`; a whole schema (`db.shop`) gives what Add to
+    Diagram gives for one, without a card for each key or index. `diagram.addFile("report.sql")`
+    adds a file's card.
+  - `diagram.insert.note`, `.text`, `.area`, `.query` (a query card, not run: its Refresh runs
+    it), `.table("coupons", "code text not null")` (a table not created yet), `.link` and
+    `.mermaid` make something new, as the canvas's Insert menu does.
+  - `diagram.find("order")` finds cards by name; cards, notes, areas and lines are lists to
+    filter (`diagram.cards.filter(…)`) and change: move, size, lock and order them (`moveTo`,
+    `moveBy`, `resize`, `lock`, `toFront`; an area moves with what stands in it), align cards
+    (`align("top")`), read or set a look (`look()`, `look({ shape: "speech", color: "blue" })`;
+    a value the diagram does not take is said, and nothing changes), hide a column on a card
+    (`hideColumn`), trace from a card or Focus (`trace({ depth: 1, focus: true })`), duplicate a
+    note, Make Table and Make Note.
+  - `diagram.makeTables()`, `align("top")`, `lock()` and `duplicate()` work on the elements you
+    give them, or on what is chosen on the canvas when you give none.
+  - `card.table.addColumn`, `.setComment`, `.primaryKey`, `.reference` … edit a table as its card
+    does: the changes go into the pending changes, and nothing runs until you run the Changes
+    script.
+  - `diagram.style.use`, `.saveAs`, `.update` and `.detach` work with its style; `copyAs` and
+    `saveAs` copy or save it as PNG, SVG or Mermaid (saving in the desktop app), and
+    `exportAs("DBML")` exports it through a model extension.
 
-  `help.diagram` lists everything, and completion offers each member as you type.
+  Names of 0.33.0 that changed: `diagram.note(…)` is `diagram.insert.note(…)`, `diagram.link(…)`
+  is `diagram.insert.link(…)`, `diagram.import(…)` is `diagram.insert.mermaid(…)`, and a card's,
+  note's or area's look is read with `look()`. `help.diagram` lists everything in these groups,
+  and completion offers each member as you type.
 - **`changeset(...)` on the console line** proposes changes to files and settings as one unit:
   `.review()` opens a tab with each file's changes and each setting before and after, where
   **Apply** writes them all, or none when one has changed since, and **Discard** sets them
@@ -305,8 +317,29 @@ group**.
 the same layout. A diagram made before keeps Layered. Layered is still in that setting and in a
 diagram toolbar's **Layout Method** menu.
 
+### A schema's frame
+
+A schema's frame has **Remove from Diagram (N)** in its right click, which takes the schema's
+cards off the diagram in one step that Undo brings back; Delete does the same while the schema is
+chosen. A double click on its title row selects its objects; it opened the schema's DDL, which
+**Open DDL** in the same menu still does.
+
 ## Fixed
 
+- **A click on a card under a line chooses the card.** Where a line ran over a card (a chosen
+  card's lines are drawn above the other cards, and Tree does not route lines around them), a
+  click on that spot chose the line. It chooses the card now; a line you chose yourself still
+  takes its click.
+- **A right click on a diagram opens the diagram's menu.** A right click on the handles of a
+  chosen schema frame opened PlumeSQL's general menu (Command Palette, Settings …). It opens the
+  frame's menu now, and a right click anywhere else on the canvas opens a menu of the diagram.
+- **Keys after a click on a schema's title row.** The click took the keyboard away from the
+  diagram, so the diagram's keys (Shift+F10 for the schema's menu among them) did nothing until
+  you clicked the canvas.
+  They work now.
+- **A whole schema added from the console line.** `diagram.add(db.sales)` put a card on the
+  diagram for each of the schema's keys, indexes and triggers, and one for the schema itself. It
+  adds what Add to Diagram adds for a schema now.
 - **`diagram.layout()` lays out once.** After `diagram.layout()` or `diagram.fit()` on the console
   line, the diagram was laid out (or fitted) again each time its tab was shown again or the theme
   changed, so cards moved by hand since went back. It happens once now.
