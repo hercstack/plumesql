@@ -120,13 +120,19 @@ Diagram style extension** starts your own from the look of the diagram in front.
 Lines like `@owner: payments` or `@pii: email` at the end of an object's or a column's comment
 are tags. PlumeSQL reads them from the last line up and stops at the first line that is not
 one, so a line in that form above other words, or inside a code block, stays text. The tags stay in the comment as you
-wrote them, so `COMMENT ON` carries them to the database, and PlumeSQL shows them as chips:
+wrote them, so `COMMENT ON` carries them to the database, and PlumeSQL shows them apart from
+the comment's words:
 
-- on a diagram card, in a row under the comment's words; right click a chip for **Remove Tag**;
-- under a column's line on a card, after the column's comment;
-- in a Properties page's **Comment** field, with **×** to remove one;
-- in the editor's hover, after the comment;
-- in a Database Dictionary's preview, under an object's comment and in a column's cell.
+- on a diagram card, as chips in a row under the comment's words; right click a chip for
+  **Remove Tag**;
+- on a column's line on a card, as chips after the column's name: **Column tags** in the
+  diagram's Show menu, on by default, while **Column comments** (off by default) adds the column
+  comment's words under it; **Remove Tag** works there too;
+- in the object tree, as chips under the comment of a table or a column;
+- in a Properties page's **Comment** field, as chips with **×** to remove one;
+- in the editor's hover, on a line after the comment;
+- in a Database Dictionary's preview, as chips under an object's comment and in a column's
+  cell.
 
 ## Model extensions
 

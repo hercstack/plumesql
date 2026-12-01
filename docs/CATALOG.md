@@ -363,7 +363,7 @@ How an object is shown (`display`, a kind's, a schema's): its look,
 (`off`, `mark`, `words`), `routine` (`name`, `signature`, `details`),
 `schemaName` (`auto`, `on`, `off`), `commentLines` (`summary`, `"4"`,
 `"8"`, `all`), and `true` or `false` for `kindIcon`, `kindWord`,
-`types`, `defaults`, `columnComments`, `comment`, `indexes`,
+`types`, `defaults`, `columnComments`, `columnTags`, `comment`, `indexes`,
 `constraints`, `triggers`, `policies`, `stats`, `values`, `shortTypes`,
 `definition`, `collapsed`, `fkLines`, `depLines` and `sketch`.
 
