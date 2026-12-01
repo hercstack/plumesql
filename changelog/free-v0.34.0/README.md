@@ -278,6 +278,14 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
 - **`connection` is the console line's connection.** It was `conn`, which still works as a
   short alias of it; help, the Console Reference and completion say `connection`, as
   `tab.connection` does.
+- **The command palette from the console line.** `commands` has a member per palette command,
+  named after it (`commands.consoleReference()`, `commands.newTerminal()`), and completion offers
+  them in the palette's order, recently used first. A call does what choosing the command in the
+  palette does, its questions and pickers included, and it joins the palette's recently used.
+  `commands.find("terminal")` finds commands as the palette's filter does.
+- **A forgotten `()` is one click away.** A line that names a method without calling it, such
+  as `commands.colorTheme`, answers with what the method is and, when it takes no argument, a
+  **Run commands.colorTheme()** button that makes the call.
 - **Commit and Rollback from the console line.** With a script in front,
   `connection.commit()` and `connection.rollback()` end its open transaction as the toolbar's
   **Commit** and **Rollback** do, `connect()` and `disconnect()` beside them. On a tab that is no
