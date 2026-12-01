@@ -8,7 +8,9 @@
   in a Database Dictionary's preview, in the object tree and on Properties pages, or writes the
   model for another tool (DBML, PlantUML, dbt sources, JSON Schema).
 - **Tags in comments:** `@owner: payments` or `@pii: email` at the end of a comment shows as a
-  chip wherever the comment shows, and a model extension can read it.
+  chip wherever the comment shows, and a model extension can read it. Find the objects that
+  carry a tag in the object tree, add them to a diagram, list them on the console line, or let
+  an AI client ask for them.
 - **Diagram styles:** a diagram's look saved as a style file that several diagrams draw in,
   shared with your team in the repository, and four ready styles in the Marketplace.
 - **Six shapes on diagrams:** data store, service, queue, cloud, actor and decision, to draw
@@ -133,6 +135,25 @@ the comment's words:
 - in the editor's hover, on a line after the comment;
 - in a Database Dictionary's preview, as chips under an object's comment and in a column's
   cell.
+
+**Find by tag.** The object tree's find takes a tag: `@pii` keeps the objects whose comment, or a
+column's, carries `pii`, and `@owner: payments` those tagged `owner: payments`; the chips that
+answer it light up. The Objects pane's menu has **Find by Tag**, every tag of the connection's objects with
+how many objects and columns carry it, such as `owner: payments (3)`, and a key with several
+values once more alone, such as `owner (5)`; a pick runs that find.
+
+**Add to Diagram by tag.** When Add to Diagram asks what a diagram takes from a schema or the
+whole connection, **Only objects tagged** narrows it to the objects that carry the tag chosen; a
+tag on one of a table's columns takes the table.
+
+**On the console line,** `db.tags` lists every key and value with how many objects and columns
+carry it, and `db.tags.owner.payments` the objects and columns that carry that one, each with its
+object and `reveal()`; completion offers the keys and values there are.
+
+An AI client connected to PlumeSQL's MCP server sees the tags too: `list_objects` and
+`schema_overview` show them after a comment's first line, `list_objects` with the query `@pii` or
+`@owner: payments` lists the objects that carry one, and the query `@` lists every tag with its
+count.
 
 ## Model extensions
 
