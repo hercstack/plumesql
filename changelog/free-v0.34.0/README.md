@@ -28,7 +28,7 @@
 - **The console line runs scripts and builds diagrams:** paste several lines and they run one
   statement at a time; `diagram.new("shop", db.shop)` makes a diagram, and `diagram` does most
   of what the canvas does. `connect("postgres://…")` makes a connection and `settings.editor.fontSize = 15`
-  changes a setting.
+  changes a setting. Help ▸ Console Reference lists everything the line offers.
 
 ## AI: the MCP server
 
@@ -195,8 +195,9 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   front has its own value for changes that value. `settings.global.…` and
   `settings.workspace.…` read and write one settings file's own values. A value a setting does
   not take is refused, and nothing changes. `settings.log` lists the `log` settings as a table.
-  `settings.find("tab size")` finds settings by a word, `settings.get("editor.fontSize")`
-  describes one with its value now and where that value comes from, `settings.changed()` lists
+  `settings.find("tab size")` finds settings by a word, `settings.about.editor.fontSize`
+  describes one with its value now and where that value comes from (completed key by key, as the
+  values are), `settings.changed()` lists
   what is not at its default, and `settings.jsonSchema.copy()` copies every setting as a JSON
   Schema.
 - **`connect(...)` on the console line** makes a connection in one line: paste a URL
@@ -219,7 +220,7 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   Undo.
   - `diagram.new("shop", db.shop)` makes a diagram of the connection of the tab in front, of the
     objects you name from `db`, saves it in the workspace (or among your scripts when no folder is
-    open) and opens it; `diagram.open("shop")` opens one by its name, `diagram.list()` lists them.
+    open) and opens it; `diagram.open.shop()` opens one by its name, `diagram.list()` lists them.
     The next line's `diagram` is the one made or opened. With no diagram open, `diagram` has
     these three alone, and anything else says that no diagram is open; it was `null`.
   - `diagram.add(...)` adds objects from `db`; a whole schema (`db.shop`) gives what Add to
@@ -231,18 +232,20 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   - `diagram.find("order")` finds cards by name; cards, notes, areas and lines are lists to
     filter (`diagram.cards.filter(…)`) and change: move, size, lock and order them (`moveTo`,
     `moveBy`, `resize`, `lock`, `toFront`; an area moves with what stands in it), align cards
-    (`align("top")`), read or set a look (`look()`, `look({ shape: "speech", color: "blue" })`;
+    (`align.top()`), read or set a look (`look()`, `look({ shape: "speech", color: "blue" })`;
     a value the diagram does not take is said, and nothing changes), hide a column on a card
-    (`hideColumn`), trace from a card or Focus (`trace({ depth: 1, focus: true })`), duplicate a
+    (`card.columns.email.hide()`), trace from a card or Focus (`trace({ depth: 1, focus: true })`), duplicate a
     note, Make Table and Make Note.
-  - `diagram.makeTables()`, `align("top")`, `lock()` and `duplicate()` work on the elements you
+  - `diagram.makeTables()`, `align.top()`, `lock()` and `duplicate()` work on the elements you
     give them, or on what is chosen on the canvas when you give none.
-  - `card.table.addColumn`, `.setComment`, `.primaryKey`, `.reference` … edit a table as its card
-    does: the changes go into the pending changes, and nothing runs until you run the Changes
-    script.
-  - `diagram.style.use`, `.saveAs`, `.update` and `.detach` work with its style; `copyAs` and
-    `saveAs` copy or save it as PNG, SVG or Mermaid (saving in the desktop app), and
-    `exportAs("DBML")` exports it through a model extension.
+  - `card.table.addColumn`, `.setComment`, `.primaryKey`, `.reference`, and a column's own
+    `card.table.columns.email.drop()`, `.rename("e_mail")`, `.setType("text")` and `.notNull()`,
+    edit a table as its card does: the changes go into the pending changes, and nothing runs until
+    you run the Changes script.
+  - `diagram.style.use`, `.saveAs`, `.update` and `.detach` work with its style
+    (`diagram.style.use.` completes the style files beside the diagram and the installed diagram
+    styles); `copyAs.svg()` and `saveAs.png()` copy or save it as PNG, SVG or Mermaid (saving in
+    the desktop app), and `exportAs.DBML()` exports it through a model extension.
   - `reveal()` brings a card, a note, an area or a list of them into sight without changing what
     is chosen, and `diagram.reveal(…)` the elements you give it; `diagram.zoom = 150` (or
     `zoomTo(150)`) sets the zoom, and `diagram.view` is where the canvas looks: change a part of
@@ -260,11 +263,51 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   on a global or one of its members (`diagram.layout`, `settings.find`) opens the console's types
   in a read-only tab, on the member's declaration with its description, one member a line. The
   types follow what is on screen, and the tab shows them as they are when you press F12.
-- **`changeset(...)` on the console line** proposes changes to files and settings as one unit:
-  `.review()` opens a tab with each file's changes and each setting before and after, where
-  **Apply** writes them all, or none when one has changed since, and **Discard** sets them
-  aside. After Apply, the Log entry has **Revert**, which puts everything back while nothing
-  has changed since.
+- **Pending changes from the console line.** `conn.pending` lists what the status bar's
+  pending changes are about, one line per object as the Changes tab shows them (also by name:
+  `conn.pending.orders`). `conn.pending.sql` is the whole Changes script and
+  `conn.pending.statements` its statements one by one, each with the object it changes and what
+  it risks; an object has its own. `conn.pending.review()`, `.undo()`, `.redo()` and
+  `.discard()` do what the status bar's menu does (Review Changes, Undo Change, Redo Change,
+  Discard All Changes), and `conn.pending.orders.discard()` takes one object out. Nothing runs
+  from the console line: Run Changes stays in the Changes tab.
+- **The console line keeps its connection on a tab that is no script.** With the Console
+  Reference, Settings, Welcome or a library's types in front, `conn`, `db` and a psql command
+  answer about the connection the Objects tree shows, the last one you used, instead of no
+  connection. A script still answers with its own.
+- **Code prints as code.** On the console line, a value that holds SQL or other code
+  (`conn.pending.sql`, `outline[0].text`, `await db.tables.orders.ddl.sql`, a column's `def`,
+  `diagram.mermaid.text()`) shows as a code block with **Copy code**, as a table's DDL does,
+  instead of a quoted string with `\n` for its line breaks. It is still a string to JavaScript.
+- **A table changed without a diagram.** A table's `edit` changes it as the table editor does,
+  each change pending: `db.tables.orders.edit.addColumn("note", "text")`, a column's
+  `edit.columns.email.drop()` (or `.rename(…)`, `.setType(…)`), `edit.primaryKey(…)` and
+  `edit.reference(…)`. It is the same as a diagram card's `table`.
+- **`log` on the console line** reads the Log's entries: `log` is the last 50 as a table,
+  `log.errors` the errors not dismissed, `log.session` what came since PlumeSQL started,
+  `log.sources.connection` one source's entries and `log.find("timeout")` the entries a word
+  finds. An entry or a list has `reveal()`, `copy()` and `dismiss()`, as the Log's buttons do.
+- **Rows into a table from the console line.** `db.shop.orders.insert(rows)` opens the Paste
+  dialog on that table with the rows you give: objects such as `results`, arrays, or a text of
+  CSV or TSV, matched to the columns by name. `db.newTable(rows, "coupons")` opens Paste as Table
+  with that name proposed. Nothing is written until you press **Paste** or **Create**.
+- **A choice is completed, not typed as a word.** Where a call takes one of a fixed set, the
+  line offers each as a member: `diagram.align.top()`, `copyAs.svg()`, `exportAs.DBML()`,
+  `diagram.open.shop()`, `extensions.current_activity.pin.statusbar()`, a card's columns
+  (`card.columns.email.hide()`) and `settings.about.<key>`. The form of 0.33.0,
+  `pin("statusbar")`, still runs. Inside an options object or
+  a string, completion now offers what fits there: `connect("postgres://…", { s` offers `save`,
+  and `settings.set("editor.fontSize", 15, "` offers `file`, `workspace` and `global`.
+- **`window`, `document`, `fetch` and the window's other globals are not on the console
+  line.** Each says so when you use it, and completion offers nothing on it; the line reaches
+  PlumeSQL through its own globals.
+- **The Console Reference.** Help ▸ Console Reference (or PlumeSQL: Console Reference in the
+  Command Palette) opens a page with everything the console line offers: a section for each
+  global with every member and what it does, a search, and **Put in the console line**, which
+  puts a section's example on the line without running it. **Open the Types** opens the line's
+  declarations. `help` at the line now answers with a short card (a topic's first eight
+  members) and a **Console Reference** button that opens the page on that topic. New topics:
+  `help.console`, `help.copy`, `help.$_`, `help.keys` (the line's own keys) and `help.page`.
 
 ## Every view where you want it
 
@@ -355,6 +398,26 @@ On Windows the menus share the title bar and fold into one button when they do n
   their first width, closes the bottom panel and puts every view back in its place (Every view
   where you want it, above).
 
+### The window loads nothing from other hosts
+
+PlumeSQL's window no longer loads anything from another host itself. Its security policy
+refuses a fetch, a socket, an image, a font, a script, a stylesheet or a form aimed at another
+host, whether a console line, an extension's code or the window itself asks for it. The one
+exception is the YouTube player on Welcome and Videos, which loads when you play a video.
+
+What extensions need from outside still comes, through PlumeSQL: the libraries a result view
+imports from a CDN, their types in the extension editor, and a map's basemap are downloaded by
+PlumeSQL, only from the hosts in **Allowed remote script hosts** and **Allowed map tile hosts**
+(checked again when a host redirects), and kept as before (System ▸ Storage).
+
+**What it means for extensions.** The code of a grid, refactor or model extension and a result
+view have run in a sandbox without network since 0.22.0, so they could not send your data
+anywhere; a map reaches only its tiles, from the hosts you allowed. Now the window around them
+is closed as well: code running in the window itself, a line on the console included, is
+refused when it reaches for another host, and the copies of the libraries extensions download
+can no longer be changed from the window. A command extension still runs a program on your
+computer and a query extension runs SQL on your server, with what those can reach.
+
 ### Fewer tooltips
 
 About 230 tooltips that repeated what a button or a label already says, or explained it, are
@@ -407,6 +470,18 @@ chosen. A double click on its title row selects its objects; it opened the schem
 
 ## Fixed
 
+- **Files that are no script no longer act as one.** These tabs were treated as SQL scripts and
+  showed a connection picker:
+  - the read-only tab F12 opens on an imported library in an extension's editor; its picker
+    said no connection, a strip spoke of a large script, and while it was in front the Objects
+    tree said **No connection**;
+  - a Marketplace extension's file opened with **View Source** or **Show code**;
+  - in the browser, a file dropped on the window, such as a `notes.md` or a `data.json`, which
+    was also highlighted and checked as SQL.
+
+  None of them is a script now: no picker and no SQL checks, the Objects tree keeps the
+  connection it showed, and a dropped file is highlighted as what its name says. The console
+  line's own types (F12 on the console line, **Open the Types**) behave the same.
 - **The console line on a diagram reads the diagram's connection.** With a diagram tab in front,
   `\d`, `\conninfo` and the other psql commands on the console line said that no object
   dictionary was loaded and that you were not connected, though the status bar named the
