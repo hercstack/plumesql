@@ -15,6 +15,10 @@
   what stands around the database.
 - **Comic strip balloons on diagrams:** a note can be a speech balloon or a thought balloon that
   points at what it is attached to, with a tail or a trail of bubbles.
+- **Every view where you want it:** drag a tab to move Connections, Objects, Explorer,
+  Extensions, Search, Properties, the Terminal or the Log between the two sidebars and the
+  bottom panel, or stand it above or below another view in a sidebar; the Log also becomes a
+  tab of the editor. Reset Layout puts them all back.
 - **A menu bar that fits beside the MacBook camera:** eight menus instead of eleven, with
   connections, diagrams and dictionaries together in one Database menu.
 - **Every layout from the View menu:** sidebars, panels, arrangements, tab layouts and Zen Mode
@@ -262,6 +266,63 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   aside. After Apply, the Log entry has **Revert**, which puts everything back while nothing
   has changed since.
 
+## Every view where you want it
+
+The eight views, **Connections**, **Objects**, **Explorer**, **Extensions**, **Search**,
+**Properties**, the **Terminal** and the **Log**, each live in the left sidebar, the right
+sidebar or the bottom panel. In 0.33.0 the six side tabs could only change sidebars, and the
+Terminal and the Log stayed in the panel (one shell at a time could move to the editor).
+
+- **Drag a view's tab** onto the tabs of another sidebar or of the bottom panel, or anywhere
+  over that sidebar or the panel, and the view moves there. While you drag, a label by the
+  pointer says where the view will land ("Search → Panel"), and that place is tinted. Dragging
+  a tab along its own row puts it in another order.
+
+![The Search tab dragged from the left sidebar onto the bottom panel: the panel tinted, a label by the pointer saying Search → Panel](media/views-drag-panel.webp)
+
+- **Above or below another view in a sidebar:** drop a tab on the top third of a view in a
+  sidebar and it stands above that view, on the bottom third below it, the two sharing the
+  sidebar with a splitter between them, as **Show Above** and **Show Below** in a tab's right
+  click do. Dropped on the middle, or where the sidebar has no room for one more view, it
+  becomes one more tab of that sidebar.
+
+![The Search tab dragged onto the lower part of the Connections view in the right sidebar: its bottom half tinted, a label saying Search → Below Connections](media/views-drag-below.webp)
+
+- **Right-click a view's tab**, in a sidebar or in the panel, for **Move Search to Left
+  Sidebar**, **Move Search to Right Sidebar** or **Move Search to Panel**, with the view's own
+  name and without the place it already has. The palette has **Move View…**: choose the view,
+  then the place.
+- Where each view is, is a setting: **Settings ▸ Appearance ▸ Sidebar** has a location for each
+  view, **Terminal location** and **Log location** among them. A move writes it into the
+  workspace settings, or the global ones when no folder is open.
+- **The Log as a tab of the editor.** Drag the Log's tab onto the editor's tabs, click the arrow
+  its tab in the panel shows under the pointer, or choose **Move Log to Editor Area**. There it
+  has the editor's room, and it is still there after PlumeSQL restarts. It never opens itself
+  there: an error that would open the Log shows its card in the corner instead, and the tab
+  counts the errors. Its arrow, or closing the tab, sends the Log back.
+
+![The Log as a tab of the editor beside a script, with its filter, its Copy all and Clear, and the console line; Search in the bottom panel](media/views-arranged.webp)
+
+- **The Log in a sidebar** shows its filter under its header, and in a narrow sidebar each
+  entry's time above its message.
+- **The Terminal in a sidebar** shows its shells' tabs in a row above the shell. In the panel,
+  while no shell is open, it has one **Terminal** tab where it had a lone **+**; a click on it
+  starts a shell. Closing the last shell turns the panel to another view it holds, or hides the
+  panel when it holds none, and a sidebar does the same; when the Terminal stands above or below
+  another view in a sidebar, it says "No terminal is open" with a **New Terminal** button
+  instead. Moving a view out of the panel, or closing a shell, never starts a shell to fill the
+  room.
+- **Reset Layout** (the Layout button's menu, **View ▸ Layout** and the palette) puts every view
+  back where it starts: Explorer, Search and Extensions on the left; Connections, Objects and
+  Properties on the right; the Terminal and the Log in the panel; the tabs in their first order.
+  It removes the location settings and Sidebar position from your workspace settings and your
+  global settings, brings the Log's editor tab and the terminals you moved to the editor back to
+  the panel (no shell is ended), and parts the views stacked in a sidebar. When it removed a
+  setting, its entry in the Log has **Undo**, which writes them back.
+- **On the console line**, `layout` lists where each view is; `layout.search.toPanel()`,
+  `layout.terminal.toLeft()` and `layout.log.toEditor()` move one, completion offering each view
+  and each place, and `layout.reset()` is Reset Layout.
+
 ## What changed
 
 ### A menu bar that fits beside the camera
@@ -291,7 +352,15 @@ On Windows the menus share the title bar and fold into one button when they do n
   **Inspect** does the same for the results;
 - **Tab Layout**: a single row, multiple rows, vertical on the left or the right, and small tabs;
 - **Hide Sidebars and Panel**, **Zen Mode**, and **Reset Layout**, which opens both sidebars at
-  their first width and closes the bottom panel (which sidebar holds which tab stays as it is).
+  their first width, closes the bottom panel and puts every view back in its place (Every view
+  where you want it, above).
+
+### Fewer tooltips
+
+About 230 tooltips that repeated what a button or a label already says, or explained it, are
+gone, and about 40 are shorter. A tooltip names an icon and its shortcut, says why something is
+unavailable, shows a value cut off on screen (a path, a comment, the exact time beside "3 min
+ago"), or says what a control runs on a server or writes.
 
 ### A server that is down is one error, not one per click
 
