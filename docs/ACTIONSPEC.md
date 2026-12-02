@@ -197,6 +197,9 @@ name            = ALPHA *( ALPHA / DIGIT / "_" / "-" )
 value           = rest of the line, trimmed     ; may be empty
 ```
 
+A line whose name is followed AT ONCE by a colon (`@owner: sales`) is
+not an annotation: it is a tag line (6.6).
+
 ### 6.2 The line-opens rule
 
 The `@name` MUST be the first printable text of its comment line, after
@@ -248,6 +251,31 @@ An annotation MAY have aliases (section 8's table); an alias reads
 exactly as its canonical name. Documentation and completion SHOULD teach
 the canonical name only.
 
+### 6.6 Tag lines
+
+A comment line whose name is followed at once by a colon is a TAG line,
+never an annotation:
+
+```
+tag-line = introducer *trivia "@" name ":" [ value ]
+```
+
+```sql
+-- Orders of the day.
+-- @owner: sales
+-- @pii:
+SELECT * FROM orders;
+```
+
+A tag describes the code under the comment for the tools around the
+file (a search, a diagram, an outline); this specification gives it no
+meaning of its own and no processor acts on it. A processor MUST NOT
+read a tag line as an annotation and MUST NOT diagnose it, wherever it
+stands. The colon is what tells the two apart: `@owner sales` is an
+annotation named `owner` (unknown, and diagnosed per section 7),
+`@owner: sales` is a tag. No annotation's name is ever followed by a
+colon, so no annotation reads differently under this rule.
+
 ## 7. Processing model and diagnostics
 
 - **Unknown names.** An `@name` in a header that this specification does
@@ -256,7 +284,8 @@ the canonical name only.
   designed against. Where the name is one slip from a known one (a
   letter missing, one too many or one wrong, two neighbours swapped, or
   `_` written for `-`), the diagnostic SHOULD name that one first.
-  (Outside a header the same text is prose; see 5.3.)
+  (Outside a header the same text is prose; see 5.3.) A tag line (6.6)
+  is not an annotation and is never diagnosed.
 - **Wrong scope.** A known annotation in the other scope's header MUST
   be diagnosed, saying which header it wants (see section 9.1). It MUST
   NOT be silently applied to the header it sits in.

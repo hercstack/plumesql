@@ -8,9 +8,11 @@
   in a Database Dictionary's preview, in the object tree and on Properties pages, or writes the
   model for another tool (DBML, PlantUML, dbt sources, JSON Schema).
 - **Tags in comments:** `@owner: payments` or `@pii: email` at the end of a comment shows as a
-  chip wherever the comment shows, and a model extension can read it. Find the objects that
-  carry a tag in the object tree, add them to a diagram, list them on the console line, or let
-  an AI client ask for them.
+  chip wherever the comment shows, in the color your team gives the key, and a model extension
+  can read it. A statement of a script carries tags the same way, in the comment above it. Click
+  a tag to find what carries it, in the object tree, on a diagram, in a Database Dictionary or
+  across your scripts, add them to a diagram, list them on the console line, or let an AI client
+  ask for them.
 - **Snippets:** your own pieces of SQL in VS Code's snippet format, written by typing a prefix
   or picked from Insert Snippet, kept for yourself or shared with your team in the workspace's
   settings; Import from VS Code brings your SQL snippets over.
@@ -134,17 +136,90 @@ the comment's words:
   diagram's Show menu, on by default, while **Column comments** (off by default) adds the column
   comment's words under it; **Remove Tag** works there too;
 - in the object tree, as chips under the comment of a table or a column;
-- in a Properties page's **Comment** field, as chips with **×** to remove one;
+- in **Properties**, as a group of their own: each tag a row whose value you can change, **×**
+  (or Delete) to take it out, and **Add Tag**, where you type `key: value` or just the key; its
+  list offers the tags the database already has, so you can pick up your team's tags without
+  knowing them. The **Comment** field then holds the comment's words alone, and every change is
+  written into the comment as a pending change, applied when you run the Changes script;
 - in the editor's hover and in a completion's details, as chips after the comment's words,
   behind a tag icon;
 - in a Database Dictionary's preview, as chips under an object's comment and in a column's
-  cell.
+  cell;
+- in the Outline, as chips after an object's name, and after a column's type once you open the
+  object; **Tags** in the Outline's menu turns them off.
+
+**Your team's tag colors.** The **Tag colors** setting (under Objects in Settings, or **Tag
+Colors…** at the end of the Tags group in Properties) gives each tag key a color. It lists the tags
+of the connection the Objects tab shows, the most used first with how many places carry each, and
+for each you pick a color, or no color, the default. A new key shows up there with its first tag.
+There is no JSON to edit; in settings.json the setting reads:
+
+```json
+"tags.keys": {
+  "owner": { "color": "blue" },
+  "pii": { "color": "red" }
+}
+```
+
+The key of a chip then shows in its color in the object tree, on diagram cards, in the editor's
+hover and completion, in a Database Dictionary's preview and in the Outline; in Properties a
+tag's row shows its name in the color, and **Add Tag** offers the keys of the setting after the
+ones your database already uses. The colors are yellow, green, blue, red, violet and gray, taken
+from the theme you use. Keys in the global settings are yours in every workspace; the
+workspace's settings hold the team's when they are the repository's `.plumesql/settings.json`.
+The two add up, and a workspace key replaces a global one of the same name. A key that is not in
+the setting looks as before, and nothing of the setting is written into the database.
+
+**A tag you have not applied yet.** When you add, change or remove a tag (in Properties, or with
+Remove Tag on a card), the change waits in the pending changes until you run the Changes script.
+Meanwhile PlumeSQL shows the comment as it will be wherever it shows comments and tags: on diagram
+cards, in the object tree and its find, in Find by Tag, in the editor's hover and completion, in
+the Outline, and on the console line. Each of these marks it as pending: the object tree marks the row **pending**
+and shows the comment in the accent color, with the comment as the database has it in its tooltip;
+the diagram card is marked **Pending**; the hover says so in a line of its own; the Outline
+draws the chips with dashed borders. **Discard
+Changes** shows the database's comment again everywhere.
 
 **Find by tag.** The object tree's find takes a tag: `@pii` keeps the objects whose comment, or a
 column's, carries `pii`, and `@owner: payments` those tagged `owner: payments`; the chips that
 answer it light up. The Objects pane's menu has **Find by Tag**, every tag of the connection's objects with
 how many objects and columns carry it, such as `owner: payments (3)`, and a key with several
 values once more alone, such as `owner (5)`; a pick runs that find.
+
+Every find takes a tag the same way, and shows the tags it can find as pills under its field (in
+a Database Dictionary, under its strip while you use its search): the keys first, the most used
+first with how many places carry each, then a key's values once you type it whole. Click a pill
+to find it. Click a tag's chip to find that tag where the chip is:
+
+- in the object tree or the Outline, the object tree's find opens on it;
+- on a diagram, the canvas's **Find** opens on it, and finds the cards whose object, or one of
+  its columns, carries the tag;
+- in a Database Dictionary's preview, its search finds the chips that carry the tag, not the
+  words;
+- on a statement of a script, the **Search** view searches for it (below).
+
+A right click on a chip on a diagram card still offers **Remove Tag**.
+
+**Tags in scripts.** A statement carries tags like a table does: the `-- @key: value` lines at
+the end of the comment directly above it.
+
+```sql
+-- Orders of the day.
+-- @owner: sales
+-- @pii:
+select * from orders where placed_on = current_date;
+```
+
+The editor colors them (the key in bold, in its tag color when it has one, and the value in the
+text's color rather than the comment's), the Outline and the Explorer (a script unfolded into
+its statements) show them as chips on the statement's row, and a diagram's query card
+shows its statement's tags under its name; **Find** on the diagram finds query cards by them
+too. A comment a blank line separates from the statement is not its comment, so its tag lines
+stay plain text. The **Search** view finds a tag (`@owner: sales`, the regular expression switch
+off) as a tag: the statements of your scripts that carry it, and, with **Objects** checked, the
+DDL of the objects that carry it; a line that only looks like a tag elsewhere is not listed. A
+line of that form (`@owner:`, the colon right after the name) is never an annotation, so a query
+or command extension no longer reports it as an unknown one.
 
 **Add to Diagram by tag.** When Add to Diagram asks what a diagram takes from a schema or the
 whole connection, **Only objects tagged** narrows it to the objects that carry the tag chosen; a
@@ -157,7 +232,8 @@ object and `reveal()`; completion offers the keys and values there are.
 An AI client connected to PlumeSQL's MCP server sees the tags too: `list_objects` and
 `schema_overview` show them after a comment's first line, `list_objects` with the query `@pii` or
 `@owner: payments` lists the objects that carry one, and the query `@` lists every tag with its
-count.
+count. It sees the tags the database has: a tag you changed reaches it once you run the Changes
+script.
 
 ## Snippets
 
