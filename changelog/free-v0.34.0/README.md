@@ -333,6 +333,18 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   dialog on that table with the rows you give: objects such as `results`, arrays, or a text of
   CSV or TSV, matched to the columns by name. `db.newTable(rows, "coupons")` opens Paste as Table
   with that name proposed. Nothing is written until you press **Paste** or **Create**.
+- **A schema's objects by kind.** `db.tables.shop.orders` reaches a table of a schema that is not
+  on the search path, as `db.views.shop.<name>` and `db.functions.shop.<name>` reach its views and
+  functions; after `db.tables.`, completion offers the schemas beside the tables. A table on the
+  search path named like a schema keeps `db.tables.<name>`, and that schema's objects stay
+  `db.shop.orders`. `db.schemas.shop` is the same as `db.shop`.
+- **Names that reveal their objects.** In a table the console line answers with, such as
+  `db.tables`, a schema's objects, an object's `usedBy` and `db.tags.owner`, each database
+  object's name is a link: a click, or Enter on it, shows the object in the Objects tree. The
+  links still work after a restart, and once an object or its connection is gone its name is
+  plain text. **Copy as Markdown** copies the names without the links. One object printed, such
+  as `db.tables.shop.customers` with its CREATE TABLE, has **Reveal in Objects Tree** beside
+  **Copy code**.
 - **A choice is completed, not typed as a word.** Where a call takes one of a fixed set, the
   line offers each as a member: `diagram.align.top()`, `copyAs.svg()`, `exportAs.DBML()`,
   `diagram.open.shop()`, `extensions.current_activity.pin.statusbar()`, a card's columns
