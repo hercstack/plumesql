@@ -136,7 +136,7 @@ user's databases, or whose tags include its name, is Recommended in
 the app's Extensions tab. Nothing is installed by a recommendation.
 
 Such a match by a database (by `requires.pgExtensions` or a tag, never
-by `featured` or a signal) may also be suggested in the app's Log, once
+by `featured` or a signal) may also be suggested in the app's Console, once
 per extension in an installation's life, with buttons to show and to
 install it; a pack that holds the match is suggested in its place. The
 user can turn the suggestions off. Tag an extension with a PostgreSQL
@@ -165,7 +165,7 @@ aside, so `public.geometry(Point,4326)` is `geometry`; an array of the type
 is not the type) offers, in its header menu, one entry per catalog
 extension that reads it and is not installed, "Read <type> values:
 <name>…", which opens that extension's page. Nothing opens by itself and
-nothing is written to the Log; an installed extension is never offered,
+nothing is written to the Console; an installed extension is never offered,
 and a catalog that was not read yet offers nothing.
 
 The SQL editor's lightbulb reads `types` too, on the query rather than
@@ -222,7 +222,7 @@ Every install the lightbulb offers is a suggestion the user may decline
 for good. The install's question (2.1), asked from a suggestion, has
 "Don't suggest it again" beside its answers: the extension is then
 never offered in the lightbulb again, in any workspace, whatever the
-signal, until the user takes it back (the Log's entry for the answer has
+signal, until the user takes it back (the Console's entry for the answer has
 Suggest again; the setting is a list of ids). A standing answer that
 installs without asking installs at once, as from any other door. The
 same list silences a grid extension's "Use the <name> extension on this
@@ -236,7 +236,7 @@ another one (`import '$ext/<id>/...'`) lists that id in
 `dependencies`. Rules:
 
 - Installing an extension installs its dependencies first, in one
-  operation, each with its own row in the Log; if any dependency fails
+  operation, each with its own row in the Console; if any dependency fails
   to install, nothing is written. An install or an update also brings
   a dependency that is installed at an older version to the catalog's.
   The question before it (2.1) names every dependency that comes along
@@ -299,7 +299,7 @@ carries a checkbox, all ticked to begin with, with an All box above
 them; a dependency is listed while one of the ticked extensions needs
 it, and only what stays ticked installs, with what it needs. Two
 answers: Install n installs the n ticked (a theme without opening the
-theme picker; with none ticked it is off), Cancel installs nothing. What landed is ONE Log entry naming every
+theme picker; with none ticked it is off), Cancel installs nothing. What landed is ONE Console entry naming every
 extension, beside the entries of those that brought a button (each
 with its Show Button). The row's button's tooltip names every member. A member removed later, or
 one the user skipped, is simply missing again; nothing tracks the pack.
@@ -381,7 +381,7 @@ An update keeps the version it replaces: its files move whole to
 `<globalDir>/marketplace/previous/<id>/` and its installed record to
 `previous/<id>.json`, one version deep (the next update replaces them).
 **Roll Back to <version>** (the extension's row and page menus, and
-the update's own Log entry while it stands) puts that version back:
+the update's own Console entry while it stands) puts that version back:
 the kept files are checked against the kept record first (a kept
 version changed on disk is refused), the record takes the old version's
 lock facts and keeps its bookkeeping (who needs it, who asked for it),

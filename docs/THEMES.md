@@ -102,7 +102,7 @@ the moment the system does.
 | `grid-line` | The result grid's cell lines. |
 | `grid-null` | NULL in the result grid. |
 | `grid-hl` | The result grid's crosshair and highlighted row. |
-| `find-match`, `find-match-hl` | The current find match and the other matches, wherever PlumeSQL marks what was searched for: the editor, the trees, a page's find, and (the other matches' color) the Search pane's results, the Log's filter and the result grid's. Usually translucent. |
+| `find-match`, `find-match-hl` | The current find match and the other matches, wherever PlumeSQL marks what was searched for: the editor, the trees, a page's find, and (the other matches' color) the Search pane's results, the Console's filter and the result grid's. Usually translucent. |
 | `float-border` | The edge of floating windows (find bars, filters), a step brighter than `border`. |
 | `footer-bg`, `footer-text`, `footer-muted` | The status bar. |
 | `footer-conn`, `footer-conn-hover` | The status bar's connection segment. |
@@ -263,7 +263,7 @@ shadows. A theme's `text` SHOULD read at 4.5:1 or better on its
   which open the picker narrowed to that extension's themes.
 - **A missing theme.** When the setting names a theme nothing installed
   answers (the extension was removed, the settings file names something
-  else), the window shows Dark and the Log says so once, with Select
+  else), the window shows Dark and the Console says so once, with Select
   Color Theme as its button. Startup opens nothing for it.
 - **Your own.** New Theme from Current Colors writes a theme extension
   into My Extensions holding the colors on screen (and the faces and

@@ -33,7 +33,7 @@ interface GridContext {
    * a string: a column name, a threshold, a chosen option. Empty when the
    * module declares none. */
   inputs: Record<string, string>;
-  /** Write a line to PlumeSQL's Log, like console.log (which is also captured). */
+  /** Write a line to PlumeSQL's Console, like console.log (which is also captured). */
   log(...args: unknown[]): void;
   /** In a spread rule's column: the key its spread answered for this column.
    * Absent for every other rule. */
@@ -98,7 +98,7 @@ interface SpreadContext {
   columns: ViewColumn[];
   /** The answers to the module's inputs, every one a string. */
   inputs: Record<string, string>;
-  /** Write a line to PlumeSQL's Log, like console.log. */
+  /** Write a line to PlumeSQL's Console, like console.log. */
   log(...args: unknown[]): void;
 }
 
@@ -337,7 +337,7 @@ interface RenderContext {
    * stage: its table's rows). A view that reads past data.rows with a cap
    * says "first N of M rows" with it. */
   rowCount: number;
-  /** Write a line to PlumeSQL's Log. */
+  /** Write a line to PlumeSQL's Console. */
   log(...args: unknown[]): void;
   /** Copy text to the clipboard through the host (the iframe cannot reach it):
    * a summary, a computed value, the data behind the chart. */
@@ -365,7 +365,7 @@ interface RenderContext {
    * through PlumeSQL: the view itself has no network. The URL must be https
    * and its host on the user's allowed map tile hosts (extensions.mapTileHosts);
    * resolves to the file's bytes, from PlumeSQL's map cache when it has them,
-   * and rejects otherwise (the Log then offers to allow the host, and the view
+   * and rejects otherwise (the Console then offers to allow the host, and the view
    * draws again when it is). A map library's own requests go through it with
    * a custom protocol (MapLibre's addProtocol). */
   fetchMap(url: string): Promise<ArrayBuffer>;
@@ -636,7 +636,7 @@ interface InspectContext {
   /** The active theme's colours by role, for a sketch painted in concrete
    * colours (the host's sketch classes follow the theme on their own). */
   palette?: ViewPalette;
-  /** Write a line to PlumeSQL's Log, like console.log (also captured). */
+  /** Write a line to PlumeSQL's Console, like console.log (also captured). */
   log(...args: unknown[]): void;
 }
 
@@ -703,7 +703,7 @@ interface FormatContext {
   source?: { schema: string; table: string; key: string[] };
   /** Whether the text goes to the clipboard or to a file. */
   purpose: 'copy' | 'save';
-  /** Write a line to PlumeSQL's Log. */
+  /** Write a line to PlumeSQL's Console. */
   log(...args: unknown[]): void;
 }
 
@@ -721,7 +721,7 @@ interface PlumeSQLFormat {
   extension?: string;
   /** Turn the rows into one text. Runs in a sandboxed Worker (no DOM, no
    * network), bounded by a timeout. A throw, a timeout or anything but a
-   * string fails the copy or the save, and the Log says why. */
+   * string fails the copy or the save, and the Console says why. */
   format(data: FormatData, ctx: FormatContext): string | Promise<string>;
 }
 
@@ -1015,7 +1015,7 @@ interface RefactorContext {
    * the kept list lacks (hnsw.ef_search) carries its value alone. Absent
    * before PlumeSQL 0.29.0: check it is there. */
   settings?(names: string[]): Record<string, ServerSetting>;
-  /** Write a line to PlumeSQL's Log. */
+  /** Write a line to PlumeSQL's Console. */
   log(...args: unknown[]): void;
 }
 
@@ -1054,7 +1054,7 @@ interface RefactorOption {
  * attached to, on every caret move: answer quickly, from what you are given,
  * and nothing when the statement is not yours. A module with refactors
  * declares nothing else (no rules, views, inspectors or formats). Runs in a sandboxed Worker (no
- * DOM, no network), bounded by a timeout; a throw offers nothing and the Log
+ * DOM, no network), bounded by a timeout; a throw offers nothing and the Console
  * says why once. */
 interface PlumeSQLRefactor {
   /** Its name within the extension: lowercase letters, digits and hyphens. */

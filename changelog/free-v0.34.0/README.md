@@ -18,15 +18,15 @@
 - **Comic strip balloons on diagrams:** a note can be a speech balloon or a thought balloon that
   points at what it is attached to, with a tail or a trail of bubbles.
 - **Every view where you want it:** drag a tab to move Connections, Objects, Explorer,
-  Extensions, Search, Properties, the Terminal or the Log between the two sidebars and the
-  bottom panel, or stand it above or below another view in a sidebar; the Log also becomes a
+  Extensions, Search, Properties, the Terminal or the Console between the two sidebars and the
+  bottom panel, or stand it above or below another view in a sidebar; the Console also becomes a
   tab of the editor. Reset Layout puts them all back.
 - **A menu bar that fits beside the MacBook camera:** eight menus instead of eleven, with
   connections, diagrams and dictionaries together in one Database menu.
 - **Every layout from the View menu:** sidebars, panels, arrangements, tab layouts and Zen Mode
   in View ▸ Layout.
 - **One error for a server that is down:** while a database is not answering, the attempts to
-  reach it are counted on one Log entry instead of adding an error each time.
+  reach it are counted on one Console entry instead of adding an error each time.
 - **The console line runs scripts and builds diagrams:** paste several lines and they run one
   statement at a time; `diagram.new("shop", db.shop)` makes a diagram, and `diagram` does most
   of what the canvas does. `connect("postgres://…")` makes a connection and `settings.editor.fontSize = 15`
@@ -175,7 +175,7 @@ extensions and reaches no database, network or file. It can have two kinds of pa
 
 **New Extension ▸ Model extension** starts one: a lens that marks tables without a primary key,
 with its tests. **PlumeSQL: Try Model Extension on…** runs a lens or an export of the extension
-in front over your connection's model and puts the answer in the Log, without drawing or
+in front over your connection's model and puts the answer in the Console, without drawing or
 opening anything. The format is in `docs/GRIDJSSPEC.md` (section 16) and every extension
 point in `docs/EXTENSIONPOINTS.md`.
 
@@ -196,17 +196,17 @@ extension simply loads:
 
 - when you edit the file, where a failing test is marked on its own line;
 - on **PlumeSQL: Run Extension Tests** in the palette, for the file in front or every loaded
-  extension, with the result in the Log and **Open at Line** on a failure;
-- before an update: a newer version whose test fails is not installed, and the Log names the
+  extension, with the result in the Console and **Open at Line** on a failure;
+- before an update: a newer version whose test fails is not installed, and the Console names the
   test.
 
 ### Errors that say where
 
-When an inspector or a refactor of an extension fails, its Log entry names the extension and
+When an inspector or a refactor of an extension fails, its Console entry names the extension and
 the part, says what the part was given (the statement, or the value and its column) and, when
 the error's stack passes through the extension's file, the line, with **Open at Line**. A
 refactor runs every time the cursor settles in a statement, so one slower than the new **Slow
-extension notice** setting (50 ms) on three calls is named in the Log once per version.
+extension notice** setting (50 ms) on three calls is named in the Console once per version.
 
 ## Settings and the console line
 
@@ -232,11 +232,11 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   questions about the host, port, user and database. A password the URL leaves out is asked in a
   masked box. PlumeSQL checks that the server answers, asks for a name, then keeps the connection
   where you choose: in the Vault, as a line in the workspace's `.env` file (which then holds the
-  password in plain text), or nowhere. A new script opens on it. The Log and the console's
+  password in plain text), or nowhere. A new script opens on it. The Console and the console's
   history show a URL's password as `***`.
 - **Scripts on the console line.** Paste several lines, or press Shift+Enter for another one;
   the line grows up to twelve lines. Enter runs them one statement at a time, in order, each with
-  its own answer in the Log, and the first that fails stops the rest. A statement may go over
+  its own answer in the Console, and the first that fails stops the rest. A statement may go over
   several lines, and a line that starts with `.` continues the one before. A name declared with
   `const`, `let` or `var` stays for the lines after it until the window reloads or PlumeSQL restarts. Up and Down
   move inside the script before they reach the history, and the history keeps a script whole.
@@ -284,7 +284,7 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   note's or area's look is read with `look()`, and a card's `reveal()` no longer chooses the card
 (`select()` does). `help.diagram` lists everything in these groups,
   and completion offers each member as you type.
-- **`clear` on the console line** empties the Log, as the Clear button in the Log's bar does;
+- **`clear` on the console line** empties the Console, as the Clear button in the Console's bar does;
   `clear()` and `console.clear()` do the same.
 - **Go to Definition on the console line.** F12 (or Cmd+click on macOS, Ctrl+click elsewhere)
   on a global or one of its members (`diagram.layout`, `settings.find`) opens the console's types
@@ -325,10 +325,10 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   each change pending: `db.tables.orders.edit.addColumn("note", "text")`, a column's
   `edit.columns.email.drop()` (or `.rename(…)`, `.setType(…)`), `edit.primaryKey(…)` and
   `edit.reference(…)`. It is the same as a diagram card's `table`.
-- **`log` on the console line** reads the Log's entries: `log` is the last 50 as a table,
+- **`log` on the console line** reads the Console's entries: `log` is the last 50 as a table,
   `log.errors` the errors not dismissed, `log.session` what came since PlumeSQL started,
   `log.sources.connection` one source's entries and `log.find("timeout")` the entries a word
-  finds. An entry or a list has `reveal()`, `copy()` and `dismiss()`, as the Log's buttons do.
+  finds. An entry or a list has `reveal()`, `copy()` and `dismiss()`, as the Console's buttons do.
 - **Rows into a table from the console line.** `db.shop.orders.insert(rows)` opens the Paste
   dialog on that table with the rows you give: objects such as `results`, arrays, or a text of
   CSV or TSV, matched to the columns by name. `db.newTable(rows, "coupons")` opens Paste as Table
@@ -345,6 +345,8 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
   plain text. **Copy as Markdown** copies the names without the links. One object printed, such
   as `db.tables.shop.customers` with its CREATE TABLE, has **Reveal in Objects Tree** beside
   **Copy code**.
+- **The console line says what it is.** While empty, the line under the Console reads "Console:
+  JavaScript with results[0], tab, conn, db … help; Up recalls the history".
 - **A choice is completed, not typed as a word.** Where a call takes one of a fixed set, the
   line offers each as a member: `diagram.align.top()`, `copyAs.svg()`, `exportAs.DBML()`,
   `diagram.open.shop()`, `extensions.current_activity.pin.statusbar()`, a card's columns
@@ -366,9 +368,9 @@ extension notice** setting (50 ms) on three calls is named in the Log once per v
 ## Every view where you want it
 
 The eight views, **Connections**, **Objects**, **Explorer**, **Extensions**, **Search**,
-**Properties**, the **Terminal** and the **Log**, each live in the left sidebar, the right
+**Properties**, the **Terminal** and the **Console**, each live in the left sidebar, the right
 sidebar or the bottom panel. In 0.33.0 the six side tabs could only change sidebars, and the
-Terminal and the Log stayed in the panel (one shell at a time could move to the editor).
+Terminal and the Console stayed in the panel (one shell at a time could move to the editor).
 
 - **Drag a view's tab** onto the tabs of another sidebar or of the bottom panel, or anywhere
   over that sidebar or the panel, and the view moves there. While you drag, a label by the
@@ -390,17 +392,17 @@ Terminal and the Log stayed in the panel (one shell at a time could move to the 
   name and without the place it already has. The palette has **Move View…**: choose the view,
   then the place.
 - Where each view is, is a setting: **Settings ▸ Appearance ▸ Sidebar** has a location for each
-  view, **Terminal location** and **Log location** among them. A move writes it into the
+  view, **Terminal location** and **Console location** among them. A move writes it into the
   workspace settings, or the global ones when no folder is open.
-- **The Log as a tab of the editor.** Drag the Log's tab onto the editor's tabs, click the arrow
-  its tab in the panel shows under the pointer, or choose **Move Log to Editor Area**. There it
+- **The Console as a tab of the editor.** Drag the Console's tab onto the editor's tabs, click the arrow
+  its tab in the panel shows under the pointer, or choose **Move Console to Editor Area**. There it
   has the editor's room, and it is still there after PlumeSQL restarts. It never opens itself
-  there: an error that would open the Log shows its card in the corner instead, and the tab
-  counts the errors. Its arrow, or closing the tab, sends the Log back.
+  there: an error that would open the Console shows its card in the corner instead, and the tab
+  counts the errors. Its arrow, or closing the tab, sends the Console back.
 
-![The Log as a tab of the editor beside a script, with its filter, its Copy all and Clear, and the console line; Search in the bottom panel](media/views-arranged.webp)
+![The Console as a tab of the editor beside a script, with its filter, its Copy all and Clear, and the console line; Search in the bottom panel](media/views-arranged.webp)
 
-- **The Log in a sidebar** shows its filter under its header, and in a narrow sidebar each
+- **The Console in a sidebar** shows its filter under its header, and in a narrow sidebar each
   entry's time above its message.
 - **The Terminal in a sidebar** shows its shells' tabs in a row above the shell. In the panel,
   while no shell is open, it has one **Terminal** tab where it had a lone **+**; a click on it
@@ -411,16 +413,25 @@ Terminal and the Log stayed in the panel (one shell at a time could move to the 
   room.
 - **Reset Layout** (the Layout button's menu, **View ▸ Layout** and the palette) puts every view
   back where it starts: Explorer, Search and Extensions on the left; Connections, Objects and
-  Properties on the right; the Terminal and the Log in the panel; the tabs in their first order.
+  Properties on the right; the Terminal and the Console in the panel; the tabs in their first order.
   It removes the location settings and Sidebar position from your workspace settings and your
-  global settings, brings the Log's editor tab and the terminals you moved to the editor back to
+  global settings, brings the Console's editor tab and the terminals you moved to the editor back to
   the panel (no shell is ended), and parts the views stacked in a sidebar. When it removed a
-  setting, its entry in the Log has **Undo**, which writes them back.
+  setting, its entry in the Console has **Undo**, which writes them back.
 - **On the console line**, `layout` lists where each view is; `layout.search.toPanel()`,
   `layout.terminal.toLeft()` and `layout.log.toEditor()` move one, completion offering each view
   and each place, and `layout.reset()` is Reset Layout.
 
 ## What changed
+
+### The Log is now the Console
+
+The tab at the bottom of the window where every error and message goes, with the console line at
+its foot, is now called **Console**, as in a browser's developer tools: it was always more than a
+log, and the line in it runs JavaScript against your databases and the app. Nothing moved: the
+same tab, the same button, the same entries. Its settings keep their names (`log.onError`,
+`log.onInfo` and the rest), so what you set carries over, and `log` on the console line still
+reads its entries. The settings are under **Console** on the Settings page.
 
 ### A menu bar that fits beside the camera
 
@@ -482,30 +493,30 @@ ago"), or says what a control runs on a server or writes.
 ### A server that is down is one error, not one per click
 
 When a database stopped answering, every later attempt to reach it wrote a new error and, with
-the Log's default settings, opened the Log again: each table you clicked in the object tree,
+the Console's default settings, opened the Console again: each table you clicked in the object tree,
 each refresh of the DDL snapshot when you came back to the window, each Run. Now the first
 failure is the error. While the server stays down, every attempt that fails the same way is
 counted on that entry (**×7**), and the entry lists who tried and when. A failure with a
 different message gets an entry of its own.
 
 - A table you browse says since when the server has not answered and when it was last tried,
-  with **Try again**, **Open DDL** and **Show in Log**.
+  with **Try again**, **Open DDL** and **Show in Console**.
 - The tooltip of the Objects header shows the error and since when.
 - Moving through the object tree with the arrow keys shows a table's DDL instead of its rows
   while the server is down. A click still tries to read the rows.
-- The first successful contact ends the outage: the Log says the server is reachable again, and
+- The first successful contact ends the outage: the Console says the server is reachable again, and
   the error is dismissed.
 
-### Welcome introduces the Log
+### Welcome introduces the Console
 
-The Welcome tab has a **Log** card under Connections. It says what the Log holds, how its button
-opens and closes it, and lists every global of the console line at its foot. **Open the Log**
+The Welcome tab has a **Console** card under Connections. It says what the Console holds, how its button
+opens and closes it, and lists every global of the console line at its foot. **Open the Console**
 opens it with the cursor in the console line.
 
-The Log entry a first start writes about the four connection groups it creates (Production,
+The Console entry a first start writes about the four connection groups it creates (Production,
 Staging, Development and Local) had one **Open group** button, which opened Production. It has
 one button per group now: **Open Production group**, **Open Staging group**, **Open Development
-group** and **Open Local group**. An entry already in your Log names its button **Open Production
+group** and **Open Local group**. An entry already in your Console names its button **Open Production
 group**.
 
 ### A new diagram is laid out as a Tree
@@ -542,12 +553,12 @@ chosen. A double click on its title row selects its objects; it opened the schem
   diagram's connection. They read the connection the diagram draws from now, and `tab.kind` says
   `diagram` (or `markdown`, `data` …) for a file instead of `sql`.
 - **Changed connection settings that do not connect are an error.** When you save a connection's
-  settings, PlumeSQL checks that they connect. A failure was written to the Log as information;
+  settings, PlumeSQL checks that they connect. A failure was written to the Console as information;
   it is an error now, with the server's words and **Edit connection**, as a failed **Test** is.
-  With the Log's default settings, the Log opens to show it.
-- **The red count on the Log tab dismisses the errors.** A click on the red count of the Log tab in
-  the bottom panel only showed the Log; it dismisses the errors now, as a click on the count of
-  the Log button in the title bar does.
+  With the Console's default settings, the Console opens to show it.
+- **The red count on the Console tab dismisses the errors.** A click on the red count of the Console tab in
+  the bottom panel only showed the Console; it dismisses the errors now, as a click on the count of
+  the Console button in the title bar does.
 - **A click on a card under a line chooses the card.** Where a line ran over a card (a chosen
   card's lines are drawn above the other cards, and Tree does not route lines around them), a
   click on that spot chose the line. It chooses the card now; a line you chose yourself still
@@ -565,10 +576,10 @@ chosen. A double click on its title row selects its objects; it opened the schem
 - **`diagram.layout()` lays out once.** After `diagram.layout()` or `diagram.fit()` on the console
   line, the diagram was laid out (or fitted) again each time its tab was shown again or the theme
   changed, so cards moved by hand since went back. It happens once now.
-- **Typing in settings.json no longer fills the Log with errors.** PlumeSQL saves a settings file
+- **Typing in settings.json no longer fills the Console with errors.** PlumeSQL saves a settings file
   a second after you stop typing and applies it at once, so a line not finished yet was reported
-  as an error at each pause (*Could not parse settings.json*), and with the Log's default
-  settings the Log opened each time. Now the file is saved automatically only once it reads
+  as an error at each pause (*Could not parse settings.json*), and with the Console's default
+  settings the Console opened each time. Now the file is saved automatically only once it reads
   again and your edit adds no unknown key and no value its setting does not take; until then the tab keeps its
   unsaved dot, whose tooltip says why. Cmd+S (Ctrl+S on Windows and Linux) still saves it as it
   is.
@@ -578,7 +589,7 @@ chosen. A double click on its title row selects its objects; it opened the schem
   selected nothing. It selects the field's text now.
 - **Editor shortcuts no longer reach into the editor from elsewhere.** In the desktop app on
   macOS and Linux, the editor's shortcuts for comments, cursors, occurrences and selection
-  (Cmd+/, Cmd+D, Shift+Cmd+L and others), pressed in the Log's filter, the editor's Find box or
+  (Cmd+/, Cmd+D, Shift+Cmd+L and others), pressed in the Console's filter, the editor's Find box or
   another field, moved the keyboard into the SQL editor, and the comment shortcuts commented a
   line of your query; on macOS the same happened from the result grid. They do nothing there
   now, as in VS Code. An item clicked in the Edit menu still acts on the editor, unless you are

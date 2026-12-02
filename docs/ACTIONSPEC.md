@@ -842,7 +842,7 @@ connections tree's order, Vault before Shared before Discovered, then
 the tree's own listing) and MUST record, where the action's messages
 go, that the name was ambiguous and which connection was taken,
 offering the identifier as the way to say which for good (the
-reference implementation's Log line carries "Use the ID", which
+reference implementation's Console entry carries "Use the ID", which
 rewrites the line). An implementation SHOULD warn where a connection
 is named that another already carries the name, and MUST give the
 identifier a place to be read and copied (the reference

@@ -377,7 +377,7 @@ export interface RefactorOffer {
 // extension a save in it takes (default "txt"). `format` turns the rows
 // being copied or saved into ONE text, in the sandboxed worker (no DOM,
 // bounded by extensions.runTimeoutMs). A throw or a timeout fails the copy
-// or the save, which the Log says, and nothing reaches the clipboard or
+// or the save, which the Console says, and nothing reaches the clipboard or
 // the file.
 export interface GridFormat {
   id: string
@@ -575,7 +575,7 @@ export interface GridContext {
   // The answers to the module's inputs (a threshold, a colour, a column
   // name), every one a string, empty when the module declares none.
   inputs: Record<string, string>
-  // A deliberate log line to PlumeSQL's Log, the same channel this formula's
+  // A deliberate log line to PlumeSQL's Console, the same channel this formula's
   // console.log / warn / error is captured onto. A no-op when the run does not
   // collect logs (a copy, say). ctx.log(...) reads like console.log(...).
   log: (...args: unknown[]) => void
@@ -997,7 +997,7 @@ formula unchanged (`ctx.log` is then a no-op).
 A formula is the author's own code and a broken one never breaks the grid. If a
 formula throws, or will not compile, a **computed** column shows `ERR` and a
 **formatter** falls back to the raw value. Either failure is reported **once**
-to the Log (not per row, not per window).
+to the Console (not per row, not per window).
 
 ### 9. Identity and scope (the `.plumesql.js` name is identity; `@for` / `@query` scope)
 
@@ -1214,7 +1214,7 @@ same time limit; it MAY return a promise. It answers the KEYS of the
 columns to add, in order: an array of strings. Only non-empty strings of
 at most 200 characters count, a repeated key counts once, and at most 50
 keys become columns beside one matched column; the rest are left out and
-the Log says how many.
+the Console says how many.
 
 **When it runs.** The spread runs once those rows are in: when the
 result's first 500 rows have arrived, or when a shorter result is
@@ -1236,7 +1236,7 @@ export with the rest.
 
 **Failure.** A spread that throws, rejects, runs out of time or answers
 something other than an array adds no columns for that column; the
-reason goes to the Log once per rule. A `fn` that throws marks its cell
+reason goes to the Console once per rule. A `fn` that throws marks its cell
 as for any computed column (section 8).
 
 
@@ -1258,7 +1258,7 @@ data built in, because they must work at any size: tab and comma
 separated text and the two JSON shapes are written by the host itself,
 and a Save or a table's Export Data in one of them streams every row,
 millions included, with no row limit. The Markdown table is built in too,
-since the host's own surfaces (the Log's console line) print one. A
+since the host's own surfaces (the Console's line) print one. A
 format an extension adds is made on the page, in its sandbox, from at
 most the copy row limit; it suits the shapes that generate code or serve
 one purpose (SQL statements, an HTML or a LaTeX table, a shape a team
@@ -1300,21 +1300,21 @@ network, no host interface), once per copy or save, with:
   always present: `table` names the relation (a view included) and `key`
   is its primary key, empty for a relation without one;
 - `ctx.purpose`: `'copy'` or `'save'`;
-- `ctx.log`: a line to the host's Log, like a formula's.
+- `ctx.log`: a line to the host's Console, like a formula's.
 
 It returns ONE string, or a promise of one: the clipboard's text or the
 file's content. The rows are what a copy takes: the selection, or every row
 when nothing is selected or the gesture was Copy All / Save All, at most the
 host's copy row limit. A save in an extension's format is made on the page
 from those rows, so the copy row limit applies to it too; the host says so
-in its Log when it cut the rows. The host's header switch (column names on
+in its Console when it cut the rows. The host's header switch (column names on
 a first line) means nothing to a format and is not offered with one.
 
 **Failure.** A format that throws, rejects, returns anything but a string,
 cannot load or runs longer than the host's limit (at least ten seconds, more
 when the host's extension time limit is larger) fails the copy or the save
 as a whole: nothing reaches the clipboard or the file, and the reason goes
-to the host's Log.
+to the host's Console.
 
 ### 14. Refactors
 
@@ -1479,7 +1479,7 @@ quick and MUST answer from what it is given; it cannot ask the server.
 
 `ctx` carries `serverVersion` (the connected server's major version, when
 known), `options` (below), `queryPlace`, `paramStyle`, `result`, `settings`
-and `log` (a line to PlumeSQL's Log, as for a formula). `paramStyle` is how the user
+and `log` (a line to PlumeSQL's Console, as for a formula). `paramStyle` is how the user
 writes a run parameter, `$name` or `:name` (the Refactors settings): a
 refactor that writes one follows it. `queryPlace` is where the user wants a
 NEW statement a refactor writes (a count over the query, a preview of the
@@ -1569,7 +1569,7 @@ all the same.
 
 **Failure.** A refactor that throws, rejects or runs out of time offers
 nothing, and the host logs the failure once per module version, with the
-module one click away. Its `ctx.log` lines go to the Log as a formula's do.
+module one click away. Its `ctx.log` lines go to the Console as a formula's do.
 
 ### 15. Tests
 
@@ -1579,9 +1579,9 @@ asked, and never on an ordinary load, so a test that hangs never holds the
 extension back from working. PlumeSQL runs them on the editor's check of the
 file (a failing test is marked on its own line, its `name:`), on **Run
 Extension Tests** (the file in front, or every loaded extension that declares
-tests; the answer is one Log entry) and before an UPDATE switches to a newer
+tests; the answer is one Console entry) and before an UPDATE switches to a newer
 version: a newer version whose test fails is not installed, the installed one
-stays, and the Log names the test and why. A test entry carries:
+stays, and the Console names the test and why. A test entry carries:
 
 - `name`: what it checks, REQUIRED; an entry without one fails as such.
 - `part`: what it calls. `rules:<n>` and `inspectors:<n>` name an entry by
@@ -1704,7 +1704,7 @@ export and the scope).
 **Failure.** A lens or an export that throws, rejects or runs out of time
 answers nothing, and the host logs it once per module version, naming the
 part and, when its stack passes through the module, the line, with the file
-one click away. Its `ctx.log` lines go to the Log as a formula's do. A test
+one click away. Its `ctx.log` lines go to the Console as a formula's do. A test
 of the module's own (section 15) names a lens `lenses:<id>` and an export
 `exports:<id>`; its `input` is the model (an array of `ModelObject`, or
 `{ objects, selection }`), its `expect` compared with the marks as kept or the
