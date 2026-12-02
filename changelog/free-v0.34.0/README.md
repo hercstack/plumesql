@@ -11,6 +11,9 @@
   chip wherever the comment shows, and a model extension can read it. Find the objects that
   carry a tag in the object tree, add them to a diagram, list them on the console line, or let
   an AI client ask for them.
+- **Snippets:** your own pieces of SQL in VS Code's snippet format, written by typing a prefix
+  or picked from Insert Snippet, kept for yourself or shared with your team in the workspace's
+  settings; Import from VS Code brings your SQL snippets over.
 - **Diagram styles:** a diagram's look saved as a style file that several diagrams draw in,
   shared with your team in the repository, and four ready styles in the Marketplace.
 - **Six shapes on diagrams:** data store, service, queue, cloud, actor and decision, to draw
@@ -155,6 +158,48 @@ An AI client connected to PlumeSQL's MCP server sees the tags too: `list_objects
 `schema_overview` show them after a comment's first line, `list_objects` with the query `@pii` or
 `@owner: payments` lists the objects that carry one, and the query `@` lists every tag with its
 count.
+
+## Snippets
+
+A snippet is a piece of SQL you keep under a name and write into a script whenever you need it.
+Snippets live in the **Snippets** setting (`editor.snippets`) in VS Code's snippet format, so a
+VS Code snippet file pastes in as it is:
+
+```json
+"editor.snippets": {
+  "Recent rows": {
+    "prefix": "recent",
+    "body": ["select *", "from ${1:table}", "order by ${2:created_at} desc", "limit ${3|10,100,1000|};"],
+    "description": "The newest rows of a table"
+  }
+}
+```
+
+- In a SQL script, typing the prefix offers the snippet in the completion list, with the SQL it
+  writes in its details. Tab moves through its placeholders, and at a placeholder the list keeps
+  offering your tables and columns. Snippets are not offered in a comment or in a string. The
+  setting **Snippets in the completion list** puts them, together with the statement templates
+  the completion already offered (a function, a view, `with recursive` ...), among the other
+  offers (the default), above them, below them, or out of the list.
+- **Insert Snippet…** lists them all.
+- **Surround With Snippet…** writes a snippet whose body holds `$TM_SELECTED_TEXT` around the
+  selected SQL; it is also in the lightbulb list when you open it with Ctrl+. (⌘. on macOS) over
+  a selection.
+- **Save Selection as Snippet…** keeps the selected SQL as a snippet: right click the
+  selection, choose it, type a name and press Enter. The prefix comes from the name (`Recent
+  rows` gives `recent_rows`) and is shown as you type. The snippet goes to your global
+  settings; the Console's **Move to Workspace** moves it into the workspace's settings, to share
+  it with your team.
+
+All three are in the command palette and in the editor's right-click menu.
+
+Snippets in the global settings are yours in every workspace; the workspace's settings hold the
+team's when they are the repository's `.plumesql/settings.json`. The two add up, and a workspace
+snippet replaces a global one of the same name.
+
+**Import from VS Code** also takes your SQL snippets from VS Code, VS Code Insiders, VSCodium,
+Cursor or Windsurf into the global settings, and the workspace's `.vscode/*.code-snippets` into
+the workspace's settings. Each snippet is listed, checked, before anything is written.
 
 ## Model extensions
 
