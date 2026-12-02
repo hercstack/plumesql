@@ -132,7 +132,8 @@ the comment's words:
   comment's words under it; **Remove Tag** works there too;
 - in the object tree, as chips under the comment of a table or a column;
 - in a Properties page's **Comment** field, as chips with **×** to remove one;
-- in the editor's hover, on a line after the comment;
+- in the editor's hover and in a completion's details, as chips after the comment's words,
+  behind a tag icon;
 - in a Database Dictionary's preview, as chips under an object's comment and in a column's
   cell.
 
