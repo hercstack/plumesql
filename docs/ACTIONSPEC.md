@@ -498,11 +498,18 @@ field, one gesture to run and one to leave. Dismissing the dialog MUST
 run nothing, exactly as a declined `@confirm` (8.21) runs nothing; a
 field sends what it holds, an empty one the empty string, and NULL is
 an explicit gesture of its own beside the field (a toggle), never
-inferred from an empty box. When every asked input is a `@file` or
-`@dir` with no default, an
+inferred from an empty box. NULL belongs to a QUERY's values, which
+bind as parameters: a command's values are argument text, which has no
+NULL, so a command's form MUST NOT offer the toggle. When every asked
+input is a `@file` or `@dir` with no default, an
 implementation MAY open the pickers directly, in written order, in
 place of the dialog (the same question in fewer gestures); a dismissed
-picker then runs nothing, as the dialog would have.
+picker then runs nothing, as the dialog would have. In the same spirit,
+when a COMMAND asks exactly ONE input and it is a `@var` with no list
+(no `@pick`, no `@choices`), an implementation MAY ask it in a
+single-line input box in place of the dialog, its prompt beside the
+box and its default filled in; dismissing the box runs nothing, and a
+required value holds the box open while it is empty.
 
 **Required, or not, by the default.** The value MAY take the
 two-parameter shape of 6.4, `"<prompt>", "<default>"`, on all three

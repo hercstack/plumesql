@@ -431,8 +431,8 @@ installed, in this order (each with the words a user reads):
 
 | Area | Label | What lands there |
 |---|---|---|
-| `results` | Results | A module's rules, views, inspectors or formats; a query's `@for` on a column or a value (`column`, `column(...)`, `value(...)`); a `@toolbar results` button on a result's header |
-| `editor` | SQL editor | A module's refactors (the lightbulb); a query's `@for statement`; a `@toolbar editor` button |
+| `results` | Results | A module's rules, views, inspectors or formats; a query's `@for` on a column or a value (`column`, `column(...)`, `value(...)`); a query's or command's `@for statement` (the menu of the result the statement gave); a `@toolbar results` button on a result's header |
+| `editor` | SQL editor | A module's refactors (the lightbulb); a query's or command's `@for statement` (the editor's Statement Actions); a `@toolbar editor` button |
 | `objects` | Objects | A model's lenses (marks on the tree's rows) and exports (Export as on its rows); a query's `@for` on an object kind (the row menu) |
 | `diagram` | Diagram | A model's lenses (marks on the cards) and exports; a diagram style |
 | `dictionary` | Dictionary | A model's lenses (badges in a Database Dictionary's preview) and exports |
@@ -440,9 +440,15 @@ installed, in this order (each with the words a user reads):
 | `toolbar` | Extensions toolbar | A query's or command's `@toolbar` button in any window place (`start`, `end`, `left-*`, `right-*`, `statusbar`, none): every one stands in the extensions toolbar under the title bar; a query's `@for` on an object kind (its pin while that object's tab is active) |
 | `connections` | Connections | A query's `@for connection` |
 | `explorer` | Explorer | A query's `@for file` or `@for directory` |
-| `extensions` | Extensions tab | Every query and command extension: its row's Run; `@for my extension` |
+| `extensions` | Extensions tab | Every query and command extension with no `@for`: its row's Run; `@for my extension` |
 | `terminal` | Terminal | Every command extension, which runs in a terminal |
 | `appearance` | Appearance | A theme |
+
+A query or command extension that `@for` attaches to a thing spends what
+that thing supplies (`{object}`, `{statement}`, `{column}`, `{value}`), so
+it runs from that thing's menu alone: no door with nothing in hand offers
+it a Run (its row carries the gear, its page says where it runs instead),
+and the Extensions tab is not one of its areas.
 
 The last armed `@toolbar` line decides the button's area (a disarmed
 `-- -@toolbar` is not read), as the app pins it. A query's own result

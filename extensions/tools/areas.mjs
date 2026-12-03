@@ -97,7 +97,7 @@ function forAreas(word) {
   if (word === 'my extension') return ['extensions']
   if (word === 'connection') return ['connections']
   if (word === 'file' || word === 'directory') return ['explorer']
-  if (word === 'statement') return ['editor']
+  if (word === 'statement') return ['editor', 'results']
   if (word === 'column' || /^(column|value)\s*\(/.test(word)) return ['results']
   return ['objects', 'toolbar']
 }
@@ -109,8 +109,11 @@ export function deriveAreas(kind, text = '') {
   if (kind === 'grid' || kind === 'refactor' || kind === 'model') {
     for (const p of moduleParts(text)) for (const a of PART_AREAS[p]) out.add(a)
   } else if (kind === 'query' || kind === 'command') {
-    // Run from its row in the Extensions side tab; a command in a terminal.
-    out.add('extensions')
+    // Run from its row in the Extensions side tab, unless @for attaches it
+    // to a thing: then from that thing's menu alone. A command runs in a
+    // terminal.
+    const words = annotations(text, 'for').flatMap((v) => forWords(v))
+    if (!words.length) out.add('extensions')
     if (kind === 'command') out.add('terminal')
     // The button: the last @toolbar line's place word decides where.
     const pins = annotations(text, 'toolbar')
@@ -118,7 +121,7 @@ export function deriveAreas(kind, text = '') {
       const place = (/^([a-z-]+)(?=\s|$)/i.exec(pins[pins.length - 1])?.[1] ?? '').toLowerCase()
       out.add(place === 'editor' ? 'editor' : place === 'results' || place === 'result' ? 'results' : 'toolbar')
     }
-    for (const v of annotations(text, 'for')) for (const w of forWords(v)) for (const a of forAreas(w)) out.add(a)
+    for (const w of words) for (const a of forAreas(w)) out.add(a)
   } else if (kind === 'theme') out.add('appearance')
   else if (kind === 'diagram-style') out.add('diagram')
   return AREAS.filter((a) => out.has(a))
