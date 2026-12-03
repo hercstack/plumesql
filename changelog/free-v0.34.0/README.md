@@ -7,6 +7,9 @@
 - **Model extensions:** a new kind of extension marks the database's model on diagram cards,
   in a Database Dictionary's preview, in the object tree and on Properties pages, or writes the
   model for another tool (DBML, PlantUML, dbt sources, JSON Schema).
+- **The Marketplace says what an extension changes:** each extension shows the parts of the
+  window it changes once installed (Results, SQL editor, Objects, Diagram and more), and its
+  page draws the window with those parts marked.
 - **Tags in comments:** `@owner: payments` or `@pii: email` at the end of a comment shows as a
   chip wherever the comment shows, in the color your team gives the key, and a model extension
   can read it. A statement of a script carries tags the same way, in the comment above it. Click
@@ -94,11 +97,17 @@ It does not hold the objects, their places or the layout.
 
 The **Style** section of a diagram's Properties (with nothing selected) has:
 
+- **Style**, a box that opens a list, as the **Connection** box does: **Default** (the default
+  style described below, or the built-in look when none is set), **None** when a default style
+  is set (this diagram keeps the built-in look whatever the default), the installed diagram
+  styles, the style files anywhere in the diagram's workspace (or in its script store when the
+  diagram is kept there), and **Browse Diagram Styles…**, which opens the Extensions tab on the
+  Marketplace's diagram styles. Moving through the list previews each on the diagram, and Escape
+  leaves it as it was. The style you choose replaces the look the diagram had set for itself, so
+  the style shows as it is; Undo brings it back. The arrow beside the row's name takes the
+  diagram back to Default.
 - **Save Style As…** writes the diagram's look as a new style file next to the diagram, and the
   diagram draws in it from then on. It never writes over a file that already exists.
-- **Use Style…** lists the style files anywhere in the diagram's workspace, or in its script
-  store when the diagram is kept there, and draws the diagram in the one you choose. The look the diagram had set
-  for itself is removed, so the style shows as it is; Undo brings it back.
 - **Update Style** writes what the diagram set for itself into its style file, so every diagram
   that uses the style shows it.
 - **Detach** copies the style's look into the diagram and stops using the style.
@@ -117,10 +126,26 @@ A style can also be an extension. The Marketplace's new **Diagram Styles** categ
 - **Print**: black on white, without kind colors, icons or words, for documents.
 - **Overview**: only the key columns, with short type names and small text, for a large schema.
 
-**Use Style…** lists the installed diagram style extensions with the style files. A diagram that
-uses one names it by its id; someone who opens that diagram without the extension installed sees
-it in its own look, and the Style section offers **Show in Marketplace**. **New Extension ▸
-Diagram style extension** starts your own from the look of the diagram in front.
+A diagram style is to a diagram what a color theme is to the window. Its page in the Extensions
+tab draws it on a small sample diagram, so you see the look before you install it, and has three
+buttons; the row's right-click menu has the same:
+
+- Not installed: **Install** adds the style to the **Style** list of every diagram's Properties,
+  and no diagram changes. **Install as Workspace Default** and **Install as Global Default**
+  also make it the default diagram style for the workspace or for every workspace.
+- Installed: **Uninstall**, **Set as Workspace Default** and **Set as Global Default**. The page
+  says where the style is the default. Uninstalling clears the default style settings that name
+  it, here and globally, and removes it from the diagrams of the workspace and of your script
+  stores that use it; the Console lists those diagrams.
+
+Every diagram that does not name a style of its own draws in the default style, and its file is
+not changed. The default is the new **Default style** setting under Settings ▸ Diagrams ▸ Style;
+a workspace's default applies there instead of the global one. Because it is your setting,
+other people see such a diagram in their own default style; a diagram that must look the same
+for everyone names its style in its Style list. A diagram that uses an extension's style names it by its id;
+someone who opens that diagram without the extension installed sees it in its own look, and the
+Style section offers **Open Its Page**. **New Extension ▸ Diagram style extension** starts your
+own from the look of the diagram in front.
 
 ## Tags in comments
 
@@ -306,6 +331,29 @@ extensions: missing primary keys, foreign keys no index starts with, personal da
 documentation coverage, a size heatmap, owners from tags and naming conventions, and exports to
 DBML, PlantUML, dbt sources, JSON Schema and **AI context**, a compact text of the model for an
 AI tool, which a bound Database Dictionary's Export as writes from what the dictionary holds.
+
+## The Marketplace says what an extension changes
+
+In the Extensions side tab, each extension shows the parts of the window it changes once
+installed, as chips under its description: Results, SQL editor, Objects, Diagram, Dictionary,
+Properties, Extensions toolbar, Connections, Explorer, Extensions tab, Terminal or Appearance.
+An extension that changes several parts shows each of them. A query extension also says
+**Runs SQL** and a command extension **Runs a program**: these two kinds ask you before they
+install. Click a chip to see only the extensions that change that part; click it again to see
+them all. The Extensions filter (the funnel) lists the same parts under **Areas**, each with
+its count and **Only**, where it listed kinds before.
+
+An extension's page says the same in its header and in its facts as **Changes**, and its
+Related section names each extension by what it changes. **What it adds** now draws the
+PlumeSQL window for every kind of extension and marks the parts it changes, numbered like the
+lines under it: a toolbar button, the editor's lightbulb, a result's views and formats, the
+marks in the Objects tree, Export as, a diagram's cards, Findings in Properties, or the look a
+diagram style gives the cards.
+
+For extension authors: the parts are read from the extension's files (the double extension,
+what a module's default export declares, a query's `@toolbar` and `@for` lines), and so is the
+kind, so `manifest.json` no longer needs `kind`. When it has one, it must match what the files
+say. **Prepare to Publish** writes the manifest without it.
 
 ## Several objects at once in the Objects tree
 
