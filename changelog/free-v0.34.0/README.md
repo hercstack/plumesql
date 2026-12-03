@@ -341,14 +341,35 @@ An extension that changes several parts shows each of them. A query extension al
 **Runs SQL** and a command extension **Runs a program**: these two kinds ask you before they
 install. Click a chip to see only the extensions that change that part; click it again to see
 them all. The Extensions filter (the funnel) lists the same parts under **Areas**, each with
-its count and **Only**, where it listed kinds before.
+its count and **Only**, where it listed kinds before. A chip that does not fit beside the
+others is never cut: the chips that do not fit become one **+N** chip, whose tooltip names
+them and whose click opens the extension's page at **What it adds**.
+
+An extension attached to something, such as **Export to CSV** to a table or **Query to CSV**
+to a statement, runs only from that thing's menu, which hands it the table or the statement.
+The Extensions side tab, its gear menu and its page no longer offer **Run** for it, since
+there it had nothing to run on; its page says where it runs instead. A command extension
+that asks for one value, such as the file name these two ask for, asks in the input box at
+the top of the window instead of a dialog, with the file name selected up to `.csv`.
+
+A command extension now asks its questions and its confirmation before its tab opens, and
+the tab opens only when the program starts: if you press Escape or Cancel, no tab is left
+behind. Its tab shows the program and no longer shows the extension's code, which **View
+Source** in the tab's header opens (**Edit** for a command file in your workspace). A tab
+whose program is not running, such as one restored after PlumeSQL restarts, says **Not
+running** and offers **Run**. The terminal now says what it runs, above the program's
+output, and how it ended, below it ("Finished in" and how long it took, the exit code, or
+"Stopped"), as VS Code's task terminal does. Export to CSV writes its rows to the file and
+prints nothing, so its terminal used to stay blank. A command extension's form no longer has
+a **NULL** toggle, which a program's argument cannot be.
 
 An extension's page says the same in its header and in its facts as **Changes**, and its
 Related section names each extension by what it changes. **What it adds** now draws the
 PlumeSQL window for every kind of extension and marks the parts it changes, numbered like the
 lines under it: a toolbar button, the editor's lightbulb, a result's views and formats, the
 marks in the Objects tree, Export as, a diagram's cards, Findings in Properties, or the look a
-diagram style gives the cards.
+diagram style gives the cards. For an extension that runs, it also draws what happens when it
+does: the questions it asks, the tab it opens and its last message.
 
 For extension authors: the parts are read from the extension's files (the double extension,
 what a module's default export declares, a query's `@toolbar` and `@for` lines), and so is the
