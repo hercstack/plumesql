@@ -612,6 +612,12 @@ gone, and about 40 are shorter. A tooltip names an icon and its shortcut, says w
 unavailable, shows a value cut off on screen (a path, a comment, the exact time beside "3 min
 ago"), or says what a control runs on a server or writes.
 
+### Follow the Cursor moved to the Objects menu
+
+The crosshair button in the Objects header is gone. **Follow the Cursor** in the Objects tab's ⋯
+menu turns it on and off, as does the **Follow the cursor** setting under Objects in Settings; it
+is still on unless you turned it off.
+
 ### A server that is down is one error, not one per click
 
 When a database stopped answering, every later attempt to reach it wrote a new error and, with
