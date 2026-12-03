@@ -628,6 +628,18 @@ Terminal and the Console stayed in the panel (one shell at a time could move to 
 
 ## What changed
 
+### New files flash in the Explorer
+
+A file or folder that was not in the Explorer the last time you saw it now flashes its row for
+a moment, the way a file shown by **Reveal in Explorer** does. That is a file a command
+extension just wrote (the CSV file **Export to CSV** writes, a dump), a file another program
+made, or a file that appeared while the Explorer was hidden behind another side tab or a
+collapsed sidebar, which flashes the moment the Explorer shows again. When a command extension
+finishes, the Explorer now lists the workspace again, so the file it wrote shows without you
+switching to another window and back. Opening a folder for the first time does not flash what
+it holds. The Explorer remembers what it has shown only while PlumeSQL runs: files made while
+PlumeSQL was closed do not flash at the next start.
+
 ### The Log is now the Console
 
 The tab at the bottom of the window where every error and message goes, with the console line at
