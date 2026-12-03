@@ -1697,9 +1697,10 @@ name's stem), at most 8,000,000 characters; anything else is no answer. The
 host opens the text as a NEW unsaved tab named by it, and the user saves it:
 the export itself writes no file. PlumeSQL offers every export under **Export
 as** on a diagram (Copy and Save: the chosen cards, else every card), a
-Database Dictionary's menu (what it holds), the object tree's connection and
-schema rows (that scope) and the palette's **Export Model as…** (it asks the
-export and the scope).
+Database Dictionary's menu (what it holds), the object tree's connection,
+schema and object rows (that scope) and its objects chosen together (exactly
+those), and the palette's **Export Model as…** (it asks the export and the
+scope).
 
 **Failure.** A lens or an export that throws, rejects or runs out of time
 answers nothing, and the host logs it once per module version, naming the

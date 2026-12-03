@@ -307,6 +307,19 @@ documentation coverage, a size heatmap, owners from tags and naming conventions,
 DBML, PlantUML, dbt sources, JSON Schema and **AI context**, a compact text of the model for an
 AI tool, which a bound Database Dictionary's Export as writes from what the dictionary holds.
 
+## Several objects at once in the Objects tree
+
+As in the Explorer, ⌘-click (Ctrl+click on Windows and Linux) adds an object in the Objects tree
+to the selection or takes it out, Shift with a click or with the up and down arrows takes a
+range, and Escape or a plain click lets the selection go. Only objects join, not folders. A right
+click on a chosen object offers what acts on all of them: **Compare Selected** for two, **Diagram
+▸ Add to Diagram (n objects)…**, **Dictionary ▸ Add to Dictionary (n objects)…** and **Export
+as**, which exports exactly the chosen objects, so an AI tool can get the context of the five
+tables you ask about instead of the whole schema. Dragging a chosen object drags them all: their
+names, comma separated, into the editor, or onto a diagram the ones it draws.
+
+**Export as** for one object is now on the object's own menu instead of inside Dictionary.
+
 ## For extension authors
 
 ### An extension's own tests
