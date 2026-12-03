@@ -1,7 +1,6 @@
 {
   "format": 1,
   "id": "export-csv",
-  "kind": "command",
   "version": "1.0.0",
   "plumesql": ">=0.22.0",
   "name": "Export to CSV",

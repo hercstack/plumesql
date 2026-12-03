@@ -29,7 +29,7 @@ What to do: a long statement that works may just need patience or a better plan 
 
 ## Try it
 
-Run it from the **Long running** button in the title bar, or from its row in the Extensions side tab (**Run**), and answer the threshold (30 seconds by default). To see a row, run a slow statement in a script tab on a test database:
+Run it from the **Long running** button in the extensions toolbar (the row under the title bar), or from its row in the Extensions side tab (**Run**), and answer the threshold (30 seconds by default). To see a row, run a slow statement in a script tab on a test database:
 
 ```sql
 select pg_sleep(120);
@@ -45,7 +45,7 @@ After 30 seconds it appears here; **cancel** stops it, and the script tab report
 
 ## Good to know
 
-Only `active` sessions on purpose: an idle session, or one idle in a transaction, shows the start of its LAST statement, long finished, and would pass for a running one (Idle in transaction is the extension for those). Reads `pg_stat_activity`. Ships pinned to the title bar as "Long running" (`@toolbar`) and opens on its result (`@face result`). Refreshes every 5 seconds (`@refresh 5s`) while its tab is the active one. Reads only, except for the two buttons, which ask first.
+Only `active` sessions on purpose: an idle session, or one idle in a transaction, shows the start of its LAST statement, long finished, and would pass for a running one (Idle in transaction is the extension for those). Reads `pg_stat_activity`. Ships as a button in the extensions toolbar as "Long running" (`@toolbar`) and opens on its result (`@face result`). Refreshes every 5 seconds (`@refresh 5s`) while its tab is the active one. Reads only, except for the two buttons, which ask first.
 
 ## Requirements
 

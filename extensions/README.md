@@ -12,8 +12,9 @@ that branch and the files from the commit the lock names, verifies every
 hash, and keeps what it installed in its own store. Nothing here is
 compiled or bundled: an extension is the text file PlumeSQL reads.
 
-Six kinds of extension exist, named by their double extension (and, for
-a JavaScript module, by its manifest's `kind`):
+The kinds of extension, named by their double extension (and, for a
+JavaScript module, by what its default export declares; the validator
+reads the kind from the files, so a manifest leaves `kind` out):
 
 - a **query extension**, `<id>.plumesql.sql`: a saved query with its
   annotations, answered by a live grid (and its buttons, timers, views);
@@ -21,18 +22,33 @@ a JavaScript module, by its manifest's `kind`):
   its annotations, answered by a terminal;
 - a **grid extension**, `<id>.plumesql.js`: a JavaScript module that
   formats result columns, adds computed columns or draws a result view;
-- a **refactor extension**, `<id>.plumesql.js` with `"kind": "refactor"`:
-  a JavaScript module whose refactors the SQL editor's lightbulb offers on
-  a statement, and nothing else (a grid extension declares no refactors);
+- a **refactor extension**, `<id>.plumesql.js` whose default export
+  declares `refactors`: the SQL editor's lightbulb offers them on a
+  statement, and the module declares nothing else (a grid extension
+  declares no refactors);
+- a **model extension**, `<id>.plumesql.js` whose default export declares
+  `lenses` or `exports`: marks on the database's model (the Objects tree,
+  a diagram, a Database Dictionary, Properties) or the model as another
+  tool's text in Export as, and nothing else;
 - a **theme extension**, `<id>.plumesql-theme.json`: one or more color
   themes, hex colors for the app's design tokens, perhaps the names of
   the fonts and the shape (square corners, hard shadows) a theme wants,
   and nothing else;
+- a **diagram style**, `<id>.plumesql-diagram-style.json`: a look database
+  diagrams draw in (notation, lines, canvas, cards), and nothing else;
 - a **pack**, `<id>.plumesql-pack.json`: a list of other extensions to
   install together, and nothing else. A pack runs nothing and is never
   installed itself; its Install all installs the members still missing,
   each the way its own kind installs (a query or command member keeps its
   consent).
+
+A user is not told the kind. The Marketplace says what an extension
+CHANGES: the areas of the window it touches once installed (Results, SQL
+editor, Objects, Diagram, Dictionary, Properties, Extensions toolbar,
+Connections, Explorer, Extensions tab, Terminal, Appearance), read from
+the files by `tools/areas.mjs` (the module's parts, a query's `@toolbar`
+and `@for` lines) and written into the catalog as `areas`. Write the
+annotations for what the extension does, and its areas follow.
 
 The annotation format is specified in PlumeSQL's `docs/ACTIONSPEC.md`, the
 grid module format in `docs/GRIDJSSPEC.md`, the theme file in `docs/THEMES.md`, and the marketplace itself in
@@ -54,7 +70,7 @@ extensions/
   <Category>/<id>/media/           screenshots and clips the README references
 
 the `catalog` branch (published by CI, never edited):
-  catalog.json                     the slim search index (JSON with a comment header saying what generated it): id, kind, version, name, description, categories, tags, requires, path, featured, lockSha256
+  catalog.json                     the slim search index (JSON with a comment header saying what generated it): id, kind, areas, version, name, description, categories, tags, requires, path, featured, lockSha256
   locks/<id>.json                  per extension: the hashed file list, dependencies, permissions, discussion, author, license, the commit
 ```
 
@@ -119,7 +135,6 @@ The checklist, every item of which the validator or the reviewer checks:
 {
   "format": 1,
   "id": "blocking-locks",
-  "kind": "query",
   "version": "1.0.0",
   "plumesql": ">=0.21.0",
   "name": "Blocking locks",
@@ -141,7 +156,7 @@ The checklist, every item of which the validator or the reviewer checks:
 |---|---|---|
 | `format` | yes | Always `1` for now. |
 | `id` | yes | The directory name. |
-| `kind` | yes | `query`, `command`, `grid`, `refactor`, `theme` or `pack`, matching the main file (a `.plumesql.js` is `grid` or `refactor`). |
+| `kind` | no | Best left out: the validator reads it from the files (`query`, `command`, `grid`, `refactor`, `model`, `theme`, `diagram-style` or `pack`). When present it must match, or the check fails. |
 | `version` | yes | Semantic version of this extension; bump it on every change to any file except README and media. |
 | `plumesql` | yes | The minimum PlumeSQL version, `">=X.Y.Z"`. |
 | `name` | yes | Display name, at most 40 characters, no trailing period. |

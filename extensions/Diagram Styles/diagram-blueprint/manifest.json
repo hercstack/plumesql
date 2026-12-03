@@ -1,11 +1,10 @@
 {
   "format": 1,
   "id": "diagram-blueprint",
-  "kind": "diagram-style",
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Blueprint",
-  "description": "A dark blue canvas with grid lines, light square cards and pale lines, like an engineering drawing",
+  "description": "A dark blue canvas with grid lines, dark blue square cards with light text and pale lines, like an engineering drawing",
   "categories": [
     "Diagram Styles"
   ],

@@ -27,7 +27,7 @@ One row per shard, by number:
 
 ## Try it
 
-Open a distributed or reference table from the object tree (its row's menu offers **Run Table shards**), or open the table and press the **Table shards** pin in the title bar. It only appears on tables Citus manages.
+Open a distributed or reference table from the object tree (its row's menu offers **Run Table shards**), or open the table and press the **Table shards** pin in the extensions toolbar (the row under the title bar). It only appears on tables Citus manages.
 
 On a test database with the `orders` table from Distributed tables' example, it lists 8 shards of about 1.6 MB each, all on the one node.
 

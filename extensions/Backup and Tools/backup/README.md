@@ -4,7 +4,7 @@ A copy of the whole database in one file, made with one click before you change 
 
 ![Backup has finished: an alert says the dump is in plumesql_demo-2026-10-13_12-20-58.dump, in the workspace, and the line above the terminal says pg_dump ran for a PostgreSQL 17 server and is done](media/backup-finished.webp)
 
-**Backup** pressed in the title bar on the `plumesql_demo` database: a moment later the alert names the file it wrote, `plumesql_demo-2026-10-13_12-20-58.dump`, in the workspace folder. The line above the terminal says which `pg_dump` ran and that it is done. The terminal stays empty because pg_dump says nothing when all goes well.
+**Backup** pressed in the extensions toolbar (the row under the title bar) on the `plumesql_demo` database: a moment later the alert names the file it wrote, `plumesql_demo-2026-10-13_12-20-58.dump`, in the workspace folder. The line above the terminal says which `pg_dump` ran and that it is done. The terminal stays empty because pg_dump says nothing when all goes well.
 
 ## When to use it
 
@@ -35,7 +35,7 @@ To name it differently, open the extension's file, use **Copy to My Extensions**
 - **No setup.** PlumeSQL finds the PostgreSQL client tools on this machine and runs a `pg_dump` new enough for the server; for a server that runs in Docker here it can run the server's own image instead (System, Client tools, where you can also choose).
 - **Roles are not in it.** Users and their passwords belong to the server, not to one database: **Backup globals** writes them.
 - The file lands in the workspace, beside your files. In a git repository, move it out or ignore `*.dump`.
-- Pinned to the title bar's right end as **Backup** (`@toolbar end`); it also runs from its row in the Extensions side tab.
+- Pinned to the end of the extensions toolbar as **Backup** (`@toolbar end`); it also runs from its row in the Extensions side tab.
 
 ## Requirements
 

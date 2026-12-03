@@ -1,7 +1,6 @@
 {
   "format": 1,
   "id": "table-details",
-  "kind": "query",
   "version": "1.0.1",
   "plumesql": ">=0.21.0",
   "name": "Table details",

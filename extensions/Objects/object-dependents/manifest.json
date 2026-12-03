@@ -1,11 +1,10 @@
 {
   "format": 1,
   "id": "object-dependents",
-  "kind": "query",
   "version": "1.0.1",
   "plumesql": ">=0.21.0",
   "name": "Dependents",
-  "description": "What depends on the object this was opened on: views, foreign keys, functions, triggers, and what a DROP would do",
+  "description": "What depends on a table or view (views, foreign keys, functions, triggers) and what a DROP would do; run from its Objects right-click menu",
   "categories": [
     "Objects"
   ],

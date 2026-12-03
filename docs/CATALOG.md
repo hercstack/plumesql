@@ -55,7 +55,7 @@ One JSON object per extension, UTF-8, no comments. Fields:
 |---|---|---|
 | `format` | yes | The manifest format version, the integer `1`. A reader refuses a manifest whose `format` it does not know. |
 | `id` | yes | The extension id (4.1). MUST equal the directory name. |
-| `kind` | yes | `query`, `command`, `grid`, `refactor`, `model`, `theme` or `pack`. MUST match the main file's double extension (`.plumesql.sql`, `.plumesql.run`, `.plumesql.js`, `.plumesql-theme.json`, `.plumesql-pack.json`); a `.plumesql.js` module is a `grid`, a `refactor` or a `model` extension, the manifest saying which. A refactor extension's module declares refactors and nothing else, a model extension's lenses and exports and nothing else, a grid extension's neither (docs/GRIDJSSPEC.md, Refactors; Lenses and exports): the app reads only what the kind allows, and the deep check refuses the rest. A `model` extension needs PlumeSQL 0.34.0 (`"plumesql": ">=0.34.0"`): an older reader skips the kind. |
+| `kind` | no | Derived from the files (4.9) and best left out: `query`, `command`, `grid`, `refactor`, `model`, `theme`, `diagram-style` or `pack`. When present it MUST equal what the files say, or the validator refuses it (rule 3). A `.plumesql.js` module is a `refactor` extension when its default export declares refactors, a `model` extension when it declares lenses or exports, and a `grid` extension otherwise. A refactor extension's module declares refactors and nothing else, a model extension's lenses and exports and nothing else (docs/GRIDJSSPEC.md, Refactors; Lenses and exports): the app reads only what the kind allows, and the deep check refuses the rest. A `model` extension needs PlumeSQL 0.34.0 (`"plumesql": ">=0.34.0"`): an older reader skips the kind. The catalog and the lock always carry the derived kind, so an older app that reads it there is unaffected. |
 | `version` | yes | Semantic version `MAJOR.MINOR.PATCH` of this extension. Bumped on every change to a file the app installs (`files`: everything in the directory but `manifest.json`, `README.md` and `media/`; the validator enforces the bump against the previous catalog's lock). A change to the manifest alone (its tags, description, categories) keeps the version: it reaches every reader with the next catalog read and offers no update, since the installed files are the same. |
 | `plumesql` | yes | The minimum PlumeSQL version this extension needs, `">=X.Y.Z"`: the first release that has every feature the extension uses. A release of the app that does not meet it leaves the extension out of Recommended and Available (a search still finds it), refuses to install it, and does not offer an update to a version that needs more; a development build, running ahead of its last release, meets every requirement. |
 | `name` | yes | The display name, at most 40 characters. Title case, no trailing period. |
@@ -375,6 +375,19 @@ it is laid out, and its colors are its own, the same under every theme
 of the app: a style that sets a fill sets the text and the border that
 read on it too.
 
+A diagram style is to a diagram what a color theme is to the window.
+Its page draws it on a sample diagram, so its look is seen before it is
+installed, and offers three buttons. Not installed: **Install** (the
+style joins the **Style** list of every diagram's Properties, and no
+diagram changes), **Install as Workspace Default** and **Install as
+Global Default** (installed, and made the default diagram style there:
+every diagram that names no style of its own draws in it, its file
+untouched; the workspace's stands over the global one, as every
+setting). Installed: **Uninstall** (the default style settings that
+name it are cleared, and the diagrams that name it name no style any
+more), **Set as Workspace Default** and **Set as Global Default**. The
+row's menu has the same entries.
+
 ### 4.7 Rolling back
 
 An update keeps the version it replaces: its files move whole to
@@ -393,6 +406,57 @@ to <version>** for a user who changes their mind, and any update of the
 id clears the hold. A rollback uses the kept version up; a removal
 deletes it. An old version needing a dependency that is no longer
 installed is refused, naming it.
+
+### 4.9 Kind and areas
+
+Both are read from the files, by the validator for the catalog
+(`extensions/tools/areas.mjs` in the public repository) and by the app,
+with the same rules, for the user's own extensions; a test holds the two
+to the same answer over every extension of the repository.
+Nothing in the manifest declares them, so they cannot drift from the
+code.
+
+The KIND follows from the main file `<id>.<double extension>`:
+`.plumesql.sql` a query extension, `.plumesql.run` a command extension,
+`.plumesql-theme.json` a theme, `.plumesql-diagram-style.json` a diagram
+style, `.plumesql-pack.json` a pack, and `.plumesql.js` a module whose
+kind is its parts: the keys of its default export written `key: value`
+whose value is not an empty list (comments are not read; `export default
+[ ... ]`, the older shape, is a list of rules). Refactors make a refactor
+extension, lenses or exports a model extension, anything else (rules,
+views, inspectors, formats, or none at all) a grid extension.
+
+The AREAS are the places of the window an extension changes once
+installed, in this order (each with the words a user reads):
+
+| Area | Label | What lands there |
+|---|---|---|
+| `results` | Results | A module's rules, views, inspectors or formats; a query's `@for` on a column or a value (`column`, `column(...)`, `value(...)`); a `@toolbar results` button on a result's header |
+| `editor` | SQL editor | A module's refactors (the lightbulb); a query's `@for statement`; a `@toolbar editor` button |
+| `objects` | Objects | A model's lenses (marks on the tree's rows) and exports (Export as on its rows); a query's `@for` on an object kind (the row menu) |
+| `diagram` | Diagram | A model's lenses (marks on the cards) and exports; a diagram style |
+| `dictionary` | Dictionary | A model's lenses (badges in a Database Dictionary's preview) and exports |
+| `properties` | Properties | A model's lenses (Properties' Findings) |
+| `toolbar` | Extensions toolbar | A query's or command's `@toolbar` button in any window place (`start`, `end`, `left-*`, `right-*`, `statusbar`, none): every one stands in the extensions toolbar under the title bar; a query's `@for` on an object kind (its pin while that object's tab is active) |
+| `connections` | Connections | A query's `@for connection` |
+| `explorer` | Explorer | A query's `@for file` or `@for directory` |
+| `extensions` | Extensions tab | Every query and command extension: its row's Run; `@for my extension` |
+| `terminal` | Terminal | Every command extension, which runs in a terminal |
+| `appearance` | Appearance | A theme |
+
+The last armed `@toolbar` line decides the button's area (a disarmed
+`-- -@toolbar` is not read), as the app pins it. A query's own result
+(`@open`, `@button`, `@refresh`, a view it opens) is its run's answer,
+not an area it changes. A pack's areas are the union of its members'; a
+library (a module whose default export declares nothing) has none, and
+its page says it changes nothing on its own.
+
+The catalog writes `areas` for every entry, an empty list for a library.
+A reader leaves out an area it does not know and keeps the entry; an
+entry without the field (a catalog older than it) reads as its kind's
+usual areas. Whether an extension runs something (a query runs SQL, a
+command a program) is the kind's, and the list and the page say it
+beside the areas.
 ## 5. The index: `catalog.json` and `locks/<id>.json`
 
 Built by `tools/catalog.mjs --write` from every manifest and every file,
@@ -430,6 +494,7 @@ bytes are what the catalog hashes.
       "requires": { "pgExtensions": [], "pgVersion": ">=13" },
       "path": "Activity/blocking-locks",
       "featured": false,
+      "areas": ["toolbar", "extensions"],
       "recommend": ["my-extensions"],
       "icon": "icon.png",
       "author": "Jane Doe",
@@ -442,7 +507,8 @@ bytes are what the catalog hashes.
 }
 ```
 
-`icon` (the manifest's, absent when none), `author` (the manifest
+`areas` (derived from the files, 4.9, always written), `icon` (the
+manifest's, absent when none), `author` (the manifest
 author's name alone), `recommend` (the manifest's signals, absent when
 none), `suggest` (the manifest's, absent when none), `types` (the
 manifest's, absent when none) and `hosts` (the
@@ -499,8 +565,8 @@ when:
    unknown `format`;
 2. an `id` breaks 4.1, differs from its directory name, duplicates
    another id or reuses a retired id;
-3. `kind` does not match the main file, or the main file is not
-   `<id>.<double extension>`, or `files` omits a file present in the
+3. a `kind` the manifest declares differs from the one the files say
+   (4.9), or the main file is not `<id>.<double extension>`, or `files` omits a file present in the
    directory (other than manifest, README and media) or lists one absent;
 3b. a pack has a file besides its pack file, lists a dependency or an
    external, or its pack file is not `{ "members": [...] }` with two or

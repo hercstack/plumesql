@@ -31,11 +31,11 @@ One row per table (partitioned tables included), the largest first:
 
 ## Try it
 
-Run it from its button under the right strip's tabs, or from the Extensions side tab (**Run** on its row). There is nothing to set up.
+Run it from its button in the extensions toolbar (the row under the title bar), or from the Extensions side tab (**Run** on its row). There is nothing to set up.
 
 ## Good to know
 
-Sizes come from `pg_total_relation_size()` and `pg_relation_size()` at the moment of the run. A partitioned table's own row counts nothing: its partitions are listed as tables of their own (Partition tree shows them together). The scan counts in the drill-down come from `pg_stat_user_indexes` and start from zero when the statistics are reset. The table's name and schema travel into the drill-down as bound values, never pasted into the statement. Reads only. Ships pinned to the right strip under its tabs (`@toolbar right-below`).
+Sizes come from `pg_total_relation_size()` and `pg_relation_size()` at the moment of the run. A partitioned table's own row counts nothing: its partitions are listed as tables of their own (Partition tree shows them together). The scan counts in the drill-down come from `pg_stat_user_indexes` and start from zero when the statistics are reset. The table's name and schema travel into the drill-down as bound values, never pasted into the statement. Reads only. Ships as a button in the extensions toolbar (`@toolbar right-below`).
 
 ## Requirements
 

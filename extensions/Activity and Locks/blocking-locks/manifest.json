@@ -1,7 +1,6 @@
 {
   "format": 1,
   "id": "blocking-locks",
-  "kind": "query",
   "version": "1.0.2",
   "plumesql": ">=0.21.0",
   "name": "Blocking locks",

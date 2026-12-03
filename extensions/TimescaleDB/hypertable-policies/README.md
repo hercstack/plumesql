@@ -33,7 +33,7 @@ What to look for: `failures` above zero, a `last run` of `Failed`, a `next` in t
 
 ## Try it
 
-Open a hypertable or a continuous aggregate from the object tree (the row's menu offers **Run Hypertable policies**), or open it and press the **Hypertable policies** pin in the title bar.
+Open a hypertable or a continuous aggregate from the object tree (the row's menu offers **Run Hypertable policies**), or open it and press the **Hypertable policies** pin in the extensions toolbar (the row under the title bar).
 
 On a test database, with the `sensor_data` table from Hypertables' example, three policies to look at:
 

@@ -29,7 +29,7 @@ Under about 20 percent left on an `integer` or `smallint` sequence that feeds a 
 
 ## Try it
 
-Open it on a sequence from its row menu in the object tree (**Run Sequence state**) or from its pin in the title bar while the sequence's DDL is the active tab. To see one nearly full, **on a test database**:
+Open it on a sequence from its row menu in the object tree (**Run Sequence state**) or from its pin in the extensions toolbar (the row under the title bar) while the sequence's DDL is the active tab. To see one nearly full, **on a test database**:
 
 ```sql
 create table overflow_demo (id serial primary key, note text);

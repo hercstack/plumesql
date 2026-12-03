@@ -53,7 +53,7 @@ The questions a database administrator asks every week, each one click away: wha
 ## Where to start
 
 1. Run **Health check** from its row in the Extensions side tab: a short list of what needs attention, each finding with what to do.
-2. Keep **Current activity** and **Blocking locks** at hand: they put buttons of their own in the title bar (**Activity** and **Locks**), the two to press when something hangs.
+2. Keep **Current activity** and **Blocking locks** at hand: they put buttons of their own in the extensions toolbar (the row under the title bar): **Activity** and **Locks**, the two to press when something hangs. **Replication status** and **Transaction age** each add a button there too (**Replication** and **Wraparound**).
 3. Run **Table sizes** and **Vacuum candidates** once a week: what grows and what is not being cleaned.
 
 The pack's members are named in `dba-essentials.plumesql-pack.json`; the pack's page lists them with where each one stands.

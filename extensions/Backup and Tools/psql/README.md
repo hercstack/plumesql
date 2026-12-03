@@ -1,6 +1,6 @@
 # psql
 
-PostgreSQL's own command line, already connected to the tab's database, one click from the title bar.
+PostgreSQL's own command line, already connected to the tab's database, one click from the extensions toolbar (the row under the title bar).
 
 ![A psql session inside PlumeSQL, connected to plumesql_demo: \dt postgres_air.* lists the two tables aircraft and airport, then a select of the five aircraft with the longest range, the Airbus 380 first at 16100](media/psql-session.webp)
 
@@ -20,7 +20,7 @@ Runs `psql` with the tab's connection (host, port, user, database) in a terminal
 
 - **The password stays secret.** It reaches psql through the environment (`PGPASSWORD`), so it is never on the command line, in the terminal or in a shell history. psql is told not to prompt for one (`--no-password`): with no password to hand it says so instead of waiting.
 - **No setup.** PlumeSQL finds the PostgreSQL client tools on this machine and runs a psql new enough for the server, or, for a server in Docker here, the server's own image (System, Client tools).
-- Pinned to the title bar's right end as **psql** (`@toolbar end`); it also runs from its row in the Extensions side tab.
+- Pinned to the end of the extensions toolbar as **psql** (`@toolbar end`); it also runs from its row in the Extensions side tab.
 - PlumeSQL's own editor understands the common ones too: `\d`, `\dt`, `\df`, `\sf`, `\conninfo` answer in the editor without a terminal.
 
 ## Requirements

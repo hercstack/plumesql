@@ -33,7 +33,7 @@ Run it from its row in the Extensions side tab (**Run**). The server must have t
 
 ## Good to know
 
-The statistics live in the `pg_stat_statements` view, here limited to the current database. The view is deliberately not schema qualified, the one place PlumeSQL leaves a name to the search path: it lives in whatever schema the extension was installed into, and only the server knows which. Not pinned to the title bar on purpose: a pin that errors on servers without the extension would be a dead button in prime space; where it runs, one `@toolbar` line in your copy pins it back. Reads only. Opens on its result (`@face result`).
+The statistics live in the `pg_stat_statements` view, here limited to the current database. The view is deliberately not schema qualified, the one place PlumeSQL leaves a name to the search path: it lives in whatever schema the extension was installed into, and only the server knows which. Not pinned to the extensions toolbar on purpose: a pin that errors on servers without the extension would be a dead button in prime space; where it runs, one `@toolbar` line in your copy pins it back. Reads only. Opens on its result (`@face result`).
 
 ## Requirements
 

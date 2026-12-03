@@ -31,7 +31,7 @@ Total divided by calls is the cost of one call. A big gap between total and self
 
 ## Try it
 
-Open it on a routine from its row menu in the object tree (**Run Routine calls**) or from its pin in the title bar while the routine's DDL is the active tab. Calls are counted only where `track_functions` is on, which is off by default. **On a test database**, as a superuser:
+Open it on a routine from its row menu in the object tree (**Run Routine calls**) or from its pin in the extensions toolbar (the row under the title bar) while the routine's DDL is the active tab. Calls are counted only where `track_functions` is on, which is off by default. **On a test database**, as a superuser:
 
 ```sql
 set track_functions = 'pl';

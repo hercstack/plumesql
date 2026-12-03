@@ -14,7 +14,7 @@ The `aircraft` table exported: a first line with the column names, then one line
 
 ## What it does
 
-1. From the row menu of a table, view, materialized view or foreign table in the Objects tree, or the dots menu of an open one: **Run Export to CSV**. While the table's tab is active, the title bar shows it as a pin too.
+1. From the row menu of a table, view, materialized view or foreign table in the Objects tree, or the dots menu of an open one: **Run Export to CSV**. While the table's tab is active, the extensions toolbar (the row under the title bar) shows it as a pin too.
 2. Asks where to write (by default `<table>-<date>.csv` in the workspace), then asks first.
 3. Runs psql's `\copy (select * from <the table>) to stdout with (format csv, header)`, its output sent to the file.
 4. Says **Export finished**, naming the file, or **Export failed** with the reason in the terminal.

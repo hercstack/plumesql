@@ -8,7 +8,7 @@ A healthy server, the [postgres_air](https://github.com/hettie-d/postgres_air) s
 
 ## When to use it
 
-- **As a standing glance**: it ships as a chip in the status bar ("Wraparound"), one click away.
+- **As a standing glance**: it ships as a button in the extensions toolbar (the row under the title bar), labelled "Wraparound", one click away.
 - **On a server with heavy writes** (millions of transactions a day), where the age climbs fast if vacuum falls behind.
 - **When autovacuum works hard on a table nobody changed**: that is the forced, anti-wraparound kind, and this shows why.
 - **After a long-running transaction or an abandoned replication slot** was finally cleared: to see the age come down.
@@ -34,13 +34,13 @@ What the numbers mean:
 
 ## Try it
 
-Run it from the status bar chip, or from the Extensions side tab (**Run** on its row). There is nothing to set up: every server has an age. To watch it move on a test database, `select txid_current();` run many times raises it by one each time, and `vacuum (freeze);` in a database brings that database's age down again.
+Run it from its button in the extensions toolbar, or from the Extensions side tab (**Run** on its row). There is nothing to set up: every server has an age. To watch it move on a test database, `select txid_current();` run many times raises it by one each time, and `vacuum (freeze);` in a database brings that database's age down again.
 
 ## Good to know
 
 Every transaction that changes data takes a number (a transaction ID) from a counter that wraps around after about four billion; rows are stamped with it. So that old rows never look like they come from the future, vacuum "freezes" them, marking them as visible to everyone. The age is the distance between the counter and the oldest row not yet frozen: `age(datfrozenxid)` for a database, `age(relfrozenxid)` for a table. Reads only.
 
-Ships as a chip in the status bar (`@toolbar statusbar`) labelled "Wraparound".
+Ships as a button in the extensions toolbar (`@toolbar statusbar`) labelled "Wraparound".
 
 ## Requirements
 

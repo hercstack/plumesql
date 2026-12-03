@@ -30,7 +30,7 @@ Dead rows above about a fifth of the live ones, or an `autovacuum` time long ago
 
 ## Try it
 
-Open it on a table from its row menu in the object tree (**Run Table details**), from its pin in the title bar while the table is open, or from the header of any result: it is pinned there and offered for the tables the result's query reads, one click when the query reads one table and a pick among them when it reads several. That makes it the quickest way to the state of a table you are writing a query against. On the [dvdrental](https://neon.com/postgresql/postgresql-getting-started/postgresql-sample-database) sample, run `select * from rental limit 10;` and press **Table details** in the result's header.
+Open it on a table from its row menu in the object tree (**Run Table details**), from its pin in the extensions toolbar (the row under the title bar) while the table is open, or from the header of any result: it is pinned there and offered for the tables the result's query reads, one click when the query reads one table and a pick among them when it reads several. That makes it the quickest way to the state of a table you are writing a query against. On the [dvdrental](https://neon.com/postgresql/postgresql-getting-started/postgresql-sample-database) sample, run `select * from rental limit 10;` and press **Table details** in the result's header.
 
 ## Good to know
 

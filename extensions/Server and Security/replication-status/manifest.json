@@ -1,7 +1,6 @@
 {
   "format": 1,
   "id": "replication-status",
-  "kind": "query",
   "version": "1.0.2",
   "plumesql": ">=0.21.0",
   "name": "Replication status",

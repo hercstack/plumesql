@@ -32,7 +32,7 @@ What to do: seconds are normal between two statements of a busy application; min
 
 ## Try it
 
-Run it from the **Idle in transaction** button in the title bar, or from its row in the Extensions side tab (**Run**). To see a row, run this in a script tab on a test database and leave it (the tab then reads "in transaction"):
+Run it from the **Idle in transaction** button in the extensions toolbar (the row under the title bar), or from its row in the Extensions side tab (**Run**). To see a row, run this in a script tab on a test database and leave it (the tab then reads "in transaction"):
 
 ```sql
 begin;
@@ -43,7 +43,7 @@ Within ten seconds that tab's session appears here. Run `rollback;` in the tab a
 
 ## Good to know
 
-Reads `pg_stat_activity`, rows in the states `idle in transaction` and `idle in transaction (aborted)`. Ships pinned to the title bar as "Idle in transaction" (`@toolbar`) and opens on its result (`@face result`). Refreshes every 10 seconds (`@refresh 10s`) while its tab is the active one. Reads only, except for the button, which asks first.
+Reads `pg_stat_activity`, rows in the states `idle in transaction` and `idle in transaction (aborted)`. Ships as a button in the extensions toolbar as "Idle in transaction" (`@toolbar`) and opens on its result (`@face result`). Refreshes every 10 seconds (`@refresh 10s`) while its tab is the active one. Reads only, except for the button, which asks first.
 
 ## Requirements
 

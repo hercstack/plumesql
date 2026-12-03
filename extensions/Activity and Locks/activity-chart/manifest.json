@@ -1,7 +1,6 @@
 {
   "format": 1,
   "id": "activity-chart",
-  "kind": "grid",
   "version": "1.2.0",
   "plumesql": ">=0.21.0",
   "name": "Activity chart",

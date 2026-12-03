@@ -29,6 +29,7 @@ import { createHash } from 'node:crypto'
 import { join, relative, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execSync } from 'node:child_process'
+import { deriveKind, deriveAreas, membersAreas } from './areas.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const REPO = join(ROOT, '..')
@@ -215,18 +216,19 @@ function collect(category, id) {
   const present = walkFiles(dir).filter((f) => f !== 'manifest.json' && f !== 'README.md' && !f.startsWith('media/'))
   const mainExt = Object.keys(KINDS).find((ext) => present.includes(id + ext))
   if (!mainExt) fail(where, `no main file ${id}.plumesql.sql, ${id}.plumesql.run, ${id}.plumesql.js, ${id}.plumesql-theme.json or ${id}.plumesql-diagram-style.json`)
-  // A .plumesql.js module is a grid extension, or a refactor or a model
-  // extension when its manifest says so: the same kind of file, the kind the
-  // manifest's.
-  const fileKind = mainExt ? KINDS[mainExt] : undefined
-  const kind = fileKind === 'grid' && (m.kind === 'refactor' || m.kind === 'model') ? m.kind : fileKind
-  if (kind && m.kind !== kind) fail(where, `kind "${m.kind}" does not match the main file (${kind})`)
-  if (!['query', 'command', 'grid', 'refactor', 'model', 'theme', 'diagram-style', 'pack'].includes(m.kind)) fail(where, `kind must be query, command, grid, refactor, model, theme, diagram-style or pack`)
+  // The kind follows from the main file (areas.mjs): its double extension,
+  // and for a .plumesql.js module the parts its default export declares
+  // (refactors: a refactor extension; lenses or exports: a model one; the
+  // rest: a grid one). A manifest may still say it, and then must agree.
+  const mainText = mainExt && mainExt !== '.plumesql-pack.json' ? readFileSync(join(dir, id + mainExt), 'utf8') : ''
+  const kind = mainExt ? deriveKind(id + mainExt, mainText) : undefined
+  if (kind && m.kind !== undefined && m.kind !== kind) fail(where, `kind "${m.kind}" does not match the main file (${kind}); leave kind out, the files decide it`)
+  const areas = kind && kind !== 'pack' ? deriveAreas(kind, mainText) : []
   // A model extension (lenses and exports) is read from PlumeSQL 0.34.0: an
   // older one skips the kind, so the manifest says so.
-  if (m.kind === 'model' && !/^>=\s*(0\.(3[4-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a model extension needs "plumesql": ">=0.34.0"')
+  if (kind === 'model' && !/^>=\s*(0\.(3[4-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a model extension needs "plumesql": ">=0.34.0"')
   // rule 8j: a diagram style (catalog section 4.8) is its style file alone, read from 0.34.0.
-  if (m.kind === 'diagram-style') {
+  if (kind === 'diagram-style') {
     if (!/^>=\s*(0\.(3[4-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a diagram style extension needs "plumesql": ">=0.34.0"')
     if (present.length !== 1) fail(where, 'a diagram style extension is its style file alone')
     if ((m.dependencies ?? []).length || (m.externals ?? []).length) fail(where, 'a diagram style extension has no dependencies and no externals')
@@ -299,7 +301,7 @@ function collect(category, id) {
   if (m.scope !== undefined) {
     const sc = m.scope
     const keys = sc && typeof sc === 'object' && !Array.isArray(sc) ? Object.keys(sc) : null
-    if (m.kind !== 'grid' && m.kind !== 'refactor') fail(where, 'scope is for a grid or a refactor extension alone: the others run on a gesture and attach to nothing')
+    if (kind !== 'grid' && kind !== 'refactor') fail(where, 'scope is for a grid or a refactor extension alone: the others run on a gesture and attach to nothing')
     else if (!keys || keys.some((k) => k !== 'for' && k !== 'query')) fail(where, 'scope is { "for": [...], "query": [...] } and nothing else')
     else {
       const list = (v) => v === undefined || (Array.isArray(v) && v.every((x) => typeof x === 'string' && x.trim()))
@@ -310,7 +312,7 @@ function collect(category, id) {
   }
   // rule 8h: the types it reads
   if (m.types !== undefined) {
-    if (m.kind !== 'grid' && m.kind !== 'refactor') fail(where, 'types is for a grid or a refactor extension: it names the column types whose values its inspectors read, or that its refactors rewrite')
+    if (kind !== 'grid' && kind !== 'refactor') fail(where, 'types is for a grid or a refactor extension: it names the column types whose values its inspectors read, or that its refactors rewrite')
     else if (!Array.isArray(m.types) || m.types.length === 0 || m.types.length > 12) fail(where, 'types must be a list of 1 to 12 type names')
     else {
       for (const t of m.types) if (typeof t !== 'string' || t.length > 63 || !TYPE_RE.test(t)) fail(where, `types "${t}" is not a bare lowercase type name (geometry, vector: no schema, no modifier)`)
@@ -319,7 +321,7 @@ function collect(category, id) {
   }
   // rule 8i: the lightbulb's signals
   if (m.suggest !== undefined) {
-    if (m.kind !== 'refactor') fail(where, 'suggest is for a refactor extension alone: it offers the install in the editor\'s lightbulb')
+    if (kind !== 'refactor') fail(where, 'suggest is for a refactor extension alone: it offers the install in the editor\'s lightbulb')
     else if (!Array.isArray(m.suggest) || m.suggest.length === 0 || !m.suggest.every((w) => typeof w === 'string')) fail(where, 'suggest must be a list of signal words')
     else {
       for (const w of m.suggest) if (!SUGGEST_SIGNALS.has(w)) fail(where, `unknown suggest signal "${w}" (known: ${[...SUGGEST_SIGNALS].join(', ')})`)
@@ -422,7 +424,7 @@ function collect(category, id) {
         return { path: f, sha256: sha256(buf), bytes: buf.length }
       })
     : []
-  return { m, id, category, kind, files, path: `${category}/${id}`, ...(members ? { members } : {}) }
+  return { m, id, category, kind, areas, files, path: `${category}/${id}`, ...(members ? { members } : {}) }
 }
 
 // A pack file: { "members": ["<id>", ...] }, two or more distinct ids and
@@ -725,6 +727,9 @@ for (const e of entries) {
   }
 }
 
+// A pack's areas are its members' (a member missing was said above).
+for (const e of entries) if (e.kind === 'pack') e.areas = membersAreas((e.members ?? []).map((id) => byId.get(id)?.areas ?? []))
+
 // rule 5: dependencies exist, are not command extensions, form no cycle
 for (const e of entries) {
   const deps = e.m.dependencies ?? []
@@ -944,6 +949,10 @@ const catalog = {
     path: e.path,
     featured: e.m.featured === true,
     ...(e.kind === 'pack' ? { members: e.members ?? [] } : {}),
+    // The places of the window it changes (areas.mjs), the row's chips;
+    // always written, empty for a library, so an absent field means a
+    // catalog older than it. A reader leaves out an area it does not know.
+    areas: e.areas,
     // The app-side signals that recommend it (rule 8e), the logo and the
     // author's name ride the catalog: the row shows them without a lock
     // in hand.

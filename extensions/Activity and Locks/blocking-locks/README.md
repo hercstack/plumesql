@@ -43,7 +43,7 @@ The true size of the problem: both updates wait on 2018, one of them through the
 
 ## Try it
 
-Run it from the **Locks** button in the title bar, or from its row in the Extensions side tab (**Run**). On a quiet database it shows nothing, which is the good answer. To see it answer, on a TEST database (the dvdrental sample here), open two script tabs.
+Run it from the **Locks** button in the extensions toolbar (the row under the title bar), or from its row in the Extensions side tab (**Run**). On a quiet database it shows nothing, which is the good answer. To see it answer, on a TEST database (the dvdrental sample here), open two script tabs.
 
 In the first, start a transaction and leave it open (the tab then reads "in transaction"):
 
@@ -64,7 +64,7 @@ Blocking locks now shows the second tab's session waiting for the first. Run `ro
 
 The waits come from `pg_stat_activity` and `pg_blocking_pids()`, the server's own answer to "who blocks this pid". A session waiting for a row lock that another waiter queued for first is blocked by that waiter, not by the holder; that is how PostgreSQL queues row locks, and why chains appear. Only heavyweight locks count (rows, tables, transactions); short internal waits are in Wait events.
 
-Ships pinned to the title bar as "Locks" (`@toolbar`) and opens on its result (`@face result`). Refreshes every 5 seconds (`@refresh 5s`), only while its tab is the active one. The main query and the drill-down only read; the one button that writes asks before it acts.
+Ships as a button in the extensions toolbar as "Locks" (`@toolbar`) and opens on its result (`@face result`). Refreshes every 5 seconds (`@refresh 5s`), only while its tab is the active one. The main query and the drill-down only read; the one button that writes asks before it acts.
 
 ## Requirements
 

@@ -32,7 +32,7 @@ The sessions behind one point: one heavy query running, five idle connections an
 
 ## Try it
 
-The chart comes with the **Current activity** query extension (in Activity and Locks), which installs it and attaches it for you. Run Current activity from the Extensions side tab (or its toolbar button), then switch to its **Chart** tab: the query refreshes every three seconds, and the chart grows a point each time. Both pictures above are Current activity on a database under load.
+The chart comes with the **Current activity** query extension (in Activity and Locks), which installs it and attaches it for you. Run Current activity from the Extensions side tab (or its button in the extensions toolbar), then switch to its **Chart** tab: the query refreshes every three seconds, and the chart grows a point each time. Both pictures above are Current activity on a database under load.
 
 The chart needs a query that refreshes, and `@refresh` lives in a query extension's header. This is Current activity's own file (without its buttons), the pattern to copy for a query extension of your own:
 

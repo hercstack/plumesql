@@ -11,7 +11,7 @@ Two slots on a test server. `sub_sales` is healthy: its subscriber is connected 
 - **Checking your standby** before you rely on it: is it connected, and how far behind is it?
 - **The disk on the primary keeps growing** for no clear reason: an abandoned slot is the usual cause.
 - **After setting up logical replication**, to see the subscriber connect and its slot start moving.
-- **During a long migration or an upgrade**, as a chip in the status bar that refreshes itself.
+- **During a long migration or an upgrade**, as a button in the extensions toolbar (the row under the title bar) that refreshes itself.
 
 ## How to read it
 
@@ -35,7 +35,7 @@ A server with no standby, no subscriber and no slot answers with one row saying 
 
 ## Try it
 
-It ships as a **Replication** chip in the status bar, at the bottom of the window: one click runs it. Or open the **Extensions** side tab, find **Replication status** and press its **Run**. It refreshes every ten seconds while its tab is the one in front.
+It ships as a **Replication** button in the extensions toolbar: one click runs it. Or open the **Extensions** side tab, find **Replication status** and press its **Run**. It refreshes every ten seconds while its tab is the one in front.
 
 Without a replica you can still watch a slot work, on a **test server** with `wal_level = logical`:
 

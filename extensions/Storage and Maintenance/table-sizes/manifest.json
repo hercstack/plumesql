@@ -1,7 +1,6 @@
 {
   "format": 1,
   "id": "table-sizes",
-  "kind": "query",
   "version": "1.0.0",
   "plumesql": ">=0.21.0",
   "name": "Table sizes",

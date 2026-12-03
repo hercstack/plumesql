@@ -28,7 +28,7 @@ Read the normal ones before any `DROP ... CASCADE`: each view or materialized vi
 
 ## Try it
 
-Open it on a table from the table's row menu in the object tree (**Run Dependents**), from the dots menu of an open table, or from its pin in the title bar while the table's rows or its DDL are the active tab. To see a full list, **on a test database**:
+Open it on a table from the table's row menu in the object tree (**Run Dependents**), from the dots menu of an open table, or from its pin in the extensions toolbar (the row under the title bar) while the table's rows or its DDL are the active tab. To see a full list, **on a test database**:
 
 ```sql
 create table customers (id integer primary key, name text, owner text default current_user);

@@ -31,7 +31,7 @@ From then on the policy runs once a day and drops every chunk whose whole time r
 
 ## Try it
 
-Open a hypertable from the object tree (its row's menu offers **Run Add retention policy**), or open the table and press the **Add retention policy** pin in the title bar. It only appears on hypertables.
+Open a hypertable from the object tree (its row's menu offers **Run Add retention policy**), or open the table and press the **Add retention policy** pin in the extensions toolbar (the row under the title bar). It only appears on hypertables.
 
 On a test database, with the `sensor_data` table from Hypertables' example (a month of rows), run it with `14 days`, then run the job at once instead of waiting a day (the number is the one the run answered with):
 

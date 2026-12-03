@@ -1,7 +1,6 @@
 {
   "format": 1,
   "id": "vacuum-candidates",
-  "kind": "query",
   "version": "1.0.0",
   "plumesql": ">=0.21.0",
   "name": "Vacuum candidates",

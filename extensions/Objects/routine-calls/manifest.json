@@ -1,11 +1,10 @@
 {
   "format": 1,
   "id": "routine-calls",
-  "kind": "query",
   "version": "1.0.0",
   "plumesql": ">=0.21.0",
   "name": "Routine calls",
-  "description": "Calls and time of the routine this was opened on, every overload of its name",
+  "description": "Calls and time of a routine, every overload of its name; run from the routine's right-click menu in the Objects tree",
   "categories": [
     "Objects"
   ],

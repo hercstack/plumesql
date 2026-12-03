@@ -1,7 +1,6 @@
 {
   "format": 1,
   "id": "dba-essentials",
-  "kind": "pack",
   "version": "1.3.0",
   "plumesql": ">=0.22.0",
   "name": "DBA essentials",

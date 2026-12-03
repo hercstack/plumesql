@@ -38,7 +38,7 @@ Here one session opened a transaction, counted the rows of `audit_log` and went 
 
 ## Try it
 
-Run it from the Extensions side tab (**Run** on its row), or from its button under the right strip's tabs. To see it catch something, **on a test database**:
+Run it from the Extensions side tab (**Run** on its row), or from its button in the extensions toolbar (the row under the title bar). To see it catch something, **on a test database**:
 
 ```sql
 create table dead_demo (id integer primary key, note text) with (autovacuum_enabled = off);
@@ -59,7 +59,7 @@ select count(*) from dead_demo;
 
 The counts come from `pg_stat_user_tables`, the statistics PostgreSQL keeps as rows change; they are estimates, refreshed within a few seconds of each change and reset when the statistics are. A replication slot or a prepared transaction holds dead rows too and does not show in the drill-down; Replication status and `pg_prepared_xacts` cover those.
 
-Reads only: nothing is vacuumed here. Ships pinned to the right strip under its tabs (`@toolbar right-below`).
+Reads only: nothing is vacuumed here. Ships as a button in the extensions toolbar (`@toolbar right-below`).
 
 ## Requirements
 

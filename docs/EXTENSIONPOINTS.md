@@ -8,6 +8,7 @@ Every place an extension can change PlumeSQL, one entry per kind of extension an
 
 Reformats the result columns a match selects, or adds a computed column, through a formula called once per row with the row's values.
 
+- **Changes:** Results
 - **File:** `<id>.plumesql.js`
 - **Types:** `GridRule`, `GridFn`, `ColumnMatch`, `GridContext`, `GridResult` (plumesql-extension.d.ts)
 - **Starter:** New Extension ▸ Grid extension, then a starting point (Blank, Booleans as Yes / No, Money ...)
@@ -20,6 +21,7 @@ Reformats the result columns a match selects, or adds a computed column, through
 
 A tab beside the result grid that draws the result (a chart, a map, a report) or computes a table of it that the grid shows.
 
+- **Changes:** Results
 - **File:** `<id>.plumesql.js`
 - **Types:** `PlumeSQLView`, `RenderData`, `RenderContext`, `TableResult`, `FlowGraph` (plumesql-extension.d.ts)
 - **Starter:** New Extension ▸ Grid extension, then a chart or a report starting point
@@ -32,6 +34,7 @@ A tab beside the result grid that draws the result (a chart, a map, a report) or
 
 A reader of one value of the columns it matches: a reading line, a few facts, a small sketch or the value decoded, which the app shows on the grid's hover card and the peek strip.
 
+- **Changes:** Results
 - **File:** `<id>.plumesql.js`
 - **Types:** `PlumeSQLInspector`, `InspectContext`, `Inspection` (plumesql-extension.d.ts)
 - **Starter:** New Extension ▸ Grid extension, then Blank, with the shape from its specification
@@ -44,6 +47,7 @@ A reader of one value of the columns it matches: a reading line, a few facts, a 
 
 A shape for the result grid's Copy and Save, beside the app's own (tab and comma separated, JSON, a Markdown table).
 
+- **Changes:** Results
 - **File:** `<id>.plumesql.js`
 - **Types:** `PlumeSQLFormat`, `FormatData`, `FormatContext` (plumesql-extension.d.ts)
 - **Starter:** New Extension ▸ Grid extension, then Blank, with the shape from its specification
@@ -58,6 +62,7 @@ A shape for the result grid's Copy and Save, beside the app's own (tab and comma
 
 A rewrite of the statement under the caret, or a new statement written from it, offered in the SQL editor's lightbulb; the user applies it.
 
+- **Changes:** SQL editor
 - **File:** `<id>.plumesql.js`
 - **Types:** `PlumeSQLRefactor`, `RefactorStatement`, `RefactorContext`, `RefactorOffer`, `RefactorOption` (plumesql-extension.d.ts)
 - **Starter:** New Extension ▸ Refactor extension (a soft delete rewrite to read and change)
@@ -72,6 +77,7 @@ A rewrite of the statement under the caret, or a new statement written from it, 
 
 Marks laid over the database's model (a badge, a column's mark, a tint, a group for a legend), drawn on a diagram's cards, in a Database Dictionary's preview, in the object tree and in Properties.
 
+- **Changes:** Diagram, Objects, Dictionary, Properties
 - **File:** `<id>.plumesql.js`
 - **Types:** `PlumeSQLLens`, `ModelObject`, `ModelColumn`, `ModelContext`, `LensMark` (plumesql-extension.d.ts)
 - **Starter:** New Extension ▸ Model extension (a lens for tables without a primary key, with its tests)
@@ -84,6 +90,7 @@ Marks laid over the database's model (a badge, a column's mark, a tint, a group 
 
 The database's model written as another tool's text (DBML, PlantUML, dbt's sources), opened as a new unsaved tab from Export as on a diagram, a Database Dictionary, the object tree and the palette.
 
+- **Changes:** Objects, Diagram, Dictionary
 - **File:** `<id>.plumesql.js`
 - **Types:** `PlumeSQLExport`, `ModelObject`, `ModelColumn`, `ModelContext` (plumesql-extension.d.ts)
 - **Starter:** New Extension ▸ Model extension, then an export beside its lens
@@ -98,6 +105,7 @@ The database's model written as another tool's text (DBML, PlantUML, dbt's sourc
 
 A saved query with its annotations: a dashboard, row buttons, a form, a button pinned to the toolbar; it runs SQL on the connection of the tab it runs in.
 
+- **Changes:** Extensions tab, and where its `@toolbar` line puts its button (the extensions toolbar, the SQL editor's toolbar or a result's header) and its `@for` line its menu entries (Objects with a pin in the extensions toolbar, Results, SQL editor, Connections, Explorer)
 - **File:** `<id>.plumesql.sql`
 - **Starter:** New Extension ▸ Query extension, then an example or the template
 - **Runs in:** the server, on the user's connection, as the annotations say
@@ -111,6 +119,7 @@ A saved query with its annotations: a dashboard, row buttons, a form, a button p
 
 A saved command that runs a program in a terminal tab, with the connection's parameters (and its password, when the file asks) in the program's environment.
 
+- **Changes:** Extensions tab, Terminal, and where its `@toolbar` and `@for` lines put it, as a query extension's
 - **File:** `<id>.plumesql.run`
 - **Starter:** New Extension ▸ Command extension (the template)
 - **Runs in:** a terminal tab on the user's machine
@@ -124,6 +133,7 @@ A saved command that runs a program in a terminal tab, with the connection's par
 
 Colors for the app's design tokens, perhaps the names of two faces and a shape: the whole window recolored, no code.
 
+- **Changes:** Appearance
 - **File:** `<id>.plumesql-theme.json`
 - **Starter:** New Extension ▸ Theme extension (starts from the colors on screen)
 - **Runs in:** nothing: data the app reads
@@ -137,6 +147,7 @@ Colors for the app's design tokens, perhaps the names of two faces and a shape: 
 
 A look database diagrams draw in: the notation, the lines, the canvas, the frames and how every object, kind and schema is shown, no code.
 
+- **Changes:** Diagram
 - **File:** `<id>.plumesql-diagram-style.json`
 - **Starter:** New Extension ▸ Diagram style extension (starts from the diagram in front)
 - **Runs in:** nothing: data the app reads
@@ -150,6 +161,7 @@ A look database diagrams draw in: the notation, the lines, the canvas, the frame
 
 A set of other extensions installed together: its page's Install all installs the members still missing.
 
+- **Changes:** its members' areas, together
 - **File:** `manifest.json alone (its members by id)`
 - **Starter:** none: a pack is published in the Marketplace, not written in the app
 - **Runs in:** nothing: never installed itself

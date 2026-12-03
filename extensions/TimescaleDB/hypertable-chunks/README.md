@@ -28,7 +28,7 @@ One row per chunk, newest first:
 
 ## Try it
 
-Open a hypertable from the object tree (its row's menu offers **Run Hypertable chunks**), or open the table and press the **Hypertable chunks** pin in the title bar. It only appears on hypertables.
+Open a hypertable from the object tree (its row's menu offers **Run Hypertable chunks**), or open the table and press the **Hypertable chunks** pin in the extensions toolbar (the row under the title bar). It only appears on hypertables.
 
 On a test database, a month of readings makes thirty-odd chunks to look at:
 

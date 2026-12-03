@@ -33,7 +33,7 @@ From then on the policy runs on its own schedule (half the chunk interval: every
 
 ## Try it
 
-Open a hypertable from the object tree (its row's menu offers **Run Add compression policy**), or open the table and press the **Add compression policy** pin in the title bar. It only appears on hypertables.
+Open a hypertable from the object tree (its row's menu offers **Run Add compression policy**), or open the table and press the **Add compression policy** pin in the extensions toolbar (the row under the title bar). It only appears on hypertables.
 
 Compression must be switched on for the hypertable first, once, choosing how rows are grouped; the question reminds you. On a test database, with the `sensor_data` table from Hypertables' example:
 

@@ -14,7 +14,7 @@ The `aircraft` table dumped as rows only, as `INSERT` statements: one statement 
 
 ## What it does
 
-1. From the table's row menu in the Objects tree, or the dots menu of an open table: **Run Dump table**. While a table's tab is the active one, the title bar shows it as a pin too.
+1. From the table's row menu in the Objects tree, or the dots menu of an open table: **Run Dump table**. While a table's tab is the active one, the extensions toolbar (the row under the title bar) shows it as a pin too.
 2. A form asks what to dump and how to write the rows (below), then asks first, naming the table, the database and the host.
 3. Runs `pg_dump --table=<the table>` with your choices on the tab's connection, in a terminal of its own.
 4. Writes `<table>-<date>.sql` into the workspace folder and opens it.

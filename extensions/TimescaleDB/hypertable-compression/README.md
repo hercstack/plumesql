@@ -30,7 +30,7 @@ Before any chunk is compressed the size columns are empty: there is nothing to m
 
 ## Try it
 
-Open a hypertable from the object tree (its row's menu offers **Run Hypertable compression**), or open the table and press the **Hypertable compression** pin in the title bar.
+Open a hypertable from the object tree (its row's menu offers **Run Hypertable compression**), or open the table and press the **Hypertable compression** pin in the extensions toolbar (the row under the title bar).
 
 On a test database, with the `sensor_data` table from Hypertables' example:
 

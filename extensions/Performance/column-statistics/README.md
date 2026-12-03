@@ -32,7 +32,7 @@ What to do: when the numbers look wrong or `analyzed` is old, `analyze rental;` 
 
 ## Try it
 
-It opens ON a table. While a table's tab is open (its rows or its DDL), the title bar shows a **Column statistics** pin for it; the table's row menu in the object tree has **Run Column statistics**; and every result's header offers it for the tables its query reads. Open dvdrental's `rental` that way and you get the picture above.
+It opens ON a table. While a table's tab is open (its rows or its DDL), the extensions toolbar (the row under the title bar) shows a **Column statistics** pin for it; the table's row menu in the object tree has **Run Column statistics**; and every result's header offers it for the tables its query reads. Open dvdrental's `rental` that way and you get the picture above.
 
 ## Good to know
 

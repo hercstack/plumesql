@@ -41,11 +41,11 @@ What to look for: an `active` row with a long elapsed time (a slow query), a `Lo
 
 ## Try it
 
-Run it from the **Activity** button in the title bar, or from its row in the Extensions side tab (**Run**). To watch something happen, run a slow statement in a script tab on a test database, `select pg_sleep(60);`, and see it appear as `active`; press **cancel query** on its row and the script tab reports the statement was cancelled.
+Run it from the **Activity** button in the extensions toolbar (the row under the title bar), or from its row in the Extensions side tab (**Run**). To watch something happen, run a slow statement in a script tab on a test database, `select pg_sleep(60);`, and see it appear as `active`; press **cancel query** on its row and the script tab reports the statement was cancelled.
 
 ## Good to know
 
-Reads `pg_stat_activity` (the sessions) and `pg_locks` (the drill-down). Ships pinned to the title bar as "Activity" (`@toolbar`) and opens on its result (`@face result`). Refreshes every 3 seconds (`@refresh 3s`), only while its tab is the active one; the chart keeps one sample per refresh. The main query and the drill-down only read; the two buttons write, and each asks before it acts.
+Reads `pg_stat_activity` (the sessions) and `pg_locks` (the drill-down). Ships as a button in the extensions toolbar as "Activity" (`@toolbar`) and opens on its result (`@face result`). Refreshes every 3 seconds (`@refresh 3s`), only while its tab is the active one; the chart keeps one sample per refresh. The main query and the drill-down only read; the two buttons write, and each asks before it acts.
 
 ## Requirements
 

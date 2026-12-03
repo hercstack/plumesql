@@ -1,6 +1,6 @@
 # Correctness refactors
 
-Five fixes for queries that run without an error and still return something other than you meant, offered in the editor's lightbulb (Ctrl+. or ⌘.) where they apply. An offer that returns the same rows says "same rows"; one that changes the result says so, because changing it is the fix.
+Seven fixes for queries that run without an error and still return something other than you meant, offered in the editor's lightbulb (Ctrl+. or ⌘.) where they apply. An offer that returns the same rows says "same rows"; one that changes the result says so, because changing it is the fix.
 
 ![The lightbulb on customers left joined to their address, where a.district <> 'Alberta': Write JOIN a, since the WHERE already drops the rows the LEFT JOIN kept, and Keep the rows a has no match for with is distinct from](media/offers.webp)
 

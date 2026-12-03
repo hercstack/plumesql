@@ -26,7 +26,7 @@ This includes the newest chunk, the one still receiving rows. That is usually fi
 
 ## Try it
 
-Open a hypertable from the object tree (its row's menu offers **Run Compress chunks**), or open the table and press the **Compress chunks** pin in the title bar. It only appears on hypertables.
+Open a hypertable from the object tree (its row's menu offers **Run Compress chunks**), or open the table and press the **Compress chunks** pin in the extensions toolbar (the row under the title bar). It only appears on hypertables.
 
 Compression must be switched on for the hypertable first. On a test database, with the `sensor_data` table from Hypertables' example:
 

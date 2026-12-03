@@ -31,7 +31,7 @@ Before dropping a `never read` index, make sure the statistics have seen a full 
 
 ## Try it
 
-Open it on a table from its row menu in the object tree (**Run Table indexes**), from its pin in the title bar while the table is open, or from the header of any result: it is pinned there and offered for the tables the result's query reads. On dvdrental, run `select * from film where title like 'Bear%';` and press **Table indexes** in the result's header.
+Open it on a table from its row menu in the object tree (**Run Table indexes**), from its pin in the extensions toolbar (the row under the title bar) while the table is open, or from the header of any result: it is pinned there and offered for the tables the result's query reads. On dvdrental, run `select * from film where title like 'Bear%';` and press **Table indexes** in the result's header.
 
 ## Good to know
 

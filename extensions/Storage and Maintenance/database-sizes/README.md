@@ -29,11 +29,11 @@ From here, Table sizes (connected to the big database) shows which tables make u
 
 ## Try it
 
-Run it from its button under the right strip's tabs, or from the Extensions side tab (**Run** on its row). There is nothing to set up: every server has databases.
+Run it from its button in the extensions toolbar (the row under the title bar), or from the Extensions side tab (**Run** on its row). There is nothing to set up: every server has databases.
 
 ## Good to know
 
-It reads `pg_database` with `pg_database_size()` and the session counts of `pg_stat_database`. The size of a database is asked only where the connection holds CONNECT on it, so the query never fails on a database it may not see. The WAL, the server's logs and its configuration live outside the databases and are not counted. Reads only. Ships pinned to the right strip under its tabs (`@toolbar right-below`).
+It reads `pg_database` with `pg_database_size()` and the session counts of `pg_stat_database`. The size of a database is asked only where the connection holds CONNECT on it, so the query never fails on a database it may not see. The WAL, the server's logs and its configuration live outside the databases and are not counted. Reads only. Ships as a button in the extensions toolbar (`@toolbar right-below`).
 
 ## Requirements
 
