@@ -22,7 +22,7 @@
 - **Diagram styles:** a diagram's look saved as a style file that several diagrams draw in,
   shared with your team in the repository, and four ready styles in the Marketplace.
 - **Six shapes on diagrams:** data store, service, queue, cloud, actor and decision, to draw
-  what stands around the database.
+  what stands around the database, added from Insert ▸ Shape or the Properties Tools page.
 - **Comic strip balloons on diagrams:** a note can be a speech balloon or a thought balloon that
   points at what it is attached to, with a tail or a trail of bubbles.
 - **Keyboard shortcuts you can change in one window:** record a new shortcut on its row, see
@@ -93,6 +93,13 @@ words, for a person or a role) and **Decision** (a diamond). A shape takes the n
 border, opacity, font and Sketch. Attached to something, it is joined by an arrow, like a sticky
 note; it has no tail. A diagram saved with a shape opens in an older PlumeSQL with that note as
 plain paper.
+
+To add a shape directly, use **Insert ▸ Shape** on the diagram's toolbar, **Add Shape Here** in
+the canvas's right click, or the shape tiles in the **Insert** section of the Properties **Tools**
+page. That section also has the rest of the Insert menu: Note, Text, Query…, Table…, Area and
+Import from Mermaid…. A shape needs no words: left empty, it stays on the diagram, where a new
+note left empty is taken away. A new note you right click before typing in it stays too, so you
+can give it a shape or a color first.
 
 ### Style files
 
