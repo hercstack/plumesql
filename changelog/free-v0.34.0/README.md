@@ -119,10 +119,13 @@ The **Style** section of a diagram's Properties (with nothing selected) has:
   leaves it as it was. The style you choose replaces the look the diagram had set for itself, so
   the style shows as it is; Undo brings it back. The arrow beside the row's name takes the
   diagram back to Default.
-- **Save Style As…** writes the diagram's look as a new style file next to the diagram, and the
-  diagram draws in it from then on. It never writes over a file that already exists.
-- **Update Style** writes what the diagram set for itself into its style file, so every diagram
-  that uses the style shows it.
+- **Save Style As…** saves the diagram's look as a new style and first asks where: **Beside the
+  Diagram** writes a style file next to the diagram, for whoever opens the diagram, and never
+  writes over a file that already exists; **In My Extensions** makes it a diagram style of your
+  own, which you have in every workspace and can make your default style. The diagram draws in
+  the new style from then on.
+- **Update Style** writes what the diagram set for itself into its style (a style file, or one
+  of your own in My Extensions), so every diagram that uses the style shows it.
 - **Detach** copies the style's look into the diagram and stops using the style.
 
 What a diagram sets for itself wins over its style, and the section says how many settings
@@ -130,7 +133,8 @@ that is, with **Clear** to remove them. A diagram refers to its style by a path 
 diagram, so a team that commits both sees the same look. When you change a style file in
 PlumeSQL, its diagrams redraw when you save it; when it changes outside PlumeSQL, they redraw
 when you come back to the window. Scripts and Workspace Scripts accept style files, and the
-Explorer lists them with the diagrams.
+Explorer lists them with the diagrams, marked with an icon of their own: a diagram's card with a
+brush, in violet.
 
 A style can also be an extension. The Marketplace's new **Diagram Styles** category has four:
 
@@ -167,6 +171,9 @@ what its right click keeps under **Copy and Save**:
 
 - **Clipboard**: Cut, Copy, Paste and Duplicate as large buttons. When one has nothing to act
   on, it is disabled and its tooltip says why.
+- **Insert**: **Add Objects…**, then what the toolbar's **Insert** menu adds (Note, Text,
+  Query…, Table…, Area and Import from Mermaid…), and the six shapes as large buttons, each
+  drawn as its shape.
 - **Arrange**: Auto Layout, Align..., Bring to Front, Send to Back, and Lock or Unlock.
 - **View**: the zoom, the pointer tool, Fit the Diagram, Fit the Selection, Find and Open as
   Code. These were on the Diagram page before.
@@ -840,6 +847,13 @@ About 230 tooltips that repeated what a button or a label already says, or expla
 gone, and about 40 are shorter. A tooltip names an icon and its shortcut, says why something is
 unavailable, shows a value cut off on screen (a path, a comment, the exact time beside "3 min
 ago"), or says what a control runs on a server or writes.
+
+### File is the last page in Properties
+
+Where a tab's Properties has a **File** page, the file's facts, it is now the last page: a
+diagram shows Diagram, Tools, File; a JSON file Outline, Editor, File; a `.env` file PlumeSQL
+found connections in Connection, Editor, File; any other file Editor, File. Properties still
+opens on the page you picked last when the tab has it, and otherwise on the first page.
 
 ### Choices in Properties are one click
 
