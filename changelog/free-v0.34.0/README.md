@@ -147,6 +147,20 @@ someone who opens that diagram without the extension installed sees it in its ow
 Style section offers **Open Its Page**. **New Extension ▸ Diagram style extension** starts your
 own from the look of the diagram in front.
 
+### Copy, Save and Export as on a page of their own
+
+A diagram's Properties has a new **Export** page with what its right click keeps under
+**Copy and Save**:
+
+- **Copy** and **Save** (Save in the desktop app), each with its format beside the button:
+  PNG, SVG or Mermaid.
+- **Export as**, a button for each export your installed extensions add, such as DBML, dbt
+  sources or AI context.
+
+With objects selected they take those objects, and with nothing selected every object the
+diagram shows. The page says which ("2 selected", "All 5 shown"), and so does the button: Copy
+Selection or Copy Diagram. The page is there while nothing or objects are selected.
+
 ## Tags in comments
 
 Lines like `@owner: payments` or `@pii: email` at the end of an object's or a column's comment
@@ -317,8 +331,9 @@ extensions and reaches no database, network or file. It can have two kinds of pa
   the object tree's menu), and **Settings ▸ Extensions ▸ Lenses shown** turns a lens off.
 - **An export** writes the model as another tool's text and opens it in a new unsaved tab named
   after it, which you save where you want. **Export as** is in a diagram's Copy and Save (the
-  chosen cards, or every card), in a Database Dictionary's right click, on the object tree's
-  connection and schema rows, and in the palette as **PlumeSQL: Export Model as…**.
+  chosen cards, or every card) and on its Export page in Properties, in a Database Dictionary's
+  right click, on the object tree's connection and schema rows, and in the palette as
+  **PlumeSQL: Export Model as…**.
 
 **New Extension ▸ Model extension** starts one: a lens that marks tables without a primary key,
 with its tests. **PlumeSQL: Try Model Extension on…** runs a lens or an export of the extension
