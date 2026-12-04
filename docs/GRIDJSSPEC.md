@@ -655,6 +655,9 @@ export interface ModelObject {
   foreignKeys?: { name?: string; columns: string[]; references: { schema: string; table: string; columns: string[] } }[]
   referencedBy?: { schema: string; table: string; columns: string[] }[]
   indexes?: { name: string; keys: string[]; unique: boolean; method: string }[]
+  // Its CHECK constraints, each with its text as PostgreSQL renders it (`CHECK (price > 0)`,
+  // NOT VALID or NOT ENFORCED included). Absent on a table with none.
+  checks?: { name: string; definition: string }[]
   // The statistics when read (rows estimated, bytes, scans, the last read).
   stats?: { rows?: number; bytes?: number; seqScans?: number; idxScans?: number; lastRead?: string }
   routine?: { signature: string; returns: string; language: string; volatility: string; securityDefiner: boolean }
@@ -1644,7 +1647,10 @@ lines, by key, the last of a key written twice), and by kind: a relation's
 references: its `columns`, `references` `{ schema, table, columns }`, and
 `name` only when the host can pair the constraint with it), `referencedBy`
 (the tables whose foreign keys reference it, with their columns), `indexes`
-(`name`, `keys`, `unique`, `method`) and `stats` (once the statistics were
+(`name`, `keys`, `unique`, `method`), `checks` (each CHECK constraint's `name`
+and `definition`, its text as PostgreSQL's `pg_get_constraintdef` renders it,
+`NOT VALID` or `NOT ENFORCED` included; one too long for the host's dictionary
+is left out, never cut) and `stats` (once the statistics were
 read: `rows`, the row count PostgreSQL estimated at its last ANALYZE or VACUUM;
 `bytes`, the size on disk with its indexes and TOAST; `seqScans` and
 `idxScans`, the sequential and index scans counted since the statistics were

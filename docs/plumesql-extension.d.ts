@@ -1097,6 +1097,8 @@ interface ModelObject {
   foreignKeys?: { name?: string; columns: string[]; references: { schema: string; table: string; columns: string[] } }[];
   referencedBy?: { schema: string; table: string; columns: string[] }[];
   indexes?: { name: string; keys: string[]; unique: boolean; method: string }[];
+  /** Its CHECK constraints, each with its text as PostgreSQL renders it ("CHECK (price > 0)", with NOT VALID or NOT ENFORCED when it is). Absent on a table with none; a very long one is left out rather than cut. */
+  checks?: { name: string; definition: string }[];
   /** The statistics when read: rows as PostgreSQL estimated them at the last ANALYZE or VACUUM; bytes on disk, indexes and TOAST included; sequential and index scans since the statistics were last reset; the last scan's time (PostgreSQL 16 on). A partitioned table's rows and bytes are its partitions'. Absent otherwise: a lens works without them. */
   stats?: { rows?: number; bytes?: number; seqScans?: number; idxScans?: number; lastRead?: string };
   routine?: { signature: string; returns: string; language: string; volatility: string; securityDefiner: boolean };
