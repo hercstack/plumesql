@@ -25,6 +25,9 @@
   what stands around the database.
 - **Comic strip balloons on diagrams:** a note can be a speech balloon or a thought balloon that
   points at what it is attached to, with a tail or a trail of bubbles.
+- **Keyboard shortcuts you can change in one window:** record a new shortcut on its row, see
+  when two commands are on the same keys, and search by the keys themselves. The Settings page's
+  map is in four parts, and Modified shows only what you changed.
 - **Every view where you want it:** drag a tab to move Connections, Objects, Explorer,
   Extensions, Search, Properties, the Terminal or the Console between the two sidebars and the
   bottom panel, or stand it above or below another view in a sidebar; the Console also becomes a
@@ -442,6 +445,40 @@ the error's stack passes through the extension's file, the line, with **Open at 
 refactor runs every time the cursor settles in a statement, so one slower than the new **Slow
 extension notice** setting (50 ms) on three calls is named in the Console once per version.
 
+## Finding your way in Settings
+
+![The Settings page with Modified on: the map on the left under the headings Scripts, Workspace and PlumeSQL, and the page showing only the settings the Global settings file sets, with a line saying one keyboard shortcut is set there too](media/settings-modified.webp)
+
+- **The map is in four parts.** The categories on the left of the Settings page stand under
+  Scripts, Database, Workspace and PlumeSQL. Formatting now sits with the script categories and
+  Application with PlumeSQL's own; both used to come last, below Experimental. **Search results
+  cap** moved to Files, so Search is no longer a category of one setting, and Session, the other
+  one, is gone with its setting (below, under What changed).
+- **Modified**, beside the search, shows only the settings that the settings file of the scope
+  you are looking at sets: Global or Workspace. Its count says how many before you press it, and
+  it narrows the search's results too.
+
+### Keyboard shortcuts are changed in their own window
+
+![The Keyboard Shortcuts window searching for tab: Next tab is recording a new shortcut, ⌥⌘ArrowRight, Enter saves; the window's search, Record Keys, Modified and the Global and Workspace choice at the top](media/shortcuts-record.webp)
+
+**Help ▸ Keyboard Shortcuts** (⌘K ⌘S on macOS, Ctrl+K Ctrl+S on Windows and Linux) used to only
+list the shortcuts. Now you change them there:
+
+- On a shortcut's row, press **Enter**, then the new keys, then **Enter**. Two combos one after
+  the other make a chord, such as ⌘K ⌘S. **Escape** keeps the old shortcut.
+- **Delete** removes a shortcut, and **↺** takes your change back out of the settings file.
+- When two commands are on the same keys where both would run, both rows say so, because only
+  one of them runs. The results grid's keys and the trees' keys are told apart: F2 edits a row
+  in the grid and renames one in a tree.
+- **Record Keys** searches by the keys you press instead of by words, and **Modified** shows
+  only the shortcuts that the settings file sets.
+- Changes go to the Global settings, or with a workspace open, to the Workspace settings when you
+  choose Workspace at the top of the window.
+
+The Settings page no longer lists the shortcuts. Its Keyboard section opens the window, and when
+a search or Modified on the page finds shortcuts, it says how many and opens them in the window.
+
 ## Settings and the console line
 
 - **The settings files explain their keys.** In the global and the workspace settings.json, a
@@ -852,8 +889,30 @@ cards off the diagram in one step that Undo brings back; Delete does the same wh
 chosen. A double click on its title row selects its objects; it opened the schema's DDL, which
 **Open DDL** in the same menu still does.
 
+### Four settings are gone
+
+Each of them said what another setting already says. A settings file that still sets one is
+read as before, and the setting is ignored without a message.
+
+- **Statistics in an object's Properties**, the switch (`stats.inDdl`). The list of the same
+  name (`stats.ddlMetrics`) shows no statistics in the Properties tab when you leave it empty.
+  The connection editor's Statistics section lost the switch beside that list too.
+- **Don't ask for these sources** (`marketplace.reviewSkipSources`). PlumeSQL reads one
+  source, the PlumeSQL Marketplace, so this did what **Don't ask again for anything but command
+  extensions** does. If you had set it, installs and updates ask again until you choose that in
+  the question.
+- **Identity column** of the Add an identity primary key refactor (`editor.refactorIdentity`).
+  The refactor now writes the column the way **Identity** under Objects ▸ Editing tables says
+  (`tableEdit.identity`), as a new table does.
+- **Session save delay** (`session.saveDelay`). The session is saved 600 ms after your last
+  change, as it was by default. Leaving the setting empty used to stop saving the session; that
+  is no longer possible.
+
 ## Fixed
 
+- **Hide Sidebars and Panel is in Keyboard Shortcuts.** The window listed every other shortcut
+  you can change but left this one out. Its row is under Focus and panels now; it has no
+  shortcut until you give it one.
 - **Searching Settings no longer holds the window still.** Typing in the search box of the
   Settings page could freeze the window for a moment while the page narrowed to what matches,
   most often at the second letter. It now narrows without that pause.
