@@ -6,7 +6,7 @@
   the database.
 - **Model extensions:** a new kind of extension marks the database's model on diagram cards,
   in a Database Dictionary's preview, in the object tree and on Properties pages, or writes the
-  model for another tool (DBML, PlantUML, dbt sources, JSON Schema).
+  model for another tool (DBML, PlantUML, dbt sources).
 - **The Marketplace says what an extension changes:** each extension shows the parts of the
   window it changes once installed (Results, SQL editor, Objects, Diagram and more), and its
   page draws the window with those parts marked.
@@ -354,7 +354,7 @@ extensions: missing primary keys, foreign keys no index starts with, columns a
 planner counts only `NOT NULL`, so on PostgreSQL 19 a `NOT IN` over such a column does not
 become an anti join), personal data columns,
 documentation coverage, a size heatmap, owners from tags and naming conventions, and exports to
-DBML, PlantUML, dbt sources, JSON Schema and **AI context**, a compact text of the model for an
+DBML, PlantUML, dbt sources and **AI context**, a compact text of the model for an
 AI tool, which a bound Database Dictionary's Export as writes from what the dictionary holds.
 
 ## The Marketplace says what an extension changes

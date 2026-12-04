@@ -1,6 +1,6 @@
 # Data modeling
 
-Marks missing primary keys, unindexed foreign keys, CHECK as NOT NULL, personal data, sizes and naming; exports DBML, PlantUML, JSON Schema.
+Marks missing primary keys, unindexed foreign keys, CHECK as NOT NULL, personal data, sizes and naming; exports DBML and PlantUML.
 
 **Install all** installs the members that are not installed yet:
 
@@ -12,6 +12,5 @@ Marks missing primary keys, unindexed foreign keys, CHECK as NOT NULL, personal 
 - `naming-conventions` marks table and column names that are not snake_case, and optionally table names not plural, not singular or without a prefix.
 - `dbml-export` writes the tables as DBML for dbdiagram.io.
 - `plantuml-export` writes the tables as a PlantUML entity diagram.
-- `json-schema-export` writes a JSON Schema object for each table and view.
 
 Each member is a model extension, for PlumeSQL 0.34.0 and later. A lens marks the model on diagrams, in Database Dictionaries, in the Objects tab and in Properties; an export writes the model as another tool's text, from **Export as**. Each member's README says exactly what it marks or writes.

@@ -7,7 +7,6 @@
     "size-heatmap",
     "naming-conventions",
     "dbml-export",
-    "plantuml-export",
-    "json-schema-export"
+    "plantuml-export"
   ]
 }
