@@ -29,6 +29,9 @@
   Extensions, Search, Properties, the Terminal or the Console between the two sidebars and the
   bottom panel, or stand it above or below another view in a sidebar; the Console also becomes a
   tab of the editor. Reset Layout puts them all back.
+- **Views of your own:** gather extensions, files and folders, or tables and functions into a
+  view you name, a tab of its own beside Extensions, the Explorer or Objects. A sidebar with
+  more tabs than it has room for puts the rest under a **…** button.
 - **A menu bar that fits beside the MacBook camera:** eight menus instead of eleven, with
   connections, diagrams and dictionaries together in one Database menu.
 - **Every layout from the View menu:** sidebars, panels, arrangements, tab layouts and Zen Mode
@@ -647,6 +650,56 @@ Terminal and the Console stayed in the panel (one shell at a time could move to 
 - **On the console line**, `layout` lists where each view is; `layout.search.toPanel()`,
   `layout.terminal.toLeft()` and `layout.log.toEditor()` move one, completion offering each view
   and each place, and `layout.reset()` is Reset Layout.
+
+## Views of your own
+
+When a list grows long, gather what you work with into a view you name: the extensions you are
+still trying out, the folder of reports you keep opening, the tables and functions of one part
+of the database. A view is a tab like Extensions, the Explorer or Objects, its icon the first
+letter of its name. It starts beside the view it gathers from, and it moves, stacks and drags
+like the views above.
+
+![A file view named Reports in the left sidebar with the reports folder open and a migration beside it; an object view named Orders in the right sidebar with two tables, a function and the views folder of the shop schema](media/views-your-own.webp)
+
+- **Show in View** is on the menu of an extension in Extensions (one installed or one of your
+  own), of a file or a folder in the Explorer, and of an object, a type folder or a schema in
+  Objects. **New View…** makes a view holding it and offers the row's name, selected: Enter
+  keeps it, typing replaces it. The views of that kind are listed too, each checked while it
+  holds the row; a click adds the row or takes it out.
+- **One kind per view:** a view holds extensions, or files and folders, or database objects.
+- **In a view** only its rows show, in your order, a folder with what it holds. They answer
+  clicks, keys and their menu as they do where they come from, and the menu adds **Move Up** and
+  **Move Down** (Alt+Up and Alt+Down) and **Remove from View**. Opening a folder in a view does
+  not open it in the Explorer or in Objects, nor the other way round. Filters hide nothing in a
+  view: a folder shows its files whatever the Explorer's filter hides, and the hide list and
+  filter of Objects hide none of its objects.
+- **Extension views** keep each extension's buttons and menu. They belong to the installation,
+  so they are there in every workspace.
+
+![The Extensions view with Health check's menu open at Show in View, the view To test checked; To test in the right sidebar lists Blocking locks, Duplicate indexes and Health check](media/views-extensions.webp)
+
+- **File views and object views** belong to the workspace. A file or folder you rename or move
+  in the Explorer stays in its views under the new name; one that is gone is listed as not
+  found, with **Remove from View**.
+- **An object view shows its objects on the connection Objects shows.** It keeps each object by
+  its schema and name, so the same view works on another database with that schema, and an
+  object that database lacks is listed as not on it, with **Remove from View**.
+- **A view's tab** and the **…** menu of its header have **Rename View…** and **Delete View**.
+  Delete asks first when the view holds something, and only the view goes: the extensions, files
+  and objects stay where they are, and the delete's Console entry has **Undo**. The palette has
+  **Show** with the view's name, and on the console line `layout.view("To test")` is that view,
+  moved like the others.
+
+### More tabs than a sidebar has room for
+
+When a sidebar holds more views than its height shows, it shows as many tabs as fit, in their
+order, and puts the rest under a **…** button at the end of its tabs, as VS Code does. Pick a
+view in its menu and it shows, in the last place; **Move ▸** sends one to another place. The
+view you are on always shows, and the app menu at the foot of the tabs stays on screen. The
+arrow keys reach the **…** button and Enter opens its menu. A taller window, **Tab labels**
+switched off in the tabs' right-click menu, or a view moved elsewhere brings the tabs back.
+
+![The right sidebar's tabs Connections, Objects, Orders, Customers and Catalog, then the … button with its menu open listing Reporting, To test and Properties, and Move](media/views-more.webp)
 
 ## What changed
 
