@@ -35,7 +35,7 @@ Point at a badge or a mark to read its text. In the Objects tab and a dictionary
 | `tag` | `owner` | The tag that names the owner, without the `@`: `team` reads `@team: payments`. |
 | `colors` | empty | Fixed colours, as `team=colour` pairs separated by commas: `payments=green, sales=amber`. A colour is `accent`, `green`, `amber`, `violet`, `red` or `muted`. Write a team exactly as in its tags, in the same case. |
 
-Set an option in your global or workspace settings.json, under the extension's id and the option's name:
+Set the options on the extension's page, in its **Settings** section (click the extension in the Extensions side tab), or in **Settings ▸ Extensions**, under its lens in **Lenses shown**. Both set the same value, in the Global or the Workspace settings. In settings.json the options are kept under the extension's id and the option's name:
 
 ```json
 "editor.refactorOptions": {

@@ -38,7 +38,7 @@ Point at a badge or a mark to read its text. In the Objects tab and a dictionary
 | `patterns` | `email, e_mail, phone, mobile, iban, oib, jmbg, ssn, passport, address, birth, first_name, last_name, surname` | The words a column name is checked for, separated by commas. |
 | `tagOnly` | `no` | `yes` marks only the columns with a `@pii` tag, and no column by its name. |
 
-Set an option in your global or workspace settings.json, under the extension's id and the option's name:
+Set the options on the extension's page, in its **Settings** section (click the extension in the Extensions side tab), or in **Settings ▸ Extensions**, under its lens in **Lenses shown**. Both set the same value, in the Global or the Workspace settings. In settings.json the options are kept under the extension's id and the option's name:
 
 ```json
 "editor.refactorOptions": {

@@ -1542,8 +1542,8 @@ declares, by `key`: the user's value or the default, a number for a
 in the Refactors settings and on the extension's page), never in the
 module's file, and hands a refactor only values of the option's kind: a
 stored value that is not one falls back to the default. Options belong to
-refactor modules; a grid module's `options` are not read (its rules have
-`inputs`, section 10).
+refactor modules and model modules (section 16); a grid module's `options`
+are not read (its rules have `inputs`, section 10).
 
 **The answer.** A refactor answers an offer (`{ title, edits }`), an array of
 them, or `null` / `undefined` for nothing. `title` is what the lightbulb's
@@ -1661,7 +1661,8 @@ so a part MUST work without them); a routine's `routine`
 enum's `values` in order, when the host has read them. A fact the host does
 not have is ABSENT, never guessed. `ctx` (`ModelContext`) carries `options`
 (the module's, declared as a refactor module's are, section 14, Options: the
-user's values or the defaults), `appVersion`, `theme` (the base, `dark` or
+user's values or the defaults; PlumeSQL sets them on the extension's page and
+under its lenses in the settings' Lenses shown), `appVersion`, `theme` (the base, `dark` or
 `light`), `purpose` (`lens` or `export`), `selection` for an export (the refs
 the gesture covers) and `log`.
 

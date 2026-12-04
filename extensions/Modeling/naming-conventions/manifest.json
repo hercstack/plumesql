@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "Naming conventions",
-  "description": "Marks table and column names that are not snake_case; optionally, table names not plural, not singular or without your prefix",
+  "description": "Marks table and column names not in your case, snake_case, camelCase or PascalCase; optionally table names not plural, singular or prefixed",
   "categories": [
     "Modeling"
   ],

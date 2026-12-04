@@ -36,7 +36,7 @@ Point at a badge or a mark to read its text. In the Objects tab and a dictionary
 |---|---|---|
 | `minRows` | `0` | Leave out tables with fewer rows than this, where reading the whole table costs little. It compares PostgreSQL's estimated row count from the statistics; a table without an estimate is still marked. `0` marks every table. |
 
-Set an option in your global or workspace settings.json, under the extension's id and the option's name:
+Set the options on the extension's page, in its **Settings** section (click the extension in the Extensions side tab), or in **Settings ▸ Extensions**, under its lens in **Lenses shown**. Both set the same value, in the Global or the Workspace settings. In settings.json the options are kept under the extension's id and the option's name:
 
 ```json
 "editor.refactorOptions": {

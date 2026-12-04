@@ -341,6 +341,11 @@ as other extensions and reaches no database, network or file. It can have two ki
   chosen cards, or every card) and on its Tools page in Properties, in a Database Dictionary's
   right click, on the object tree's connection and schema rows, and in the palette as
   **PlumeSQL: Export Model as…**.
+- **A model extension's options**, such as the table prefix **Naming conventions** checks, are
+  set in the **Settings** section of its page (click it in the Extensions side tab) or under its
+  lens in **Settings ▸ Extensions ▸ Lenses shown**, in the Global or the Workspace settings. A
+  refactor extension's options moved to the same section, after the README, from the top of
+  its page.
 
 **New Extension ▸ Model extension** starts one: a lens that marks tables without a primary key,
 with its tests. **PlumeSQL: Try Model Extension on…** runs a lens or an export of the extension
@@ -849,6 +854,9 @@ chosen. A double click on its title row selects its objects; it opened the schem
 
 ## Fixed
 
+- **Searching Settings no longer holds the window still.** Typing in the search box of the
+  Settings page could freeze the window for a moment while the page narrowed to what matches,
+  most often at the second letter. It now narrows without that pause.
 - **REPACK asks first where data changes ask first.** PostgreSQL 19's `REPACK` rewrites a
   table, but PlumeSQL counted it as a statement that only reads. On a connection whose
   **Production guard: data changes** is **ask** (the Production group's, unless you changed it)

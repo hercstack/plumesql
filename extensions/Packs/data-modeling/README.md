@@ -9,7 +9,7 @@ Marks missing primary keys, unindexed foreign keys, CHECK as NOT NULL, personal 
 - `not-null-checks` marks columns a `CHECK (column IS NOT NULL)` keeps from NULL with no `NOT NULL` of their own, which the planner does not count as non-null.
 - `pii-columns` marks columns with a `@pii` tag in their comment, or whose name contains a word such as `email` or `phone`.
 - `size-heatmap` tints each table red by its size on disk, indexes and TOAST included (or by estimated rows, or sequential scans).
-- `naming-conventions` marks table and column names that are not snake_case, and optionally table names not plural, not singular or without a prefix.
+- `naming-conventions` marks table and column names not in your case (snake_case by default, or camelCase or PascalCase), and optionally table names not plural, not singular or without a prefix.
 - `dbml-export` writes the tables as DBML for dbdiagram.io.
 - `plantuml-export` writes the tables as a PlantUML entity diagram.
 
