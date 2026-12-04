@@ -2,6 +2,7 @@
   "members": [
     "missing-primary-key",
     "unindexed-foreign-keys",
+    "not-null-checks",
     "pii-columns",
     "size-heatmap",
     "naming-conventions",
