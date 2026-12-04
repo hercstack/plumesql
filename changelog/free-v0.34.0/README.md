@@ -147,19 +147,23 @@ someone who opens that diagram without the extension installed sees it in its ow
 Style section offers **Open Its Page**. **New Extension ▸ Diagram style extension** starts your
 own from the look of the diagram in front.
 
-### Copy, Save and Export as on a page of their own
+### A Tools page for the diagram
 
-A diagram's Properties has a new **Export** page with what its right click keeps under
-**Copy and Save**:
+A diagram's Properties has a new **Tools** page with the toolbar's gestures a click away, and
+what its right click keeps under **Copy and Save**:
 
-- **Copy** and **Save** (Save in the desktop app), each with its format beside the button:
-  PNG, SVG or Mermaid.
-- **Export as**, a button for each export your installed extensions add, such as DBML, dbt
-  sources or AI context.
+- **Clipboard**: Cut, Copy, Paste and Duplicate as large buttons. When one has nothing to act
+  on, it is disabled and its tooltip says why.
+- **Arrange**: Auto Layout, Align..., Bring to Front, Send to Back, and Lock or Unlock.
+- **View**: the zoom, the pointer tool, Fit the Diagram, Fit the Selection, Find and Open as
+  Code. These were on the Diagram page before.
+- **Export**: Copy and Save (Save in the desktop app), each with its format beside it (PNG, SVG
+  or Mermaid), and Export as, a button for each export your installed extensions add, such as
+  DBML, dbt sources or AI context.
 
-With objects selected they take those objects, and with nothing selected every object the
-diagram shows. The page says which ("2 selected", "All 5 shown"), and so does the button: Copy
-Selection or Copy Diagram. The page is there while nothing or objects are selected.
+Export takes the selected objects, or with nothing selected every object the diagram shows. It
+says which ("2 selected", "All 5 shown"), and so do its buttons: Copy Selection as PNG, Copy
+Diagram as Mermaid. Export is there while nothing or objects are selected.
 
 ## Tags in comments
 
@@ -331,7 +335,7 @@ as other extensions and reaches no database, network or file. It can have two ki
   the object tree's menu), and **Settings ▸ Extensions ▸ Lenses shown** turns a lens off.
 - **An export** writes the model as another tool's text and opens it in a new unsaved tab named
   after it, which you save where you want. **Export as** is in a diagram's Copy and Save (the
-  chosen cards, or every card) and on its Export page in Properties, in a Database Dictionary's
+  chosen cards, or every card) and on its Tools page in Properties, in a Database Dictionary's
   right click, on the object tree's connection and schema rows, and in the palette as
   **PlumeSQL: Export Model as…**.
 
@@ -734,6 +738,12 @@ About 230 tooltips that repeated what a button or a label already says, or expla
 gone, and about 40 are shorter. A tooltip names an icon and its shortcut, says why something is
 unavailable, shows a value cut off on screen (a path, a comment, the exact time beside "3 min
 ago"), or says what a control runs on a server or writes.
+
+### Choices in Properties are one click
+
+A property with five choices or fewer now shows them side by side, so you choose with one click
+instead of opening a list, whenever their words fit beside the property's name. Where they do
+not fit, it stays a list; a wider Properties pane shows more of them side by side.
 
 ### Follow the Cursor moved to the Objects menu
 
