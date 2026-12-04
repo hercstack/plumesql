@@ -1,4 +1,4 @@
-// @description Columns a CHECK (column IS NOT NULL) keeps from NULL with no NOT NULL of their own, which the planner does not count as non-null
+// @description Columns kept from NULL by a CHECK instead of NOT NULL, which PostgreSQL still treats as nullable
 
 // PostgreSQL's planner knows a column cannot be NULL from its NOT NULL alone. A CHECK that says the
 // same thing keeps the data right, but the plans that need a non-null column do not take it: from
@@ -47,15 +47,29 @@ function andTerms(expr) {
   return terms
 }
 
-// The columns the CHECK keeps from NULL: each `column IS NOT NULL` that stands as one of its
-// top-level AND terms. An OR, or a test inside another expression, keeps nothing for certain.
+// An expression without the parentheses around the whole of it, as many pairs as there are:
+// PostgreSQL renders CHECK (a IS NOT NULL) as CHECK ((a IS NOT NULL)).
+function unwrap(expr) {
+  let e = expr.trim()
+  while (/^\(.*\)$/s.test(e) && expressionOf('CHECK ' + e) === e.slice(1, -1)) e = e.slice(1, -1).trim()
+  return e
+}
+
+// The tests an expression ANDs together, an AND group inside parentheses opened in turn:
+// PostgreSQL renders CHECK (a IS NOT NULL AND b IS NOT NULL) as
+// CHECK (((a IS NOT NULL) AND (b IS NOT NULL))).
+function conjuncts(expr) {
+  const terms = andTerms(unwrap(expr))
+  return terms.length === 1 ? [unwrap(terms[0])] : terms.flatMap(conjuncts)
+}
+
+// The columns the CHECK keeps from NULL: each `column IS NOT NULL` that stands as one of the tests
+// its expression ANDs together. An OR, or a test inside another expression, keeps nothing for certain.
 function notNullColumns(definition) {
   const expr = expressionOf(definition)
   if (expr === null) return []
   const out = []
-  for (let term of andTerms(expr)) {
-    term = term.trim()
-    while (/^\(.*\)$/s.test(term) && expressionOf('CHECK ' + term) === term.slice(1, -1)) term = term.slice(1, -1).trim()
+  for (const term of conjuncts(expr)) {
     const m = /^("(?:[^"]|"")+"|[A-Za-z_][\w$]*)\s+IS\s+NOT\s+NULL$/i.exec(term)
     if (m) out.push(m[1].startsWith('"') ? m[1].slice(1, -1).replace(/""/g, '"') : m[1])
   }
@@ -129,6 +143,38 @@ export default {
       expect: [
         { object: 'shop.orders', column: 'Placed At', text: /NOT VALID/ },
         { object: 'shop.orders', column: 'total', text: /NOT VALID/ }
+      ]
+    },
+    {
+      // What pg_get_constraintdef returns for the CHECKs of this table on PostgreSQL 13 to 19.
+      name: 'as PostgreSQL renders them: each test in parentheses, the whole expression in parentheses too',
+      part: 'lenses:not-null-checks',
+      input: [
+        {
+          ref: 'shop.orders', oid: 1, schema: 'shop', name: 'orders', kind: 'table', comment: null, tags: {},
+          columns: [
+            { name: 'customer_id', type: 'integer', notNull: false, default: null, comment: null, tags: {} },
+            { name: 'Placed At', type: 'timestamp with time zone', notNull: false, default: null, comment: null, tags: {} },
+            { name: 'total', type: 'numeric', notNull: false, default: null, comment: null, tags: {} },
+            { name: 'note', type: 'text', notNull: false, default: null, comment: null, tags: {} },
+            { name: 'a', type: 'integer', notNull: false, default: null, comment: null, tags: {} },
+            { name: 'b', type: 'integer', notNull: false, default: null, comment: null, tags: {} },
+            { name: 'd', type: 'integer', notNull: false, default: null, comment: null, tags: {} }
+          ],
+          checks: [
+            { name: 'orders_customer_present', definition: 'CHECK ((customer_id IS NOT NULL))' },
+            { name: 'orders_ok', definition: 'CHECK ((("Placed At" IS NOT NULL) AND (total IS NOT NULL) AND (total >= (0)::numeric)))' },
+            { name: 'orders_note_present', definition: 'CHECK ((note IS NOT NULL)) NOT VALID' },
+            { name: 'orders_either', definition: 'CHECK (((a IS NOT NULL) OR (b IS NOT NULL)))' },
+            { name: 'orders_inner', definition: 'CHECK ((NOT ((d IS NOT NULL) AND (d < 0))))' }
+          ]
+        }
+      ],
+      expect: [
+        { object: 'shop.orders', column: 'customer_id', text: /anti join/ },
+        { object: 'shop.orders', column: 'Placed At', text: /orders_ok/ },
+        { object: 'shop.orders', column: 'total', text: /orders_ok/ },
+        { object: 'shop.orders', column: 'note', text: /NOT VALID/ }
       ]
     },
     {

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "plumesql": ">=0.34.0",
   "name": "NOT NULL as a CHECK",
-  "description": "Marks columns a CHECK (column IS NOT NULL) keeps from NULL with no NOT NULL of their own, which the planner does not count as non-null",
+  "description": "Finds columns kept from NULL by a CHECK instead of NOT NULL, which PostgreSQL still treats as nullable, and says how to switch them",
   "categories": [
     "Modeling"
   ],
