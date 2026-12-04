@@ -319,9 +319,9 @@ the workspace's settings. Each snippet is listed, checked, before anything is wr
 ## Model extensions
 
 A **model extension** is a new kind of extension that reads the database's model: its tables,
-views, functions and types with their columns, keys, foreign keys, indexes, comments and tags,
-and the statistics once you have collected them. It runs in the same sandbox as other
-extensions and reaches no database, network or file. It can have two kinds of part.
+views, functions and types with their columns, keys, foreign keys, indexes, CHECK constraints,
+comments and tags, and the statistics once you have collected them. It runs in the same sandbox
+as other extensions and reaches no database, network or file. It can have two kinds of part.
 
 - **A lens** puts marks on the model: a badge on a diagram card's header, a mark at the end of
   a column's line, a tint over the card, the same badges in a bound Database Dictionary's
@@ -342,7 +342,10 @@ opening anything. The format is in `docs/GRIDJSSPEC.md` (section 16) and every e
 point in `docs/EXTENSIONPOINTS.md`.
 
 The Marketplace's **Data modeling** and **Documentation** packs hold the first model
-extensions: missing primary keys, foreign keys no index starts with, personal data columns,
+extensions: missing primary keys, foreign keys no index starts with, columns a
+`CHECK (column IS NOT NULL)` keeps from NULL without a `NOT NULL` of their own (PostgreSQL's
+planner counts only `NOT NULL`, so on PostgreSQL 19 a `NOT IN` over such a column does not
+become an anti join), personal data columns,
 documentation coverage, a size heatmap, owners from tags and naming conventions, and exports to
 DBML, PlantUML, dbt sources, JSON Schema and **AI context**, a compact text of the model for an
 AI tool, which a bound Database Dictionary's Export as writes from what the dictionary holds.
@@ -680,6 +683,17 @@ Database, Window, Help**. No item was removed.
 On Windows the menus share the title bar and fold into one button when they do not fit. In
 0.33.0 they folded in a window 1200 pixels wide; now all seven show in a window 820 pixels wide.
 
+### REPACK and PL/Python event triggers from PostgreSQL 19
+
+- With **Hint at schema changes that lock a table** on (Settings ▸ Checks, on unless you turned
+  it off), a `REPACK` without `CONCURRENTLY` gets the dotted hint that `VACUUM FULL` and
+  `CLUSTER` get: it rewrites the table under an `ACCESS EXCLUSIVE` lock, so nothing reads or
+  writes the table until it is done, and a `REPACK` that names no table does that to every
+  table it takes, one after another. When the statement names a table, the Quick Fix
+  **Repack it CONCURRENTLY** writes the option in.
+- In a PL/Python function that returns `event_trigger`, `TD` completes and explains its two
+  keys, `event` and `tag`, as it does a trigger function's.
+
 ### Every layout from the View menu
 
 **View ▸ Layout** has the window's layout commands in one place:
@@ -772,6 +786,11 @@ chosen. A double click on its title row selects its objects; it opened the schem
 
 ## Fixed
 
+- **REPACK asks first where data changes ask first.** PostgreSQL 19's `REPACK` rewrites a
+  table, but PlumeSQL counted it as a statement that only reads. On a connection whose
+  **Production guard: data changes** is **ask** (the Production group's, unless you changed it)
+  it ran without asking, and where that guard is **block** it ran anyway. It now counts as a
+  data change, as `VACUUM FULL` and `CLUSTER` do.
 - **Files that are no script no longer act as one.** These tabs were treated as SQL scripts and
   showed a connection picker:
   - the read-only tab F12 opens on an imported library in an extension's editor; its picker
