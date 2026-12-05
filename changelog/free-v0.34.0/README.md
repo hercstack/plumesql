@@ -842,6 +842,27 @@ The keys are in **Help ▸ Keyboard Shortcuts** under Terminal, where you can ch
 
 ## What changed
 
+### One lens for a selection across statements
+
+Select two or more statements and the lens above the first one reads **Run Selection (3
+statements) | Copy Selection**. Run Selection runs exactly what is selected, as the toolbar's Run
+does, and Copy Selection copies it. The lenses of the other selected statements go blank until
+the selection goes, and their rows keep their place, so no line moves while you select. A
+selection inside one statement leaves the lenses as they are.
+
+![A script of four statements with the truncate, the insert and the analyze selected: above the truncate one lens reads Run Selection (3 statements) | Copy Selection, the rows above the insert and the analyze are empty, and the last select keeps Run, Explain, Select and Copy](media/selection-lens.webp)
+
+Which of the two commands the selection's lens shows is up to you: the **Selection Lens** submenu
+of the lens's ⚙ menu has both, and so does **Selection lens commands…** on the Properties tab's
+Editor page. The setting is `editor.selectionLens`. With neither, every selected statement keeps
+its own lens, as in earlier versions. Run Selection stays out of the lens while the gutter shows
+its Run button beside the selection.
+
+![The lens's ⚙ menu open at its Selection Lens submenu, Run Selection and Copy Selection both checked](media/selection-lens-menu.webp)
+
+When the lens shows only at the cursor or under the mouse, the lens at the selection's first
+statement is the selection's, and the other selected statements show none.
+
 ### New files flash in the Explorer
 
 A file or folder that was not in the Explorer the last time you saw it now flashes its row for
