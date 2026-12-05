@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "backend-resources",
+  "version": "1.0.0",
+  "plumesql": ">=0.21.0",
+  "name": "Backend resources",
+  "description": "What each backend costs the server's machine: CPU, memory and disk reads and writes, from Linux's /proc",
+  "categories": [
+    "Activity and Locks"
+  ],
+  "tags": [
+    "activity",
+    "backends",
+    "sessions",
+    "server",
+    "cpu",
+    "memory",
+    "io",
+    "disk",
+    "pg_stat_activity",
+    "monitoring",
+    "live"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "backend-resources.plumesql.sql"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "demo": "media/backend-resources.webp",
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}
