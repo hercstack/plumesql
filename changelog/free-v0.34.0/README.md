@@ -842,6 +842,22 @@ The keys are in **Help ▸ Keyboard Shortcuts** under Terminal, where you can ch
 
 ## What changed
 
+### The bottom panel's toggle in the status bar
+
+**Toggle Bottom Panel** (⌘J on macOS, Ctrl+J on Windows and Linux) now stands at the right end
+of the status bar, under the corner where the panel's own Hide button is. One click hides the
+panel, the next brings it back as it was, whatever it holds. It is no longer in the title bar by
+default: to have it there, right-click the title bar and check **Bottom Panel**, and it moves up
+beside the sidebar buttons; unchecking it moves it back to the status bar. While the panel holds
+no view, neither place shows the button, as a sidebar's button does not show while the sidebar
+has no tabs. The filled part of the sidebar and panel buttons now eases in and out as they open
+and close.
+
+### More room after a terminal tab's name
+
+A Terminal tab keeps a little space between the shell's name and its Move to Editor Area arrow,
+so a click meant to switch to the tab no longer lands on the arrow by mistake.
+
 ### One lens for a selection across statements
 
 Select two or more statements and the lens above the first one reads **Run Selection (3
