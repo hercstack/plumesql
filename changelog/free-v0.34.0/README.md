@@ -842,6 +842,15 @@ The keys are in **Help ▸ Keyboard Shortcuts** under Terminal, where you can ch
 
 ## What changed
 
+### The editor's language in the status bar
+
+As in VS Code, the status bar now names the language the editor reads the file as, right after
+the cursor position and the selection: **SQL**, **JSON**, **JavaScript**, **Markdown**,
+**Dotenv** and others, and **Plain Text** for a file PlumeSQL has no colors for, such as a CSV or
+a log. A tab without an editor, such as Settings, a result grid or a Markdown file shown
+rendered, shows no language. On a SQL script the tooltip names the PostgreSQL version whose
+grammar colors it, the version of the tab's server once PlumeSQL knows it.
+
 ### The bottom panel's toggle in the status bar
 
 **Toggle Bottom Panel** (⌘J on macOS, Ctrl+J on Windows and Linux) now stands at the right end
