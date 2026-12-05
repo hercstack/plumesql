@@ -38,6 +38,10 @@
   more tabs than it has room for puts the rest under a **…** button.
 - **Split terminals:** two or three terminals side by side in one tab, as in VS Code and with
   VS Code's keys.
+- **Languages from Open VSX:** a file PlumeSQL shows as Plain Text, such as a `.dbml`, can be
+  colored by a language made for VS Code, found from a suggestion in the Console and installed
+  from open-vsx.org with its license shown first. Only its grammar is kept; the package's code
+  never runs.
 - **A menu bar that fits beside the MacBook camera:** eight menus instead of eleven, with
   connections, diagrams and dictionaries together in one Database menu.
 - **Every layout from the View menu:** sidebars, panels, arrangements, tab layouts and Zen Mode
@@ -847,6 +851,40 @@ new shell takes the focus.
 ![The Terminal in the right sidebar, its tab zsh 1, zsh 2 holding two terminals one above the other](media/terminal-split-sidebar.webp)
 
 The keys are in **Help ▸ Keyboard Shortcuts** under Terminal, where you can change them.
+
+## Languages from Open VSX
+
+A file PlumeSQL has no colors of its own for, such as a `.dbml`, a `.prisma` or a `.yaml`, shows
+as Plain Text. It can now be colored by a language made for VS Code, from open-vsx.org, the open
+registry of VS Code extensions PlumeSQL already reads themes from.
+
+The first time such a file opens, the Console says so, once for each file extension: *shop.dbml
+shows as Plain Text: PlumeSQL has no language for .dbml files. Open VSX may have one.* **Find a
+Language** opens the Extensions side tab's Open VSX section searching for the extension's word.
+Text and data files (`.txt`, `.log`, `.csv` and the like) and files with no extension are never
+named. Nothing reaches open-vsx.org before you click, and the section asks before it first
+contacts the registry, as it does for themes.
+
+![A .dbml file shown as Plain Text, and in the Console below it: shop.dbml shows as Plain Text: PlumeSQL has no language for .dbml files. Open VSX may have one, with Find a Language](media/languages-suggestion.webp)
+
+The section is called **Open VSX** now instead of Open VSX Themes. Its kind menu has
+**Languages** beside the color and icon themes, which searches the registry's Programming
+Languages category. A row shows the languages a package carries, and its page lists each one with
+the files it claims. **Install** shows the package's license first (dbdiagram's DBML package, for
+one, says "All rights reserved" and points to its terms of service), then keeps only the
+languages and their TextMate grammars, the kind of grammar VS Code colors files with. The
+package's own code never runs, so what needs it, such as a diagram preview, error checking or
+completion, is not there.
+
+![The Extensions side tab's Open VSX section on Languages, searching dbml: four DBML packages, the first one installed, and beside it a .dbml file colored by its grammar, the status bar naming DBML](media/languages-dbml.webp)
+
+A file the language claims opens colored, a file already open at once, in your theme's colors
+for keywords, strings, comments and the rest, so it matches the SQL beside it in every theme.
+The status bar names the language, and **Toggle Line Comment** and the brackets follow it.
+**Uninstall** turns the files back to Plain Text. **Browse Open VSX Languages**, in the command
+palette and in the Extensions side tab's **⋯** menu, opens the list directly. With the setting
+**Open VSX** (`marketplace.openVsx`) or **Suggest extensions and languages**
+(`marketplace.suggest`) turned off, the Console makes no suggestion.
 
 ## What changed
 
