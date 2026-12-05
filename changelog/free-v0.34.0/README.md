@@ -648,6 +648,14 @@ a search or Modified on the page finds shortcuts, it says how many and opens the
   them in the palette's order, recently used first. A call does what choosing the command in the
   palette does, its questions and pickers included, and it joins the palette's recently used.
   `commands.find("terminal")` finds commands as the palette's filter does.
+- **Extensions by name.** A query or command extension with a **Run** button (one not attached
+  to an object, a column or a file with `@for`) runs from the console line by the name
+  `extensions` gives it: `psql()`, or `psql` alone on the line, does what `extensions.psql.run()`
+  does, a command extension in a terminal tab and a query extension with its result in a tab.
+  A hyphen in the name is an underscore (`current_activity()`). Completion offers them with
+  what each does. A name the console line or JavaScript already uses gets no short form, and a
+  name you declare on the line (`const psql = 1`) takes its place; `extensions.psql.run()` works
+  in every case.
 - **A forgotten `()` is one click away.** A line that names a method without calling it, such
   as `commands.colorTheme`, answers with what the method is and, when it takes no argument, a
   **Run commands.colorTheme()** button that makes the call.
