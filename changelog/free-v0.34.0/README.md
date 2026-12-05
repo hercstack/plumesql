@@ -842,6 +842,22 @@ The keys are in **Help ▸ Keyboard Shortcuts** under Terminal, where you can ch
 
 ## What changed
 
+### Backend resources, new in the Marketplace
+
+A new extension, **Backend resources** (Activity and Locks), shows what each PostgreSQL process
+costs the server's machine: how much of one core it used during a one-second measurement, how
+much memory it holds of its own, how fast it reads from and writes to the disk, and the processor
+time it has used, beside what it runs, with **cancel query** and **terminate** on every row. It
+answers which query keeps the CPU busy without a terminal on the server, and refreshes every five
+seconds while its tab is showing.
+
+![Backend resources: three busy backends at the top, a sort holding 1489.1 MB at 100.0 percent of a core, a cross join at 99.3 percent and a CREATE TABLE writing 218.02 MB a second, then PostgreSQL's own processes](media/backend-resources.webp)
+
+It reads the `/proc` files of the server's machine through `pg_read_file`: it starts no program
+on the server and creates nothing. That takes PostgreSQL on Linux and a superuser, or a role given
+`pg_read_server_files` and the right to call `pg_read_file`. Managed services such as Amazon RDS
+give no role that access, and there the run stops with PostgreSQL's own error in the Console.
+
 ### The editor's language in the status bar
 
 As in VS Code, the status bar now names the language the editor reads the file as, right after
