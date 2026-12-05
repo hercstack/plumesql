@@ -36,6 +36,8 @@
 - **Views of your own:** gather extensions, files and folders, or tables and functions into a
   view you name, a tab of its own beside Extensions, the Explorer or Objects. A sidebar with
   more tabs than it has room for puts the rest under a **…** button.
+- **Split terminals:** two or three terminals side by side in one tab, as in VS Code and with
+  VS Code's keys.
 - **A menu bar that fits beside the MacBook camera:** eight menus instead of eleven, with
   connections, diagrams and dictionaries together in one Database menu.
 - **Every layout from the View menu:** sidebars, panels, arrangements, tab layouts and Zen Mode
@@ -807,6 +809,36 @@ arrow keys reach the **…** button and Enter opens its menu. A taller window, *
 switched off in the tabs' right-click menu, or a view moved elsewhere brings the tabs back.
 
 ![The right sidebar's tabs Connections, Objects, Orders, Customers and Catalog, then the … button with its menu open listing Reporting, To test and Properties, and Move](media/views-more.webp)
+
+## Two or three terminals in one tab
+
+**Split Terminal** opens a second shell beside the terminal you are in, in the same tab, as VS
+Code does. It is the split button to the right of the Terminal's **+**, an entry in a terminal's
+right-click menu, in its tab's right-click menu, in the Terminal's **⋯** menu and in the command
+palette, and ⌘\\ on macOS or Ctrl+Shift+5 on Windows and Linux, pressed inside the terminal. The
+new shell takes the focus.
+
+![The bottom panel's tab zsh 1, zsh 2 with its split glyph, two terminals side by side in it: the left one printed a migration's create table, the right one counted the lines of the workspace's SQL files; a tab zsh 3 beside it, then the plus and the split button](media/terminal-split.webp)
+
+- In the bottom panel the terminals stand side by side; with the Terminal in a sidebar, one
+  above the other.
+
+- Drag the line between two terminals to give one more room. Inside a split terminal, ⌥⌘← and
+  ⌥⌘→ on macOS, Alt+← and Alt+→ on Windows and Linux, move to the previous or next terminal of
+  the tab; ⌃⌘ with an arrow on macOS and Ctrl+Shift+← or → on Linux move the line. Windows has
+  no key for that by default, as in VS Code. These keys act only while the tab is split: in a
+  terminal of its own, Alt+← and Alt+→ still reach the shell.
+- The tab names its terminals together, such as *zsh 1, zsh 2*. Its × closes all of them; a
+  terminal with a program at work asks first, as a single terminal does.
+- **Unsplit Terminal** in the tab's right-click menu moves the terminal you were in last to a
+  tab of its own. **Move to Editor Area** in a terminal's own right-click menu moves only that
+  terminal.
+- A tab holds three terminals at most; the split button says so when the tab is full.
+- A reload of the window keeps the split and the room each terminal takes.
+
+![The Terminal in the right sidebar, its tab zsh 1, zsh 2 holding two terminals one above the other](media/terminal-split-sidebar.webp)
+
+The keys are in **Help ▸ Keyboard Shortcuts** under Terminal, where you can change them.
 
 ## What changed
 
