@@ -1003,6 +1003,11 @@ read as before, and the setting is ignored without a message.
 
 ## Fixed
 
+- **A terminal looks the same when you come back to it.** Switching to another terminal and
+  back, or moving a terminal to the editor area, drew it again from the output PlumeSQL keeps, so
+  a program that draws on the whole screen, such as Claude Code, came back with its lines broken
+  and drawn over each other. Up to eight hidden terminals now keep their screens and add what
+  their programs printed in the meantime.
 - **A second command sent to the same terminal runs.** Choosing **Open in Integrated Terminal**
   on one folder and then on another, or running a second command from the System page in the
   Terminal, typed nothing the second time while the same terminal stayed open. Each one runs now.
