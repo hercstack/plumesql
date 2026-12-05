@@ -855,6 +855,17 @@ diagram shows Diagram, Tools, File; a JSON file Outline, Editor, File; a `.env` 
 found connections in Connection, Editor, File; any other file Editor, File. Properties still
 opens on the page you picked last when the tab has it, and otherwise on the first page.
 
+### The Editor page shows only what works in the editor
+
+The **Editor** page in Properties is now there only while an editor is on screen. A Markdown
+file shown as a document has none, and neither has a Database Dictionary: the page comes back
+when you switch to the source (**Source** or **Split** for a Markdown file, **Markdown** for a
+Dictionary). The page also lists only the settings that work for what you edit. **Run messages
+in the editor** is for SQL only. **Hovers** are for SQL, JavaScript extensions, `.run`
+commands and the settings and theme files. **Lightbulb** is for SQL and JavaScript. Any other
+file, such as another JSON file, `.env`, Markdown or CSV, has the **Text** and **Display**
+settings.
+
 ### Choices in Properties are one click
 
 A property with five choices or fewer now shows them side by side, so you choose with one click
