@@ -3,7 +3,8 @@
 ## Highlights
 - **Your database's structure for Claude Code and Cursor:** a built-in MCP server gives an AI
   tool you run the tables, columns, keys, comments and DDL PlumeSQL has read, without contacting
-  the database.
+  the database. A button in the title bar shows while it runs, and the AI page lists what it
+  serves and every request it answered.
 - **Model extensions:** a new kind of extension marks the database's model on diagram cards,
   in a Database Dictionary's preview, in the object tree and on Properties pages, or writes the
   model for another tool (DBML, PlantUML, dbt sources).
@@ -57,9 +58,15 @@ query and sends no rows.
 Turn it on in **Help ▸ AI** (or **PlumeSQL: AI** in the palette), on the **MCP server** page:
 
 - It listens on `127.0.0.1` at port 7434, which you can change, and answers only a client that
-  sends its token. The page shows the token and has **New Token**.
-- **Claude Code**: the page has the `claude mcp add` command to run once, with the address and the
-  token filled in. **Cursor**: the page has the entry to add to `~/.cursor/mcp.json`.
+  sends its token. The page shows the token and has **New Token**. A port another program uses
+  is refused when you set it, with the reason in the Console, and the server stays at the port
+  it had.
+- **Claude Code**: the page has the `claude mcp add` command to run once, with the address filled
+  in. The command reads the token from the file PlumeSQL keeps it in, so the token is not on the
+  screen and does not stay in your shell's history. **Copy Command** copies it, and **Run in
+  Terminal** runs it in PlumeSQL's Terminal. Below it is the command that takes PlumeSQL out of
+  Claude Code again, `claude mcp remove plumesql --scope user`, with the same two buttons.
+  **Cursor**: the page has the entry to add to `~/.cursor/mcp.json`.
 - Connections of the **Production** group are left out unless you choose **Show**.
 - A connection is described only after PlumeSQL has read its structure, which happens the first
   time you open it.
@@ -67,6 +74,50 @@ Turn it on in **Help ▸ AI** (or **PlumeSQL: AI** in the palette), on the **MCP
 The server is off until you turn it on. **AI features** on the AI page's Overview is one switch
 for PlumeSQL's AI features, today the MCP server: off, it stops the server, and the page then
 shows that switch alone.
+
+### You see when it runs and what it is asked
+
+While the server runs, a plug button stands at the right end of the title bar, after a thin line
+that follows the Console button, and it goes away when the server stops. Each time an AI tool
+calls one of the server's tools, a ring ripples out of the button. Its tooltip says the server's
+address, how many connections it serves and how many it leaves out, and how many tool calls it
+has answered since PlumeSQL started, with the last one. A click opens the AI page. Taken out of
+the title bar (right-click the title bar), the button stands in the status bar instead.
+
+The Console says when the server starts, with the connections it serves, its tools and what it
+leaves out; when it stops; when it moves to another port, since an AI tool set up with the old
+address needs the new one; and when it cannot open its port.
+
+The AI page has three more pages beside **MCP server**:
+
+- **What it answers**: the connections it serves and when PlumeSQL last read each one, those it
+  leaves out and why, the text an AI tool is given when it connects, each tool with what the AI
+  tool is told about it and what it answers, the prompts, what is never sent and who can reach
+  the server.
+- **Recent calls**: the last 50 tool calls an AI tool made since PlumeSQL started, with their
+  arguments and how large each answer was, in characters and about how many tokens.
+- **Try it**: run a tool yourself and read exactly the answer an AI tool would get. A try is not
+  counted as a call. The answer shows as a formatted document, with headings, lists and tables,
+  as a Markdown file's Preview does; **Source** shows the text exactly as the AI tool gets it.
+
+### Hide a connection from AI tools
+
+**Hide from AI tools**, in the Properties section of a connection's editor and on its Properties
+page (AI tools), leaves that connection out whatever its group.
+
+### Made for a conversation
+
+- While only one connection has been read, an AI tool can leave the connection out of its
+  requests.
+- A name in another case still finds the object, a schema or a connection, and an object name
+  that finds nothing is answered with the closest names there are.
+- The list of connections names each one's schemas, with how many objects each holds.
+- The overview of a schema says when PlumeSQL read its structure, since the database may have
+  changed after that, and lists each table's indexes: their columns, whether they are unique and
+  their type when it is not the default btree. An AI tool writing a query or a migration knows
+  what is indexed without asking for every table's DDL.
+- Two prompts start the conversations it serves best: **explain_schema** and **write_query**.
+  Claude Code lists them as `/mcp__plumesql__explain_schema` and `/mcp__plumesql__write_query`.
 
 ## Diagrams
 
@@ -921,6 +972,16 @@ cards off the diagram in one step that Undo brings back; Delete does the same wh
 chosen. A double click on its title row selects its objects; it opened the schema's DDL, which
 **Open DDL** in the same menu still does.
 
+### A program waiting for you stops sweeping in its terminal tab
+
+A terminal tab running a program wears a moving line under its name. A program you have typed
+into, such as Claude Code, psql or an editor, now wears it only while it is printing on its own,
+and drops it while it is quiet waiting for you, about a second and a half after its last output.
+So Claude Code's tab moves while Claude works and stands still at its prompt. A program you have
+not typed into since it started, such as a build or a dump, keeps the line until it ends, as
+before. The tab keeps the program's name either way. On macOS and Linux, Claude Code's tab reads
+**claude** instead of **claude.exe**.
+
 ### Four settings are gone
 
 Each of them said what another setting already says. A settings file that still sets one is
@@ -942,6 +1003,15 @@ read as before, and the setting is ignored without a message.
 
 ## Fixed
 
+- **A second command sent to the same terminal runs.** Choosing **Open in Integrated Terminal**
+  on one folder and then on another, or running a second command from the System page in the
+  Terminal, typed nothing the second time while the same terminal stayed open. Each one runs now.
+- **The terminal no longer cuts its last line.** The terminal counted the margin around its text
+  as room for one more line, so the bottom line, a prompt or Claude Code's mode line, could be
+  cut at the bottom of the panel. The whole last line shows now, with a small margin under it.
+- **Copying the same thing again says so again.** After the Console's notification of a copy had
+  closed, copying the same text again, such as **Copy Command** on the AI page twice, showed
+  nothing at all, so the click seemed to do nothing. Each copy shows its notification now.
 - **Hide Sidebars and Panel is in Keyboard Shortcuts.** The window listed every other shortcut
   you can change but left this one out. Its row is under Focus and panels now; it has no
   shortcut until you give it one.
