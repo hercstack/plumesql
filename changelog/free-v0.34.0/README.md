@@ -1047,8 +1047,8 @@ selection inside one statement leaves the lenses as they are.
 ![A script of four statements with the truncate, the insert and the analyze selected: above the truncate one lens reads Run Selection (3 statements) | Copy Selection, the rows above the insert and the analyze are empty, and the last select keeps Run, Explain, Select and Copy](media/selection-lens.webp)
 
 Which of the two commands the selection's lens shows is up to you: the **Selection Lens** submenu
-of the lens's ⚙ menu has both, and so does **Selection lens commands…** on the Properties tab's
-Editor page. The setting is `editor.selectionLens`. With neither, every selected statement keeps
+of the lens's ⚙ menu has both, and so does **Selection lens commands** on the Properties tab's
+Editor page, as two buttons to press. The setting is `editor.selectionLens`. With neither, every selected statement keeps
 its own lens, as in earlier versions. Run Selection stays out of the lens while the gutter shows
 its Run button beside the selection.
 
@@ -1056,6 +1056,25 @@ its Run button beside the selection.
 
 When the lens shows only at the cursor or under the mouse, the lens at the selection's first
 statement is the selection's, and the other selected statements show none.
+
+### The statement lens shows where you work
+
+The statement lens (Run, Explain, Select and Copy above a statement) now shows by default only
+for the statement the cursor is in and the one under the mouse. It takes no line of its own, so
+no line moves when it comes and goes. If you have not changed this setting, this is what you
+see after the update. To have a row above every statement again, right click in a script and
+choose **Lens and Gutter**, **Statement Lens**, **Above Every Statement**, or choose **Always**
+for **Statement commands** on the Properties tab's Editor page. The setting is
+`editor.statementLensShow`, now `current` by default instead of `on`.
+
+### Lens commands and gutter buttons on the Editor page
+
+On the Properties tab's Editor page, **Statement lens commands** and **Selection lens commands**
+are now buttons to press, one per command, instead of links that opened a menu. A command the
+gutter shows beside every statement (the lightbulb, by default) is greyed out there, and its
+tooltip says why. The gutter buttons are a choice per line, **Gutter line 1**, **Gutter line 2**
+and so on, for the lines in use and one more; a command already on another line is greyed out
+in the list and names that line. The lens's ⚙ menu still has the same choices.
 
 ### New files flash in the Explorer
 
