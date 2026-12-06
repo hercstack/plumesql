@@ -41,6 +41,8 @@
 - **Command extensions open where you want them:** psql, a backup or any other command
   extension can open in the editor area, the bottom panel or either sidebar, each extension with
   its own choice, and a running one moves between them like any terminal.
+- **Run an extension from the terminal:** `pl psql` in PlumeSQL's terminal runs the psql
+  extension, and `pl help` lists what you can run there.
 - **Languages from Open VSX:** a file PlumeSQL shows as Plain Text, such as a `.dbml`, can be
   colored by a language made for VS Code, found from a suggestion in the Console and installed
   from open-vsx.org with its license shown first. Only its grammar is kept; the package's code
@@ -898,6 +900,36 @@ is not moves the Terminal there, with the terminals in it. An extension that ope
 or a sidebar starts there directly: no tab appears in the editor area first, and the tab you were
 looking at stays in front. When you change where an extension opens, the new place counts from
 the next run, even with Remember last position on, until you move the program again.
+
+## Run an extension from the terminal
+
+PlumeSQL's terminal has commands of its own, as VS Code's terminal has `code`. In a terminal
+opened in PlumeSQL:
+
+- `pl psql` runs the psql extension in this PlumeSQL, as its **Run** in Extensions does: its
+  questions are asked in the window, and its program opens where that extension opens.
+  `plumesql run psql` is the same.
+- `pl help`, or `pl` alone, lists these commands and every extension you can run, each with its
+  description. `pl` and Tab completes an extension's name.
+- In zsh and bash, an extension's name typed alone runs it when no program has that name, so
+  `backup` runs the backup extension. A program keeps its name: `psql` is still the psql
+  program, and the extension is `pl psql`.
+- `pl backup --wait` waits for the program to end and exits with its exit code, so a script can
+  go on after it: `pl backup --wait && echo done`.
+- `plumesql open notes.sql` opens a file in this PlumeSQL.
+
+A new terminal says so in one faint line before its first prompt. **Say that pl is there** in
+Settings ▸ Terminal turns that line off, and **Commands of PlumeSQL in the terminal** turns the
+commands off; both apply to terminals opened after the change.
+
+To make this work, PlumeSQL starts zsh and bash with a startup file of its own that reads yours
+first (your `.zshrc`, or for bash your `.bashrc` or login files), then adds `pl`, its completion
+and the extension names. If you already handle unknown commands in your shell, your handler
+still answers for every name that is not an extension. In other shells, such as fish, `pl` and
+the `plumesql` commands work, without the name typed alone and without completion. On Windows
+there is no `pl`: `plumesql run`, `plumesql help` and `plumesql open` work when the `plumesql`
+command is installed. A command typed in the terminal can only ask this PlumeSQL
+to do what these commands do; it cannot reach the rest of PlumeSQL.
 
 ## Languages from Open VSX
 
