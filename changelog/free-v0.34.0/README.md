@@ -1190,11 +1190,25 @@ different message gets an entry of its own.
 - The first successful contact ends the outage: the Console says the server is reachable again, and
   the error is dismissed.
 
-### Welcome introduces the Console
+### Welcome introduces the Console and what to try
 
 The Welcome tab has a **Console** card under Connections. It says what the Console holds, how its button
-opens and closes it, and lists every global of the console line at its foot. **Open the Console**
-opens it with the cursor in the console line.
+opens and closes it, and lists every global of the console line at its foot. A click on a global
+opens the Console with its help question in the console line, such as `help.results`, for you to
+run with Enter. **Open the Console** opens it with the cursor in the console line.
+
+Under it, a **Try it** card has a row for four things PlumeSQL does, each with a sentence and its
+buttons. The first is extensions: what they add (charts and views of a result, rewrites in the SQL
+editor, dashboards and forms that run SQL, programs like psql in a terminal, themes) and how many
+the Marketplace holds, with **Browse the Marketplace** and **New Extension…**, which starts one of
+your own. **New Diagram…** asks which connection (when you have several), then which diagram (or
+the name of a new one) and which objects, and draws them. **New Dictionary…** asks which
+connection (the same way), then which Database Dictionary (or the path of a new one), and adds the whole
+database to it. **Show AI Page**
+opens the page that connects AI tools such as Claude Code and Cursor to PlumeSQL (the row is not
+there when the **AI features** setting is off). **New Diagram…** and **New Dictionary…** are
+unavailable until you add a connection. **Watch**, beside Extensions, Diagrams and Database Dictionary, opens their playlist in
+the video tour below.
 
 The Console entry a first start writes about the four connection groups it creates (Production,
 Staging, Development and Local) had one **Open group** button, which opened Production. It has
