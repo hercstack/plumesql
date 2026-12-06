@@ -38,6 +38,9 @@
   more tabs than it has room for puts the rest under a **…** button.
 - **Split terminals:** two or three terminals side by side in one tab, as in VS Code and with
   VS Code's keys.
+- **Command extensions open where you want them:** psql, a backup or any other command
+  extension can open in the editor area, the bottom panel or either sidebar, each extension with
+  its own choice, and a running one moves between them like any terminal.
 - **Languages from Open VSX:** a file PlumeSQL shows as Plain Text, such as a `.dbml`, can be
   colored by a language made for VS Code, found from a suggestion in the Console and installed
   from open-vsx.org with its license shown first. Only its grammar is kept; the package's code
@@ -861,6 +864,41 @@ new shell takes the focus.
 
 The keys are in **Help ▸ Keyboard Shortcuts** under Terminal, where you can change them.
 
+## Command extensions where you want them
+
+A command extension, such as psql or a backup, runs its program in a tab of its own in the editor
+area. That tab now moves like a terminal, and each extension can say where it opens.
+
+- The arrow on the tab, or **Move to Panel**, **Move to Left Sidebar** and **Move to Right
+  Sidebar** in the tab's right-click menu or the terminal's own, takes the running program to the
+  Terminal. The program keeps running there as a terminal tab with the extension's name; the
+  command palette's **Move Command to …** does the same.
+- There it is a terminal like any other: split it, or move it to the other sidebar.
+  **Move to Editor Area** in its right-click menu brings back the extension's tab, with the
+  program, its header and how it ended.
+- What the extension does when its program ends, such as opening the file it wrote or showing a
+  message, happens wherever the program is. Closing its terminal stops the program as closing its
+  tab would, asking first while it runs.
+- Running the extension again while its program still runs in the Terminal shows that terminal
+  instead of starting a second one.
+
+**Where it opens.** Settings ▸ Extensions has two settings for every command extension.
+**Command extensions open in** picks the editor area (the default), the Panel, the Left Sidebar
+or the Right Sidebar. **Command extensions remember their position** opens each extension where
+its program was the last time you moved it. Each extension can have its own choice, so psql can
+open in the Panel while a backup keeps its tab:
+
+- the **Settings** section on the extension's page, with **Opens in** as a choice of the four
+  places and **Remember last position** as a check box, set for this workspace or for all of
+  them;
+- **Opens In** in the extension's tab's right-click menu and in its row's menu in Extensions.
+
+The Terminal is one view, in one place. An extension set to open in a place where the Terminal
+is not moves the Terminal there, with the terminals in it. An extension that opens in the Panel
+or a sidebar starts there directly: no tab appears in the editor area first, and the tab you were
+looking at stays in front. When you change where an extension opens, the new place counts from
+the next run, even with Remember last position on, until you move the program again.
+
 ## Languages from Open VSX
 
 A file PlumeSQL has no colors of its own for, such as a `.dbml`, a `.prisma` or a `.yaml`, shows
@@ -1130,6 +1168,19 @@ So Claude Code's tab moves while Claude works and stands still at its prompt. A 
 not typed into since it started, such as a build or a dump, keeps the line until it ends, as
 before. The tab keeps the program's name either way. On macOS and Linux, Claude Code's tab reads
 **claude** instead of **claude.exe**.
+
+A program stopped at a prompt before you typed anything also stands still: psql at its first
+`postgres=#`, or a program asking `Password:`, after the same second and a half of quiet. A
+command extension's program, such as psql started from Extensions, follows the same rules as a
+program you started in a shell.
+
+### A terminal closes when you exit
+
+Typing `exit` in a shell, or `\q` in psql, closes that terminal, as in VS Code: in the bottom
+panel, a sidebar or the editor area, and a command extension's tab with it, after what the
+extension does when its program ends. A program that fails, or ends by itself while you never
+typed into it, such as a dump, keeps its terminal so you can read how it ended. **Close a terminal
+when you exit** in Settings ▸ Terminal turns this off.
 
 ### Four settings are gone
 
