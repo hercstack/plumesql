@@ -937,25 +937,37 @@ A file PlumeSQL has no colors of its own for, such as a `.dbml`, a `.prisma` or 
 as Plain Text. It can now be colored by a language made for VS Code, from open-vsx.org, the open
 registry of VS Code extensions PlumeSQL already reads themes from.
 
-The first time such a file opens, the Console says so, once for each file extension: *shop.dbml
-shows as Plain Text: PlumeSQL has no language for .dbml files. Open VSX may have one.* **Find a
-Language** opens the Extensions side tab's Open VSX section searching for the extension's word.
-Text and data files (`.txt`, `.log`, `.csv` and the like) and files with no extension are never
-named. Nothing reaches open-vsx.org before you click, and the section asks before it first
-contacts the registry, as it does for themes.
+When such a file opens, the Console says so, once for each file extension each time PlumeSQL
+starts: *shop.dbml shows as Plain Text: PlumeSQL has no language for .dbml files. Open VSX may
+have one.* The same goes for the unsaved tab an export opens, such as a diagram exported to a
+`.dbml` before you save it. Text and data files (`.txt`, `.log`, `.csv` and the like) and files
+with no extension are never named.
 
-![A .dbml file shown as Plain Text, and in the Console below it: shop.dbml shows as Plain Text: PlumeSQL has no language for .dbml files. Open VSX may have one, with Find a Language](media/languages-suggestion.webp)
+**Search Open VSX** opens the Extensions side tab's Open VSX section searching for the
+extension's word. If you have not turned Open VSX on yet, the button says **Turn On Open VSX and
+Search**: it turns on the **Open VSX** setting (`marketplace.openVsx`), the Console says so, and
+the search follows. Nothing reaches open-vsx.org before you click.
+**Don't Show Again** stops the suggestion for that file extension in every workspace, and the
+Console entry that records it has **Show Again** to take it back.
+
+The **File** page of the Properties tab names the file's language too, under its name. For Plain
+Text it says PlumeSQL has no language for the extension and has the same search button; for a
+language installed from Open VSX it shows the package it came from, with its page a click away,
+and the files the language claims.
+
+![A .dbml file shown as Plain Text. In the Console below it: shop.dbml shows as Plain Text: PlumeSQL has no language for .dbml files. Open VSX may have one, with Turn On Open VSX and Search and Don't Show Again. On the right, the Properties tab's File page: Language Plain Text, PlumeSQL has no language for .dbml files, Turn On Open VSX and Search](media/languages-suggestion.webp)
 
 The section is called **Open VSX** now instead of Open VSX Themes. Its kind menu has
 **Languages** beside the color and icon themes, which searches the registry's Programming
-Languages category. A row shows the languages a package carries, and its page lists each one with
-the files it claims. **Install** shows the package's license first (dbdiagram's DBML package, for
+Languages category. A row shows the languages a package carries and has an **Install** button
+(**Update** when a newer version is out, as on the Marketplace's own rows), and its page lists
+each one with the files it claims. **Install** shows the package's license first (dbdiagram's DBML package, for
 one, says "All rights reserved" and points to its terms of service), then keeps only the
 languages and their TextMate grammars, the kind of grammar VS Code colors files with. The
 package's own code never runs, so what needs it, such as a diagram preview, error checking or
 completion, is not there.
 
-![The Extensions side tab's Open VSX section on Languages, searching dbml: four DBML packages, the first one installed, and beside it a .dbml file colored by its grammar, the status bar naming DBML](media/languages-dbml.webp)
+![The Extensions side tab's Open VSX section on Languages, searching dbml: four DBML packages, the first one installed, the others each with its Install button, and beside it a .dbml file colored by its grammar, the status bar naming DBML](media/languages-dbml.webp)
 
 A file the language claims opens colored, a file already open at once, in your theme's colors
 for keywords, strings, comments and the rest, so it matches the SQL beside it in every theme.
@@ -990,7 +1002,8 @@ the cursor position and the selection: **SQL**, **JSON**, **JavaScript**, **Mark
 **Dotenv** and others, and **Plain Text** for a file PlumeSQL has no colors for, such as a CSV or
 a log. A tab without an editor, such as Settings, a result grid or a Markdown file shown
 rendered, shows no language. On a SQL script the tooltip names the PostgreSQL version whose
-grammar colors it, the version of the tab's server once PlumeSQL knows it.
+grammar colors it, the version of the tab's server once PlumeSQL knows it. The **File** page of
+the Properties tab names the language too, in a **Language** row under the file's name.
 
 ### The bottom panel's toggle in the status bar
 
@@ -1117,6 +1130,18 @@ About 230 tooltips that repeated what a button or a label already says, or expla
 gone, and about 40 are shorter. A tooltip names an icon and its shortcut, says why something is
 unavailable, shows a value cut off on screen (a path, a comment, the exact time beside "3 min
 ago"), or says what a control runs on a server or writes.
+
+### The gear marks what is installed
+
+In the Extensions side tab, a pack whose extensions are all installed now has the gear, as an
+installed extension does, instead of a grayed-out **Installed** button. Its menu does to the
+pack's extensions what an extension's menu does to one: **Disable** (and **Enable** afterwards),
+**Uninstall…**, which first asks and names every extension it will remove (one that an extension
+outside the pack needs stays, and the question says so), and
+**View Source**, with each extension of the pack to pick from. A package
+from Open VSX or from VS Code that you installed has the gear in its section's search results
+too, instead of a green **✓ Installed**. A package not installed yet has an **Install** button on
+its row in both sections; before, Install was only in the row's menu and on the package's page.
 
 ### File is the last page in Properties
 
