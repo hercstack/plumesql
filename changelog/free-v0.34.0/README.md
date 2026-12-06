@@ -1284,6 +1284,10 @@ read as before, and the setting is ignored without a message.
 - **The red count on the Console tab dismisses the errors.** A click on the red count of the Console tab in
   the bottom panel only showed the Console; it dismisses the errors now, as a click on the count of
   the Console button in the title bar does.
+- **More and Copy code under a command are no longer cut off.** In the desktop app, the box of a
+  command line too wide for the Console, such as the `docker run` line of a client tool PlumeSQL
+  runs in Docker, could grow over the **More** and **Copy code** links under it, and the next
+  entry hid the rest of them. The box keeps its height now, and the links show under it.
 - **A click on a card under a line chooses the card.** Where a line ran over a card (a chosen
   card's lines are drawn above the other cards, and Tree does not route lines around them), a
   click on that spot chose the line. It chooses the card now; a line you chose yourself still
@@ -1322,6 +1326,13 @@ read as before, and the setting is ignored without a message.
 - **No empty Docker volume left behind.** Stopping psql, pg_dump or another client tool that
   PlumeSQL runs in a temporary Docker container, or closing its tab, left an empty volume behind,
   one for every Stop. It goes with the container now.
+- **The Console names an extension by its name.** A command extension's entries in the Console
+  named it by a path of PlumeSQL's own, such as `~file:extensions/psql/psql.plumesql.run`, and a
+  query extension's by its folder and file name. They name the extension now, as the Extensions
+  tab does; a command or query file in your workspace or your Scripts is named by its path there.
+  Stopping a program that ran in a Docker container asked *Stop docker?* and wrote *Stopped
+  docker* in the Console; it names the extension now, or for such a file the program the file
+  runs, such as pg_dump.
 - **Release notes keep every section.** A line that began with inline code written between four
   backticks was read as the start of a code block, so the notes' contents stopped there and the
   rest showed as code: 0.33.0's notes listed only Highlights and Diagrams. Code blocks are now
