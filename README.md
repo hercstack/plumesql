@@ -4,23 +4,30 @@
 > with PostgreSQL's own parser, has your server check it as you type,
 > and turns a SQL file into a tool. Free, a 14 MB download, no account.
 
+> [!IMPORTANT]
+> **PlumeSQL is in beta.** A new release comes about every week, each
+> adding features, and the app updates itself. Features can still change
+> between releases. Something broken or missing?
+> [Open an issue](https://github.com/hercstack/plumesql/issues), or use
+> Report a Bug in the app.
+
 > [!NOTE]
-> **PlumeSQL 0.33.0 is here**: design a database on a diagram, from a
-> sketch or a logical model to real tables, and keep what every table and
-> column means in a Database Dictionary beside your code. Functions in
-> JavaScript and Python are edited like PL/pgSQL, every function in a
-> script of its own, and PostgreSQL 19 is supported.
-> [What's in it](changelog/free-v0.33.0/README.md).
->
-> PlumeSQL is in beta, with a new release about every week. The app
-> updates itself, and features can still change between releases.
-> Something broken or missing? [Open an issue](https://github.com/hercstack/plumesql/issues),
-> or use Report a Bug in the app.
+> **PlumeSQL 0.34.0 is here**: your database's structure for Claude Code
+> and Cursor through a built-in MCP server, tags in comments
+> (`@owner: payments`, `@pii: email`) shown and found everywhere, and 17
+> new extensions that check your model (missing primary keys, foreign
+> keys without an index, personal data) or export it to DBML, PlantUML,
+> dbt and AI context. Views go where you want them, terminals split, and
+> snippets come over from VS Code.
+> [What's in it](changelog/free-v0.34.0/README.md), or
+> [the 11-minute tour](https://youtu.be/-MiFUFIlw5g).
 
 [Download](https://github.com/hercstack/plumesql/releases) ·
 [Videos](https://www.youtube.com/@plumesql) ·
 [Extensions](extensions/) ·
 [Discussions](https://github.com/hercstack/plumesql/discussions)
+
+<img src="docs/images/window.webp" alt="PlumeSQL with a query of a shop database and its result, the Explorer on the left and the Objects tree on the right, its tables wearing their comments' tags: owner sales, pii email and phone" width="100%" />
 
 ## Why PlumeSQL, when you have DataGrip or pgAdmin?
 
@@ -63,6 +70,16 @@ Because it does nothing else, it can use everything PostgreSQL has.
   any object's owner and grants in Properties: it all goes into one
   script you read, and can change, run in one transaction when you say
   so. [More](#changing-the-database)
+- **Your database for AI tools.** A built-in MCP server gives Claude
+  Code or Cursor your schemas, tables, keys, indexes, comments and DDL,
+  so the AI writes queries against your real structure. PlumeSQL answers
+  from what it has already read, without contacting the database, and
+  Production connections stay out unless you say so. [More](#ai-tools)
+- **What your team knows, on every object.** `@owner: payments` or
+  `@pii: email` in a comment is a tag, shown as a chip on diagrams, in
+  the object tree and in Properties, and every find finds by it. Model
+  extensions mark missing primary keys, foreign keys without an index
+  and personal data right on the cards.
 - **Safe on production.** `-- @readonly` makes PostgreSQL itself refuse
   writes, an UPDATE without WHERE turns red before it runs, and a
   Production connection asks before anything changes data and asks the
@@ -95,7 +112,9 @@ you need:
 
 - databases other than PostgreSQL;
 - schema compare with migration scripts;
-- a PL/pgSQL debugger or an AI assistant (both on the list below);
+- a PL/pgSQL debugger (on the list below) or an AI chat inside the app
+  (PlumeSQL gives the AI tool you already use your database's structure
+  instead);
 - query history, Git inside the app, or finding text in a result;
 - an Intel Mac, or Windows or Linux on ARM: PlumeSQL runs on Apple
   Silicon Macs, Windows x64 and Linux x86_64.
@@ -105,8 +124,8 @@ in, and nothing in it changes unless you ask.
 
 ### In beta, a release a week, and what's next
 
-PlumeSQL has been in public beta since 4 October 2026: twenty releases
-in its first eight weeks, each installed by the app itself. What we're
+PlumeSQL has been in public beta since 4 October 2026: twenty-one
+releases in its first nine weeks, each installed by the app itself. What we're
 most likely to build next, subject to change:
 
 - a PL/pgSQL debugger
@@ -340,11 +359,15 @@ script you read before it runs.
 
 <img src="changelog/free-v0.33.0/media/card-edit.webp" alt="A table edited on its diagram card: its columns as rows to change, a new column, and + Reference to draw a foreign key" width="720" />
 
-<img src="changelog/free-v0.31.0/media/diagram.webp" alt="A diagram of a rental database: tables as cards joined by their foreign keys, with the diagram's properties on the right" width="720" />
+<img src="docs/images/diagram-tags-lenses.webp" alt="A diagram of a shop database: each card wears its owner tag (sales, payments, catalog), personal data columns are marked PII, and foreign keys no index starts with are marked no index" width="720" />
 
-Trace what a table is joined to, style cards and lines, add notes in
-Markdown, and see what changed in the database since the diagram was
-drawn. Queries, whole scripts and extensions go on the canvas too: a
+The cards show your comments' tags, and model extensions from the
+Marketplace mark what needs a look: a missing primary key, a foreign key
+no index starts with, a personal data column. Trace what a table is
+joined to, style cards and lines (or draw the whole diagram in a style
+file your team shares), add notes, balloons and shapes for what stands
+around the database, and see what changed in the database since the
+diagram was drawn. Queries, whole scripts and extensions go on the canvas too: a
 SELECT shows its rows there, anything else runs when you ask, a change
 confirmed first. Draw the whole diagram as by hand with its sketch
 style, ask it questions and change it from the console in JavaScript,
@@ -372,6 +395,24 @@ changes.
 
 A sample, dvdrental as GitHub shows it:
 [dvdrental.md](https://gist.github.com/vbilopav/65e19cd3133f7fc40fcdb0e5ecb1aa14).
+
+## AI tools
+
+Turn on the MCP server (Help ▸ AI) and an AI tool on your computer, such
+as Claude Code or Cursor, can ask PlumeSQL about your databases: the
+connections, each one's schemas, tables, views, functions and types with
+their columns, keys, references, indexes, comments, tags and DDL.
+PlumeSQL answers from the structure it has already read: it never
+contacts a database for it, runs no query and sends no rows. It listens
+on `127.0.0.1` only and answers only a client with its token; the
+Production group's connections are left out until you choose to show
+them, and any connection can be hidden from AI tools.
+
+Answers are kept short on purpose, a line per column and an index of
+names before the detail, so the AI spends few tokens finding out what it
+needs. The AI page shows every tool word for word, the last calls with
+how many tokens each answer took, and a Try it to read exactly what an
+AI tool gets.
 
 ## Scripts that set themselves up
 
@@ -520,10 +561,12 @@ plumesql --help                    # everything else
 ## What else it does
 
 - **psql's commands in the editor.** `\d`, `\dt`, `\df`, `\sf` and
-  `\conninfo` answer right under the line, and the Log's console speaks
+  `\conninfo` answer right under the line, and the console line speaks
   psql too.
-- **A console over your results.** JavaScript under the Log, with the
-  last result, the open tab and the database at hand.
+- **A console line over everything.** JavaScript at the foot of the
+  Console, with the last result, the open tab and the database at hand:
+  it runs scripts, builds diagrams, connects from a URL and changes
+  settings. Help ▸ Console Reference lists all of it.
 - **Your database as files.** The object browser is a DDL snapshot on
   disk, one file per object, to search and compare without a query, its
   DDL laid out to be read.
@@ -543,8 +586,17 @@ plumesql --help                    # everything else
   your machine, installed or in Docker, and adds one to your connections
   in a click. No PostgreSQL yet? It starts a sample database in Docker,
   or installs a server for you.
-- **Terminals, as many as you like.** In the bottom panel or as a tab
-  of their own.
+- **Terminals, as many as you like.** Split two or three in one tab, in
+  the bottom panel, a sidebar or the editor area, and run an extension
+  from them with `pl psql`.
+- **Every view where you want it.** Drag Connections, Objects, the
+  Terminal, the Console or any other view to either sidebar or the
+  bottom panel, and gather what you use into views of your own.
+- **Snippets, as in VS Code.** Your own SQL in VS Code's snippet format,
+  and Import from VS Code brings yours over.
+- **Any language from Open VSX.** A `.dbml`, `.prisma` or `.yaml` file is
+  colored by a grammar made for VS Code, installed with its license
+  shown first; the package's own code never runs.
 - **A theme of your own.** The Appearance tab shows the window as you
   change it; save it as a theme extension.
 - **In the desktop app, or in your browser.** The same PlumeSQL runs in
@@ -552,6 +604,7 @@ plumesql --help                    # everything else
 
 ## See it in action
 
+- [PlumeSQL 0.34.0: what's new](https://youtu.be/-MiFUFIlw5g)
 - [PlumeSQL in 90 seconds](https://www.youtube.com/watch?v=VZOADmZbdbk)
 - [A Database Dictionary: what your tables mean, beside your code](https://www.youtube.com/watch?v=2Uz8z1mdHE8)
 - [From a sketch to tables](https://www.youtube.com/watch?v=BkFgdYSZeFI)
@@ -613,7 +666,9 @@ machine. Passwords live in your project files or an encrypted vault, and
 never reach the interface. PlumeSQL goes online only for updates and
 release notes, the extension catalog with its download counts and
 comments, the video list, the PostgreSQL documentation pages you open,
-Open VSX when you browse its themes, and YouTube when you press play.
+Open VSX when you browse its themes and languages, and YouTube when you
+press play. The MCP server for AI tools is off until you turn it on,
+listens on your machine alone and answers only a client with its token.
 An extension's chart libraries and map tiles come only from hosts you
 allow, and the System page lists every host PlumeSQL reaches. Signing in
 to GitHub, to comment on extensions and releases, is optional.
