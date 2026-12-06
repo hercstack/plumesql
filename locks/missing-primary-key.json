@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "missing-primary-key",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "31e62db3e64c2e94dd8fa091ac7cdd6428e6640e",
+  "path": "Modeling/missing-primary-key",
+  "files": [
+    {
+      "path": "missing-primary-key.plumesql.js",
+      "sha256": "e8fbdc77f3b3a4223cbf264e072538ecefe4a59783a7ccb89a6e957e5f12f192",
+      "bytes": 1583
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 265,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

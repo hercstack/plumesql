@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "save-as-xlsx",
+  "kind": "grid",
+  "version": "1.1.0",
+  "plumesql": ">=0.22.0",
+  "commit": "31e62db3e64c2e94dd8fa091ac7cdd6428e6640e",
+  "path": "Backup and Tools/save-as-xlsx",
+  "files": [
+    {
+      "path": "save-as-xlsx.plumesql.js",
+      "sha256": "691de76ed44ef1522c9da5c1087e1f891a239803c5d0439eca1d6c57a718ee48",
+      "bytes": 16857
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 250,
+  "author": {
+    "name": "ibelic"
+  },
+  "license": "MIT"
+}

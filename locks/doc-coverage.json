@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "doc-coverage",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "31e62db3e64c2e94dd8fa091ac7cdd6428e6640e",
+  "path": "Documentation/doc-coverage",
+  "files": [
+    {
+      "path": "doc-coverage.plumesql.js",
+      "sha256": "11f64080d820935d41f6821679623cca599e7222d160ea862a83bb3cc9a8f3e2",
+      "bytes": 3679
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 262,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

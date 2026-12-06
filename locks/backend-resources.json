@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "backend-resources",
+  "kind": "query",
+  "version": "1.0.0",
+  "plumesql": ">=0.21.0",
+  "commit": "31e62db3e64c2e94dd8fa091ac7cdd6428e6640e",
+  "path": "Activity and Locks/backend-resources",
+  "files": [
+    {
+      "path": "backend-resources.plumesql.sql",
+      "sha256": "f69ae061c931855769556e18434fa79a753efaadc6906ee31aecac11afb8c03d",
+      "bytes": 3707
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/backend-resources.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 254,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

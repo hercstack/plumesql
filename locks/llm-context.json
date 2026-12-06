@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "llm-context",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "31e62db3e64c2e94dd8fa091ac7cdd6428e6640e",
+  "path": "Documentation/llm-context",
+  "files": [
+    {
+      "path": "llm-context.plumesql.js",
+      "sha256": "cef9fe13fb1e84dde8274422ab4f963374b8430691f8ce548b649456207a3b27",
+      "bytes": 6558
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 264,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

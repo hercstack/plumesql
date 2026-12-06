@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "dbml-export",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "31e62db3e64c2e94dd8fa091ac7cdd6428e6640e",
+  "path": "Modeling/dbml-export",
+  "files": [
+    {
+      "path": "dbml-export.plumesql.js",
+      "sha256": "0009fe30cef8c1eba222fc28e188a4e5a83f37c003eb8c9342bc9ca0053fa8d1",
+      "bytes": 4921
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 256,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

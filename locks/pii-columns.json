@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "pii-columns",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "31e62db3e64c2e94dd8fa091ac7cdd6428e6640e",
+  "path": "Modeling/pii-columns",
+  "files": [
+    {
+      "path": "pii-columns.plumesql.js",
+      "sha256": "fc282cd41cac0996e675b7aea40f95ee1c0570b9f270db057e4b0f5f6bb7ea6b",
+      "bytes": 3199
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 269,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

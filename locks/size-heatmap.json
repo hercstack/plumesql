@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "size-heatmap",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "31e62db3e64c2e94dd8fa091ac7cdd6428e6640e",
+  "path": "Modeling/size-heatmap",
+  "files": [
+    {
+      "path": "size-heatmap.plumesql.js",
+      "sha256": "da68894d86db79af2259babf12eb012964160ed22bb36b33269cbff31e79dc34",
+      "bytes": 3036
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 271,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}
