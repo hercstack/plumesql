@@ -845,8 +845,17 @@ new shell takes the focus.
 - **Unsplit Terminal** in the tab's right-click menu moves the terminal you were in last to a
   tab of its own. **Move to Editor Area** in a terminal's own right-click menu moves only that
   terminal.
+- The tab's arrow, or **Move to Editor Area** in the tab's right-click menu, moves the whole tab
+  to the editor area: its terminals stand side by side in one editor tab, each with the room it
+  had. There they split and unsplit as in the panel (**Split Terminal** and **Unsplit Terminal**
+  in the tab's or a terminal's right-click menu, and the split key inside a terminal; a terminal
+  you unsplit gets an editor tab of its own), the same keys move between them and move the line
+  between them, and the tab's × closes them all. **Move to Panel**, **Move to Left Sidebar** or
+  **Move to Right Sidebar** takes them back together, split as they were, and moves the Terminal
+  there. A single terminal moved to the editor area splits the same way.
 - A tab holds three terminals at most; the split button says so when the tab is full.
-- A reload of the window keeps the split and the room each terminal takes.
+- A reload of the window keeps the split and the room each terminal takes. Terminals that were in
+  the editor area come back in the Terminal, a split tab as one split tab.
 
 ![The Terminal in the right sidebar, its tab zsh 1, zsh 2 holding two terminals one above the other](media/terminal-split-sidebar.webp)
 
