@@ -19,7 +19,8 @@
   ask for them.
 - **Snippets:** your own pieces of SQL in VS Code's snippet format, written by typing a prefix
   or picked from Insert Snippet, kept for yourself or shared with your team in the workspace's
-  settings; Import from VS Code brings your SQL snippets over.
+  settings, listed and edited on the Settings page; Import from VS Code brings your SQL snippets
+  over.
 - **Diagram styles:** a diagram's look saved as a style file that several diagrams draw in,
   shared with your team in the repository, and four ready styles in the Marketplace.
 - **Six shapes on diagrams:** data store, service, queue, cloud, actor and decision, to draw
@@ -386,13 +387,27 @@ VS Code snippet file pastes in as it is:
 - **Surround With Snippet…** writes a snippet whose body holds `$TM_SELECTED_TEXT` around the
   selected SQL; it is also in the lightbulb list when you open it with Ctrl+. (⌘. on macOS) over
   a selection.
-- **Save Selection as Snippet…** keeps the selected SQL as a snippet: right click the
-  selection, choose it, type a name and press Enter. The prefix comes from the name (`Recent
-  rows` gives `recent_rows`) and is shown as you type. The snippet goes to your global
-  settings; the Console's **Move to Workspace** moves it into the workspace's settings, to share
-  it with your team.
+- **Save Selection as Global Snippet…** and **Save Selection as Workspace Snippet…** keep the
+  selected SQL as a snippet in your global settings or in the workspace's: right click the
+  selection, choose one under **Snippets**, type a name and press Enter. The prefix comes from
+  the name (`Recent rows` gives `recent_rows`) and is shown as you type. The Console says where
+  the snippet went, with **Open Snippet Settings**, and for a global one **Move to Workspace**,
+  which moves it into the workspace's settings to share it with your team.
 
-All three are in the command palette and in the editor's right-click menu.
+They are in the command palette, and in the editor's right-click menu under **Snippets**, which
+also has **Snippet Settings** (Workspace or Global). Without a selection, the two saves are
+greyed out.
+
+**Settings**, **Assistance**, **Snippets** lists the snippets of the scope you are looking at
+(Global or Workspace): each with its name, prefix, description and the first lines it writes.
+**Edit** opens it in place to change its name, prefix (several separated by commas), description
+or body; **Delete…** asks before it takes the snippet out; **Add Snippet** writes a new one,
+its prefix following the name until you type your own. On the Workspace tab, the global snippets
+that also apply in the workspace follow the workspace's own, to read; you change them on the
+Global tab. A snippet PlumeSQL leaves out (one written for another language, or one that does
+not read) is listed with the reason. From the keyboard, the arrows move along the list, Enter
+edits a snippet and Delete (⌘⌫ on macOS) deletes it. **Edit in settings.json** is still there
+for pasting a VS Code snippet file.
 
 Snippets in the global settings are yours in every workspace; the workspace's settings hold the
 team's when they are the repository's `.plumesql/settings.json`. The two add up, and a workspace
