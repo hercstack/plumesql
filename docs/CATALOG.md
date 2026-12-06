@@ -305,9 +305,18 @@ with its Show Button). The row's button's tooltip names every member. A member r
 one the user skipped, is simply missing again; nothing tracks the pack.
 A pack with nothing left to bring (every member it can install is
 installed, at least one of them) is COMPLETE: it counts as installed
-where the app lists extensions (its button reads Installed, it stands
-with the installed ones, and it is no longer recommended), and it
-becomes incomplete again the moment a member is removed. The catalog
+where the app lists extensions (its row carries the gear with its menu,
+as an installed extension's does, it stands with the installed ones,
+and it is no longer recommended), and it
+becomes incomplete again the moment a member is removed. A complete
+pack's gear menu does to its installed members what an installed
+extension's menu does to it: **Disable** switches every member off
+(**Enable**, once all are, switches them back on; one Console entry
+names them, with Enable while one is still off), **Uninstall…** asks,
+naming every member it takes away (a member an extension outside the
+pack needs stays, and the question says by which), then uninstalls each
+as its own Uninstall does, and **View Source** lists the members, each
+opening its source. The catalog
 carries a pack's `members` (section 5), so the panel and the page list
 them without a lock.
 
