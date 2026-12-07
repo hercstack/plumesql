@@ -53,6 +53,7 @@ A json column the select list computes or renames (`data->'address' as address`,
 
 - Nothing runs on its own: each refactor edits the statement, or writes a query above it, and you run it.
 - What a column holds (objects or arrays, which keys) is read from the last run's first rows, so some offers appear only after you run the query as it is written.
+- The keys as columns read the column the way your select list does: `p.attrs->>'color'` beside `p.attrs` (or `p.*`), `attrs->>'color'` beside `attrs`.
 - These were part of PlumeSQL itself before 0.29.0; there they still are, so this extension offers them only from 0.29.0 on, never twice.
 
 ## Requirements

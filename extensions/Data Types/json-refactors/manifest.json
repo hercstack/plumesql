@@ -2,7 +2,7 @@
   "format": 1,
   "id": "json-refactors",
   "kind": "refactor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "plumesql": ">=0.24.0",
   "name": "JSON refactors",
   "description": "JSON from the lightbulb: list a column's keys, expand arrays and objects into rows, keys as columns, @> containment, #>> paths",

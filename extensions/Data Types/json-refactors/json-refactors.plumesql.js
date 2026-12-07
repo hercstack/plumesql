@@ -391,6 +391,33 @@ function passedJsonColumns(statement, ctx, m) {
 const refOf = (c) => (c.qualifier ? `${c.qualifier}.${quote(c.column)}` : quote(c.column))
 
 /**
+ * How the select list itself reads a column it passes through under its own
+ * name, as written (`p.attrs`, `attrs`), or through its relation's star
+ * (`p.*` reads `p.attrs`), so what is added beside it reads it the same way;
+ * null when no item does (a bare `*`, a renamed column, a wrapped model).
+ * @param {Model} m
+ * @param {JsonColumn} c
+ */
+function listRefOf(m, c) {
+  const name = c.column.toLowerCase()
+  const ours = (/** @type {string | undefined} */ q) => !q || [unquote(c.qualifier), c.table].some((x) => x.toLowerCase() === q.toLowerCase())
+  for (const it of m.items ?? []) {
+    if (it.star) {
+      const star = /^([\s\S]*\S)\s*\.\s*\*$/.exec(it.text.trim())
+      const parts = star ? star[1].split('.') : []
+      if (star && ours(unquote(parts[parts.length - 1]))) return `${star[1]}.${quote(c.column)}`
+      continue
+    }
+    if (!it.column || it.column[it.column.length - 1].toLowerCase() !== name) continue
+    if (it.alias && it.alias.toLowerCase() !== name) continue
+    if (!ours(it.column.length > 1 ? it.column[it.column.length - 2] : undefined)) continue
+    if (it.expr?.kind === 'column') return m.text.slice(it.expr.from, it.expr.to)
+    if (!it.alias) return it.text.trim()
+  }
+  return null
+}
+
+/**
  * A computed column's expression as an operand: bare as a function's
  * argument; before a `->` step or a `::` cast in parentheses unless it
  * already binds tighter (a column, a call, a cast, a constant, a subquery,
@@ -626,8 +653,9 @@ function keyColumns(statement, ctx) {
     }
     const keys = keysOf(ctx, c.column).filter((k) => !have.has(plainOf(k.key)))
     if (!keys.length) continue
-    // Over one relation the column needs no qualifier.
-    const ref = c.expr ? refFor(c, 'path') : statement.tables.length <= 1 && !m.wrapped ? quote(c.column) : refOf(c)
+    // Read the way the select list reads it, beside which the new columns
+    // stand; else over one relation the column needs no qualifier.
+    const ref = c.expr ? refFor(c, 'path') : listRefOf(m, c) ?? (statement.tables.length <= 1 && !m.wrapped ? quote(c.column) : refOf(c))
     /** @param {{ key: string, kind: string }} k */
     const exprOf = (k) => {
       const lit = literal(k.key)
