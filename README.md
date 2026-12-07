@@ -2,7 +2,7 @@
 
 > A desktop IDE for PostgreSQL, and only PostgreSQL. It reads your SQL
 > with PostgreSQL's own parser, has your server check it as you type,
-> and turns a SQL file into a tool. Free, a 14 MB download, no account.
+> and turns a SQL file into a tool. Free, a 16 MB download, no account.
 
 > [!IMPORTANT]
 > **PlumeSQL is in beta.** A new release comes about every week, each
@@ -102,12 +102,12 @@ At a glance, on macOS with Apple Silicon:
 | Price | Free for all use | Free for non-commercial use; commercial from EUR 109 a year | Free, open source |
 | Account | None | JetBrains Account | None |
 | Telemetry | None | Mandatory on the free licence | None documented |
-| Download | 14 MB | 1.03 GB | 235 MB |
-| Installed | 38 MB | 2.6 GB | 726 MB |
+| Download | 16 MB | 1.03 GB | 235 MB |
+| Installed | 45 MB | 2.6 GB | 726 MB |
 | Databases | PostgreSQL | Many | PostgreSQL |
 | Tree and completion see your temp and uncommitted tables | By default | With a single shared session switched on | No |
 
-<sub>The other tools' prices, terms and sizes as read and measured on 14 October 2026.</sub>
+<sub>PlumeSQL's sizes are those of 0.34.0, measured on 7 December 2026; the other tools' prices, terms and sizes as read and measured on 14 October 2026.</sub>
 
 ### When your current tool is still the better choice
 
@@ -281,7 +281,7 @@ in a script of its own, and that script knows what it makes:
 ### The lightbulb
 
 The lightbulb beside each statement rewrites it for you. A few of the
-refactors, and you can switch off any you don't want:
+refactors built in, and you can switch off any you don't want:
 
 - **Fixes.** An ambiguous column gets the table you pick when the server
   complains, a stray comma before FROM goes, NOT IN turns into a NOT
@@ -291,21 +291,24 @@ refactors, and you can switch off any you don't want:
   parameter, and inline it back.
 - **Safety.** See the rows an UPDATE or DELETE would touch before you
   run it, add a WHERE on the primary key, add RETURNING or an upsert.
-- **From the results.** A text column full of dates gets cast to date,
-  the keys of a JSON column become columns, a column of categories gets
-  counted per value.
-- **Indexes.** A column you filter on, in a big table no index starts
-  with, gets the CREATE INDEX it's missing.
 - **From a selection.** Select columns and it finds their duplicates or
   profiles them; select statements and it wraps them in a transaction,
   one that rolls back so you can try them, or a DO block.
 
-Extensions add their own:
-[window functions](extensions/Calculations/window-refactors/) write a
-running total or the top rows per group into your query, and
-[statistics](extensions/Analysis/statistics-refactors/) describes a
-number column, its trend and outliers, computed by PostgreSQL. When your
-query looks like it could use one, the lightbulb offers to install it.
+Free extensions add their own, and when your query looks like it could
+use one, the lightbulb offers to install it:
+
+- [Performance refactors](extensions/Performance/performance-refactors/):
+  a column you filter on, in a big table no index starts with, gets the
+  CREATE INDEX it's missing.
+- [JSON refactors](extensions/Data%20Types/json-refactors/): the keys of
+  a JSON column in your last result become columns.
+- [Statistics](extensions/Analysis/statistics-refactors/): a text column
+  full of dates gets cast to date, a column of categories gets counted
+  per value, a number column is described, its trend and outliers
+  computed by PostgreSQL.
+- [Window functions](extensions/Calculations/window-refactors/) write a
+  running total or the top rows per group into your query.
 
 ## The grid
 
@@ -661,8 +664,8 @@ and Citus on each push:
 - **The object browser is a DDL snapshot on disk**, so browsing costs
   the server nothing. Tested against PostgreSQL 13 to 19.
 
-A 14 MB download (about 90 MB for the Linux AppImage), 38 MB installed,
-the server ready about 40 ms after launch (M4 Pro MacBook).
+A 16 MB download on macOS (about 95 MB for the Linux AppImage), 45 MB
+installed, the server ready about 15 ms after launch (M4 Pro MacBook).
 
 ## Privacy
 
