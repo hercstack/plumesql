@@ -27,6 +27,10 @@
 [Extensions](extensions/) ·
 [Discussions](https://github.com/hercstack/plumesql/discussions)
 
+<a href="https://youtu.be/CEnruKw9U3c"><img src="docs/images/tour.jpg" alt="PlumeSQL: a tour for PostgreSQL professionals, 19 features in use, a chapter each (8:47, on YouTube)" width="100%" /></a>
+
+<sub>[The tour on YouTube](https://youtu.be/CEnruKw9U3c): 19 features in use, a chapter each, in under nine minutes.</sub>
+
 <img src="docs/images/window.webp" alt="PlumeSQL with a query of a shop database and its result, the Explorer on the left and the Objects tree on the right, its tables wearing their comments' tags: owner sales, pii email and phone" width="100%" />
 
 ## Why PlumeSQL, when you have DataGrip or pgAdmin?
@@ -604,6 +608,7 @@ plumesql --help                    # everything else
 
 ## See it in action
 
+- [PlumeSQL: a tour for PostgreSQL professionals](https://youtu.be/CEnruKw9U3c)
 - [PlumeSQL 0.34.0: what's new](https://youtu.be/-MiFUFIlw5g)
 - [PlumeSQL in 90 seconds](https://www.youtube.com/watch?v=VZOADmZbdbk)
 - [A Database Dictionary: what your tables mean, beside your code](https://www.youtube.com/watch?v=2Uz8z1mdHE8)
