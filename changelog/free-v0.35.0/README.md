@@ -53,8 +53,10 @@ parser.suggestions
 The list grows to its widest suggestion, up to the width of the editor,
 so a join's whole condition and each jsonb operator's description show
 when there is room. A suggestion still too long has its description
-shortened before its name. A width you set by dragging the list's edge
-is kept for the lists that follow.
+shortened before its name. A column's suggestion shows its type beside
+its name; its whole definition (NOT NULL, a default, an identity) is in
+the details pane. A width you set by dragging the list's edge is kept for
+the lists that follow.
 
 ### Performance refactors, where a filter needs an index
 
