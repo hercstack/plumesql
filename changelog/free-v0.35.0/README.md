@@ -150,6 +150,11 @@ does nothing on its own.
 - **No repeated MCP notice.** Reloading or restarting PlumeSQL with the
   MCP server on no longer adds the same "The MCP server is running" entry
   to the Console each time.
+- **A click at the end of a line puts the caret there.** The statement's
+  commands that stand after a line's text (Run, Explain, Select, Copy)
+  began so close to it that a click just past the end of the line, meant
+  to put the caret there, could run the statement. They now begin five
+  characters after the text.
 
 ## Tell us what you think
 
