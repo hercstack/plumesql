@@ -132,6 +132,7 @@ In the Refactors settings, under Performance refactors:
 - STABLE is a promise that the function changes nothing and returns the same for the same arguments within one statement. Keep it in the function's CREATE in your migrations: a later CREATE OR REPLACE without it makes the function VOLATILE again.
 - VALIDATE CONSTRAINT still reads every row; it just lets writes go on meanwhile. Run it when you choose.
 - The [Functions that could be STABLE](../stable-functions/) extension lists every such function in a database.
+- Not installed yet, it is suggested in the lightbulb (PlumeSQL 0.35.0 or newer) on a query that filters or joins on a column of a table of at least 10,000 rows, by the statistics' estimate, that no index starts with.
 
 ## Requirements
 

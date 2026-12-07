@@ -36,6 +36,9 @@
       "global"
     ]
   },
+  "suggest": [
+    "unindexed"
+  ],
   "discussion": 224,
   "externals": [],
   "author": {
