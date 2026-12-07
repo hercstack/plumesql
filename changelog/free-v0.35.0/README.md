@@ -1,11 +1,18 @@
 # PlumeSQL 0.35.0
 
-Completion that offers what you mean first, Quick Fixes for misspelt
-names, psql commands that answer as psql does, and big results that hold
-still while they load.
+[![PlumeSQL: a tour for PostgreSQL professionals](media/overview.jpg)](https://youtu.be/CEnruKw9U3c)
+
+A tour of PlumeSQL in under nine minutes, 19 features with a chapter
+each. The Welcome tab now leads with it.
+
+A new video tour, completion that offers what you mean first, Quick
+Fixes for misspelt names, psql commands that answer as psql does, and
+big results that hold still while they load.
 
 ## Highlights
 
+- **A new video tour:** 19 features in use, a chapter each, at the top of
+  the Welcome tab (Help ▸ Welcome), played in place.
 - **Completion:** your schemas before PostgreSQL's catalogs, a list as
   wide as its suggestions, and a temporary table offered the moment you
   create it, inside a transaction too.
