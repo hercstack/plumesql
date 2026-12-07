@@ -170,6 +170,9 @@ does nothing on its own.
 - **No trailing space after a join written for you.** When a dot after a
   foreign key column adds a join and the FROM line ended in a space, the
   space no longer moves to the end of the new join line.
+- **The Open VSX section stays open after an install.** Installing a
+  theme with Use on its Open VSX page opens Installed in the Extensions
+  side tab without folding the Open VSX list you were browsing.
 
 ## Tell us what you think
 
