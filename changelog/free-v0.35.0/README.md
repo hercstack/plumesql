@@ -155,6 +155,12 @@ does nothing on its own.
   began so close to it that a click just past the end of the line, meant
   to put the caret there, could run the statement. They now begin five
   characters after the text.
+- **No false warning on a sum of each row's value.** A sum such as
+  `sum(oi.quantity * p.price)` over order lines joined to their product
+  through its key was marked as counting rows more than once; it no
+  longer is. A sum of the looked-up table's own column, such as
+  `sum(o.total)` over the lines of each order, is still marked, and its
+  warning now names the table whose rows repeat it.
 
 ## Tell us what you think
 
