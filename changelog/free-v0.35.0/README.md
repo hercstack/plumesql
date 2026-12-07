@@ -24,8 +24,9 @@ When PlumeSQL checks a script against your database, a misspelt PL/pgSQL
 variable (`return v_cont;`), table (`from shop.ordres`), type, function or
 enum value (`status = 'shiped'`) now gets a Quick Fix: **Did You Mean**,
 with **Replace with** the one existing name that reads like it. When no
-name is close, or several are, it offers none; a misspelt column still
-offers its closest three.
+name is close, or several are, it offers none. A misspelt column offers
+the column PostgreSQL's own hint names, or without a hint its closest
+three.
 
 A misspelt column after a table alias (`o.orderd_at`) is now underlined
 whole, not only the alias, so hovering the column shows the error and its
