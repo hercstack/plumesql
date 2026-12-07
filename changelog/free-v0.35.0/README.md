@@ -161,6 +161,11 @@ does nothing on its own.
   longer is. A sum of the looked-up table's own column, such as
   `sum(o.total)` over the lines of each order, is still marked, and its
   warning now names the table whose rows repeat it.
+- **Commit's and Rollback's tooltips tell the time right.** A
+  transaction opened seconds ago no longer says "open 0s". The tooltips,
+  the Properties page and the Settings label for the lock hint say
+  "structure changes" where they said "schema changes", the words the
+  Console and the production guard already used.
 
 ## Tell us what you think
 
