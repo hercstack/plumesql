@@ -1,0 +1,158 @@
+# PlumeSQL 0.35.0
+
+Completion that offers what you mean first, Quick Fixes for misspelt
+names, psql commands that answer as psql does, and big results that hold
+still while they load.
+
+## Highlights
+
+- **Completion:** your schemas before PostgreSQL's catalogs, a list as
+  wide as its suggestions, and a temporary table offered the moment you
+  create it, inside a transaction too.
+- **Did You Mean:** a misspelt PL/pgSQL variable, table or enum value gets
+  a one-click replacement.
+- **psql commands:** `\df`, `\di` and `\dn` answer as psql does, and
+  `\d shop.` completes inside the schema.
+- **Big results:** the rows you are looking at hold still while millions
+  more stream in.
+
+## Writing SQL
+
+### Did You Mean for misspelt names and values
+
+When PlumeSQL checks a script against your database, a misspelt PL/pgSQL
+variable (`return v_cont;`), table (`from shop.ordres`), type, function or
+enum value (`status = 'shiped'`) now gets a Quick Fix: **Did You Mean**,
+with **Replace with** the one existing name that reads like it. When no
+name is close, or several are, it offers none; a misspelt column still
+offers its closest three.
+
+A misspelt column after a table alias (`o.orderd_at`) is now underlined
+whole, not only the alias, so hovering the column shows the error and its
+Quick Fix.
+
+```setting
+parser.suggestions
+```
+
+### Completion offers what you mean first
+
+- After `from`, `join` or `update`, your own schemas come before
+  PostgreSQL's catalog tables, and in every list of schemas they come
+  before `pg_catalog` and `information_schema`.
+- At an empty value of a key column (`o.customer_id = `), **Pick from
+  customer…** is the first row even when the query uses aliases, so
+  Ctrl+Space and Enter open the table to pick the value from.
+- A temporary table created inside an open transaction is offered by its
+  plain name at once, as it already was in the object tree, instead of
+  only after COMMIT or ROLLBACK. The session's internal `pg_temp_` schema
+  is no longer offered among the schemas.
+
+### The completion list fits its suggestions
+
+The list grows to its widest suggestion, up to the width of the editor,
+so a join's whole condition and each jsonb operator's description show
+when there is room. A suggestion still too long has its description
+shortened before its name. A width you set by dragging the list's edge
+is kept for the lists that follow.
+
+### Performance refactors, where a filter needs an index
+
+On a query that filters or joins on a column of a big table (at least
+10,000 rows by the table's statistics) that no index starts with, the
+lightbulb now suggests installing
+[Performance refactors](https://github.com/hercstack/plumesql/tree/main/extensions/Performance/performance-refactors).
+Its refactor writes the missing CREATE INDEX above your query, without
+running it. PlumeSQL reads the table's statistics the first time the
+lightbulb opens on a connection, so the suggestion can show from the
+second time on.
+
+```extensions
+performance-refactors
+```
+
+## psql commands
+
+### `\df`, `\di` and `\dn` answer as psql does
+
+In a script and on the Console's line:
+
+- `\df` shows psql's columns (Schema, Name, Result data type, Argument
+  data types, Type) and finds a function by its name alone. An argument's
+  default value is not shown.
+- `\di` lists your indexes with their tables; it showed none. `\d` with an
+  index's name shows its definition.
+- `\dn` lists every schema, as psql does, instead of only the schemas on
+  the search path.
+
+### Completion inside a schema
+
+After `\d shop.` or `\df shop.` the list offers only that schema's
+objects, and picking one writes `\d shop.orders` instead of repeating the
+schema. The hint in an empty script now suggests `\d` with a table of its
+connection, instead of `\d film`.
+
+## Big results hold still
+
+In a result of more than about 600,000 rows:
+
+- the rows you are looking at no longer drift forward while more rows
+  arrive;
+- moving down with the arrow keys no longer leaves the active row up to
+  4 pixels under the bottom edge.
+
+## What changed
+
+### The command palette matches the menus
+
+Commands such as **Check Connections**, **New Connection…** and **Cancel
+Query** are now spelled the same in the command palette as in the menus.
+
+### A shorter diagram menu
+
+Right-clicking an empty spot on a diagram opens a compact menu at the
+pointer: Add Note, Text and Shape Here, Paste Here, Fit the Diagram, Copy
+and Save, Show and Display Properties. The rest is grouped under
+**Insert Here**, **Layout Method**, **Select By** and, while something is
+chosen, **Arrange**, as on the diagram's toolbar.
+
+### `@extension` suggests only what applies
+
+An `-- @extension` line now suggests only extensions that change your
+results or offer refactors, and warns when a line names a library that
+does nothing on its own.
+
+## Fixed
+
+- **JSON keys show a sample value again** in the completion list's details
+  pane, and a foreign key column without a comment shows its definition
+  there.
+- **Picked values leave the caret after the closing quote.** Picking an
+  enum label, a JSON key or path, or an array position from the completion
+  list puts the caret after the quote or bracket the editor closed for
+  you, so you can keep typing the statement.
+- **Completion details wrap between words,** breaking a word only when it
+  is wider than the pane.
+- **PL/Python completion across lines.** A `plpy.prepare` call written over
+  several lines gives the rows of `plpy.execute(plan, ...)` their columns
+  as completions, as a one-line call did.
+- **Truer warnings for a trigger's missing column.** In PL/V8 and
+  PL/Python trigger functions, assigning to a column the table does not
+  have now says what happens to the value (it reaches no column, and in
+  PL/Python the trigger fails when it returns "MODIFY"), instead of the
+  wording for a read.
+- **Cleaner hovers in PL/V8.** Hovering a row field the table has no
+  column for shows the warning alone, without a bare `any` under it.
+- **The Console is called the Console** on its button's tooltip, in its
+  filter field and in its messages.
+- **No repeated MCP notice.** Reloading or restarting PlumeSQL with the
+  MCP server on no longer adds the same "The MCP server is running" entry
+  to the Console each time.
+
+## Tell us what you think
+
+Questions and ideas go to
+[Discussions](https://github.com/hercstack/plumesql/discussions), bugs to
+[Issues](https://github.com/hercstack/plumesql/issues) or Report a Bug in
+the app's menu. The video tours are on
+[YouTube](https://www.youtube.com/@plumesql).
