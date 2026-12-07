@@ -167,6 +167,9 @@ does nothing on its own.
   the Properties page and the Settings label for the lock hint say
   "structure changes" where they said "schema changes", the words the
   Console and the production guard already used.
+- **No trailing space after a join written for you.** When a dot after a
+  foreign key column adds a join and the FROM line ended in a space, the
+  space no longer moves to the end of the new join line.
 
 ## Tell us what you think
 
