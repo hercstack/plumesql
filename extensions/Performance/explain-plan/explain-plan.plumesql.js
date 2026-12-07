@@ -331,11 +331,27 @@ export function linkTables(all, stmt) {
   }
 }
 
-// Where the text names what a step reads: a scan's relation and every qualifier that reads as it
-// (`o.` in `o.channel`), or for any other step its scans' relations as they are written.
-/** @param {any} n @returns {{ from: number, to: number }[]} */
-export function spansOf(n) {
-  if (n.table) return [n.table.written, ...(n.table.qualifiers || [])].filter(Boolean)
+// Where the text names a relation and what is read through it: its name as written, and every
+// column read through its alias (`o.channel`: the host hands the qualifier `o`, and the column
+// after it is read here; a qualifier followed by anything else stays alone).
+const AFTER_QUALIFIER = /\s*\.\s*(?:"(?:[^"]|"")*"|[\p{L}_][\p{L}\p{N}_$]*|\*)/uy
+/** @param {any} t @param {string} text @returns {{ from: number, to: number }[]} */
+export function readsOf(t, text) {
+  /** @type {{ from: number, to: number }[]} */
+  const out = t.written ? [t.written] : []
+  for (const q of t.qualifiers || []) {
+    AFTER_QUALIFIER.lastIndex = q.to
+    const m = AFTER_QUALIFIER.exec(text)
+    out.push(m ? { from: q.from, to: q.to + m[0].length } : q)
+  }
+  return out
+}
+
+// Where the text names what a step reads: a scan's relation and every column read through it,
+// or for any other step its scans' relations as they are written.
+/** @param {any} n @param {string} text @returns {{ from: number, to: number }[]} */
+export function spansOf(n, text) {
+  if (n.table) return readsOf(n.table, text)
   /** @type {{ from: number, to: number }[]} */
   const out = []
   const walk = (/** @type {any} */ m) => { if (m.table?.written && !out.some((x) => x.from === m.table.written.from)) out.push(m.table.written); for (const k of m.children) walk(k) }
@@ -1424,7 +1440,7 @@ export default {
         // step that reads no relation of it.
         const markStep = (/** @type {number} */ id, reveal = true) => {
           if (!stmt || !stmt.inEditor || typeof ctx.mark !== 'function' || !all[id]) return
-          const spans = spansOf(all[id])
+          const spans = spansOf(all[id], stmt.text)
           ctx.mark(spans.length ? spans : null, { reveal })
         }
         // A fact goes to its step where the picture is: chosen, the steps
@@ -1571,7 +1587,7 @@ export default {
           ctx.onCaret((at) => {
             if (at === null) return
             const inside = (/** @type {{ from: number, to: number } | undefined} */ sp) => !!sp && sp.from <= at && at <= sp.to
-            const t = stmt.tables.find((x) => inside(x.written) || (x.qualifiers || []).some(inside))
+            const t = stmt.tables.find((x) => readsOf(x, stmt.text).some(inside))
             const n = t ? all.find((m) => m.table === t) : null
             if (!n || n.id === selected) return
             selected = n.id
