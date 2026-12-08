@@ -22,6 +22,10 @@ their own, and keeps very large results steady while they load.
   groups, and you move things by dragging.
 - **An icon for each connection.** A rocket, a cloud, a flask or any
   emoji in place of the PostgreSQL elephant.
+- **Copy a saved password.** A password you saved in PlumeSQL can now be
+  copied to the clipboard, after you confirm it is you.
+- **A table's indexes under its row.** Expand a table in the Objects tree
+  and its indexes are listed right after its columns.
 - **psql commands work as in psql.** `\df`, `\di` and `\dn` now answer
   the way PostgreSQL's own command-line client does.
 - **Very large results stay still.** The rows you are reading no longer
@@ -176,6 +180,11 @@ everything inside it.
 
 - **New Group Inside…** in a group's right-click menu makes a group in it.
   The name is typed in place, right under that group.
+- **New Connection…** is the first entry of a group's right-click menu.
+  The connection editor opens with that group already filled in, so the
+  new connection is saved into the group. The Connections pane's **⋯**
+  menu, and a right click on the empty space of the tree, start with
+  **New Connection…** too.
 - Drag a connection onto any group to move it there, or onto the empty
   space of the tree to take it out of its group.
 - Drag a group onto another group to put it inside, or onto the empty
@@ -232,6 +241,57 @@ Discovered folder's menu, is in the Connections pane's **⋯** menu.
 - With the pointer on a connection, **New Script**, **Browse Objects** and
   **Edit** appear at the right of its row, as an Objects row shows its own;
   a group shows **Edit group**.
+
+## Copy a saved password
+
+When you save a connection in PlumeSQL, its password is kept in the Vault,
+PlumeSQL's encrypted store on your computer. Until now there was no way
+to get that password back out, for example to send it to a colleague or
+to paste it into another tool. Now there is:
+
+- In the connection editor, **Copy** stands beside "Saved in the Vault."
+  under the password field.
+- A connection's right-click menu in the Connections tree has
+  **Copy Password…**.
+
+PlumeSQL asks before it copies:
+
+- In the desktop app on macOS, the system asks for Touch ID or for your
+  account's password, the way a browser does before it shows a saved
+  password.
+- In the desktop app on Windows and Linux, a confirmation window asks
+  whether to copy.
+- When you use PlumeSQL in a browser, PlumeSQL's own confirmation asks.
+
+The password is copied, never shown on the screen. The Console (the panel
+at the bottom that lists what PlumeSQL did) notes that the password of
+that connection was copied, without the password itself. After that it is
+on your clipboard like anything else you copy: PlumeSQL does not clear it.
+
+Copy is offered only for a password PlumeSQL itself keeps. A connection
+found in one of your files (a Discovered connection) has its password in
+that file, where **Open source file** takes you. On Linux, copying needs
+one of the usual clipboard tools installed: wl-clipboard, xclip or xsel.
+
+## The Objects tree
+
+The Objects tree lists what a database holds. The small arrow on a table's
+row expands its details under it.
+
+- **Indexes under the table.** After the columns, a new **Indexes** section
+  lists the indexes of the table (or materialized view). Each row says
+  what kind of index it is and which columns it covers in order, for
+  example `unique btree (tenant_id, created_at)`; a part of an index that
+  is a calculation and not a plain column reads `expression`. A click on
+  the row opens the index.
+- **"Depends on" and "Used by" open when you ask.** These two sections
+  list what an object needs and what needs it. On a large database they
+  can hold thousands of rows, and they used to open with every table you
+  expanded. They now start closed and open with a click on their title.
+  PlumeSQL remembers which ones you opened.
+- **A count on every section.** Columns, Indexes, Depends on and Used by
+  each show how many rows they hold, so you know what a click will bring.
+  **Used by** no longer repeats the indexes, which have their own section.
 
 ## Smaller changes
 
