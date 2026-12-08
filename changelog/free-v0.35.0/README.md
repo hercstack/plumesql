@@ -24,6 +24,9 @@ their own, and keeps very large results steady while they load.
   emoji in place of the PostgreSQL elephant.
 - **Copy a saved password.** A password you saved in PlumeSQL can now be
   copied to the clipboard, after you confirm it is you.
+- **Switch a tab to another database.** After you create a database, or
+  whenever you need another one on the same server, pick it from the
+  tab's connection menu instead of setting up a connection by hand.
 - **A table's indexes under its row.** Expand a table in the Objects tree
   and its indexes are listed right after its columns.
 - **psql commands work as in psql.** `\df`, `\di` and `\dn` now answer
@@ -272,6 +275,62 @@ Copy is offered only for a password PlumeSQL itself keeps. A connection
 found in one of your files (a Discovered connection) has its password in
 that file, where **Open source file** takes you. On Linux, copying needs
 one of the usual clipboard tools installed: wl-clipboard, xclip or xsel.
+
+## A tab and its connection
+
+Every script tab works on one connection, shown beside the Run button. A
+click on it opens a menu where you choose the connection. That menu has
+two new entries, and Disconnect in it works differently.
+
+### Switch Database…
+
+In PostgreSQL a connection leads to one database, so working in another
+database on the same server used to mean setting up another connection
+yourself, even for a database you had just made with `CREATE DATABASE`.
+
+**Switch Database…** lists the other databases on the tab's server. Pick
+one and the tab moves to it:
+
+- If you already have a connection to that database (same server, same
+  user), the tab uses it.
+- If you do not, PlumeSQL asks for a name and creates a new connection:
+  a copy of the tab's connection that leads to the database you picked,
+  in the same group. It offers the database's name; Escape creates
+  nothing. The new connection is saved in the Vault, PlumeSQL's encrypted
+  store, also when the tab's connection was one found in your files (a
+  Discovered connection), because PlumeSQL does not write to those files.
+
+The same is in the command palette as **Switch Database for This Tab…**.
+**Open Database…** on a connection's right-click menu in the Connections
+tree, which was there before, now asks for the new connection's name in
+the same way.
+
+### Disconnect keeps the connection
+
+Until now, **Disconnect** in this menu also made the tab forget which
+connection it was using, so you had to choose it again. There are two
+entries now:
+
+- **Disconnect** closes the tab's link to the server and keeps the
+  choice. The tab connects again the next time you run something in it.
+- **No Connection** closes the link and leaves the tab with no
+  connection chosen, as Disconnect did before.
+
+### A warning before work is lost
+
+When a tab's link to the server closes, PostgreSQL discards two things
+that belong to it: a transaction you have not committed, and temporary
+tables (tables that exist only while that link is open). PlumeSQL now
+asks before that happens:
+
+- With an open transaction, it says the transaction will be rolled back
+  and that nothing in it is committed.
+- With temporary tables, it lists them by name.
+
+It asks when you choose Disconnect, No Connection, Switch Database… or
+another connection for the tab, and for Disconnect in the tab's
+Properties and in the Console. When there is nothing to lose, it asks
+nothing. Closing a tab works as before and does not ask.
 
 ## The Objects tree
 
