@@ -151,9 +151,9 @@ This matters for results of more than about 600,000 rows:
 ## Connection icons
 
 A connection could already have a color. Now it can also have an icon in
-place of the PostgreSQL elephant: one of 29 glyphs drawn in the
-connection's color, such as a rocket, a cloud, a flask, a bug or a
-house, or an emoji, which keeps its own colors.
+place of the PostgreSQL elephant: one of 39 glyphs drawn in the
+connection's color, such as a rocket, a cloud, a flask, a house, a cat
+or a fox, or an emoji, which keeps its own colors.
 
 - Choose it in the connection editor, under **Properties ▸ Icon**: the
   elephant comes first, then the glyphs, then a field where you type an
@@ -171,6 +171,16 @@ of a script's connections and on a diagram's query cards. None of the
 glyphs is one PlumeSQL already uses for something else, such as a file, a
 table or the padlock of a read-only connection, so a connection never
 looks like one of those.
+
+Two things make a connection easier to tell apart at a glance:
+
+- An icon that is not the elephant stands on a small square tinted in the
+  connection's color, in each of the places listed above. A house or a
+  chip on its own could be anything; on that square it reads as a
+  connection. The elephant is shown as before, without the square.
+- At the top of the Objects tab, a connection's color now tints the whole
+  bar that names the connection. Before, the color was only a thin stripe
+  at the bar's left edge, which was easy to miss.
 
 ## The Connections tree
 
