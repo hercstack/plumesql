@@ -289,6 +289,21 @@ row expands its details under it.
   can hold thousands of rows, and they used to open with every table you
   expanded. They now start closed and open with a click on their title.
   PlumeSQL remembers which ones you opened.
+- **Refreshing a faraway database is faster.** PlumeSQL keeps a local
+  copy of a database's structure and checks the server for changes when
+  you refresh. On a server far from your computer, most of that time was
+  spent waiting for many small questions to travel back and forth, one
+  after another. PlumeSQL now sends them together. On a remote server
+  with about 2,300 objects, a check for changes went from about 3 seconds
+  to about 1.6, and a full refresh from about 7.5 seconds to between 4
+  and 6. A server on your own computer was already fast and stays so.
+- **You can see that a refresh is running.** While it runs, the bar at the
+  top of the Objects tree reads "Refreshing…" and counts the seconds, a
+  thin stripe moves along its lower edge, and the Refresh button turns
+  and does not take another click until the refresh ends. The tree stays
+  usable meanwhile. When a refresh takes a second or more, its line in
+  the Console says where the time went: connecting, checking for changes,
+  reading and writing.
 - **A count on every section.** Columns, Indexes, Depends on and Used by
   each show how many rows they hold, so you know what a click will bring.
   **Used by** no longer repeats the indexes, which have their own section.
