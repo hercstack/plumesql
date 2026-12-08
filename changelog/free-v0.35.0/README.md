@@ -1,8 +1,8 @@
 # PlumeSQL 0.35.0
 
-[![PlumeSQL: a tour for PostgreSQL professionals](media/overview.jpg)](https://youtu.be/CEnruKw9U3c)
+[![PlumeSQL: a tour for PostgreSQL professionals](media/overview.jpg)](https://youtu.be/Ljjnxsff8iM)
 
-A tour of PlumeSQL in under nine minutes, 19 features with a chapter
+A tour of PlumeSQL in a little over nine minutes, 20 features with a chapter
 each. The Welcome tab now leads with it.
 
 A new video tour, completion that offers what you mean first, Quick
@@ -11,7 +11,7 @@ big results that hold still while they load.
 
 ## Highlights
 
-- **A new video tour:** 19 features in use, a chapter each, at the top of
+- **A new video tour:** 20 features in use, a chapter each, at the top of
   the Welcome tab (Help ▸ Welcome), played in place.
 - **Completion:** your schemas before PostgreSQL's catalogs, a list as
   wide as its suggestions, and a temporary table offered the moment you
