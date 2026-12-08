@@ -545,9 +545,10 @@ The window:
   extension from the Marketplace marks each table by how large it is.
   On a diagram the marks went from faint to strong, but in the Objects
   tree every table got the same red dot, the smallest like the largest.
-  The tree now shows a small square that is nearly empty for a small
-  table and solid red for the largest one in the database. The extension
-  itself did not change.
+  The tree now shows a small square: nearly empty with a grey outline
+  for a small table, and filled with the mark's color (red, unless you
+  chose another in the extension's settings) for the largest one in the
+  database.
 
 ## Tell us what you think
 
