@@ -25,6 +25,9 @@ big results that hold still while they load.
 - **Connection icons:** a connection or a group can show a rocket, a
   cloud, a flask or an emoji in place of the PostgreSQL elephant, in its
   color.
+- **Groups inside groups:** connection groups nest like folders and move
+  by dragging, a connection takes what it does not set from the groups
+  around it, and the tree drops its Vault and Discovered folders.
 
 ## Writing SQL
 
@@ -126,9 +129,9 @@ house, or an emoji, which keeps its own colors.
   emoji. The glyph grid works with the arrow keys.
 - A group's editor has the same **Icon**. Its connections that have no
   icon of their own show the group's, as they do with its color.
-- A connection found in a file of your workspace, such as a `.env`, can
-  also get a glyph from the **Icon** row of that file's Connection page in
-  the Properties tab.
+- In the Connections tree, **Icon** in a connection's right-click menu
+  lists the glyphs and **Emoji…**, and the **Icon** row of the connection's
+  page in the Properties tab offers the glyphs (see below).
 
 The icon shows where the elephant stood for that connection: in the
 Connections tree, on the connection editor's tab, in the script toolbar
@@ -137,6 +140,74 @@ of a script's connections and on a diagram's query cards. None of the
 glyphs is one PlumeSQL already uses for something else, such as a file, a
 table or the padlock of a read-only connection, so a connection never
 looks like one of those.
+
+## The Connections tree
+
+### Groups inside groups
+
+A group can now hold other groups, as a folder holds folders, for
+example **Production ▸ EU ▸ Frankfurt**. The groups inside a group are
+listed first, then its connections, and the number beside a group counts
+everything inside it.
+
+- **New Group Inside…** in a group's right-click menu makes a group in it.
+  The name is typed in place, right under that group.
+- Drag a connection onto any group to move it there, or onto the empty
+  space of the tree to take it out of its group.
+- Drag a group onto another group to put it inside, or onto the empty
+  space to bring it to the top level. Everything inside it moves along:
+  its groups, its connections and their settings. **Move Group to…** in
+  its right-click menu does the same from the keyboard.
+- **Rename group…** renames only the group's own level; the groups inside
+  it keep their names.
+- **Remove group** no longer leaves its connections without a group: what
+  the group held, its connections and the groups inside it, moves up into
+  the group around it, or to the top level.
+- In the connection editor, typing `Production/EU` in **Group** puts the
+  connection in the group EU inside Production.
+
+A connection takes each property it does not set itself from the nearest
+group around it that sets it: color, icon, the production guard, the
+transaction options, session parameters, client tools and whether it is
+checked automatically. **Read only** applies from any group around it.
+The connection editor and the Properties tab say which group a value comes
+from ("Inherited from group "Production""), with a link to that group's
+editor, and a group's own editor now shows what it inherits from the
+groups around it.
+
+### No more Vault and Discovered folders
+
+The tree no longer sorts connections into **Vault** and **Discovered**
+folders: it holds your groups and your connections, and a connection
+outside any group stands at the top level. Its kind is a small round mark
+at the right of its row: the vault's mark, or a compass in the accent color
+for a connection found in a file or in the environment. The tooltip of the
+row names it in a highlighted line ("Discovered: its parameters live in
+config/.env"), and when a connection is not available, why it is not
+stands below in the error color.
+
+The **Connection kind nodes** and **Connections tree order** settings are
+gone with the folders. **Unhide Hidden Connections**, which was on the
+Discovered folder's menu, is in the Connections pane's **⋯** menu.
+
+### Quick changes without the editor
+
+- Click a connection in the tree and the Properties tab shows its page:
+  its name, description, icon, group, read only, production guard,
+  transaction options, session parameters and availability check change
+  there at once. What it connects to (host, port, database, user, SSL, the
+  SSH tunnel) is shown there and changed in the editor, through
+  **Edit Connection…** at the top of the page. A change to read only or to
+  a session parameter offers to reconnect the tabs on that connection, as
+  the editor does.
+- A connection's right-click menu has **Rename**, **Color** (the editor's
+  colors), **Icon** and **Properties**.
+- **F2** on a connection renames it in place, as on a group or a file. It
+  used to open the connection's editor; **Edit**, in the right-click menu
+  and on the row, still does.
+- With the pointer on a connection, **New Script**, **Browse Objects** and
+  **Edit** appear at the right of its row, as an Objects row shows its own;
+  a group shows **Edit group**.
 
 ## What changed
 
