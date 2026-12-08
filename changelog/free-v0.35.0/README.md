@@ -332,6 +332,26 @@ another connection for the tab, and for Disconnect in the tab's
 Properties and in the Console. When there is nothing to lose, it asks
 nothing. Closing a tab works as before and does not ask.
 
+### Look at another database and leave your script alone
+
+The Objects tree shows the database of the tab in front. So when a script
+is in front and you click a different connection in the Connections tree
+to see what it holds, PlumeSQL asks what to do. Until now there were two
+answers besides Cancel: move the script to that connection, or open a new
+script on it. Both changed your scripts.
+
+The question has a third answer now, **Open Connection Tab**. It opens
+that connection's own tab (the one where its settings are edited), and
+while that tab is in front the Objects tree shows that connection's
+database. Your script is not touched: it stays on its own connection,
+with its open transaction and temporary tables as they were. Click the
+script's tab and the Objects tree shows the script's database again.
+
+The question also has **Next time**. Leave it on "Ask first", or choose
+one of the three answers, and from then on the click does that without
+asking. You change it back in Settings under Connections, Click, **With a
+script on another connection**.
+
 ## The Objects tree
 
 The Objects tree lists what a database holds. The small arrow on a table's
