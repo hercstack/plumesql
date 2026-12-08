@@ -295,8 +295,21 @@ row expands its details under it.
   spent waiting for many small questions to travel back and forth, one
   after another. PlumeSQL now sends them together. On a remote server
   with about 2,300 objects, a check for changes went from about 3 seconds
-  to about 1.6, and a full refresh from about 7.5 seconds to between 4
-  and 6. A server on your own computer was already fast and stays so.
+  to about 1.3, and a full refresh from about 7.5 seconds to about 3.5.
+  A server on your own computer was already fast and stays so.
+- **Refresh uses a connection you already have open.** Opening a
+  connection to a faraway server takes time of its own (close to a second
+  in the measurement above). When you press Refresh and a script tab is
+  already connected to that database and is not running anything, the
+  refresh reads through that tab's connection instead of opening a new
+  one. If the tab in front belongs to that database but has not connected
+  yet, Refresh connects it, exactly as running a query in it would: the
+  tab shows as connected, the Console records the connection, and it
+  stays open for that tab until you disconnect it or close the tab. The
+  next refresh and the tab's first query then start without that wait.
+  While a refresh reads through a tab, that tab's Run waits until the
+  refresh ends. The refreshes PlumeSQL starts on its own never connect a
+  tab.
 - **You can see that a refresh is running.** While it runs, the bar at the
   top of the Objects tree reads "Refreshing…" and counts the seconds, a
   thin stripe moves along its lower edge, and the Refresh button turns
