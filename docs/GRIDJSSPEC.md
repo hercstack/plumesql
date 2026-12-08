@@ -1690,7 +1690,8 @@ bytes on every computer. PlumeSQL draws them on a diagram's cards (a badge in
 the header, a column's mark at the end of its line, the strongest tint as the
 card's heat; Show ▸ Lens Marks), in a Database Dictionary's preview (beside
 an object's comment and a column's; its menu's Lens Marks), in the object
-tree (after a row's name; its menu's Lens Marks) and on an object's
+tree (after a row's name, a mark that is a tint alone as a swatch filled
+to the tint's strength; its menu's Lens Marks) and on an object's
 Properties page (a Findings section, each mark with its lens's label), and
 turns each lens on and off in its settings (`lenses.disabled`, the Lenses
 shown checklist).

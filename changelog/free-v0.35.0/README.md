@@ -503,6 +503,13 @@ The window:
   server for AI tools (MCP) turned on, each restart added the same
   "The MCP server is running" message to the Console. Now it is said
   once.
+- **The Size heatmap shows sizes in the Objects tree.** The Size heatmap
+  extension from the Marketplace marks each table by how large it is.
+  On a diagram the marks went from faint to strong, but in the Objects
+  tree every table got the same red dot, the smallest like the largest.
+  The tree now shows a small square that is nearly empty for a small
+  table and solid red for the largest one in the database. The extension
+  itself did not change.
 
 ## Tell us what you think
 
