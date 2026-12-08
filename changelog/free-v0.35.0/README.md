@@ -22,6 +22,9 @@ big results that hold still while they load.
   `\d shop.` completes inside the schema.
 - **Big results:** the rows you are looking at hold still while millions
   more stream in.
+- **Connection icons:** a connection or a group can show a rocket, a
+  cloud, a flask or an emoji in place of the PostgreSQL elephant, in its
+  color.
 
 ## Writing SQL
 
@@ -110,6 +113,30 @@ In a result of more than about 600,000 rows:
   arrive;
 - moving down with the arrow keys no longer leaves the active row up to
   4 pixels under the bottom edge.
+
+## Connection icons
+
+A connection could already have a color. Now it can also have an icon in
+place of the PostgreSQL elephant: one of 29 glyphs drawn in the
+connection's color, such as a rocket, a cloud, a flask, a bug or a
+house, or an emoji, which keeps its own colors.
+
+- Choose it in the connection editor, under **Properties ▸ Icon**: the
+  elephant comes first, then the glyphs, then a field where you type an
+  emoji. The glyph grid works with the arrow keys.
+- A group's editor has the same **Icon**. Its connections that have no
+  icon of their own show the group's, as they do with its color.
+- A connection found in a file of your workspace, such as a `.env`, can
+  also get a glyph from the **Icon** row of that file's Connection page in
+  the Properties tab.
+
+The icon shows where the elephant stood for that connection: in the
+Connections tree, on the connection editor's tab, in the script toolbar
+and the status bar, at the top of the Objects tab, in the Explorer's marks
+of a script's connections and on a diagram's query cards. None of the
+glyphs is one PlumeSQL already uses for something else, such as a file, a
+table or the padlock of a read-only connection, so a connection never
+looks like one of those.
 
 ## What changed
 
