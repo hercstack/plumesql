@@ -255,6 +255,44 @@ Discovered folder's menu, is in the Connections pane's **⋯** menu.
   **Edit** appear at the right of its row, as an Objects row shows its own;
   a group shows **Edit group**.
 
+### An SSH tunnel in a `.env` file
+
+PlumeSQL finds connections in the files a project already has, such as
+a `.env` file (a text file of `NAME=value` lines). Until now such a
+connection could not go through an SSH tunnel, a way to reach a database
+through another server you can sign in to; only a connection saved in
+PlumeSQL could. Now the `.env` file can describe the tunnel itself:
+
+```sh
+PGHOST=localhost
+PGDATABASE=app
+PGUSER=app
+
+PLUMESQL_SSH_HOST=bastion.example.com
+PLUMESQL_SSH_USER=deploy
+PLUMESQL_SSH_KEY_FILE=~/.ssh/id_ed25519
+```
+
+- The tunnel applies to the connections of that file. Their host and
+  port are the database as the SSH server sees it, so `localhost` above
+  is the SSH server itself.
+- Other common names are recognized too: `SSH_HOST`, `SSH_USER` and
+  `SSH_KEY`, and the same with `PG_SSH_`, `PGSSH`, `DB_SSH_`,
+  `SSH_TUNNEL_` or `BASTION_` in front. A connection whose tunnel was
+  read from one of these carries a warning that names the variable. If
+  your file's `SSH_HOST` is for something else, the line
+  `PLUMESQL_SSH_HOST=` (with nothing after the equals sign) turns the
+  tunnel off for that file.
+- With no key file and no password, the tunnel signs in with your SSH
+  agent (the program that holds your unlocked keys).
+- Point at a connection in the Connections tree and its tooltip now
+  says when it goes through a tunnel, and through which server. This
+  holds for connections saved in PlumeSQL too.
+
+What PlumeSQL reads from each kind of project file is now written down
+in one place:
+[Connection files](https://github.com/hercstack/plumesql/blob/main/docs/CONNECTIONFILES.md).
+
 ## Copy a saved password
 
 When you save a connection in PlumeSQL, its password is kept in the Vault,
