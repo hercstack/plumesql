@@ -414,6 +414,20 @@ row expands its details under it.
   example `unique btree (tenant_id, created_at)`; a part of an index that
   is a calculation and not a plain column reads `expression`. A click on
   the row opens the index.
+- **Keys, constraints and triggers under the table.** Each in a section of
+  its own, shown only when the table has some:
+  - **Constraints:** the primary key with its columns, unique constraints,
+    checks with their condition, exclusion constraints.
+  - **Foreign keys:** the table's keys to other tables, for example
+    `(language_id) → public.language (language_id)`.
+  - **Referenced by:** the other tables whose foreign keys point to this
+    one, one row per table, with the columns and the key's name. A click
+    on the row opens that table.
+  - **Triggers**, **Policies** (row-level security) and **Rules**.
+
+  A column shows **PK** or **FK** before its name when it is part of the
+  primary key or of a foreign key, and an index that serves a key says so
+  ("backs the primary key").
 - **"Depends on" and "Used by" open when you ask.** These two sections
   list what an object needs and what needs it. On a large database they
   can hold thousands of rows, and they used to open with every table you
@@ -449,7 +463,8 @@ row expands its details under it.
   reading and writing.
 - **A count on every section.** Columns, Indexes, Depends on and Used by
   each show how many rows they hold, so you know what a click will bring.
-  **Used by** no longer repeats the indexes, which have their own section.
+  **Used by** no longer repeats what has a section of its own: the
+  table's indexes, constraints, triggers, policies and rules.
 
 ## Views of your own
 
