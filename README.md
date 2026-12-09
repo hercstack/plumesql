@@ -168,9 +168,7 @@ select pg_catalog.pg_terminate_backend($blocker);
 ```
 
 It refreshes every five seconds and puts a Terminate button on every
-row, which asks before it acts:
-
-<img src="extensions/Activity%20and%20Locks/blocking-locks/media/blocking-locks.webp" alt="The lock monitor running: a blocked backend's row, its Terminate button, the confirmation, and the row gone" width="720" />
+row, which asks before it acts.
 
 That's a cut-down version of
 [blocking-locks](extensions/Activity%20and%20Locks/blocking-locks/),
@@ -454,38 +452,7 @@ hover. The full list is in [ACTIONSPEC.md](docs/ACTIONSPEC.md).
 
 ## Extensions
 
-There are more than 200 of them, and we keep adding more. A few, as
-they look:
-
-<table>
-  <tr>
-    <td width="33%"><a href="extensions/Charts/city-3d/"><img src="extensions/Charts/city-3d/media/city-3d.webp" alt="City 3D: films as buildings in districts by category" /></a><br /><b>City 3D</b>: rows as buildings</td>
-    <td width="33%"><a href="extensions/PostGIS/postgis-map/"><img src="extensions/PostGIS/postgis-map/media/postgis-map.webp" alt="Map: a hexagon grid over Zagreb, raised by the number of shops" /></a><br /><b>Map</b>: PostGIS on a real map</td>
-    <td width="33%"><a href="extensions/pgvector/vector-space-3d/"><img src="extensions/pgvector/vector-space-3d/media/vector-space-3d.webp" alt="Vector Space 3D: clusters of embeddings and a point's nearest neighbours" /></a><br /><b>Vector Space 3D</b>: your embeddings</td>
-  </tr>
-  <tr>
-    <td><a href="extensions/Performance/query-landscape/"><img src="extensions/Performance/query-landscape/media/query-landscape.webp" alt="Query landscape: pg_stat_statements in 3D" /></a><br /><b>Query landscape</b>: the costly queries stand out</td>
-    <td><a href="extensions/Storage%20and%20Maintenance/storage-city/"><img src="extensions/Storage%20and%20Maintenance/storage-city/media/storage-city.webp" alt="Storage city: every table as a building" /></a><br /><b>Storage city</b>: your tables by size</td>
-    <td><a href="extensions/Charts/scatter-3d/"><img src="extensions/Charts/scatter-3d/media/scatter-3d.webp" alt="Scatter 3D: three numbers at once, a point per row" /></a><br /><b>Scatter 3D</b>: three numbers at once</td>
-  </tr>
-</table>
-
-And the newest, on real data:
-
-<img src="docs/images/new-extensions.webp" alt="Twelve views of the newest extensions: a network of actors, revenue flowing from category to store, rentals on a timeline, an org chart, revenue as rings, price candles, customer segments across four numbers, revenue by country on a world map, customers in three clusters in 3D, RFM segments as a doughnut, sales against the same month a year before, and the world map in the light theme" width="100%" />
-
-From the top left: [Network graph](extensions/Charts/network-graph/),
-[Sankey](extensions/Charts/sankey/),
-[Timeline](extensions/Charts/timeline/),
-[Tree](extensions/Charts/tree/),
-[Sunburst](extensions/Charts/sunburst/),
-[Candlestick](extensions/Charts/candlestick/),
-[Parallel coordinates](extensions/Charts/parallel-coordinates/),
-[World map](extensions/Charts/world-map/),
-[Clusters](extensions/Analysis/clusters/) in Scatter 3D,
-[RFM segments](extensions/Analysis/rfm/),
-[Period over period](extensions/Analysis/period-over-period/) and the
-world map again, in the light theme.
+There are more than 200 of them, and we keep adding more.
 
 Some we use a lot:
 
