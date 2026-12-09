@@ -27,9 +27,11 @@
 [Extensions](extensions/) ·
 [Discussions](https://github.com/hercstack/plumesql/discussions)
 
-<a href="https://plumesql.com/tour"><img src="docs/images/tour.jpg" alt="PlumeSQL: a tour for PostgreSQL professionals, 20 features in use, a chapter each (9:16, on YouTube)" width="640" /></a>
-
-<sub>[The tour on YouTube](https://plumesql.com/tour): 20 features in use, a chapter each, in a little over nine minutes.</sub>
+<p align="center">
+  <a href="https://plumesql.com/tour"><img src="docs/images/tour-video.jpg" alt="PlumeSQL, a PostgreSQL IDE: the full tour, 20 features in use, one chapter each" width="640" /></a>
+  <br />
+  <sub><a href="https://plumesql.com/tour">The tour on YouTube</a>: 20 features in use, a chapter each, in a little over nine minutes.</sub>
+</p>
 
 <img src="docs/images/window.webp" alt="PlumeSQL with a query of a shop database and its result, the Explorer on the left and the Objects tree on the right, its tables wearing their comments' tags: owner sales, pii email and phone" width="100%" />
 
