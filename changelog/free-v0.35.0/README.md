@@ -42,6 +42,9 @@ their own, and keeps very large results steady while they load.
 - **CSV files open as a grid.** A `.csv` or `.tsv` file opens in the
   same grid a query's result has, with charts and other extensions, and
   its text one click away.
+- **Excel workbooks open as a grid too.** An `.xlsx` file opens with its
+  sheets on a strip under the rows, as a table or exactly as the sheet
+  is laid out in Excel.
 - **Extensions managed from one menu.** Add an extension to a result,
   choose how its view shows and take it off again, all from the result's
   menu.
@@ -599,6 +602,10 @@ query's result has.
   A value with a leading zero, such as the postal code `01001`, stays
   text. Numbers then sort as numbers and line up on the right. The values
   themselves are shown exactly as the file has them.
+- **A file with no header line.** Right-click a column header, or open
+  the grid's **⋯** menu, and uncheck **First Row Names the Columns**. The
+  first line is then a row like the others and the columns are named
+  `column1`, `column2` and so on. PlumeSQL remembers this for the file.
 - **Other separators.** In a `.csv` file PlumeSQL looks at the first line
   and uses whichever of comma, semicolon, tab and `|` splits it into the
   most values. A `.tsv` file is always read by tabs.
@@ -618,6 +625,68 @@ query's result has.
 - **No database involved.** The file is read by PlumeSQL on your
   computer. Nothing is sent to a database, and the tab needs no
   connection.
+- **Easy to spot.** The small **CSV**, **TSV** and **XLS** marks beside
+  these files, in the Explorer and on their tabs, are now in colour.
+
+## Excel workbooks as a grid
+
+An Excel workbook, a file whose name ends in `.xlsx` or `.xlsm`, opens
+from the Explorer in the same grid. Excel does not need to be installed.
+The older `.xls` format and a workbook protected with a password are not
+read.
+
+- **Sheets on a strip.** The workbook's sheets are listed under the
+  rows, in the order Excel has them. Click one to show it. A sheet that
+  is hidden in Excel is listed in italics. PlumeSQL remembers which sheet
+  you left the workbook on.
+- **Table or Sheet.** A switch at the end of that strip chooses how the
+  sheet is read, and PlumeSQL remembers it for each sheet:
+  - **Table**, the default, finds the table on the sheet. Its first row
+    names the columns, and each column gets a type as in a CSV file. A
+    title written above the table, and rows that are completely empty,
+    are left out. This is the reading to sort, filter and chart.
+  - **Sheet** shows the sheet as Excel lays it out: columns **A**, **B**,
+    **C** from the first column, and every row from row 1, the empty
+    ones too. Row 7 in the grid is row 7 in Excel.
+- **Where you are on the sheet.** Above the rows PlumeSQL says which
+  cells the grid shows, for example `Cells B4:E10`. Select a cell or a
+  block of cells and a small box beside it gives the selection the way
+  Excel names it, such as `C5` or `B5:D7`. Click the box to copy it.
+- **Formulas.** A cell with a formula shows its result, the one Excel
+  saved in the file. PlumeSQL does not calculate anything itself. Select
+  one such cell and its formula appears beside the box, after an **fx**
+  mark, for example `=D5/$D$6`.
+- **Values, not looks.** PlumeSQL reads what a cell holds, not how Excel
+  displays it: a cell Excel shows as `20.0%` reads `0.2`. Colours, fonts,
+  column widths and charts are not read. Dates and times are shown as
+  `2026-01-03 10:30:00`.
+- **Extensions for each sheet.** A chart or a column format you add
+  belongs to the sheet it was added on. It stays with that sheet when the
+  sheet is renamed in Excel.
+- **Read only.** PlumeSQL never changes the workbook. Edit it in Excel;
+  when you come back to PlumeSQL the grid shows the saved file again.
+
+## Results in the Console
+
+The Console is the panel at the bottom of the window. On its input line,
+`results` gives the rows of the result you are looking at to a line of
+JavaScript, for example `results.filter(r => r.price > 100)`.
+
+- **CSV files and Excel sheets too.** `results` holds the rows of a CSV
+  file's grid or of the Excel sheet that is showing, the same as a
+  query's.
+- **Several results.** When a script returns more than one result,
+  `results` is now the one whose grid you last clicked in, and the first
+  one until you click in any. It used to be the first one always.
+  `results.all` lists them all.
+- **Reading another one.** `await results.all[1].read()` gives the rows
+  of the second result while you stay on the first. An Excel workbook
+  works the same way with its sheets: `results.sheets` lists them and
+  `await results.sheets[1].read()` reads the second sheet's rows without
+  leaving the one you are on, so you can compare or combine two sheets.
+  `.show()` in place of `.read()` switches to it instead. Type
+  `help.results.all` or `help.results.sheets` on the Console's line for
+  the full list.
 
 ## Extensions from one menu
 
