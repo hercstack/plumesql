@@ -663,8 +663,10 @@ read.
 - **Extensions for each sheet.** A chart or a column format you add
   belongs to the sheet it was added on. It stays with that sheet when the
   sheet is renamed in Excel.
-- **Read only.** PlumeSQL never changes the workbook. Edit it in Excel;
-  when you come back to PlumeSQL the grid shows the saved file again.
+- **Read only.** PlumeSQL never changes the workbook. Edit it in Excel:
+  right-click the file in the Explorer and choose **Open in Default
+  App**. When you save there and come back to PlumeSQL, the grid shows
+  the saved file again.
 
 ## Results in the Console
 
@@ -745,6 +747,13 @@ characters.
 
 ## Smaller changes
 
+- **Open in Default App.** Right-click a file in the Explorer and choose
+  **Open in Default App** to open it in the program your system uses for
+  that kind of file, as a double click in the system's file browser
+  does: a workbook in Excel, a PDF in its viewer. The same entry is in
+  the right-click menu of a tab that shows an image or another file that
+  is not text. PlumeSQL does not open a file the system would run as a
+  program, such as a script or an installer, and the Console says so.
 - **Commands have the same names everywhere.** Commands such as **Check
   Connections**, **New Connection…** and **Cancel Query** are now spelled
   the same in the command palette as in the menus.
