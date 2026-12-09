@@ -503,6 +503,25 @@ A view leaves out what searches, filters or creates in the whole tree
 (find, the filters, New Connection, New File): what it shows is your own
 choice of rows.
 
+## Images and other binary files
+
+A file that is not text no longer fills the editor with unreadable
+characters.
+
+- **Images open as pictures.** A PNG, JPEG, GIF, WebP, BMP, ICO or AVIF
+  file opens in its tab as the picture, fitted to the tab, on a checkered
+  background where it is transparent. A click or Enter switches between
+  fitted and actual size, and the line below says its size in pixels and
+  on disk. SVG files open as text, as before.
+- **A menu for the picture.** Right-click it for **Copy Image** (also
+  ⌘C on macOS, Ctrl+C on Windows and Linux; it is copied as a PNG), **Fit
+  to Tab** and **Actual Size**, **Copy Path**, **Copy Relative Path**,
+  **Reveal in Explorer** and **Reveal in Finder** (**Reveal in File
+  Explorer** on Windows, **Open Containing Folder** on Linux).
+- **Other binary files say what they are.** The tab says the file is
+  binary or in a text encoding the editor does not read, with **Open
+  Anyway** to show it as text.
+
 ## Smaller changes
 
 - **Commands have the same names everywhere.** Commands such as **Check
