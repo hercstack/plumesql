@@ -612,8 +612,9 @@ query's result has.
   extension, how its view shows, the answers you save in an extension's
   form, a column's format) is kept by PlumeSQL in its own settings folder,
   under the file's full path. The CSV file itself is not changed, and no
-  file is added beside it. If the file is moved or renamed, these choices
-  do not follow it.
+  file is added beside it. When you rename or move the file in PlumeSQL,
+  these choices go with it; when you do that outside PlumeSQL, they stay
+  with the old name.
 - **No database involved.** The file is read by PlumeSQL on your
   computer. Nothing is sent to a database, and the tab needs no
   connection.
