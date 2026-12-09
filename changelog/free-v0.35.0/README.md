@@ -778,6 +778,27 @@ characters.
   binary or in a text encoding the editor does not read, with **Open
   Anyway** to show it as text.
 
+## Always see where your SQL runs
+
+The left end of the title bar now names the connection of the tab you
+are working in, so you can see where your SQL will run without looking
+at the editor.
+
+- **The connection and its group.** It shows the connection's icon and
+  name, and the group it belongs to: **legendea in Production / EU**, or
+  just **legendea** when it is in no group.
+- **In the connection's color.** When the connection or its group has a
+  color, the label takes it, so a production database stands out in red
+  at a glance. Without a color it stays plain.
+- **The transaction.** While a transaction is open (you ran `BEGIN` and
+  have not yet committed or rolled back), it adds **in transaction** in
+  amber, and **transaction failed** in red after an error inside it.
+- **A click switches the tab's connection.** Where the tab cannot switch
+  (a file that names its own connection), the click opens the
+  connection's settings instead.
+- **Yours to hide.** Right-click the title bar and uncheck **Connection
+  Environment**.
+
 ## Smaller changes
 
 - **Open in Default App.** Right-click a file in the Explorer and choose
