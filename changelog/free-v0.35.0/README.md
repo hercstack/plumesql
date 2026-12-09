@@ -598,6 +598,13 @@ The Database Dictionary:
 
 The window:
 
+- **Files made in the Terminal show up in the SQL Explorer right away.**
+  When a program in PlumeSQL's own Terminal created files in your
+  workspace (an AI assistant such as Claude Code, a build, or a simple
+  `touch`), the SQL Explorer did not show them until you switched to
+  another window and back, or restarted PlumeSQL. It now shows them a
+  moment after you press Enter, every few seconds while the program
+  works, and once more when it finishes.
 - **A renamed view's tab fits its name.** A view renamed to a shorter name
   kept the taller tab of its old name in the sidebar.
 - **Commit and Rollback show the right time.** Their tooltips say how
