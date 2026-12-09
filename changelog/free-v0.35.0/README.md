@@ -22,6 +22,9 @@ their own, and keeps very large results steady while they load.
   groups, and you move things by dragging.
 - **An icon for each connection.** A rocket, a cloud, a flask or any
   emoji in place of the PostgreSQL elephant.
+- **Views of connections, and views that tell where their rows come
+  from.** Gather connections and groups in a view of your own, give any
+  view an icon and a color, and fill it from the view itself.
 - **Copy a saved password.** A password you saved in PlumeSQL can now be
   copied to the clipboard, after you confirm it is you.
 - **Switch a tab to another database.** After you create a database, or
@@ -448,6 +451,32 @@ row expands its details under it.
   each show how many rows they hold, so you know what a click will bring.
   **Used by** no longer repeats the indexes, which have their own section.
 
+## Views of your own
+
+A view of your own (Show in View on a row, then New View…) now works the
+same way for every kind of row, and for connections too.
+
+- **Connections and groups.** A connection's or a group's right-click
+  menu in Connections has **Show in View**. A group in a view shows
+  everything inside it, and the view follows the group when you rename
+  or move it.
+- **An icon and a color.** **Icon** and **Color** in a view's tab menu
+  give it a glyph from the connection icons or an emoji in place of the
+  first letter of its name, and a color for it.
+- **Where its rows come from.** A view of objects shows the connection it
+  reads at its top, the same button as in the Objects tab, and its bar
+  has the Refresh of the objects. A view of extensions has the Refresh of
+  the Marketplace. Views of objects and of connections can collapse
+  their folders and groups from their header.
+- **Filled from the view.** Every view's bar says how many things it
+  lists, and its **+** (Add to View…) lists what you can add, by typing:
+  connections and groups, the objects of the connection, the files and
+  scripts of the workspace, or your installed extensions.
+
+A view leaves out what searches, filters or creates in the whole tree
+(find, the filters, New Connection, New File): what it shows is your own
+choice of rows.
+
 ## Smaller changes
 
 - **Commands have the same names everywhere.** Commands such as **Check
@@ -524,6 +553,8 @@ The Database Dictionary:
 
 The window:
 
+- **A renamed view's tab fits its name.** A view renamed to a shorter name
+  kept the taller tab of its old name in the sidebar.
 - **Commit and Rollback show the right time.** Their tooltips say how
   long the transaction has been open. For a transaction opened seconds
   ago they said "open 0s".
