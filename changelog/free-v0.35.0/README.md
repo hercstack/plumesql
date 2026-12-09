@@ -433,11 +433,25 @@ row expands its details under it.
   **Used by**, a **Reveal in Tree** button appears beside Open DDL: it
   shows that object's own row in the tree, as the same entry in the row's
   right-click menu does.
-- **"Depends on" and "Used by" open when you ask.** These two sections
-  list what an object needs and what needs it. On a large database they
-  can hold thousands of rows, and they used to open with every table you
-  expanded. They now start closed and open with a click on their title.
-  PlumeSQL remembers which ones you opened.
+- **Large sections start closed.** Every section under an object
+  (Columns, Constraints, Referenced by, Indexes, Depends on, Used by and
+  the others) starts open when it holds 25 rows or fewer and closed when
+  it holds more, with its count on its title; a click on the title opens
+  or closes it. Before, every section opened with the table you expanded,
+  and **Depends on** and **Used by** can hold thousands of rows on a large
+  database. A section you opened or closed yourself stays that way, also
+  after a restart, whatever its size. The number is yours to change:
+  **Open a row's sections up to**, in Settings under Objects, Tree.
+- **Rows on partitions stand apart.** A large table is often split into
+  parts: partitions, the chunks of a TimescaleDB hypertable (TimescaleDB
+  is a PostgreSQL extension for time series), or child tables that
+  inherit from it. Under **Referenced by** and **Used by**, the rows that
+  stand on such a part of another table are now gathered under a title of
+  their own, **On partitions**, with their count. It starts closed and
+  opens with a click. The table those parts belong to stays in the list
+  above it, once. On one table, **Referenced by** listed 232 rows; it
+  now lists twelve tables and **On partitions 220**. This shows after the database's next
+  Refresh, because PlumeSQL has to read which table each part belongs to.
 - **Refreshing a faraway database is faster.** PlumeSQL keeps a local
   copy of a database's structure and checks the server for changes when
   you refresh. On a server far from your computer, most of that time was
