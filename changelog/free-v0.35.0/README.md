@@ -638,7 +638,9 @@ read.
 - **Sheets on a strip.** The workbook's sheets are listed under the
   rows, in the order Excel has them. Click one to show it. A sheet that
   is hidden in Excel is listed in italics. PlumeSQL remembers which sheet
-  you left the workbook on.
+  you left the workbook on. A right click on the strip opens a menu with
+  the same sheets, **Read as Table**, **Read as Sheet** and **Copy Sheet
+  Name**.
 - **Table or Sheet.** A switch at the end of that strip chooses how the
   sheet is read, and PlumeSQL remembers it for each sheet:
   - **Table**, the default, finds the table on the sheet. Its first row
