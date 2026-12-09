@@ -806,6 +806,33 @@ at the editor.
   **mathmodule @ legendea**, or with its group **mathmodule @ legendea
   in Production**.
 
+## Partitioned tables read as one table
+
+A partitioned table splits its rows into many smaller tables, its
+partitions (one per month, for example). A table with hundreds of them
+made a Database Dictionary and a diagram hard to read, because each
+partition appeared as a table of its own.
+
+- **In a Database Dictionary** (a Markdown document PlumeSQL keeps up to
+  date from a database), the partitions now fold into one line of their
+  table: how it is partitioned, how many partitions it has, and the first
+  and the last, for example **Partitions:** `PARTITION BY RANGE (at)`,
+  412 partitions: `events_2024_01` … `events_2026_12`. They no longer get
+  a section, a line in the contents and a box in the relationship diagram
+  each. A partition you wrote a comment on keeps its own section.
+- **Your choice.** The Dictionary page's **Partitions** setting (under
+  Tables) keeps them on **One line**, **Listed** (a folded table of every
+  partition with the range of values it holds), or **Each a table**, as
+  before.
+- **In a diagram**, New Diagram, adding a folder from the Objects tab and
+  a schema frame's count leave the partitions out and take their table.
+  A partition you add on its own is a box like any other. The box of a
+  partitioned table says how it is partitioned and into how many, and
+  the tables that reference another one name a partition's table once.
+- The same goes for TimescaleDB's chunks, the pieces it splits a
+  hypertable into. A table that inherits from another (`INHERITS`)
+  stays a table of its own.
+
 ## Smaller changes
 
 - **Open in Default App.** Right-click a file in the Explorer and choose
