@@ -27,9 +27,9 @@
 [Extensions](extensions/) ·
 [Discussions](https://github.com/hercstack/plumesql/discussions)
 
-<a href="https://youtu.be/Ljjnxsff8iM"><img src="docs/images/tour.jpg" alt="PlumeSQL: a tour for PostgreSQL professionals, 20 features in use, a chapter each (9:16, on YouTube)" width="100%" /></a>
+<a href="https://plumesql.com/tour"><img src="docs/images/tour.jpg" alt="PlumeSQL: a tour for PostgreSQL professionals, 20 features in use, a chapter each (9:16, on YouTube)" width="640" /></a>
 
-<sub>[The tour on YouTube](https://youtu.be/Ljjnxsff8iM): 20 features in use, a chapter each, in a little over nine minutes.</sub>
+<sub>[The tour on YouTube](https://plumesql.com/tour): 20 features in use, a chapter each, in a little over nine minutes.</sub>
 
 <img src="docs/images/window.webp" alt="PlumeSQL with a query of a shop database and its result, the Explorer on the left and the Objects tree on the right, its tables wearing their comments' tags: owner sales, pii email and phone" width="100%" />
 
@@ -611,7 +611,7 @@ plumesql --help                    # everything else
 
 ## See it in action
 
-- [PlumeSQL: a tour for PostgreSQL professionals](https://youtu.be/Ljjnxsff8iM)
+- [PlumeSQL: a tour for PostgreSQL professionals](https://plumesql.com/tour)
 - [PlumeSQL 0.34.0: what's new](https://youtu.be/-MiFUFIlw5g)
 - [PlumeSQL in 90 seconds](https://www.youtube.com/watch?v=VZOADmZbdbk)
 - [A Database Dictionary: what your tables mean, beside your code](https://www.youtube.com/watch?v=2Uz8z1mdHE8)
