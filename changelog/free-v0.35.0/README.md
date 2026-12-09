@@ -493,6 +493,12 @@ same way for every kind of row, and for connections too.
   connections and groups, the objects of the connection, the files and
   scripts of the workspace, or your installed extensions.
 
+- **Rows that work as in their tree.** In a view of files, a script
+  unfolds into its statements as in the Explorer (unfolding it in the view
+  does not unfold it in the Explorer), several files are selected with
+  Shift or Cmd/Ctrl, and a file dragged onto a folder of the view asks
+  **Move Here** or **Copy Here**, or goes onto a diagram.
+
 A view leaves out what searches, filters or creates in the whole tree
 (find, the filters, New Connection, New File): what it shows is your own
 choice of rows.
