@@ -34,6 +34,9 @@ their own, and keeps very large results steady while they load.
   and its indexes are listed right after its columns.
 - **psql commands work as in psql.** `\df`, `\di` and `\dn` now answer
   the way PostgreSQL's own command-line client does.
+- **SQL that runs when a tab connects.** Give a connection a query of
+  your own, and every tab that connects to it shows the answer: a quick
+  way to see which server you are on.
 - **Very large results stay still.** The rows you are reading no longer
   move while millions more arrive.
 
@@ -403,6 +406,62 @@ one of the three answers, and from then on the click does that without
 asking. You change it back in Settings under Connections, Click, **With a
 script on another connection**.
 
+## SQL that runs when a tab connects
+
+When several servers look alike, it is hard to tell which one a tab is
+on. A connection can now run SQL of yours the moment a tab connects to
+it, and show you the answer. A query such as
+`select name from app.instance` then tells you where you are, every time.
+
+**Where you set it.** Open the connection's editor (right-click the
+connection, Edit) and find **Run on connect** in its Session section.
+Write one statement or several. Set it on a group and every connection in
+the group uses it; a connection's own command wins over its group's. In
+Settings, under Connections, Session, the same field applies to every
+connection that has no command of its own.
+
+**Where the answer goes.** You choose, in the field named **The answer**
+beside the command:
+
+- **In the Console** (the panel at the bottom that records what the app
+  did): the SQL and its result as a table. This is what you get unless
+  you choose otherwise. A second choice does the same without the small
+  notification in the corner.
+- **In the tab's results, as a grid:** the answer is a normal results
+  grid, with a **Run on connect** mark on it. A click on the mark opens
+  the place the command is set in. When pressing Run is what connects the
+  tab, you get two grids, the command's first and then your query's.
+- **Not shown:** the command runs and nothing is displayed.
+
+Two more fields decide whether the server's messages (a `NOTICE`, a
+`RAISE` of your own) are shown, and how many rows of a result the Console
+shows (50 unless you change it).
+
+**What it does and does not do.**
+
+- It runs on the tab's own connection, exactly as you wrote it. What it
+  sets (`SET search_path`, for example) stays in force for that tab.
+- Only a tab runs it. The checks PlumeSQL makes in the background, and
+  the reading of a database's structure, never do.
+- If the server refuses a statement, you see PostgreSQL's error in the
+  Console and the tab stays connected.
+- A command still running after 30 seconds is stopped.
+
+**Nobody can slip a command in.** SQL that runs by itself on your servers
+must be SQL you agreed to, so PlumeSQL asks when a command is saved, new
+or changed:
+
+- In the desktop app, your system confirms it is you (Touch ID or your
+  account's password on macOS, a system dialog on Windows and Linux), the
+  way Copy Password does. The prompt names where the command applies and
+  shows how it begins. Removing a command asks nothing.
+- A command that got into the settings some other way (a settings file
+  edited by hand or synced from another computer, for example) does not
+  run. The Console says so and offers **Review**, which shows the SQL in
+  full and asks.
+- A command is never read from a workspace's settings, so a project you
+  cloned cannot bring one with it.
+
 ## The Objects tree
 
 The Objects tree lists what a database holds. The small arrow on a table's
@@ -612,6 +671,9 @@ The Database Dictionary:
 
 The window:
 
+- **A wide table in the Console is readable.** A table with many columns
+  in the Console was squeezed until every value broke letter by letter.
+  It now keeps its columns at a readable width and scrolls sideways.
 - **Files made in the Terminal show up in the SQL Explorer right away.**
   When a program in PlumeSQL's own Terminal created files in your
   workspace (an AI assistant such as Claude Code, a build, or a simple
