@@ -670,6 +670,37 @@ read.
   App**. When you save there and come back to PlumeSQL, the grid shows
   the saved file again.
 
+## A language for a value opened in a tab
+
+A long value in a result, such as a query or a document stored in a text
+column, can be read in a tab of its own: right-click the cell and choose
+**Open Value in Tab**. Until now that tab showed plain text, or JSON when
+the value was JSON. Now you can say what the text is.
+
+- **Choose the language.** The tab's header has a button that names the
+  language in use, **Plain Text** at first. Click it and choose
+  **SQL**, **JSON**, **JavaScript**, **Python** or **Markdown**, and the
+  value is coloured as that language at once. The same name stands in the
+  status bar at the bottom of the window, and a click there opens the
+  same list.
+- **More languages.** The list also has every language you installed
+  from Open VSX, a public catalogue of editor extensions, and **Find a
+  Language on Open VSX…** to look for another, such as YAML or XML.
+  Install it, then choose it from the list.
+- **Remembered for the column.** PlumeSQL remembers your choice for the
+  column the value came from: that column of that table or view on that
+  connection, or that column of a CSV file or an Excel sheet. The next
+  value you open from it is coloured the same way, from any row and any
+  query. For a column that a query calculates, the choice is remembered
+  for that column name in that saved script. The choices are kept for
+  the workspace you are in.
+- **Back to the default.** Choose **Automatic** to forget the choice.
+- **Still read only.** The language only colours the text. The value
+  cannot be edited in this tab.
+
+**Open Value in Tab** also works on the grid of a CSV file or an Excel
+sheet.
+
 ## Results in the Console
 
 The Console is the panel at the bottom of the window. On its input line,
