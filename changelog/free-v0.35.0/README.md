@@ -428,6 +428,11 @@ row expands its details under it.
   A column shows **PK** or **FK** before its name when it is part of the
   primary key or of a foreign key, and an index that serves a key says so
   ("backs the primary key").
+
+  With the pointer on one of these rows, or on a row of **Depends on** and
+  **Used by**, a **Reveal in Tree** button appears beside Open DDL: it
+  shows that object's own row in the tree, as the same entry in the row's
+  right-click menu does.
 - **"Depends on" and "Used by" open when you ask.** These two sections
   list what an object needs and what needs it. On a large database they
   can hold thousands of rows, and they used to open with every table you
