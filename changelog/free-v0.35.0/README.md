@@ -793,11 +793,18 @@ at the editor.
 - **The transaction.** While a transaction is open (you ran `BEGIN` and
   have not yet committed or rolled back), it adds **in transaction** in
   amber, and **transaction failed** in red after an error inside it.
-- **A click switches the tab's connection.** Where the tab cannot switch
-  (a file that names its own connection), the click opens the
-  connection's settings instead.
+- **A click switches the tab's connection** in a script or a diagram.
+  Some tabs belong to one connection and never change it: a connection's
+  settings, a Database Dictionary (a Markdown document PlumeSQL keeps up
+  to date from one database), an object's definition, a saved result.
+  There the label names that connection and offers no change.
 - **Yours to hide.** Right-click the title bar and uncheck **Connection
   Environment**.
+- **Or in the title's centre.** The **Connection in the title** setting
+  (Settings, Appearance, Window; off unless you turn it on) adds the
+  connection to the workspace's name in the middle of the title bar:
+  **mathmodule @ legendea**, or with its group **mathmodule @ legendea
+  in Production**.
 
 ## Smaller changes
 
@@ -882,6 +889,12 @@ The Database Dictionary:
 
 The window:
 
+- **The Objects tab shows the connection of the tab you are in, for
+  every tab.** With a connection's settings or a Database Dictionary
+  open, the Objects tab showed whichever connection was used last. It
+  now shows the connection being edited, or the one the dictionary is
+  bound to. A dictionary not yet bound to a connection on your computer
+  shows none, and a click on the Objects tab's header binds it.
 - **A wide table in the Console is readable.** A table with many columns
   in the Console was squeezed until every value broke letter by letter.
   It now keeps its columns at a readable width and scrolls sideways.
