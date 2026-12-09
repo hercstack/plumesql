@@ -39,6 +39,12 @@ their own, and keeps very large results steady while they load.
   way to see which server you are on.
 - **Very large results stay still.** The rows you are reading no longer
   move while millions more arrive.
+- **CSV files open as a grid.** A `.csv` or `.tsv` file opens in the
+  same grid a query's result has, with charts and other extensions, and
+  its text one click away.
+- **Extensions managed from one menu.** Add an extension to a result,
+  choose how its view shows and take it off again, all from the result's
+  menu.
 
 ## Writing SQL
 
@@ -575,6 +581,78 @@ same way for every kind of row, and for connections too.
 A view leaves out what searches, filters or creates in the whole tree
 (find, the filters, New Connection, New File): what it shows is your own
 choice of rows.
+
+## CSV and TSV files as a grid
+
+A CSV file is a table saved as text: one row per line, the values
+separated by commas. A TSV file is the same with tabs. Opening one from
+the Explorer used to show that text. Now it shows the rows in the grid a
+query's result has.
+
+- **Grid and Source.** A switch at the start of the tab's toolbar goes
+  between **Grid**, the rows, and **Source**, the file's text as before.
+  PlumeSQL remembers, per file, which one you left it on.
+- **Columns get a type.** The first line names the columns. PlumeSQL
+  then reads every value of a column, not a sample, and treats the column
+  as a whole number, a decimal number, true or false, a date or a date
+  with a time only when all of its values are one; anything else is text.
+  A value with a leading zero, such as the postal code `01001`, stays
+  text. Numbers then sort as numbers and line up on the right. The values
+  themselves are shown exactly as the file has them.
+- **Other separators.** In a `.csv` file PlumeSQL looks at the first line
+  and uses whichever of comma, semicolon, tab and `|` splits it into the
+  most values. A `.tsv` file is always read by tabs.
+- **Sort, filter and charts.** The grid sorts and filters as a result's
+  does, and extensions (add-ons from the Extensions tab, such as a bar
+  chart or a format for a column) work on it too.
+- **Read only.** The grid has no Edit, New row or Paste: the file is
+  changed on Source. The grid shows the file as it was last saved, and
+  says so above the rows while Source has unsaved changes.
+- **Nothing is written into your file.** What you choose for a file (an
+  extension, how its view shows, the answers you save in an extension's
+  form, a column's format) is kept by PlumeSQL in its own settings folder,
+  under the file's full path. The CSV file itself is not changed, and no
+  file is added beside it. If the file is moved or renamed, these choices
+  do not follow it.
+- **No database involved.** The file is read by PlumeSQL on your
+  computer. Nothing is sent to a database, and the tab needs no
+  connection.
+
+## Extensions from one menu
+
+An extension can change how a result looks: a chart beside the rows, a
+format for a column. Until now, adding one went through a list in two
+steps, taking it off was a second step of that list, and how its view
+shows was mostly typed by hand as a word in a comment above the query.
+Now one menu does it.
+
+Right-click a column header of a result, or open the result's **⋯** menu,
+and choose **Extensions**. It lists each extension applied to that
+result, then **Add Extension…**.
+
+- **Show** (for an extension that has a view, such as a chart) chooses
+  how the view appears: **In Its Own Tab (default)**, **First, Before the
+  Grid**, **Beside the Grid** or **Instead of the Grid**. The current one
+  is checked, and the result changes at once. To go back, choose **In Its
+  Own Tab (default)**.
+- **Remove.** One entry for each way the extension is applied, named for
+  what it undoes: **Remove from This Query**, **Detach from** a table,
+  **Stop Applying Everywhere** and so on. On a CSV file it is **Remove
+  from** the file.
+- **Open the Extension** opens its page, and **More…** the other ways of
+  applying it.
+- **Add Extension…** lists only extensions that can change a result. It
+  used to list every installed extension, including ones that work on
+  something else, such as an export of the database's structure.
+  Extensions from the Marketplace that you have not installed are listed
+  too, under **Not installed (Marketplace)**: choosing one asks to
+  install it first, as every install does, and then asks how to apply it.
+
+In a script, **Show** and **Remove** change the `-- @extension` comment
+line above the query, the same line you can write by hand, so the menu
+and the line always agree. A chart's own **⋯** menu, the right-click menu
+on a statement in the editor and the small **⧉** link above a statement
+have the same **Show** and **Remove** entries.
 
 ## Images and other binary files
 
