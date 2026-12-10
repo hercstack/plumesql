@@ -393,6 +393,13 @@ upright and a pixel smaller, and the names of tables in bold:
 The code editor and the results grid are not affected: their font and
 size stay the ones you set in Settings.
 
+PlumeSQL's own themes in the Marketplace have new versions that use
+this, all but PlumeSQL Classic: in most of them a comment under a row
+of the trees is now written in the theme's comment color, the one the
+editor writes a SQL comment in. Desktop 95 has a bold title bar, High
+Contrast heavier names in the trees, and Retro statistics in the code
+font. These versions need PlumeSQL 0.35.0.
+
 ### Theme Reference
 
 **Help ▸ Theme Reference** (also in the command palette, and in the menu

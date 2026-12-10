@@ -18,6 +18,10 @@ Install, then pick one in **Select Color Theme** (the cog menu, the command pale
 
 Everything follows the theme: the editor and its syntax colors, the object tree, the result grid, the terminal, and every chart view that paints with the palette it is handed.
 
+## Text
+
+In Rosé Pine and Rosé Pine Dawn, comments under the rows of the trees (a table's or a column's comment) are written in the theme's comment color, the one the editor writes a SQL comment in. Rosé Pine Moon keeps the trees' usual grey there, because its comment color is too faint to read at that size. This needs PlumeSQL 0.35.0 or later.
+
 ## Credits
 
 The palettes of [Rosé Pine](https://rosepinetheme.com) by the Rosé Pine organization (MIT); keywords take Pine a step brighter so they read at night.

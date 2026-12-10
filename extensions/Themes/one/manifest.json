@@ -2,8 +2,8 @@
   "format": 1,
   "id": "one",
   "kind": "theme",
-  "version": "1.0.0",
-  "plumesql": ">=0.22.0",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
   "name": "One Dark and Light",
   "description": "Atom's beloved pair, the most installed dark theme there is and its bright twin",
   "categories": [

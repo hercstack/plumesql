@@ -63,6 +63,11 @@
         "type": "#78d9ec",
         "func": "#c58af9",
         "annotation": "#f6aea9"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#7d848b"
+        }
       }
     },
     {
@@ -95,6 +100,11 @@
         "type": "#5fc4c0",
         "func": "#b6a4ff",
         "annotation": "#e59f6f"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#5d7a91"
+        }
       }
     },
     {
@@ -127,6 +137,11 @@
         "type": "#7fb6b0",
         "func": "#e8c07d",
         "annotation": "#c29bd6"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#857566"
+        }
       }
     }
   ]

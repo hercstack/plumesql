@@ -36,3 +36,7 @@ Install, then pick one in **Select Color Theme** (the cog menu, the
 command palette or its shortcut): the window repaints as the highlight
 moves, and Escape puts your theme back. Needs PlumeSQL 0.29.0 or later,
 the first release that draws controls in relief.
+
+## Text
+
+In Desktop 95 and Studio Classic the title bar is bold and comments under the rows of the trees stand upright; in Studio Classic and Studio Modern those comments take the theme's comment color. This needs PlumeSQL 0.35.0 or later.

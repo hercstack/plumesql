@@ -17,6 +17,10 @@ Install, then pick one in **Select Color Theme** (the cog menu, the command pale
 
 Everything follows the theme: the editor and its syntax colors, the object tree, the result grid, the terminal, and every chart view that paints with the palette it is handed.
 
+## Text
+
+Comments under the rows of the trees stand upright, in the theme's comment color, and the names in the trees are a step heavier, both easier to read at a glance. This needs PlumeSQL 0.35.0 or later.
+
 ## Credits
 
 After VS Code's own high contrast themes; Monaco draws on its high contrast base, which outlines focused and hovered widgets.

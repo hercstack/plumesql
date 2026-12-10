@@ -62,6 +62,14 @@
       "shape": {
         "corners": "square",
         "bevels": "raised"
+      },
+      "text": {
+        "titlebar": {
+          "weight": "bold"
+        },
+        "tree.comment": {
+          "italic": false
+        }
       }
     },
     {
@@ -130,6 +138,15 @@
       "shape": {
         "corners": "square",
         "bevels": "raised"
+      },
+      "text": {
+        "titlebar": {
+          "weight": "bold"
+        },
+        "tree.comment": {
+          "color": "#008000",
+          "italic": false
+        }
       }
     },
     {
@@ -194,6 +211,11 @@
       "fonts": {
         "ui": "Segoe UI",
         "code": "Consolas"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#008000"
+        }
       }
     }
   ]

@@ -18,6 +18,10 @@ Install, then pick one in **Select Color Theme** (the cog menu, the command pale
 
 Everything follows the theme: the editor and its syntax colors, the object tree, the result grid, the terminal, and every chart view that paints with the palette it is handed.
 
+## Text
+
+Comments under the rows of the trees (a table's or a column's comment) are written in the theme's comment color, the one the editor writes a SQL comment in. This needs PlumeSQL 0.35.0 or later.
+
 ## Credits
 
 Colors after [GitHub's Primer](https://primer.style) and its VS Code theme (MIT). Not affiliated with GitHub.

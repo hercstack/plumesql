@@ -33,6 +33,10 @@ you picked yourself (the editor's, the interface's, the pages', the
 results') stays yours: the theme's faces only fill what you left at its
 default. Needs PlumeSQL 0.28.0 or later.
 
+## Text
+
+Comments under the rows of the trees stand upright, as on the machines these themes remember, in the theme's comment color, and a row's statistics are in the code font. Handheld keeps the trees' usual grey there, because its comment color is too faint to read at that size. This needs PlumeSQL 0.35.0 or later.
+
 ## Credits
 
 The font: [Departure Mono](https://departuremono.com) by Helena Zhang,

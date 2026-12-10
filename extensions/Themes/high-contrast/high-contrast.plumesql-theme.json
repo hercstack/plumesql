@@ -34,6 +34,15 @@
         "type": "#4ec9b0",
         "func": "#dcdcaa",
         "annotation": "#c586c0"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#7ca668",
+          "italic": false
+        },
+        "tree.name": {
+          "weight": "medium"
+        }
       }
     },
     {
@@ -69,6 +78,15 @@
         "type": "#185e73",
         "func": "#5e2cbc",
         "annotation": "#b5200d"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#515151",
+          "italic": false
+        },
+        "tree.name": {
+          "weight": "medium"
+        }
       }
     }
   ]

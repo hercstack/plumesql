@@ -16,6 +16,10 @@ Install, then pick it in **Select Color Theme** (the cog menu, the command palet
 
 Everything follows the theme: the editor and its syntax colors, the object tree, the result grid, the terminal, and every chart view that paints with the palette it is handed.
 
+## Text
+
+Comments under the rows of the trees (a table's or a column's comment) are written in the theme's comment color, the one the editor writes a SQL comment in. This needs PlumeSQL 0.35.0 or later.
+
 ## Credits
 
 After the Monokai color scheme by Wimer Hazenberg, as the VS Code built-in carries it.

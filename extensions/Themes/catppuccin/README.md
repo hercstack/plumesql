@@ -19,6 +19,10 @@ Install, then pick one in **Select Color Theme** (the cog menu, the command pale
 
 Everything follows the theme: the editor and its syntax colors, the object tree, the result grid, the terminal, and every chart view that paints with the palette it is handed.
 
+## Text
+
+In Catppuccin Frappé, Catppuccin Macchiato and Catppuccin Mocha, comments under the rows of the trees (a table's or a column's comment) are written in the theme's comment color, the one the editor writes a SQL comment in. Catppuccin Latte keeps the trees' usual grey there, because its comment color is too faint to read at that size. This needs PlumeSQL 0.35.0 or later.
+
 ## Credits
 
 The palettes of [Catppuccin](https://catppuccin.com) by the Catppuccin organization (MIT); Latte darkens yellow and sky a step so they read as text.
