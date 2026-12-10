@@ -25,6 +25,10 @@ their own, and keeps very large results steady while they load.
 - **Icons of your choosing for anything in a tree.** Pick from over 2,000
   icons (animals, food, transport and more) or an emoji for a table, a
   folder, a file or a whole kind of object, and color each kind.
+- **Icon themes.** Install a set of icons from the Extensions tab and the
+  Objects tree, the Explorer and the window's own buttons wear it, in
+  color. Two come with this release, and you can save the icons you use
+  as a theme of your own.
 - **Views of connections, and views that tell where their rows come
   from.** Gather connections and groups in a view of your own, give any
   view an icon and a color, and fill it from the view itself.
@@ -250,6 +254,55 @@ palette, which shows each theme on your tree before you pick it. A kind
 the theme has no icon for keeps PlumeSQL's own. Open VSX in the
 Extensions tab lists these themes, with a kind of their own in its
 filter.
+
+### Icon themes from PlumeSQL's Marketplace
+
+An icon theme is a new kind of extension in the Extensions tab, under
+**Icon Themes**. It can draw the kinds of objects in the Objects tab, the
+files and folders in the Explorer, the editor tabs and Search, and the
+icons of the window itself: the side tabs, the buttons of the title bar
+and the status bar, the menu dots, Run and Cancel, a result's toolbar and
+the rest. A theme may draw all of these or only some, down to a single
+icon, and the icons it does not draw stay PlumeSQL's own.
+
+Two are published:
+
+- **Lucide Objects** draws in thin lines.
+- **Duotone Objects** draws the same pictures with their main shape
+  filled in a soft tint, which makes them easier to tell apart at a
+  glance.
+
+Both come in color: each kind of object in its own (tables blue, views
+green, functions violet, indexes and triggers yellow, constraints and
+policies red), files by what they hold (SQL blue, JSON yellow, images
+violet, archives red), and buttons by what they do (Run green, Cancel
+red, Refresh blue).
+
+A theme's page draws a sample Objects tree as it is now and as it will
+look with the theme, and every kind of object in the theme's picture
+beside PlumeSQL's own. **Preview** puts it on your Objects tab until you
+press **Stop Preview** or Escape, or leave the page. **Install and Use**
+puts it on at once; **Stop Using** takes it off and Uninstall removes it.
+An installed theme is also listed in **Product Icon Theme…** and, when it
+draws files, in **File Icon Theme…**, beside the VS Code themes;
+**Browse Icon Themes…** in Product Icon Theme's list opens the
+Marketplace at them.
+
+While you use a theme, it draws over the icons you chose yourself in the
+icon gallery wherever it has a picture for them, and so does a VS Code
+file icon theme in the Explorer. Your icons are not deleted: stop using
+the theme and they are back. Where the theme's picture has no color of
+its own, the color you chose still applies.
+
+**Save Icons as Icon Theme…** (in Product Icon Theme's list, under
+Themes in the app menu and in the command palette) writes the icons you
+use now as an icon theme of your own, in **My Extensions**: every kind
+of object as it looks now, with the icon and color you chose for it,
+every icon of the window by name, and the files of the icon theme you
+use. It is a plain text file you can edit, keep, share or publish like
+any other extension of yours. Pictures that are not made of simple
+shapes (an emoji, a VS Code theme's icons) are left out, and the Console
+says which.
 
 ## The Connections tree
 

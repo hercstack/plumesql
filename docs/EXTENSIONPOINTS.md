@@ -141,6 +141,20 @@ Colors for the app's design tokens, perhaps the names of two faces and a shape: 
 - **Since:** PlumeSQL 0.22.0
 - **Specified in:** THEMES.md, section 1. The file
 
+## Icon theme extensions
+
+### icon theme extension (`icon-theme`)
+
+Pictures for the window, every part optional: the kinds of database objects (worn in the Objects tab and wherever the app names a kind), the files and folders of the Explorer, the tabs and Search, and the window's own icons (side tabs, buttons, toolbars, pickers), no code.
+
+- **Changes:** Objects, Appearance
+- **File:** `<id>.plumesql-icons.json`
+- **Starter:** New Extension ▸ Icon theme extension, or Save Icons as Icon Theme… (starts from the icons in use)
+- **Runs in:** nothing: data the app reads
+- **Limits:** plain shapes only (path, rect, circle, ellipse, line, polyline, polygon, g) with their geometry, in the row's color or one of the named colors (yellow, green, blue, red, violet, gray): no text, no image, no URL; the window's icons by the names the app draws (about 260, written out whole by Save Icons as Icon Theme…); over the user's own icons wherever it has a picture; a color of theirs still applies where the picture names none
+- **Since:** PlumeSQL 0.35.0
+- **Specified in:** CATALOG.md, section 4.10 Icon themes
+
 ## Diagram style extensions
 
 ### diagram style extension (`diagram-style`)

@@ -23,6 +23,7 @@ const MAIN_KINDS = [
   ['.plumesql.js', 'module'],
   ['.plumesql-theme.json', 'theme'],
   ['.plumesql-diagram-style.json', 'diagram-style'],
+  ['.plumesql-icons.json', 'icon-theme'],
   ['.plumesql-pack.json', 'pack']
 ]
 
@@ -124,6 +125,10 @@ export function deriveAreas(kind, text = '') {
     for (const w of words) for (const a of forAreas(w)) out.add(a)
   } else if (kind === 'theme') out.add('appearance')
   else if (kind === 'diagram-style') out.add('diagram')
+  else if (kind === 'icon-theme') {
+    out.add('objects')
+    out.add('appearance')
+  }
   return AREAS.filter((a) => out.has(a))
 }
 
