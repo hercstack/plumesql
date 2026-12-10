@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "lucide-objects",
+  "version": "1.0.0",
+  "plumesql": ">=0.35.0",
+  "name": "Lucide Objects",
+  "description": "Line pictures from the Lucide icon set in color, for database objects, files and folders, and the window's own icons",
+  "categories": [
+    "Icon Themes"
+  ],
+  "tags": [
+    "icons",
+    "lucide",
+    "outline",
+    "objects",
+    "tree",
+    "files",
+    "explorer"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "lucide-objects.plumesql-icons.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "ISC"
+}

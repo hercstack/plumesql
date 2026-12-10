@@ -17,7 +17,7 @@ extensions/
   tools/execute.mjs               every .plumesql.sql executes on a PostgreSQL matrix
   <Category>/<id>/manifest.json   section 4
   groups.json                     the audience groups the categories belong to (4.2)
-  <Category>/<id>/<id>.plumesql.sql | <id>.plumesql.run | <id>.plumesql.js | <id>.plumesql-theme.json | <id>.plumesql-diagram-style.json | <id>.plumesql-pack.json
+  <Category>/<id>/<id>.plumesql.sql | <id>.plumesql.run | <id>.plumesql.js | <id>.plumesql-theme.json | <id>.plumesql-icons.json | <id>.plumesql-diagram-style.json | <id>.plumesql-pack.json
   <Category>/<id>/*.js            helper modules a grid extension imports (optional)
   <Category>/<id>/README.md       the page the app renders in the detail view
   <Category>/<id>/media/*         screenshots, gifs, clips the README references
@@ -55,7 +55,7 @@ One JSON object per extension, UTF-8, no comments. Fields:
 |---|---|---|
 | `format` | yes | The manifest format version, the integer `1`. A reader refuses a manifest whose `format` it does not know. |
 | `id` | yes | The extension id (4.1). MUST equal the directory name. |
-| `kind` | no | Derived from the files (4.9) and best left out: `query`, `command`, `grid`, `refactor`, `model`, `theme`, `diagram-style` or `pack`. When present it MUST equal what the files say, or the validator refuses it (rule 3). A `.plumesql.js` module is a `refactor` extension when its default export declares refactors, a `model` extension when it declares lenses or exports, and a `grid` extension otherwise. A refactor extension's module declares refactors and nothing else, a model extension's lenses and exports and nothing else (docs/GRIDJSSPEC.md, Refactors; Lenses and exports): the app reads only what the kind allows, and the deep check refuses the rest. A `model` extension needs PlumeSQL 0.34.0 (`"plumesql": ">=0.34.0"`): an older reader skips the kind. The catalog and the lock always carry the derived kind, so an older app that reads it there is unaffected. |
+| `kind` | no | Derived from the files (4.9) and best left out: `query`, `command`, `grid`, `refactor`, `model`, `theme`, `icon-theme`, `diagram-style` or `pack`. When present it MUST equal what the files say, or the validator refuses it (rule 3). A `.plumesql.js` module is a `refactor` extension when its default export declares refactors, a `model` extension when it declares lenses or exports, and a `grid` extension otherwise. A refactor extension's module declares refactors and nothing else, a model extension's lenses and exports and nothing else (docs/GRIDJSSPEC.md, Refactors; Lenses and exports): the app reads only what the kind allows, and the deep check refuses the rest. A `model` extension needs PlumeSQL 0.34.0 (`"plumesql": ">=0.34.0"`): an older reader skips the kind. The catalog and the lock always carry the derived kind, so an older app that reads it there is unaffected. |
 | `version` | yes | Semantic version `MAJOR.MINOR.PATCH` of this extension. Bumped on every change to a file the app installs (`files`: everything in the directory but `manifest.json`, `README.md` and `media/`; the validator enforces the bump against the previous catalog's lock). A change to the manifest alone (its tags, description, categories) keeps the version: it reaches every reader with the next catalog read and offers no update, since the installed files are the same. |
 | `plumesql` | yes | The minimum PlumeSQL version this extension needs, `">=X.Y.Z"`: the first release that has every feature the extension uses. A release of the app that does not meet it leaves the extension out of Recommended and Available (a search still finds it), refuses to install it, and does not offer an update to a version that needs more; a development build, running ahead of its last release, meets every requirement. |
 | `name` | yes | The display name, at most 40 characters. Title case, no trailing period. |
@@ -406,6 +406,168 @@ name it are cleared, and the diagrams that name it name no style any
 more), **Set as Workspace Default** and **Set as Global Default**. The
 row's menu has the same entries.
 
+### 4.10 Icon themes
+
+An icon theme extension (`"kind": "icon-theme"`, PlumeSQL 0.35.0 and
+later) is PICTURES for the window: no code, no dependencies, no
+externals, its main file `<id>.plumesql-icons.json` the directory's only
+file besides the manifest, the README and `media/`. It may draw three
+things, each optional, down to a single picture:
+
+- the KINDS of database objects (`icons`), wherever the app names a kind
+  with one: the Objects tab's rows and folders, the Object filter
+  window, the Outline, a DDL viewer's header and tab, and a diagram's
+  cards;
+- the FILES and folders (`files`): the Explorer's rows, the editor tabs
+  and Search;
+- the window's own ICONS (`ui`): every icon PlumeSQL draws in its
+  chrome, from the side tabs and the title bar's toggles to a result's
+  toolbar, a field's pickers and the menu dots.
+
+It is worn the way VS Code's themes are. Its kinds and chrome as the
+product icon theme, chosen in Product Icon Theme and kept in the global
+`window.productIconTheme` setting as `ext:` and the extension's id; its
+files as the file icon theme, chosen in File Icon Theme and kept in the
+global `files.iconTheme` setting the same way. Use on its page puts it
+on wherever it draws, Stop Using takes it off everywhere.
+
+```json
+{
+  "iconTheme": 1,
+  "name": "Lucide Objects",
+  "definitions": {
+    "sql": { "svg": "<path d=\"M10 12.5 8 15l2 2.5\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/>", "color": "blue" },
+    "folder": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>"
+  },
+  "icons": {
+    "tables": "<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>"
+  },
+  "files": {
+    "folder": "#folder",
+    "fileExtensions": { "sql": "#sql" },
+    "folderNames": { "scripts": "#folder" }
+  },
+  "ui": {
+    "view.search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>"
+  }
+}
+```
+
+`iconTheme` is the format's version, 1. `name` (1 to 80 characters) is
+what the pickers list. Every other field is optional; a file that draws
+nothing at all is not worn.
+
+A PICTURE, wherever one stands, is the inside of an SVG drawn in a 24 by
+24 box, with no fill, stroked 2 wide with round ends and joins, as
+PlumeSQL draws its own, in the color of what it marks (the row's text,
+a kind's color under `objects.iconColors`). It is written as the shapes
+alone, as `#` and the name of one of `definitions`, or as an object
+`{ "svg": ..., "color": ... }` whose `svg` is either of those and whose
+`color` is one of the app's named colors, `yellow`, `green`, `blue`,
+`red`, `violet` or `gray` (design tokens, so a color follows the theme
+showing; a name it does not know is drawn in the row's color, and the
+Console says so).
+
+`definitions` holds pictures by a name (letters, digits, `.`, `_` and
+`-`, up to 64), for a picture several entries share; a definition is
+shapes, never another definition.
+
+`icons` holds, by a kind's key, its picture. The keys are `schema`,
+`extensions`, `roles`, `tables`, `views`, `materialized_views`,
+`functions`, `procedures`, `sequences`, `types`, `enums`, `ranges`,
+`domains`, `aggregates`, `constraints`, `indexes`, `foreign_tables`,
+`servers`, `foreign_data_wrappers`, `statistics`, `event_triggers`,
+`publications`, `column` (a relation's column), `option` (a foreign
+server's or table's option), `mapping` (a user mapping), `parameter` (a
+routine's parameter), `triggers`, `policies` and `rules`. A kind the
+theme has no picture for keeps PlumeSQL's own.
+
+`files` holds VS Code's file icon theme maps by their VS Code names
+(docs/VSCODEIMPORT.md 5), read by VS Code's rules, each value a picture:
+`file`, `folder` and `folderExpanded` (the defaults), and the maps
+`fileExtensions` (`"sql"`, `"test.sql"`), `fileNames` (`"package.json"`),
+`folderNames`, `folderNamesExpanded` and `languageIds`, each at most
+2,000 entries. Names are matched in lower case. A file or folder the
+theme has no picture for keeps PlumeSQL's own mark.
+
+`ui` holds, by name, the pictures of the window's own icons. A name is
+an area and what the icon is, joined by a dot: `view.search` (the
+Search side tab), `button.terminal` (Toggle Terminal), `more` (the three
+dots of the menu buttons), `app.run` (Run beside the editor),
+`results.copy-all-rows`, `field-control.pick-date`, `tab.settings`.
+The app holds every name it draws (generated from its own components,
+about 260 of them), and the simplest way to read them is to write them
+out: **Save Icons as Icon Theme…** (below) writes every name with the
+picture showing there now, so a file edited by hand changes one picture
+without looking a name up. Where an icon is drawn by a theme, the whole
+icon is the theme's picture, stroked like PlumeSQL's own (lines 2 units
+wide, round ends, in the color of the text around it) unless its shapes
+say otherwise.
+
+A name the app does not draw is left out (the Console says which); the
+validator holds a name only to its shape, lowercase words and dashes
+joined by dots, so a theme keeps installing when a later release adds a
+name or retires one.
+
+A picture's shapes are PLAIN SHAPES and nothing else: the elements
+`path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon` and
+`g`, each shape closed by `/>` or its end tag, with these attributes
+alone:
+
+| Attribute | Value |
+|---|---|
+| `d` | path data: its letters, numbers, commas, spaces and signs |
+| `points` | numbers, commas and spaces |
+| `x`, `y`, `width`, `height`, `rx`, `ry`, `cx`, `cy`, `r`, `x1`, `y1`, `x2`, `y2` | a number |
+| `fill`, `stroke` | `none` or `currentColor` |
+| `opacity`, `fill-opacity`, `stroke-opacity` | a number from 0 to 1 |
+| `stroke-width` | a number from 0.5 to 4 |
+| `stroke-linecap` | `round`, `butt`, `square` |
+| `stroke-linejoin` | `round`, `miter`, `bevel` |
+| `fill-rule`, `clip-rule` | `nonzero`, `evenodd` |
+| `stroke-dasharray` | `none` or numbers, commas and spaces |
+
+So a picture has no text, no image, no link, no style and no script; its
+color is the picture's named color or the row's. A tint is
+`fill="currentColor"` with a `fill-opacity`. A picture is at most 4,096
+characters and the file at most 256 KB. The app reads every picture
+through this grammar and writes the shapes out again; a picture it
+refuses, or a key it does not know, is left out (the Console says
+which).
+
+A theme worn draws OVER the icons the user chose in the icon gallery
+(docs/CONNICONS.md: a whole kind's, a folder's and everything in it, a
+row's, in the Objects tab and the Explorer) wherever it has a picture:
+the user's icon stays saved, to come back when the theme is no longer
+worn, and the color the user chose still applies where the picture names
+none. Where the theme has no picture, the user's icon stands. A VS Code
+product or file icon theme draws over them the same way.
+
+**Save Icons as Icon Theme…** (Product Icon Theme's list, the Themes
+menu, the command palette, and New Extension's Icon theme extension)
+writes the icons in use as an icon theme extension of the user's, in My
+Extensions, to keep, share or publish like any other: every kind as it
+is drawn now (the icon the user chose for the kind, else the icon theme
+extension worn, else PlumeSQL's own) in the kind's own color, every icon
+of the window (the worn theme's picture, else PlumeSQL's own), and the
+files of the icon theme extension worn as the file icon theme. What cannot be
+plain shapes (an emoji, a VS Code theme's font glyph or picture) is left
+out, and the Console says what.
+
+Its page draws a sample Objects tree twice, as it is now and as it will
+be after Use (the user's own kind colors applied), then every kind in
+its picture with PlumeSQL's own beside it, so the theme is seen before
+it is installed. **Preview** puts it on the Objects tab for a look,
+installed or not; **Stop Preview**, Escape or leaving the page puts the
+worn icons back, and nothing is written. Not installed: **Install** (the
+pickers list it, nothing changes) and **Install and Use** (installed and
+worn). Installed: **Uninstall** (where it is worn, PlumeSQL's icons come
+back) and **Use**, or **Stop Using** while it is worn. The row's menu
+has Use Icon Theme or Install and Use. An Install from the list opens
+Product Icon Theme on it beside the icons worn now, previewing it, as a
+color theme's install does. Switched off, it is not worn and the window
+shows PlumeSQL's icons until it is switched on again.
+
 ### 4.7 Rolling back
 
 An update keeps the version it replaces: its files move whole to
@@ -436,8 +598,8 @@ code.
 
 The KIND follows from the main file `<id>.<double extension>`:
 `.plumesql.sql` a query extension, `.plumesql.run` a command extension,
-`.plumesql-theme.json` a theme, `.plumesql-diagram-style.json` a diagram
-style, `.plumesql-pack.json` a pack, and `.plumesql.js` a module whose
+`.plumesql-theme.json` a theme, `.plumesql-icons.json` an icon theme,
+`.plumesql-diagram-style.json` a diagram style, `.plumesql-pack.json` a pack, and `.plumesql.js` a module whose
 kind is its parts: the keys of its default export written `key: value`
 whose value is not an empty list (comments are not read; `export default
 [ ... ]`, the older shape, is a list of rules). Refactors make a refactor
@@ -451,7 +613,7 @@ installed, in this order (each with the words a user reads):
 |---|---|---|
 | `results` | Results | A module's rules, views, inspectors or formats; a query's `@for` on a column or a value (`column`, `column(...)`, `value(...)`); a query's or command's `@for statement` (the menu of the result the statement gave); a `@toolbar results` button on a result's header |
 | `editor` | SQL editor | A module's refactors (the lightbulb); a query's or command's `@for statement` (the editor's Statement Actions); a `@toolbar editor` button |
-| `objects` | Objects | A model's lenses (marks on the tree's rows) and exports (Export as on its rows); a query's `@for` on an object kind (the row menu) |
+| `objects` | Objects | A model's lenses (marks on the tree's rows) and exports (Export as on its rows); a query's `@for` on an object kind (the row menu); an icon theme |
 | `diagram` | Diagram | A model's lenses (marks on the cards) and exports; a diagram style |
 | `dictionary` | Dictionary | A model's lenses (badges in a Database Dictionary's preview) and exports |
 | `properties` | Properties | A model's lenses (Properties' Findings) |
@@ -460,7 +622,7 @@ installed, in this order (each with the words a user reads):
 | `explorer` | Explorer | A query's `@for file` or `@for directory` |
 | `extensions` | Extensions tab | Every query and command extension with no `@for`: its row's Run; `@for my extension` |
 | `terminal` | Terminal | Every command extension, which runs in a terminal |
-| `appearance` | Appearance | A theme |
+| `appearance` | Appearance | A theme; an icon theme |
 
 A query or command extension that `@for` attaches to a thing spends what
 that thing supplies (`{object}`, `{statement}`, `{column}`, `{value}`), so
@@ -653,6 +815,11 @@ when:
    0.34.0, or its style file breaks section 4.8 (not JSON, no
    `diagramStyle: 1`, a key of `settings` or a value section 4.8 does
    not list, a color that is not a hex literal, no `name`);
+8k. an icon theme extension carries a file besides its icons file, lists
+   a dependency or an external, asks for a PlumeSQL older than 0.35.0, or
+   its icons file breaks section 4.10 (not JSON, no `iconTheme: 1`, a
+   field besides `iconTheme`, `name` and `icons`, no `name`, a key that is
+   not a kind, a picture that is not plain shapes as listed there);
 9. `permissions` has an unknown key;
 10. reserved;
 11. a `.plumesql.sql` or `.plumesql.run` does not parse under the action

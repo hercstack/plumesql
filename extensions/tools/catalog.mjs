@@ -67,7 +67,7 @@ const ID_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const RANGE_RE = /^>=(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const SPDX_RE = /^[A-Za-z0-9.+-]+$/
-const KINDS = { '.plumesql.sql': 'query', '.plumesql.run': 'command', '.plumesql.js': 'grid', '.plumesql-theme.json': 'theme', '.plumesql-diagram-style.json': 'diagram-style', '.plumesql-pack.json': 'pack' }
+const KINDS = { '.plumesql.sql': 'query', '.plumesql.run': 'command', '.plumesql.js': 'grid', '.plumesql-theme.json': 'theme', '.plumesql-diagram-style.json': 'diagram-style', '.plumesql-icons.json': 'icon-theme', '.plumesql-pack.json': 'pack' }
 // A theme extension's file (PlumeSQL's docs/THEMES.md): the tokens a theme
 // may color, the four it must, and the sixteen ANSI colors it may give the
 // terminal. Every value a hex color, nothing else.
@@ -217,7 +217,7 @@ function collect(category, id) {
   // rule 3: kind, main file, files
   const present = walkFiles(dir).filter((f) => f !== 'manifest.json' && f !== 'README.md' && !f.startsWith('media/'))
   const mainExt = Object.keys(KINDS).find((ext) => present.includes(id + ext))
-  if (!mainExt) fail(where, `no main file ${id}.plumesql.sql, ${id}.plumesql.run, ${id}.plumesql.js, ${id}.plumesql-theme.json or ${id}.plumesql-diagram-style.json`)
+  if (!mainExt) fail(where, `no main file ${id}.plumesql.sql, ${id}.plumesql.run, ${id}.plumesql.js, ${id}.plumesql-theme.json, ${id}.plumesql-diagram-style.json or ${id}.plumesql-icons.json`)
   // The kind follows from the main file (areas.mjs): its double extension,
   // and for a .plumesql.js module the parts its default export declares
   // (refactors: a refactor extension; lenses or exports: a model one; the
@@ -234,6 +234,12 @@ function collect(category, id) {
     if (!/^>=\s*(0\.(3[4-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a diagram style extension needs "plumesql": ">=0.34.0"')
     if (present.length !== 1) fail(where, 'a diagram style extension is its style file alone')
     if ((m.dependencies ?? []).length || (m.externals ?? []).length) fail(where, 'a diagram style extension has no dependencies and no externals')
+  }
+  // rule 8k: an icon theme (catalog section 4.10) is its icons file alone, read from 0.35.0.
+  if (kind === 'icon-theme') {
+    if (!/^>=\s*(0\.(3[5-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'an icon theme extension needs "plumesql": ">=0.35.0"')
+    if (present.length !== 1) fail(where, 'an icon theme extension is its icons file alone')
+    if ((m.dependencies ?? []).length || (m.externals ?? []).length) fail(where, 'an icon theme extension has no dependencies and no externals')
   }
   // rule 3b: a pack is its member list alone, and no code (it names what it
   // installs; each member installs the way its own kind does)
@@ -413,6 +419,7 @@ function collect(category, id) {
   }
   else if (mainExt && kind === 'pack') members = readPack(join(dir, id + mainExt), where)
   else if (mainExt && kind === 'diagram-style') checkDiagramStyle(join(dir, id + mainExt), where)
+  else if (mainExt && kind === 'icon-theme') checkIconTheme(join(dir, id + mainExt), where)
   else if (mainExt) checkHeaders(join(dir, id + mainExt), kind, where)
   if (kind === 'grid' || kind === 'refactor' || kind === 'model') {
     for (const f of present.filter((f) => f.endsWith('.js') && f !== id + mainExt)) checkHeaders(join(dir, f), 'helper', where + '/' + f)
@@ -467,6 +474,146 @@ const DS_DISPLAY_CHOICE = {
 }
 const DS_DISPLAY_COLOR = ['color', 'header', 'titleColor', 'fill', 'textColor', 'border']
 const DS_DISPLAY_BOOL = ['kindIcon', 'kindWord', 'types', 'defaults', 'columnComments', 'comment', 'indexes', 'constraints', 'triggers', 'policies', 'stats', 'values', 'shortTypes', 'definition', 'collapsed', 'fkLines', 'depLines', 'sketch']
+// An icon theme's file (catalog section 4.10): `iconTheme` 1, a name, and a picture for each key,
+// written in plain shapes only. The same rules as the app's reader (web/src/lib/icontheme.ts in the
+// application), which draws nothing it refuses.
+const IT_KEYS = ['schema', 'extensions', 'roles', 'tables', 'views', 'materialized_views', 'functions', 'procedures', 'sequences', 'types', 'enums', 'ranges', 'domains', 'aggregates', 'constraints', 'indexes', 'foreign_tables', 'servers', 'foreign_data_wrappers', 'statistics', 'event_triggers', 'publications', 'column', 'option', 'mapping', 'parameter', 'triggers', 'policies', 'rules']
+const IT_ELEMENTS = ['path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'g']
+const IT_NUM = /^-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?$/i
+const IT_OPACITY = (v) => IT_NUM.test(v) && +v >= 0 && +v <= 1
+const IT_ATTRS = {
+  d: (v) => /^[MmLlHhVvCcSsQqTtAaZz0-9eE.,\s+-]+$/.test(v),
+  points: (v) => /^[0-9eE.,\s+-]+$/.test(v),
+  fill: (v) => v === 'none' || v === 'currentColor',
+  stroke: (v) => v === 'none' || v === 'currentColor',
+  opacity: IT_OPACITY,
+  'fill-opacity': IT_OPACITY,
+  'stroke-opacity': IT_OPACITY,
+  'stroke-width': (v) => IT_NUM.test(v) && +v >= 0.5 && +v <= 4,
+  'stroke-linecap': (v) => ['round', 'butt', 'square'].includes(v),
+  'stroke-linejoin': (v) => ['round', 'miter', 'bevel'].includes(v),
+  'fill-rule': (v) => ['nonzero', 'evenodd'].includes(v),
+  'clip-rule': (v) => ['nonzero', 'evenodd'].includes(v),
+  'stroke-dasharray': (v) => v === 'none' || /^[0-9.]+(?:[\s,]+[0-9.]+)*$/.test(v)
+}
+for (const a of ['x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r', 'x1', 'y1', 'x2', 'y2']) IT_ATTRS[a] = (v) => IT_NUM.test(v)
+
+function iconProblem(markup) {
+  if (typeof markup !== 'string' || !markup.trim()) return 'empty'
+  if (markup.length > 4096) return 'longer than 4096 characters'
+  const token = /\s*<(\/?)([a-z]+)((?:\s+[a-z][a-z0-9-]*\s*=\s*"[^"<>]*")*)\s*(\/?)>/iy
+  const open = []
+  let shapes = 0
+  let at = 0
+  while (at < markup.length && markup.slice(at).trim()) {
+    token.lastIndex = at
+    const m = token.exec(markup)
+    if (!m) return `not a shape at "${markup.slice(at, at + 24).trim()}"`
+    at = token.lastIndex
+    const [, closing, name, attrs, selfClose] = m
+    const el = name.toLowerCase()
+    if (!IT_ELEMENTS.includes(el)) return `<${name}> is not one of ${IT_ELEMENTS.join(', ')}`
+    if (closing) {
+      if (attrs.trim() || open.pop() !== el) return `</${name}> closes nothing`
+      continue
+    }
+    for (const a of attrs.matchAll(/\s*([a-z][a-z0-9-]*)\s*=\s*"([^"<>]*)"/gi)) {
+      const key = a[1].toLowerCase()
+      if (!IT_ATTRS[key]) return `${el}: the attribute ${key} is not allowed`
+      if (!IT_ATTRS[key](a[2].trim())) return `${el}: ${key}="${a[2].trim()}" is not allowed`
+    }
+    if (el !== 'g') shapes++
+    if (el === 'g' && !selfClose) open.push(el)
+    else if (!selfClose) {
+      token.lastIndex = at
+      const c = token.exec(markup)
+      if (!c || c[1] !== '/' || c[2].toLowerCase() !== el) return `<${el}> is not closed`
+      at = token.lastIndex
+    }
+  }
+  if (open.length) return '<g> is not closed'
+  if (!shapes) return 'no shape'
+  return null
+}
+
+// The names of the app's own chrome an icon theme may draw (its `ui` section), the app's
+// UI_ICON_NAMES (web/src/lib/icontheme.ts there).
+// A `ui` name is the app's (generated there from its components, and growing with it): the
+// validator holds it to the shape of a name, the app leaves out one it does not draw.
+const IT_UI_NAME = /^[a-z][a-z0-9-]*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)*$/
+const IT_COLORS = ['yellow', 'green', 'blue', 'red', 'violet', 'gray']
+const IT_FILE_ONE = ['file', 'folder', 'folderExpanded']
+const IT_FILE_MAPS = ['fileExtensions', 'fileNames', 'folderNames', 'folderNamesExpanded', 'languageIds']
+
+function checkIconTheme(file, where) {
+  const text = readFileSync(file, 'utf8')
+  if (text.length > 256 * 1024) return fail(where, 'the icons file is larger than 256 KB')
+  let doc
+  try {
+    doc = JSON.parse(text)
+  } catch (err) {
+    return fail(where, `the icons file is not JSON: ${err.message}`)
+  }
+  const obj = (v) => v && typeof v === 'object' && !Array.isArray(v)
+  if (!obj(doc)) return fail(where, 'the icons file is not a JSON object')
+  for (const k of Object.keys(doc)) if (!['iconTheme', 'name', 'definitions', 'icons', 'files', 'ui'].includes(k)) fail(where, `the icons file has an unknown field "${k}"`)
+  if (doc.iconTheme !== 1) fail(where, 'the icons file needs "iconTheme": 1')
+  if (typeof doc.name !== 'string' || !doc.name.trim() || doc.name.length > 80) fail(where, 'the icons file needs a "name" of 1 to 80 characters')
+  for (const k of ['definitions', 'icons', 'files', 'ui']) if (doc[k] !== undefined && !obj(doc[k])) fail(where, `"${k}" must be an object`)
+  const defs = obj(doc.definitions) ? doc.definitions : {}
+  // A picture: shapes, `#` and a definition, or { svg, color } with a named color.
+  let pictures = 0
+  const picture = (path, v, inDefs = false) => {
+    let shapes = v
+    if (obj(v)) {
+      for (const k of Object.keys(v)) if (!['svg', 'color'].includes(k)) fail(where, `${path}.${k}: a picture takes svg and color`)
+      if (v.color !== undefined && !IT_COLORS.includes(v.color)) fail(where, `${path}.color: one of ${IT_COLORS.join(', ')}`)
+      shapes = v.svg
+    }
+    if (typeof shapes === 'string' && shapes.startsWith('#')) {
+      if (inDefs) return fail(where, `${path}: a definition is shapes, never another definition`)
+      if (!Object.hasOwn(defs, shapes.slice(1))) return fail(where, `${path}: no definition ${shapes.slice(1)}`)
+      pictures++
+      return
+    }
+    const why = iconProblem(shapes)
+    if (why) return fail(where, `${path}: ${why}`)
+    pictures++
+  }
+  for (const [k, v] of Object.entries(defs)) {
+    if (!/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(k)) fail(where, `definitions.${k}: not a name (letters, digits, . _ -)`)
+    picture(`definitions.${k}`, v, true)
+  }
+  const defCount = pictures
+  for (const [k, v] of Object.entries(obj(doc.icons) ? doc.icons : {})) {
+    if (!IT_KEYS.includes(k)) {
+      fail(where, `icons.${k}: not a kind the app draws (${IT_KEYS.join(', ')})`)
+      continue
+    }
+    picture(`icons.${k}`, v)
+  }
+  for (const [k, v] of Object.entries(obj(doc.ui) ? doc.ui : {})) {
+    if (!IT_UI_NAME.test(k)) {
+      fail(where, `ui.${k}: not the shape of an icon's name (area.name, lowercase words and dashes)`)
+      continue
+    }
+    picture(`ui.${k}`, v)
+  }
+  const files = obj(doc.files) ? doc.files : {}
+  for (const [k, v] of Object.entries(files)) {
+    if (IT_FILE_ONE.includes(k)) picture(`files.${k}`, v)
+    else if (IT_FILE_MAPS.includes(k)) {
+      if (!obj(v)) {
+        fail(where, `files.${k}: must be an object`)
+        continue
+      }
+      if (Object.keys(v).length > 2000) fail(where, `files.${k}: at most 2000 entries`)
+      for (const [n, p] of Object.entries(v)) picture(`files.${k}.${n}`, p)
+    } else fail(where, `files.${k}: not a map the app reads (${[...IT_FILE_ONE, ...IT_FILE_MAPS].join(', ')})`)
+  }
+  if (pictures === defCount) fail(where, 'the icons file draws nothing: icons, files or ui needs a picture')
+}
+
 function checkDiagramStyle(file, where) {
   let doc
   try {

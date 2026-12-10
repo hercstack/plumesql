@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "duotone-objects",
+  "version": "1.0.0",
+  "plumesql": ">=0.35.0",
+  "name": "Duotone Objects",
+  "description": "Pictures with a soft tinted fill from the Lucide icon set in color, for database objects, files and folders, and the window's own icons",
+  "categories": [
+    "Icon Themes"
+  ],
+  "tags": [
+    "icons",
+    "lucide",
+    "duotone",
+    "filled",
+    "objects",
+    "tree",
+    "files",
+    "explorer"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "duotone-objects.plumesql-icons.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "ISC"
+}
