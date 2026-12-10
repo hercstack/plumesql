@@ -6,8 +6,11 @@ variants of [Monochromator](https://codeberg.org/beem/monochromator) by
 Josias Beem, MIT licensed. The blue-slate palette they had before lives on
 as Classic Dark and Classic Light in the PlumeSQL Classic theme
 extension. Every other theme is a THEME EXTENSION: a fourth kind of marketplace extension, next
-to the query, command and grid extensions, whose one file is a JSON
-document of colors. A theme is data and nothing else. It names hex
+to the query, command and grid extensions, whose file is a JSON
+document of colors. A theme is data and nothing else. Beside its colors,
+or in place of them, a theme may carry PICTURES for the window's icons
+in a second file, `<id>.plumesql-icons.json`, specified in
+the catalog specification, section 4.10; this document is about the colors. It names hex
 colors for the application's design tokens and, if it wants, the NAMES
 of two faces and a shape (square corners, hard shadows, controls in
 relief); it cannot load
@@ -23,8 +26,9 @@ The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119.
 
 ## 1. The file
 
-A theme extension's main file is `<id>.plumesql-theme.json`, where `<id>`
-is the extension id. It is UTF-8 JSON (no comments) holding one object:
+A theme extension's colors are in `<id>.plumesql-theme.json`, where `<id>`
+is the extension id; a theme that carries pictures alone has no such
+file. It is UTF-8 JSON (no comments) holding one object:
 
 ```json
 {

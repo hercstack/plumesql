@@ -23,7 +23,7 @@ const MAIN_KINDS = [
   ['.plumesql.js', 'module'],
   ['.plumesql-theme.json', 'theme'],
   ['.plumesql-diagram-style.json', 'diagram-style'],
-  ['.plumesql-icons.json', 'icon-theme'],
+  ['.plumesql-icons.json', 'theme'],
   ['.plumesql-pack.json', 'pack']
 ]
 
@@ -123,12 +123,12 @@ export function deriveAreas(kind, text = '') {
       out.add(place === 'editor' ? 'editor' : place === 'results' || place === 'result' ? 'results' : 'toolbar')
     }
     for (const w of words) for (const a of forAreas(w)) out.add(a)
-  } else if (kind === 'theme') out.add('appearance')
-  else if (kind === 'diagram-style') out.add('diagram')
-  else if (kind === 'icon-theme') {
-    out.add('objects')
+  } else if (kind === 'theme') {
+    // A theme's pictures stand on the rows of the Objects tab too: `text` is the file of
+    // pictures when the theme has one (it says so in its first field).
     out.add('appearance')
-  }
+    if (/"iconTheme"\s*:/.test(text)) out.add('objects')
+  } else if (kind === 'diagram-style') out.add('diagram')
   return AREAS.filter((a) => out.has(a))
 }
 

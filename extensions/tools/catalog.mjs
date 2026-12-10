@@ -67,7 +67,7 @@ const ID_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const RANGE_RE = /^>=(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const SPDX_RE = /^[A-Za-z0-9.+-]+$/
-const KINDS = { '.plumesql.sql': 'query', '.plumesql.run': 'command', '.plumesql.js': 'grid', '.plumesql-theme.json': 'theme', '.plumesql-diagram-style.json': 'diagram-style', '.plumesql-icons.json': 'icon-theme', '.plumesql-pack.json': 'pack' }
+const KINDS = { '.plumesql.sql': 'query', '.plumesql.run': 'command', '.plumesql.js': 'grid', '.plumesql-theme.json': 'theme', '.plumesql-diagram-style.json': 'diagram-style', '.plumesql-icons.json': 'theme', '.plumesql-pack.json': 'pack' }
 // A theme extension's file (PlumeSQL's docs/THEMES.md): the tokens a theme
 // may color, the four it must, and the sixteen ANSI colors it may give the
 // terminal. Every value a hex color, nothing else.
@@ -225,7 +225,11 @@ function collect(category, id) {
   const mainText = mainExt && mainExt !== '.plumesql-pack.json' ? readFileSync(join(dir, id + mainExt), 'utf8') : ''
   const kind = mainExt ? deriveKind(id + mainExt, mainText) : undefined
   if (kind && m.kind !== undefined && m.kind !== kind) fail(where, `kind "${m.kind}" does not match the main file (${kind}); leave kind out, the files decide it`)
-  const areas = kind && kind !== 'pack' ? deriveAreas(kind, mainText) : []
+  // A theme is its colors (<id>.plumesql-theme.json), its pictures (<id>.plumesql-icons.json) or
+  // both; the colors' file is the main one when both are there, and the areas follow the pictures.
+  const themeColors = kind === 'theme' && present.includes(id + '.plumesql-theme.json')
+  const themeIcons = kind === 'theme' && present.includes(id + '.plumesql-icons.json')
+  const areas = kind && kind !== 'pack' ? deriveAreas(kind, themeColors && themeIcons ? readFileSync(join(dir, id + '.plumesql-icons.json'), 'utf8') : mainText) : []
   // A model extension (lenses and exports) is read from PlumeSQL 0.34.0: an
   // older one skips the kind, so the manifest says so.
   if (kind === 'model' && !/^>=\s*(0\.(3[4-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a model extension needs "plumesql": ">=0.34.0"')
@@ -235,17 +239,16 @@ function collect(category, id) {
     if (present.length !== 1) fail(where, 'a diagram style extension is its style file alone')
     if ((m.dependencies ?? []).length || (m.externals ?? []).length) fail(where, 'a diagram style extension has no dependencies and no externals')
   }
-  // rule 8k: an icon theme (catalog section 4.10) is its icons file alone, read from 0.35.0.
-  if (kind === 'icon-theme') {
-    if (!/^>=\s*(0\.(3[5-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'an icon theme extension needs "plumesql": ">=0.35.0"')
-    if (present.length !== 1) fail(where, 'an icon theme extension is its icons file alone')
-    if ((m.dependencies ?? []).length || (m.externals ?? []).length) fail(where, 'an icon theme extension has no dependencies and no externals')
+  // rule 8k: a theme's pictures (catalog section 4.10) are read from 0.35.0, and load nothing.
+  if (themeIcons) {
+    if (!/^>=\s*(0\.(3[5-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a theme with pictures (its .plumesql-icons.json) needs "plumesql": ">=0.35.0"')
+    if ((m.externals ?? []).length) fail(where, 'a theme with pictures has no externals')
   }
   // rule 3b: a pack is its member list alone, and no code (it names what it
   // installs; each member installs the way its own kind does)
   if (kind === 'pack' && present.length !== 1) fail(where, 'a pack is its pack file alone')
   if (kind === 'pack' && ((m.dependencies ?? []).length || (m.externals ?? []).length)) fail(where, 'a pack names its members in its pack file: no dependencies, no externals')
-  if (kind === 'theme' && present.length !== 1) fail(where, 'a theme extension is its theme file alone')
+  if (kind === 'theme' && present.some((f) => f !== id + '.plumesql-theme.json' && f !== id + '.plumesql-icons.json')) fail(where, `a theme extension is its colors (${id}.plumesql-theme.json), its pictures (${id}.plumesql-icons.json) or both, and no other file`)
   if (kind === 'theme' && (m.dependencies ?? []).length) fail(where, 'a theme extension has no dependencies')
   if (!Array.isArray(m.files) || m.files.length === 0 || !m.files.every((f) => typeof f === 'string')) {
     fail(where, 'files must be a non-empty list of paths')
@@ -412,14 +415,17 @@ function collect(category, id) {
 
   // rule 11 (structural half): every header line opening with @ names a known annotation
   let members
-  const needs = mainExt && kind === 'theme' ? checkTheme(join(dir, id + mainExt), where) : null
+  const needs = themeColors ? checkTheme(join(dir, id + '.plumesql-theme.json'), where) : null
+  if (themeIcons) checkIconTheme(join(dir, id + '.plumesql-icons.json'), where)
   if (needs && RANGE_RE.test(m.plumesql ?? '') && compareSemver(m.plumesql.slice(2), needs) < 0) {
     // An older app refuses a theme for these fields (docs/THEMES.md 2.5).
     fail(where, needs === '0.28.0' ? `a theme that names fonts or shape needs "plumesql": ">=0.28.0", not "${m.plumesql}"` : `a theme with shape.bevels needs "plumesql": ">=${needs}", not "${m.plumesql}"`)
   }
   else if (mainExt && kind === 'pack') members = readPack(join(dir, id + mainExt), where)
   else if (mainExt && kind === 'diagram-style') checkDiagramStyle(join(dir, id + mainExt), where)
-  else if (mainExt && kind === 'icon-theme') checkIconTheme(join(dir, id + mainExt), where)
+  else if (kind === 'theme') {
+    // checked above, each of its files
+  }
   else if (mainExt) checkHeaders(join(dir, id + mainExt), kind, where)
   if (kind === 'grid' || kind === 'refactor' || kind === 'model') {
     for (const f of present.filter((f) => f.endsWith('.js') && f !== id + mainExt)) checkHeaders(join(dir, f), 'helper', where + '/' + f)

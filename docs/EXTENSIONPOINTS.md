@@ -131,29 +131,15 @@ A saved command that runs a program in a terminal tab, with the connection's par
 
 ### theme extension (`theme`)
 
-Colors for the app's design tokens, perhaps the names of two faces and a shape: the whole window recolored, no code.
-
-- **Changes:** Appearance
-- **File:** `<id>.plumesql-theme.json`
-- **Starter:** New Extension ▸ Theme extension (starts from the colors on screen)
-- **Runs in:** nothing: data the app reads
-- **Limits:** hex colors, face names and shape words only: no URL, no file to load
-- **Since:** PlumeSQL 0.22.0
-- **Specified in:** THEMES.md, section 1. The file
-
-## Icon theme extensions
-
-### icon theme extension (`icon-theme`)
-
-Pictures for the window, every part optional: the kinds of database objects (worn in the Objects tab and wherever the app names a kind), the files and folders of the Explorer, the tabs and Search, and the window's own icons (side tabs, buttons, toolbars, pickers), no code.
+The window's look, either part or both, no code. Colors for the app's design tokens, perhaps the names of two faces and a shape: the whole window recolored. Pictures, every part of them optional: the kinds of database objects (worn in the Objects tab and wherever the app names a kind), the files and folders of the Explorer, the tabs and Search, and the window's own icons (side tabs, buttons, toolbars, pickers).
 
 - **Changes:** Objects, Appearance
-- **File:** `<id>.plumesql-icons.json`
-- **Starter:** New Extension ▸ Icon theme extension, or Save Icons as Icon Theme… (starts from the icons in use)
+- **File:** `<id>.plumesql-theme.json (colors), <id>.plumesql-icons.json (pictures)`
+- **Starter:** New Extension ▸ Theme extension (starts from the colors on screen), or Save Icons as Icon Theme… (starts from the icons in use)
 - **Runs in:** nothing: data the app reads
-- **Limits:** plain shapes only (path, rect, circle, ellipse, line, polyline, polygon, g) with their geometry, in the row's color or one of the named colors (yellow, green, blue, red, violet, gray): no text, no image, no URL; the window's icons by the names the app draws (about 260, written out whole by Save Icons as Icon Theme…); over the user's own icons wherever it has a picture; a color of theirs still applies where the picture names none
-- **Since:** PlumeSQL 0.35.0
-- **Specified in:** CATALOG.md, section 4.10 Icon themes
+- **Limits:** hex colors, face names and shape words only: no URL, no file to load; pictures of plain shapes only (path, rect, circle, ellipse, line, polyline, polygon, g) with their geometry, in the row's color or one of the named colors (yellow, green, blue, red, violet, gray): no text, no image, no URL; the window's icons by the names the app draws (about 260, written out whole by Save Icons as Icon Theme…); pictures draw over the user's own icons wherever the theme has one; a color of theirs still applies where the picture names none; pictures are read from 0.35.0: a theme that carries them says "plumesql": ">=0.35.0"
+- **Since:** PlumeSQL 0.22.0
+- **Specified in:** THEMES.md, section 1. The file
 
 ## Diagram style extensions
 
