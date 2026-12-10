@@ -567,13 +567,13 @@ function checkIconTheme(file, where) {
   if (typeof doc.name !== 'string' || !doc.name.trim() || doc.name.length > 80) fail(where, 'the icons file needs a "name" of 1 to 80 characters')
   for (const k of ['definitions', 'icons', 'files', 'ui']) if (doc[k] !== undefined && !obj(doc[k])) fail(where, `"${k}" must be an object`)
   const defs = obj(doc.definitions) ? doc.definitions : {}
-  // A picture: shapes, `#` and a definition, or { svg, color } with a named color.
+  // A picture: shapes, `#` and a definition, or { svg, color } with a named or a hex color.
   let pictures = 0
   const picture = (path, v, inDefs = false) => {
     let shapes = v
     if (obj(v)) {
       for (const k of Object.keys(v)) if (!['svg', 'color'].includes(k)) fail(where, `${path}.${k}: a picture takes svg and color`)
-      if (v.color !== undefined && !IT_COLORS.includes(v.color)) fail(where, `${path}.color: one of ${IT_COLORS.join(', ')}`)
+      if (v.color !== undefined && !IT_COLORS.includes(v.color) && !(typeof v.color === 'string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.color))) fail(where, `${path}.color: one of ${IT_COLORS.join(', ')}, or a hex color (#rgb, #rrggbb)`)
       shapes = v.svg
     }
     if (typeof shapes === 'string' && shapes.startsWith('#')) {
