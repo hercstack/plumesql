@@ -1079,6 +1079,16 @@ Functions in Python and JavaScript (PL/Python, PL/V8):
 
 The Database Dictionary:
 
+- **Contents reads as an outline.** A dictionary's **Contents** lists
+  each schema and, under it, its tables, views, functions and other
+  kinds of objects. The preview showed them all at one level, so the
+  kinds stood beside the schemas instead of under them. They are now
+  indented under their schema. The same is fixed for an indented list in
+  any Markdown preview.
+- **A function with an array parameter is a link.** In **Contents**, a
+  function such as `drop(text[])` was shown as raw text, square brackets
+  and address included, where the other functions were links. It is a
+  link now, in any Markdown preview.
 - **A click after a search works the first time.** After searching in a
   dictionary, the first click on a link in the document did nothing. It
   now follows the link.
