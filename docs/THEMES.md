@@ -308,7 +308,8 @@ shadows. A theme's `text` SHOULD read at 4.5:1 or better on its
   Color Theme as its button. Startup opens nothing for it.
 - **Your own.** Save Current Appearance as Theme writes a theme
   extension into My Extensions holding the colors on screen (and the
-  faces and shape of the theme showing, when it names any) and, in its
+  part colors, terminal colors, faces, shape and text of the theme
+  showing, when it names any) and, in its
   file of pictures, the icons in use (the catalog specification,
   section 4.10), opens the colors' file and makes it the theme showing
   (the window looks the same). While the editor shows the file of the
@@ -323,7 +324,7 @@ shadows. A theme's `text` SHOULD read at 4.5:1 or better on its
   the file checked as it is written by the parser the app loads it
   with: each problem is marked on the place it names (an unknown token
   on its key, a missing required color on its group, a low contrast as
-  a warning) and listed in Problems. The pictures' file gets the same
+  a warning), the reason on hover. The pictures' file gets the same
   help (the catalog specification, section 4.10). Every hover in either
   file ends with a Reference link to its entry in the Theme Reference,
   a tab that lists everything the two files may say, generated from the

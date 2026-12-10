@@ -25,10 +25,12 @@ their own, and keeps very large results steady while they load.
 - **Icons of your choosing for anything in a tree.** Pick from over 2,000
   icons (animals, food, transport and more) or an emoji for a table, a
   folder, a file or a whole kind of object, and color each kind.
-- **Icon themes.** Install a set of icons from the Extensions tab and the
-  Objects tree, the Explorer and the window's own buttons wear it, in
-  color. Two come with this release, and you can save the icons you use
-  as a theme of your own.
+- **Themes with icons.** A theme from the Extensions tab can now carry
+  icons as well as colors, and the Objects tree, the Explorer and the
+  window's own buttons wear them, in color. Two come with this release.
+- **A theme of your own in one step.** Save the colors and icons you
+  use as a theme, then change it in a text file that checks, completes
+  and repaints the window while you type.
 - **Views of connections, and views that tell where their rows come
   from.** Gather connections and groups in a view of your own, give any
   view an icon and a color, and fill it from the view itself.
@@ -258,54 +260,149 @@ the theme has no icon for keeps PlumeSQL's own. Open VSX in the
 Extensions tab lists these themes, with a kind of their own in its
 filter.
 
-### Icon themes from PlumeSQL's Marketplace
+### Themes that carry icons
 
-An icon theme is a new kind of extension in the Extensions tab, under
-**Icon Themes**. It can draw the kinds of objects in the Objects tab, the
-files and folders in the Explorer, the editor tabs and Search, and the
-icons of the window itself: the side tabs, the buttons of the title bar
-and the status bar, the menu dots, Run and Cancel, a result's toolbar and
-the rest. A theme may draw all of these or only some, down to a single
+Until now a theme in the Extensions tab changed the window's colors.
+From this release a theme can also carry icons, or carry icons alone.
+Its icons can draw the kinds of objects in the Objects tab, the files and
+folders in the Explorer, the editor tabs and Search, and the icons of
+the window itself: the side tabs, the buttons of the title bar and the
+status bar, the menu dots, Run and Cancel, a result's toolbar and the
+rest. A theme may draw all of these or only some, down to a single
 icon, and the icons it does not draw stay PlumeSQL's own.
 
-Two are published:
+Five such themes are published. Two carry icons alone:
 
 - **Lucide Objects** draws in thin lines.
 - **Duotone Objects** draws the same pictures with their main shape
   filled in a soft tint, which makes them easier to tell apart at a
   glance.
 
-Both come in color: each kind of object in its own (tables blue, views
+Three carry colors and icons together:
+
+- **Blue Hour**, a dark theme in the blues of dusk.
+- **Green Screen**, green on black like an old terminal, with the whole
+  window written in the code font.
+- **Paper and Ink**, a light theme of warm paper and dark ink, with
+  comments in the trees written as small sepia notes.
+
+The icons of Lucide Objects and Duotone Objects come in color: each kind of object in its own (tables blue, views
 green, functions violet, indexes and triggers yellow, constraints and
 policies red), files by what they hold (SQL blue, JSON yellow, images
 violet, archives red), and buttons by what they do (Run green, Cancel
 red, Refresh blue).
 
-A theme's page draws a sample Objects tree as it is now and as it will
-look with the theme, and every kind of object in the theme's picture
-beside PlumeSQL's own. **Preview** puts it on your Objects tab until you
-press **Stop Preview** or Escape, or leave the page. **Install and Use**
-puts it on at once; **Stop Using** takes it off and Uninstall removes it.
-An installed theme is also listed in **Product Icon Theme…** and, when it
-draws files, in **File Icon Theme…**, beside the VS Code themes;
-**Browse Icon Themes…** in Product Icon Theme's list opens the
-Marketplace at them.
+A theme's page says first what the theme changes: the window's colors,
+the icons of database objects, the icons of files and folders, the
+window's own icons. For a theme with icons it draws a sample Objects
+tree as it is now and as it will look with the theme, and every kind of
+object in the theme's picture beside PlumeSQL's own. **Preview** at the top of
+the page puts the theme on for a look, its icons and, when it has them,
+its colors, until you press **Stop Preview** or Escape. **Install and
+Use** puts both on for good; when the theme holds several color themes,
+you choose one. **Stop Using** takes both off: PlumeSQL's own icons come
+back, and the Dark or Light color theme. Uninstall removes the theme.
+The buttons beside each color theme lower on the page switch the colors
+alone. The
+icons of an installed theme are also listed in **Product Icon Theme…**
+and, when they draw files, in **File Icon Theme…**, beside the VS Code
+themes; **Browse Icon Themes…** in Product Icon Theme's list opens the
+Marketplace at them. Colors and icons stay separate choices: you can
+wear one theme's colors with another theme's icons.
 
-While you use a theme, it draws over the icons you chose yourself in the
-icon gallery wherever it has a picture for them, and so does a VS Code
-file icon theme in the Explorer. Your icons are not deleted: stop using
-the theme and they are back. Where the theme's picture has no color of
-its own, the color you chose still applies.
+While you use a theme's icons, they draw over the icons you chose
+yourself in the icon gallery wherever the theme has a picture for them,
+and so does a VS Code file icon theme in the Explorer. Your icons are
+not deleted: stop using the theme and they are back. Where the theme's
+picture has no color of its own, the color you chose still applies.
 
-**Save Icons as Icon Theme…** (in Product Icon Theme's list, under
-Themes in the app menu and in the command palette) writes the icons you
-use now as an icon theme of your own, in **My Extensions**: every kind
-of object as it looks now, with the icon and color you chose for it,
-every icon of the window by name, and the files of the icon theme you
-use. It is a plain text file you can edit, keep, share or publish like
-any other extension of yours. Pictures that are not made of simple
-shapes (an emoji, a VS Code theme's icons) are left out, and the Console
-says which.
+## A theme of your own
+
+### Save the look you have as a theme
+
+**Save Current Appearance as Theme…** (under Themes in the app menu, in
+the command palette, and as the first row of **Select Color Theme** and
+**Product Icon Theme…**) writes the window's look as a theme of your
+own, in **My Extensions**. The theme has two plain text files: one with
+the colors on screen, and one with the icons you use now, which holds
+every kind of object as it looks, with the icon and color you chose for
+it, every icon of the window by name, and the files of the icon theme
+you use. PlumeSQL then switches to the new theme, so the window looks
+the same, and opens the colors file for you to edit. This is also how
+you make your own version of a theme you installed: use it, save the
+appearance, and change the copy. If you use a
+VS Code icon theme, it stays in use, because its pictures cannot be
+written as simple shapes; the Console says which pictures were left out.
+
+Type the id of a theme you already have in My Extensions and PlumeSQL
+asks before it writes the current look over that theme's colors and
+icons. Its name, version and README stay.
+
+This command replaces **New Theme from Current Colors**, which saved
+the colors alone.
+
+### Help while you write a theme
+
+In both files of a theme, the editor now helps as it does with SQL:
+
+- **It checks as you type.** A color token the app does not know, a
+  missing required color or a picture it cannot read is underlined at
+  the place where it stands, and pointing at it gives the reason.
+- **It completes.** Ctrl+Space lists what can stand where the cursor is:
+  the color tokens a theme still lacks, every kind of database object,
+  every name of the window's icons, the named colors.
+- **It explains.** Pointing at a name says what it paints. In the icons
+  file the hint also draws the icon, in its color.
+- **The window follows your typing.** While the file of the theme you
+  are using is open in the editor, the window repaints as you type,
+  before you save. Text with a mistake in it keeps the last good look,
+  and when you switch to another tab the window goes back to the saved
+  file.
+
+A color in the icons file can be one of six names (yellow, green, blue,
+red, violet, gray), which follow whatever color theme is in use, or any
+color written as a hex code such as `#ff8800`, which stays the same on
+every color theme. Every color has a small square in front of it; click
+the square to pick a color.
+
+### A theme can style text
+
+A color theme has a new section, `text`, that says how the words of a
+place are written: in the interface's font or the code font, in which
+weight, italic or upright, up to 3 pixels larger or smaller than your
+own text size, and in which color. A place is one of three things:
+
+- a part of the window: the title bar, the tabs, the sidebars, the
+  editor's toolbar, the bottom panel or the status bar;
+- a piece of a row in a tree (Objects, Explorer, Connections): its
+  name, the comment under it, its statistics, or the count beside a
+  folder;
+- one kind of object in the Objects tree, such as tables or views: the
+  name of the kind's folder and of the objects in it.
+
+For example, this writes the comments under the rows of the trees
+upright and a pixel smaller, and the names of tables in bold:
+
+```json
+"text": {
+  "tree.comment": { "italic": false, "size": -1 },
+  "objects.tables": { "weight": "bold" }
+}
+```
+
+The code editor and the results grid are not affected: their font and
+size stay the ones you set in Settings.
+
+### Theme Reference
+
+**Help ▸ Theme Reference** (also in the command palette, and in the menu
+and on the page of a theme of your own) opens a page that lists
+everything the two files of a theme can say: every color token and what
+it paints, the fonts, the shape, the `text` section, the kinds of
+objects, the names of the window's icons and the maps for files and
+folders. It has a list of sections on the left and a search. Every hint
+in a theme's file ends with a **Reference** link that opens the page at
+that entry.
 
 ## The Connections tree
 

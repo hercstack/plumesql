@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "green-screen",
+  "version": "1.0.0",
+  "plumesql": ">=0.35.0",
+  "name": "Green Screen",
+  "description": "A green phosphor terminal: green on black, the code font everywhere, square corners, line icons in greens and amber",
+  "categories": [
+    "Themes"
+  ],
+  "tags": [
+    "themes",
+    "dark",
+    "green",
+    "terminal",
+    "monospace",
+    "icons",
+    "lucide",
+    "text"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "green-screen.plumesql-theme.json",
+    "green-screen.plumesql-icons.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "ISC"
+}
