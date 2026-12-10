@@ -27,10 +27,13 @@ their own, and keeps very large results steady while they load.
   folder, a file or a whole kind of object, and color each kind.
 - **Themes with icons.** A theme from the Extensions tab can now carry
   icons as well as colors, and the Objects tree, the Explorer and the
-  window's own buttons wear them, in color. Two come with this release.
+  window's own buttons wear them, in color. Five come with this release.
 - **A theme of your own in one step.** Save the colors and icons you
   use as a theme, then change it in a text file that checks, completes
   and repaints the window while you type.
+- **A color and a logo for each window.** Give a workspace a color, and
+  its title bar, status bar and strip of side tabs wear it, so you see
+  at once which window you are in.
 - **Views of connections, and views that tell where their rows come
   from.** Gather connections and groups in a view of your own, give any
   view an icon and a color, and fill it from the view itself.
@@ -410,6 +413,33 @@ objects, the names of the window's icons and the maps for files and
 folders. It has a list of sections on the left and a search. Every hint
 in a theme's file ends with a **Reference** link that opens the page at
 that entry.
+
+## A color and a logo for each window
+
+When several PlumeSQL windows are open, each on its own workspace (the
+folder you opened), they look alike. Now a window can have a color of
+its own.
+
+- **Window color.** Pick a color and the bars that frame the window
+  wear it: the title bar, the row of extension buttons under it when
+  you have one, the strip of side tabs and the status bar. The rest of
+  the window stays in the theme you use, and the color stays when you
+  change the theme. The text and icons on the bars turn light or dark
+  by themselves, whichever reads better on the color you picked.
+- **Window logo.** Pick a picture that stands at the left end of the
+  title bar. You choose it from the same gallery of icons a
+  connection's icon comes from, and an emoji works too.
+
+Each of the two can be set for one workspace or for all of them
+(Global). A workspace's own color or logo wins over the global one. The
+commands **Workspace Color…**, **Global Color…**, **Workspace Logo…**
+and **Global Logo…** in the command palette (F1) open the setting; you
+find both under Settings, Appearance, as Window color and Window logo.
+The color is picked from twelve ready colors or from the system's color
+picker, and the crossed-out circle takes it off again.
+
+A workspace's color is kept with the rest of that workspace's settings,
+outside your folder unless you chose to keep those settings in it.
 
 ## The Connections tree
 

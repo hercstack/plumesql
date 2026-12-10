@@ -257,6 +257,14 @@ shadows. A theme's `text` SHOULD read at 4.5:1 or better on its
 
 ## 4. In the application
 
+- **The window's color.** The `window.color` setting (a workspace's over
+  the global one; the commands Workspace Color and Global Color) is one
+  color the USER lays over whatever theme shows, on the title bar, the
+  extensions toolbar under it, the strip of side tabs and the status bar: it replaces the values of
+  `titlebar-*`, `rail-*` and `footer-*` with the color and an ink
+  computed to read on it, and nothing else of the theme. It is not part of a theme file and a theme cannot
+  set it; changing the theme keeps it.
+
 - **Picking.** Select Color Theme (the cog menu, the command palette, its
   shortcut; VS Code's command) lists Dark and Light and every installed
   theme, light themes first, then dark, each with its extension's name.
