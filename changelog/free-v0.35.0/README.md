@@ -22,6 +22,9 @@ their own, and keeps very large results steady while they load.
   groups, and you move things by dragging.
 - **An icon for each connection.** A rocket, a cloud, a flask or any
   emoji in place of the PostgreSQL elephant.
+- **Icons of your choosing for anything in a tree.** Pick from over 2,000
+  icons (animals, food, transport and more) or an emoji for a table, a
+  folder, a file or a whole kind of object, and color each kind.
 - **Views of connections, and views that tell where their rows come
   from.** Gather connections and groups in a view of your own, give any
   view an icon and a color, and fill it from the view itself.
@@ -178,6 +181,8 @@ or a fox, or an emoji, which keeps its own colors.
 - In the Connections tree, **Icon** in a connection's right-click menu
   lists the glyphs and **Emoji…**, and the **Icon** row of the connection's
   page in the Properties tab offers the glyphs (see below).
+- **More…**, in each of these places, opens the icon gallery described
+  under Icons of your choosing below, with over 2,000 more icons.
 
 The icon shows where the elephant stood for that connection: in the
 Connections tree, on the connection editor's tab, in the script toolbar
@@ -196,6 +201,55 @@ Two things make a connection easier to tell apart at a glance:
 - At the top of the Objects tab, a connection's color now tints the whole
   bar that names the connection. Before, the color was only a thin stripe
   at the bar's left edge, which was easy to miss.
+
+## Icons of your choosing
+
+### The icon gallery
+
+Right-click a row in the Objects tab or in the Explorer and choose
+**Icon…**. A dialog opens with PlumeSQL's own icons and the 2,181 icons of
+Lucide, a free icon set: animals, food, nature, transport and more. Find
+one by typing a word (cat, cloud, chart) or by picking a category, or
+type an emoji instead. A color can go with it.
+
+At the bottom of the dialog you choose two things:
+
+- **Apply to:** only this row; for a folder, the folder and everything in
+  it, however deep; or, in the Objects tab, every row of its kind, such
+  as all tables in every schema.
+- **Kept for:** this connection (in every folder you open with
+  PlumeSQL), this workspace (the folder you have open), or everywhere.
+
+A row's own icon wins over its folder's, and its folder's over its
+kind's. The line under these choices says what the choice wears now and
+where it is kept. **Remove** there takes that icon away wherever it is
+kept and leaves the dialog open, so you can clear a row, its folder and
+its kind one after another.
+
+### A color for each kind of object
+
+**Color the object kinds**, in Settings under Objects, colors the icons of
+the Objects tab by kind, in hues taken from your color theme: tables
+blue, views green, functions violet, indexes yellow, constraints red,
+sequences and types gray. It is off unless you switch it on. A kind's
+own icon and color come from the gallery, by choosing **All** and the
+kind there (**All Tables**, for example), or from its folder's page in the
+Properties tab.
+
+### Product icon themes
+
+VS Code has product icon themes, sets that redraw the icons of the
+editor's own interface, such as Material Product Icons, Carbon and
+Fluent. PlumeSQL now uses them for the icons of the kinds of objects
+(tables, views, functions, indexes and the others) in the Objects tab, the
+Object filter window, the Outline, a DDL viewer's header and tab and a
+diagram's cards. Install one from Open VSX (the extension registry
+VS Code's open builds use) or from a `.vsix` file, and choose it with
+**Product Icon Theme…**, under Themes in the app menu or in the command
+palette, which shows each theme on your tree before you pick it. A kind
+the theme has no icon for keeps PlumeSQL's own. Open VSX in the
+Extensions tab lists these themes, with a kind of their own in its
+filter.
 
 ## The Connections tree
 
