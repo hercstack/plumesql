@@ -52,6 +52,9 @@ their own, and keeps very large results steady while they load.
 - **Excel workbooks open as a grid too.** An `.xlsx` file opens with its
   sheets on a strip under the rows, as a table or exactly as the sheet
   is laid out in Excel.
+- **Faster where it counts.** Grids scroll smoothly, a faraway
+  database refreshes in less than half the time, an Excel sheet you
+  already opened comes back at once, and large CSV files now open.
 - **Extensions managed from one menu.** Add an extension to a result,
   choose how its view shows and take it off again, all from the result's
   menu.
@@ -627,17 +630,9 @@ row expands its details under it.
   above it, once. On one table, **Referenced by** listed 232 rows; it
   now lists twelve tables and **On partitions 220**. This shows after the database's next
   Refresh, because PlumeSQL has to read which table each part belongs to.
-- **Refreshing a faraway database is faster.** PlumeSQL keeps a local
-  copy of a database's structure and checks the server for changes when
-  you refresh. On a server far from your computer, most of that time was
-  spent waiting for many small questions to travel back and forth, one
-  after another. PlumeSQL now sends them together. On a remote server
-  with about 2,300 objects, a check for changes went from about 3 seconds
-  to about 1.3, and a full refresh from about 7.5 seconds to about 3.5.
-  A server on your own computer was already fast and stays so.
 - **Refresh uses a connection you already have open.** Opening a
   connection to a faraway server takes time of its own (close to a second
-  in the measurement above). When you press Refresh and a script tab is
+  on the remote server we measured, see Performance optimizations below). When you press Refresh and a script tab is
   already connected to that database and is not running anything, the
   refresh reads through that tab's connection instead of opening a new
   one. If the tab in front belongs to that database but has not connected
@@ -701,7 +696,8 @@ query's result has.
 
 - **Grid and Source.** A switch at the start of the tab's toolbar goes
   between **Grid**, the rows, and **Source**, the file's text as before.
-  PlumeSQL remembers, per file, which one you left it on.
+  PlumeSQL remembers, per file, which one you left it on. A file larger
+  than 8 MB opens as **Grid** only (see Performance optimizations).
 - **Columns get a type.** The first line names the columns. PlumeSQL
   then reads every value of a column, not a sample, and treats the column
   as a whole number, a decimal number, true or false, a date or a date
@@ -939,6 +935,77 @@ partition appeared as a table of its own.
 - The same goes for TimescaleDB's chunks, the pieces it splits a
   hypertable into. A table that inherits from another (`INHERITS`)
   stays a table of its own.
+
+## Performance optimizations
+
+We measured the parts of PlumeSQL that are used most, found where time
+was lost, and removed it. The numbers below are from our own
+measurements on one computer; yours will differ, but the direction is
+the same.
+
+| What | Before | Now |
+|---|---|---|
+| Check a faraway database for changes (Refresh) | about 3.1 s | about 1.3 s |
+| Full refresh of a faraway database | about 7.5 s | 3.2 to 3.7 s |
+| Slowest frames while scrolling a grid of 28,000 rows | 33 ms | 17 ms |
+| One arrow key step in the Explorer with 6,000 files shown | 72 ms | 24 to 32 ms |
+| Collapse Folders in that Explorer | 400 ms | 171 ms |
+| A burst of fast typing in a script of 1,500 statements | 834 ms | 468 ms |
+| Open a script of 1,500 statements | 173 ms | 114 ms |
+| Come back to an Excel sheet you already looked at | about 800 ms | about 150 ms |
+| Open a CSV file of 100,000 rows (22 MB) | refused | about 300 ms |
+
+- **Refreshing a faraway database is faster.** PlumeSQL keeps a local
+  copy of a database's structure and checks the server for changes when
+  you refresh. On a server far from your computer, most of that time was
+  spent waiting for many small questions to travel back and forth, one
+  after another. PlumeSQL now sends them together. The two rows in the
+  table were measured on a remote server with about 2,300 objects, where
+  one trip to the server and back takes about 200 ms. Close to a second
+  of what is left is opening the connection itself. A server on your own
+  computer was already fast and stays so.
+- **Grids scroll smoothly.** A frame is one redraw of the window; a
+  smooth scroll needs a new one about every 17 ms. While scrolling
+  through a large result or data file, the slowest frames took twice
+  that. The grid now reuses the rows it has already drawn instead of
+  building each one again as it comes into view, and does about a third
+  of the work it did.
+- **Dragging the scrollbar of a long result asks for less.** While you
+  drag across millions of rows, PlumeSQL reads at most six pieces of the
+  result at a time and always the ones you are looking at first. Before,
+  nothing limited how many it asked for at once.
+- **The Explorer and the Objects tree keep up with the keyboard.** With
+  thousands of files or objects shown, each press of an arrow key made
+  PlumeSQL go over every row. It now touches only the row you left and
+  the row you reached, and an open folder of 40 or more rows that is
+  scrolled out of view is not redrawn at all.
+- **Typing in a large script.** The typing numbers were measured with
+  PlumeSQL not checking your SQL against the server as you type, which is
+  how connections in the Production group work. With that checking on
+  and a database connected, typing in a script of 300 statements showed
+  95 of every 100 letters within 24 ms.
+- **An Excel sheet you already opened comes back at once.** Switching
+  between the sheets of a workbook used to read the file again every
+  time. PlumeSQL now keeps what it read: up to eight sheets of a workbook
+  while its tab is open. The numbers are for a workbook with three sheets
+  of 40,000 rows. When the file changes, for example after you save it in
+  Excel, the sheet is read again; a file saved again with nothing changed
+  is recognized and not read again.
+- **Large CSV and TSV files open.** A `.csv` or `.tsv` file larger than
+  8 MB did not open at all: PlumeSQL said the file was too large. It now
+  opens as a grid. Such a file has no **Source** side, because its text
+  is too large for the editor, and the Console says so once when the
+  file opens. Smaller files keep both **Grid** and **Source**.
+- **A search you typed over is stopped.** In the Search tab, each letter
+  you type starts a new search through your files. The searches for the
+  earlier letters used to keep running to the end in the background. They
+  are now stopped as soon as you type on.
+- **The numbers for a selection are read once.** When you select cells
+  in a large result, the status bar shows their average, count and sum. While you
+  kept changing the selection, PlumeSQL went on calculating the numbers
+  for selections you had already left. It now stops those.
+- **A slightly quicker start.** The code of the SQL editor is loaded when
+  the first editor opens, not while the window starts.
 
 ## Smaller changes
 
