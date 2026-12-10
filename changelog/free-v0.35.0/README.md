@@ -45,6 +45,9 @@ their own, and keeps very large results steady while they load.
 - **Switch a tab to another database.** After you create a database, or
   whenever you need another one on the same server, pick it from the
   tab's connection menu instead of setting up a connection by hand.
+- **A connection that comes back by itself.** When your database server
+  was stopped and you start it again, the connection you are looking at
+  turns available within seconds.
 - **A table's indexes under its row.** Expand a table in the Objects tree
   and its indexes are listed right after its columns.
 - **psql commands work as in psql.** `\df`, `\di` and `\dn` now answer
@@ -638,7 +641,7 @@ one of the usual clipboard tools installed: wl-clipboard, xclip or xsel.
 
 Every script tab works on one connection, shown beside the Run button. A
 click on it opens a menu where you choose the connection. That menu has
-two new entries, and Disconnect in it works differently.
+three new entries, and Disconnect in it works differently.
 
 ### Switch Database…
 
@@ -662,6 +665,29 @@ The same is in the command palette as **Switch Database for This Tab…**.
 **Open Database…** on a connection's right-click menu in the Connections
 tree, which was there before, now asks for the new connection's name in
 the same way.
+
+### A connection that comes back by itself
+
+When a database server is stopped, its connection turns red in PlumeSQL.
+Starting the server again used to leave it red until you tested the
+connection or ran something on it. Now PlumeSQL checks a red connection
+again every 10 seconds while you are looking at it: the one the Objects
+tree shows, or the one the tab in front uses. Once the server answers,
+the red goes away and the Objects tree refreshes. It checks only while
+the window is visible.
+
+- A connection whose server refuses the sign-in, for example because of
+  a wrong password, is not tried again and again, so that your account
+  is not locked.
+- A connection reached through an SSH tunnel (an encrypted link through
+  another computer) is checked less often, up to 5 minutes apart.
+- A connection or a group with automatic checks set to **Off** is left
+  alone.
+
+If you would rather not wait, press **Test** beside the red connection at
+the top of the Objects tree. **Test Connection** is also in the tab's
+connection menu and in the command palette. When the test fails, the
+Console shows the error.
 
 ### Disconnect keeps the connection
 
