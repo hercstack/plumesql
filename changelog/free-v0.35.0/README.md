@@ -22,6 +22,9 @@ their own, and keeps very large results steady while they load.
   groups, and you move things by dragging.
 - **An icon for each connection.** A rocket, a cloud, a flask or any
   emoji in place of the PostgreSQL elephant.
+- **A report from a script.** A script of queries becomes a document
+  with their results as tables and charts, a plain Markdown file you
+  can share.
 - **Icons of your choosing for anything in a tree.** Pick from over 2,000
   icons (animals, food, transport and more) or an emoji for a table, a
   folder, a file or a whole kind of object, and color each kind.
@@ -440,6 +443,54 @@ picker, and the crossed-out circle takes it off again.
 
 A workspace's color is kept with the rest of that workspace's settings,
 outside your folder unless you chose to keep those settings in it.
+
+## A report from a script
+
+A script that asks a server a few questions every morning can now write
+its answers down. **Create Report**, in the script's menu in the
+Explorer (right-click the script) and in the command palette (F1),
+makes a document beside the script: `morning.sql` gives
+`morning.report.md`. It is a Markdown file, the plain text format
+GitHub and Bitbucket show as a formatted page, so you can commit it and
+your team reads it there.
+
+- **What the report holds.** The script's comments become the report's
+  text: a comment line that starts with `#` is a heading, the rest are
+  paragraphs and lists. Each statement stands as a block of SQL, and
+  under each statement that only reads (a `SELECT`, for example) stands
+  its result as a table, 50 rows at most, with the connection's name,
+  the time it was read and how long it took.
+- **Charts.** A statement that opens on a chart (a line
+  `-- @extension vega-lite open` above it, with the Vega-Lite extension
+  installed) is drawn, and the report holds the chart as a picture. The
+  pictures are files in a folder beside the report
+  (`morning.report/`), so they travel with it. A chart extension that
+  draws neither an SVG nor a canvas gives no picture; the report shows
+  that statement's rows and says so.
+- **Only reading runs.** A statement that changes something (an
+  `UPDATE`, a `CREATE`) is shown in the report and is not run. The
+  statements that read run on a connection of the report's own that
+  PlumeSQL opens read-only, so a `SELECT` that calls a function that
+  writes is refused by the server. The Refresh button's tooltip says so.
+- **When it runs.** **Refresh** in the report's header runs the whole
+  report, and the small button beside a statement runs that statement
+  alone. Opening the report from the Explorer refreshes it too, unless
+  it is open already. Saving the script brings the report's text up to
+  date and runs nothing, and a report tab that was open when you last
+  closed PlumeSQL runs nothing when you start it again.
+- **Several servers.** A script with `-- @connection` lines, each
+  starting a part that runs on another connection, gives a report whose
+  every result names the connection it came from.
+- **Errors.** When a statement fails, the server's message stands in
+  the report where the result would be, and the rest of the report
+  still runs.
+- **Passwords.** A password written in a `-- @connection postgres://…`
+  line of the script is written as `***` in the report.
+
+In PlumeSQL the report opens formatted and read-only, with each SQL
+block folded behind a line you click to open, a search box in its
+header, and a **Script** button that opens the script it comes from.
+In the Explorer it is a row under its script.
 
 ## The Connections tree
 
