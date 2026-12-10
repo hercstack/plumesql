@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "paper-and-ink",
+  "version": "1.0.0",
+  "plumesql": ">=0.35.0",
+  "name": "Paper and Ink",
+  "description": "Warm paper and dark ink: sepia notes, tables in a heavier hand, functions in the code font, line icons in ink colors",
+  "categories": [
+    "Themes"
+  ],
+  "tags": [
+    "themes",
+    "light",
+    "paper",
+    "sepia",
+    "icons",
+    "lucide",
+    "text"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "paper-and-ink.plumesql-theme.json",
+    "paper-and-ink.plumesql-icons.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "ISC"
+}

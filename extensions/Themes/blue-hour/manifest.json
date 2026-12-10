@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "blue-hour",
+  "version": "1.0.0",
+  "plumesql": ">=0.35.0",
+  "name": "Blue Hour",
+  "description": "A dark theme in the blues of dusk with one sky-blue accent, and line icons from the Lucide set for database objects, files and the window",
+  "categories": [
+    "Themes"
+  ],
+  "tags": [
+    "themes",
+    "dark",
+    "blue",
+    "icons",
+    "lucide",
+    "objects",
+    "files"
+  ],
+  "requires": {
+    "pgExtensions": []
+  },
+  "files": [
+    "blue-hour.plumesql-theme.json",
+    "blue-hour.plumesql-icons.json"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "ISC"
+}

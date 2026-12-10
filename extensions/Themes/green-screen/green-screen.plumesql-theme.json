@@ -1,0 +1,79 @@
+{
+  "themes": [
+    {
+      "id": "green-screen",
+      "name": "Green Screen",
+      "base": "dark",
+      "colors": {
+        "bg": "#050a06",
+        "panel": "#08110a",
+        "panel-2": "#0c1a0f",
+        "border": "#1c3a22",
+        "text": "#4af27a",
+        "muted": "#2f9e52",
+        "accent": "#ffb000",
+        "accent-dim": "#3d2f08",
+        "green": "#4af27a",
+        "red": "#ff5f4a",
+        "amber": "#ffb000",
+        "violet": "#9fe870",
+        "row-hover": "#0f2414",
+        "grid-hl": "#12301a",
+        "editor-gutter": "#060d08"
+      },
+      "syntax": {
+        "keyword": "#ffb000",
+        "string": "#9fe870",
+        "number": "#d7ff8a",
+        "comment": "#2f9e52",
+        "operator": "#4af27a",
+        "type": "#7dffb0",
+        "func": "#eaffd0",
+        "annotation": "#ffcf5a"
+      },
+      "shape": {
+        "corners": "square",
+        "shadows": "hard"
+      },
+      "text": {
+        "titlebar": {
+          "family": "code"
+        },
+        "tabs": {
+          "family": "code"
+        },
+        "sidebar": {
+          "family": "code"
+        },
+        "toolbar": {
+          "family": "code"
+        },
+        "bottom": {
+          "family": "code"
+        },
+        "statusbar": {
+          "family": "code"
+        },
+        "tree.comment": {
+          "italic": false,
+          "color": "#2f9e52"
+        },
+        "tree.stats": {
+          "color": "#ffb000"
+        },
+        "tree.count": {
+          "color": "#2f9e52"
+        },
+        "objects.tables": {
+          "weight": "bold"
+        },
+        "objects.functions": {
+          "color": "#9fe870"
+        },
+        "objects.procedures": {
+          "color": "#9fe870"
+        }
+      }
+    }
+  ]
+}

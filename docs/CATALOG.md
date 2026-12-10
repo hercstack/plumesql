@@ -565,7 +565,9 @@ product or file icon theme draws over them the same way.
 Icon Theme's lists, the Themes menu, the command palette, and New
 Extension's Theme extension) writes the window's look as a theme
 extension of the user's in My Extensions, to keep, share or publish like
-any other: its colors' file holds the colors on screen (docs/THEMES.md
+any other: its colors' file holds the colors on screen and what else
+the theme showing says (a part's own colors, its terminal colors, its
+faces, shape and text; docs/THEMES.md
 4) and its pictures' file the icons in use, and it becomes what the
 window wears (its colors, and its icons unless a VS Code icon theme is
 worn, which stays), so the window looks the same. The id asked for may
@@ -595,6 +597,14 @@ passes the grammar);
 and the file checked as it is written, what the app would leave out
 marked as a warning on its key and what makes it refuse the file as an
 error.
+
+On the page of a theme that carries both parts, the row over them
+(Preview, Install and Use, and Use once installed) puts the theme on
+whole, and Stop Using takes it off whole (PlumeSQL's icons, and Dark or
+Light by the base of the color theme that was on): its pictures and its colors, the first color theme for a
+preview, the one color theme or the user's pick among several for good.
+The buttons by each color theme are for the colors alone, and the
+pickers choose either part apart.
 
 Its page says first what the theme changes, a line for each part and how
 much of it: the window's colors with the names of its color themes, the

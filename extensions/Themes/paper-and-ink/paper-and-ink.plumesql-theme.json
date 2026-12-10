@@ -1,0 +1,74 @@
+{
+  "themes": [
+    {
+      "id": "paper-and-ink",
+      "name": "Paper and Ink",
+      "base": "light",
+      "colors": {
+        "bg": "#f6f1e7",
+        "panel": "#efe8da",
+        "panel-2": "#e7dfce",
+        "border": "#d3c8b2",
+        "text": "#2b2a27",
+        "muted": "#7a7163",
+        "accent": "#2f5d8a",
+        "accent-dim": "#d5dfe8",
+        "green": "#4f7a3a",
+        "red": "#a4452c",
+        "amber": "#a66f12",
+        "violet": "#6b4c8a",
+        "row-hover": "#e9e1d0",
+        "grid-hl": "#e3dac6",
+        "editor-gutter": "#f1ebdf"
+      },
+      "syntax": {
+        "keyword": "#2f5d8a",
+        "string": "#4f7a3a",
+        "number": "#a4452c",
+        "comment": "#8a7a5c",
+        "operator": "#2b2a27",
+        "type": "#6b4c8a",
+        "func": "#7a4a1e",
+        "annotation": "#a66f12"
+      },
+      "text": {
+        "tabs": {
+          "weight": "medium"
+        },
+        "statusbar": {
+          "size": -1
+        },
+        "tree.comment": {
+          "italic": true,
+          "color": "#8a7a5c",
+          "size": -1
+        },
+        "tree.stats": {
+          "family": "code",
+          "color": "#7a7163"
+        },
+        "tree.count": {
+          "color": "#8a7a5c"
+        },
+        "objects.schema": {
+          "weight": "semibold"
+        },
+        "objects.tables": {
+          "weight": "semibold"
+        },
+        "objects.views": {
+          "italic": true
+        },
+        "objects.materialized_views": {
+          "italic": true
+        },
+        "objects.functions": {
+          "family": "code"
+        },
+        "objects.procedures": {
+          "family": "code"
+        }
+      }
+    }
+  ]
+}
