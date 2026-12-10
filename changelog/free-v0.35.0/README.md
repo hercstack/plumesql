@@ -452,6 +452,28 @@ picker, and the crossed-out circle takes it off again.
 A workspace's color and logo are kept with the rest of that workspace's settings,
 outside your folder unless you chose to keep those settings in it.
 
+## A home tab for each workspace
+
+PlumeSQL opens a workspace (the folder you opened) on the tab you used
+last. Now you can choose one tab that it opens on every time: the home
+tab.
+
+- **Choose it.** Right-click a tab and pick **Set as Home Tab**. A
+  small house appears on the tab and, when the tab is a file, beside
+  that file in the Explorer. Each workspace has one home tab, so
+  choosing another tab moves the house there.
+- **It always comes back.** Your other tabs open as before, and the home
+  tab is the one in front. If you closed it, it opens again.
+- **Go to it at any time.** **Go to Home Tab** in the command palette
+  (F1) shows it, even when it is closed.
+- **Change your mind.** Right-click the tab and pick **Remove Home
+  Tab**.
+
+A script, a diagram, a connection's settings, an extension's page or the
+Settings can be the home tab. A terminal cannot. A script you have not
+saved yet is saved first. The choice stays on your computer and is not
+shared with your team.
+
 ## A report from a script
 
 A script that asks a server a few questions every morning can now write
