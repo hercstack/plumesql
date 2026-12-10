@@ -269,11 +269,15 @@ shadows. A theme's `text` SHOULD read at 4.5:1 or better on its
   answers (the extension was removed, the settings file names something
   else), the window shows Dark and the Console says so once, with Select
   Color Theme as its button. Startup opens nothing for it.
-- **Your own.** New Theme from Current Colors writes a theme extension
-  into My Extensions holding the colors on screen (and the faces and
-  shape of the theme showing, when it names any), opens its file and
-  makes it the theme showing (the window looks the same), so every save
-  repaints the window.
+- **Your own.** Save Current Appearance as Theme writes a theme
+  extension into My Extensions holding the colors on screen (and the
+  faces and shape of the theme showing, when it names any) and, in its
+  file of pictures, the icons in use (the catalog specification,
+  section 4.10), opens the colors' file and makes it the theme showing
+  (the window looks the same). While the editor shows the file of the
+  theme showing, the window follows the text as it is typed: a text
+  without a problem is applied at once, one with a problem keeps the
+  last good colors, and leaving the editor goes back to the saved file.
   The editor helps with the file: a swatch and the color picker on
   every hex value, completions of what a place may still hold (the
   document's fields, a theme's fields with `base` as a choice, the

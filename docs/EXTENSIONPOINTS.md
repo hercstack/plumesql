@@ -135,9 +135,9 @@ The window's look, either part or both, no code. Colors for the app's design tok
 
 - **Changes:** Objects, Appearance
 - **File:** `<id>.plumesql-theme.json (colors), <id>.plumesql-icons.json (pictures)`
-- **Starter:** New Extension ▸ Theme extension (starts from the colors on screen), or Save Icons as Icon Theme… (starts from the icons in use)
+- **Starter:** Save Current Appearance as Theme… or New Extension ▸ Theme extension (both start from the colors on screen and the icons in use)
 - **Runs in:** nothing: data the app reads
-- **Limits:** hex colors, face names and shape words only: no URL, no file to load; pictures of plain shapes only (path, rect, circle, ellipse, line, polyline, polygon, g) with their geometry, in the row's color or one of the named colors (yellow, green, blue, red, violet, gray): no text, no image, no URL; the window's icons by the names the app draws (about 260, written out whole by Save Icons as Icon Theme…); pictures draw over the user's own icons wherever the theme has one; a color of theirs still applies where the picture names none; pictures are read from 0.35.0: a theme that carries them says "plumesql": ">=0.35.0"
+- **Limits:** hex colors, face names and shape words only: no URL, no file to load; pictures of plain shapes only (path, rect, circle, ellipse, line, polyline, polygon, g) with their geometry, in the row's color or one of the named colors (yellow, green, blue, red, violet, gray): no text, no image, no URL; the window's icons by the names the app draws (about 260, written out whole by Save Current Appearance as Theme…); pictures draw over the user's own icons wherever the theme has one; a color of theirs still applies where the picture names none; pictures are read from 0.35.0: a theme that carries them says "plumesql": ">=0.35.0"
 - **Since:** PlumeSQL 0.22.0
 - **Specified in:** THEMES.md, section 1. The file
 

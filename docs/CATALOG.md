@@ -479,9 +479,12 @@ a kind's color under `objects.iconColors`). It is written as the shapes
 alone, as `#` and the name of one of `definitions`, or as an object
 `{ "svg": ..., "color": ... }` whose `svg` is either of those and whose
 `color` is one of the app's named colors, `yellow`, `green`, `blue`,
-`red`, `violet` or `gray` (design tokens, so a color follows the theme
-showing; a name it does not know is drawn in the row's color, and the
-Console says so).
+`red`, `violet` or `gray` (design tokens, so a color follows the color
+theme showing), or a hex color, `#rgb` or `#rrggbb` with no alpha, which
+is the same on every color theme: right for a theme that carries its own
+colors' file, a risk for pictures worn with someone else's colors. A
+value that is neither is drawn in the row's color, and the Console says
+so.
 
 `definitions` holds pictures by a name (letters, digits, `.`, `_` and
 `-`, up to 64), for a picture several entries share; a definition is
@@ -512,7 +515,7 @@ dots of the menu buttons), `app.run` (Run beside the editor),
 `results.copy-all-rows`, `field-control.pick-date`, `tab.settings`.
 The app holds every name it draws (generated from its own components,
 about 260 of them), and the simplest way to read them is to write them
-out: **Save Icons as Icon Theme…** (below) writes every name with the
+out: **Save Current Appearance as Theme…** (below) writes every name with the
 picture showing there now, so a file edited by hand changes one picture
 without looking a name up. Where an icon is drawn by a theme, the whole
 icon is the theme's picture, stroked like PlumeSQL's own (lines 2 units
@@ -558,11 +561,21 @@ worn, and the color the user chose still applies where the picture names
 none. Where the theme has no picture, the user's icon stands. A VS Code
 product or file icon theme draws over them the same way.
 
-**Save Icons as Icon Theme…** (Product Icon Theme's list, the Themes
-menu and the command palette)
-writes the icons in use as a theme extension of the user's that holds
-pictures alone, in My
-Extensions, to keep, share or publish like any other: every kind as it
+**Save Current Appearance as Theme…** (Select Color Theme's and Product
+Icon Theme's lists, the Themes menu, the command palette, and New
+Extension's Theme extension) writes the window's look as a theme
+extension of the user's in My Extensions, to keep, share or publish like
+any other: its colors' file holds the colors on screen (docs/THEMES.md
+4) and its pictures' file the icons in use, and it becomes what the
+window wears (its colors, and its icons unless a VS Code icon theme is
+worn, which stays), so the window looks the same. The id asked for may
+name a theme the user already has in My Extensions: after a yes its two
+files are written over, its name, version and README as they were. While the editor shows
+one of the two files of a theme of the user's own that the window wears,
+the window follows the text as it is typed: a text the app's parser
+takes is applied at once, one with an error keeps the last good one, and
+leaving the editor goes back to the saved file. The pictures' file
+holds every kind as it
 is drawn now (the icon the user chose for the kind, else the theme
 worn, else PlumeSQL's own) in the kind's own color, every icon
 of the window (the worn theme's picture, else PlumeSQL's own), and the
@@ -574,7 +587,7 @@ The editor helps with the pictures' file as with the colors'
 (docs/THEMES.md 4): completions of its sections, of every kind of
 database object under `icons`, of every name of the window's icons
 under `ui`, of the `files` maps, of `svg` and `color` in a picture
-written as an object, of the named colors, and of the file's own
+written as an object, of the named colors with a Custom color row that starts a hex one, and of the file's own
 definitions once a value starts with `#`; what each key is on hover,
 with the picture it draws above the words (a definition named or a
 color given followed, in the color it would have; drawn only when it
