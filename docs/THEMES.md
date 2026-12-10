@@ -64,6 +64,7 @@ Each theme is an object with exactly these fields:
 | `terminal` | no | The terminal's sixteen ANSI colors (section 2.3). |
 | `fonts` | no | The interface's and the code's faces, and text smoothing (section 2.4). |
 | `shape` | no | Square corners, hard shadows and controls in relief (section 2.5). |
+| `text` | no | How the words of a place are written: face, weight, italic, size, color (section 2.6). |
 
 Every color value MUST be a hex literal: `#rgb`, `#rgba`, `#rrggbb` or
 `#rrggbbaa`. Nothing else is a color here: no `rgb()`, no names, no
@@ -177,6 +178,42 @@ release refuses the theme for its unknown field. An extension carrying
 one MUST declare that release in its manifest (`"plumesql": ">=0.28.0"`,
 `">=0.29.0"` for `bevels`), so an older release never offers it.
 
+### 2.6 `text`
+
+How the words of a place are written, beside the colors that paint it.
+`text` is an object whose keys name PLACES and whose values say what
+the text there is like:
+
+```json
+"text": {
+  "sidebar": { "weight": "medium" },
+  "tree.comment": { "italic": false, "color": "#8b97a6", "size": -1 },
+  "objects.tables": { "weight": "semibold" }
+}
+```
+
+A place is one of three things, and nothing else can be named.
+
+| Place | What it is |
+|---|---|
+| `titlebar`, `tabs`, `sidebar`, `toolbar`, `bottom`, `statusbar` | A PART of the window: its text, wherever an element inside sets none of its own. The code editor and the results grid are not parts here: their face and size are the user's own settings. |
+| `tree.name`, `tree.comment`, `tree.stats`, `tree.count` | A PIECE of a row of a tree (the Objects tab, the Explorer, Connections): the row's name, the comment under an object's or a column's row, the statistics at the row's trailing edge, the count beside a folder or a group. |
+| `objects.<kind>` | A KIND of node of the object tree, by the keys an icons file names kinds with (`objects.tables`, `objects.views`, `objects.functions` ...): the name of the kind's folder and of the objects in it. It wins over `tree.name`. |
+
+| Field | Value | What it does |
+|---|---|---|
+| `family` | `"ui"` or `"code"` | Which of the window's two faces writes it: the interface's or the code's, the theme's own (section 2.4) or the user's. Never a third face. |
+| `weight` | `"normal"`, `"medium"`, `"semibold"` or `"bold"` | The weight. |
+| `italic` | `true` or `false` | Italic or upright (`false` sets a comment upright, which the app writes italic). |
+| `size` | a whole number from -3 to 3 | Pixels added to the size the text has. The size itself stays the user's (Interface text size): a theme moves a place a step from it, never sets it. |
+| `color` | `#rgb` or `#rrggbb` | The text's color, for a piece or a kind. A part takes none: its colors are its tokens in `colors` (section 2.1). |
+
+An unknown place, an unknown field or a value outside the table is an
+error, as everywhere in the file. There is no selector, no CSS and no
+font file: a theme says words from these two tables. A theme that names
+`text` needs PlumeSQL 0.35.0 or later, declared in its manifest
+(`"plumesql": ">=0.35.0"`).
+
 ## 3. Completion: a dozen colors paint the whole window
 
 A theme names what it cares about; the application derives the rest, in
@@ -282,11 +319,16 @@ shadows. A theme's `text` SHOULD read at 4.5:1 or better on its
   every hex value, completions of what a place may still hold (the
   document's fields, a theme's fields with `base` as a choice, the
   tokens a group lacks), what each field and token is on hover, and
+  the places and fields of `text` included, and
   the file checked as it is written by the parser the app loads it
   with: each problem is marked on the place it names (an unknown token
   on its key, a missing required color on its group, a low contrast as
   a warning) and listed in Problems. The pictures' file gets the same
-  help (the catalog specification, section 4.10).
+  help (the catalog specification, section 4.10). Every hover in either
+  file ends with a Reference link to its entry in the Theme Reference,
+  a tab that lists everything the two files may say, generated from the
+  registries the parsers read (the command palette, the Help menu, and
+  the row menu and the page of a theme of the user's own).
   Prepare to Publish checks it with the same parser the application
   loads it with.
 - **The Appearance tab's Theme Editor.** A sample of the window to select in, what is selected

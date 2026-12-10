@@ -419,7 +419,7 @@ function collect(category, id) {
   if (themeIcons) checkIconTheme(join(dir, id + '.plumesql-icons.json'), where)
   if (needs && RANGE_RE.test(m.plumesql ?? '') && compareSemver(m.plumesql.slice(2), needs) < 0) {
     // An older app refuses a theme for these fields (docs/THEMES.md 2.5).
-    fail(where, needs === '0.28.0' ? `a theme that names fonts or shape needs "plumesql": ">=0.28.0", not "${m.plumesql}"` : `a theme with shape.bevels needs "plumesql": ">=${needs}", not "${m.plumesql}"`)
+    fail(where, needs === '0.35.0' ? `a theme that names text needs "plumesql": ">=0.35.0", not "${m.plumesql}"` : needs === '0.28.0' ? `a theme that names fonts or shape needs "plumesql": ">=0.28.0", not "${m.plumesql}"` : `a theme with shape.bevels needs "plumesql": ">=${needs}", not "${m.plumesql}"`)
   }
   else if (mainExt && kind === 'pack') members = readPack(join(dir, id + mainExt), where)
   else if (mainExt && kind === 'diagram-style') checkDiagramStyle(join(dir, id + mainExt), where)
@@ -548,6 +548,10 @@ function iconProblem(markup) {
 // validator holds it to the shape of a name, the app leaves out one it does not draw.
 const IT_UI_NAME = /^[a-z][a-z0-9-]*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)*$/
 const IT_COLORS = ['yellow', 'green', 'blue', 'red', 'violet', 'gray']
+// A theme's text (docs/THEMES.md 2.6).
+const TEXT_PARTS = ['titlebar', 'tabs', 'sidebar', 'toolbar', 'bottom', 'statusbar']
+const TEXT_PIECES = ['tree.name', 'tree.comment', 'tree.stats', 'tree.count']
+const TEXT_WEIGHTS = ['normal', 'medium', 'semibold', 'bold']
 const IT_FILE_ONE = ['file', 'folder', 'folderExpanded']
 const IT_FILE_MAPS = ['fileExtensions', 'fileNames', 'folderNames', 'folderNamesExpanded', 'languageIds']
 
@@ -702,7 +706,7 @@ function checkTheme(file, where) {
   doc.themes.forEach((t, i) => {
     const at = `${where} themes[${i}]`
     if (!t || typeof t !== 'object') return fail(at, 'not an object')
-    for (const k of Object.keys(t)) if (!['id', 'name', 'base', 'highContrast', 'colors', 'syntax', 'terminal', 'fonts', 'shape'].includes(k)) fail(at, `unknown field "${k}"`)
+    for (const k of Object.keys(t)) if (!['id', 'name', 'base', 'highContrast', 'colors', 'syntax', 'terminal', 'fonts', 'shape', 'text'].includes(k)) fail(at, `unknown field "${k}"`)
     if (typeof t.id !== 'string' || !ID_RE.test(t.id) || t.id.length > 48) fail(at, `id "${t.id}" is not lowercase words joined by hyphens`)
     else if (ids.has(t.id)) fail(at, `id "${t.id}" repeats`)
     ids.add(t.id)
@@ -734,7 +738,36 @@ function checkTheme(file, where) {
         if (why) fail(at, `${field}.${k}: ${why}`)
       }
     }
-    if (t.shape?.bevels !== undefined) newer = '0.29.0'
+    // How the words of a place are written (docs/THEMES.md 2.6): a place of the vocabulary and
+    // what may be said of it, the same rules as the app's reader (web/src/lib/themetext.ts).
+    if (t.text !== undefined) {
+      newer = '0.35.0'
+      if (!t.text || typeof t.text !== 'object' || Array.isArray(t.text)) fail(at, '"text" is not an object')
+      else
+        for (const [place, st] of Object.entries(t.text)) {
+          const part = TEXT_PARTS.includes(place)
+          if (!part && !TEXT_PIECES.includes(place) && !(place.startsWith('objects.') && IT_KEYS.includes(place.slice(8)))) {
+            fail(at, `text: unknown place "${place}"`)
+            continue
+          }
+          if (!st || typeof st !== 'object' || Array.isArray(st)) {
+            fail(at, `text.${place}: not an object`)
+            continue
+          }
+          for (const [k, v] of Object.entries(st)) {
+            const why =
+              k === 'family' ? (v === 'ui' || v === 'code' ? '' : 'must be "ui" or "code"')
+              : k === 'weight' ? (TEXT_WEIGHTS.includes(v) ? '' : `one of ${TEXT_WEIGHTS.join(', ')}`)
+              : k === 'italic' ? (typeof v === 'boolean' ? '' : 'must be true or false')
+              : k === 'size' ? (Number.isInteger(v) && Math.abs(v) <= 3 ? '' : 'a whole number from -3 to 3')
+              : k === 'color' ? (part ? "a part's colors are its tokens in colors" : typeof v === 'string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(v) ? '' : 'a hex color (#rgb, #rrggbb)')
+              : 'unknown field'
+            if (why) fail(at, `text.${place}.${k}: ${why}`)
+          }
+        }
+    }
+    if (newer === '0.35.0') {
+    } else if (t.shape?.bevels !== undefined) newer = '0.29.0'
     else if ((t.fonts !== undefined || t.shape !== undefined) && !newer) newer = '0.28.0'
     words('fonts', (k, v) =>
       k === 'ui' || k === 'code' ? (typeof v === 'string' && FONT_NAME_RE.test(v) ? '' : `${JSON.stringify(v)} is not a font family name (letters, digits, spaces, . _ -; at most 64)`)
