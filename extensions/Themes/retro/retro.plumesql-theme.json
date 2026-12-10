@@ -57,7 +57,8 @@
         "brightWhite": "#d8ffe2"
       },
       "fonts": { "ui": "Departure Mono", "code": "Departure Mono" },
-      "shape": { "corners": "square", "shadows": "hard" }
+      "shape": { "corners": "square", "shadows": "hard" },
+      "text": { "tree.comment": { "color": "#1f8f3c", "italic": false }, "tree.stats": { "family": "code" } }
     },
     {
       "id": "phosphor-amber",
@@ -116,7 +117,8 @@
         "brightWhite": "#fff0d0"
       },
       "fonts": { "ui": "Departure Mono", "code": "Departure Mono" },
-      "shape": { "corners": "square", "shadows": "hard" }
+      "shape": { "corners": "square", "shadows": "hard" },
+      "text": { "tree.comment": { "color": "#8a5a16", "italic": false }, "tree.stats": { "family": "code" } }
     },
     {
       "id": "phosphor-blue",
@@ -175,7 +177,8 @@
         "brightWhite": "#dff0ff"
       },
       "fonts": { "ui": "Departure Mono", "code": "Departure Mono" },
-      "shape": { "corners": "square", "shadows": "hard" }
+      "shape": { "corners": "square", "shadows": "hard" },
+      "text": { "tree.comment": { "color": "#2a6aa8", "italic": false }, "tree.stats": { "family": "code" } }
     },
     {
       "id": "breadbin",
@@ -234,7 +237,8 @@
         "brightWhite": "#ffffff"
       },
       "fonts": { "code": "Departure Mono" },
-      "shape": { "corners": "square", "shadows": "hard" }
+      "shape": { "corners": "square", "shadows": "hard" },
+      "text": { "tree.comment": { "color": "#8a80cc", "italic": false }, "tree.stats": { "family": "code" } }
     },
     {
       "id": "breadbin-ready",
@@ -293,7 +297,8 @@
         "brightWhite": "#ffffff"
       },
       "fonts": { "ui": "Departure Mono", "code": "Departure Mono", "smoothing": false },
-      "shape": { "corners": "square", "shadows": "hard" }
+      "shape": { "corners": "square", "shadows": "hard" },
+      "text": { "tree.comment": { "color": "#8a7ed6", "italic": false }, "tree.stats": { "family": "code" } }
     },
     {
       "id": "blue-ide",
@@ -352,7 +357,8 @@
         "brightWhite": "#ffffff"
       },
       "fonts": { "ui": "Departure Mono", "code": "Departure Mono", "smoothing": false },
-      "shape": { "corners": "square", "shadows": "hard" }
+      "shape": { "corners": "square", "shadows": "hard" },
+      "text": { "tree.comment": { "color": "#aaaaaa", "italic": false }, "tree.stats": { "family": "code" } }
     },
     {
       "id": "handheld",
@@ -411,7 +417,8 @@
         "brightWhite": "#9bbc0f"
       },
       "fonts": { "code": "Departure Mono" },
-      "shape": { "corners": "square", "shadows": "hard" }
+      "shape": { "corners": "square", "shadows": "hard" },
+      "text": { "tree.comment": { "italic": false }, "tree.stats": { "family": "code" } }
     },
     {
       "id": "fantasy-console",
@@ -470,7 +477,8 @@
         "brightWhite": "#fff1e8"
       },
       "fonts": { "code": "Departure Mono" },
-      "shape": { "corners": "square", "shadows": "hard" }
+      "shape": { "corners": "square", "shadows": "hard" },
+      "text": { "tree.comment": { "color": "#83769c", "italic": false }, "tree.stats": { "family": "code" } }
     }
   ]
 }

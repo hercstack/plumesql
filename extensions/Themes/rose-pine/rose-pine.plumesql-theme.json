@@ -46,6 +46,11 @@
         "brightMagenta": "#c4a7e7",
         "brightCyan": "#ebbcba",
         "brightWhite": "#e0def4"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#6e6a86"
+        }
       }
     },
     {
@@ -142,6 +147,11 @@
         "brightMagenta": "#907aa9",
         "brightCyan": "#bd5f5b",
         "brightWhite": "#575279"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#8b8699"
+        }
       }
     }
   ]

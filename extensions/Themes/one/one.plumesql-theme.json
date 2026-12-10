@@ -48,6 +48,11 @@
         "brightMagenta": "#de73ff",
         "brightCyan": "#4cd1e0",
         "brightWhite": "#e6e6e6"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#7f848e"
+        }
       }
     },
     {

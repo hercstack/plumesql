@@ -48,6 +48,11 @@
         "brightMagenta": "#a37acc",
         "brightCyan": "#4cbf99",
         "brightWhite": "#d1d1d1"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#8a8d91"
+        }
       }
     },
     {
@@ -98,6 +103,11 @@
         "brightMagenta": "#dfbfff",
         "brightCyan": "#95e6cb",
         "brightWhite": "#ffffff"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#6e7c8f"
+        }
       }
     },
     {
@@ -148,6 +158,11 @@
         "brightMagenta": "#d2a6ff",
         "brightCyan": "#95e6cb",
         "brightWhite": "#ffffff"
+      },
+      "text": {
+        "tree.comment": {
+          "color": "#646a71"
+        }
       }
     }
   ]

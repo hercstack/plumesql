@@ -2,8 +2,8 @@
   "format": 1,
   "id": "dracula",
   "kind": "theme",
-  "version": "1.0.0",
-  "plumesql": ">=0.22.0",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
   "name": "Dracula",
   "description": "The famous dark theme: purple, pink and green on a deep blue-grey, high energy and very readable",
   "categories": [

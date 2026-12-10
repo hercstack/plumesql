@@ -18,6 +18,10 @@ Install, then pick one in **Select Color Theme** (the cog menu, the command pale
 
 Everything follows the theme: the editor and its syntax colors, the object tree, the result grid, the terminal, and every chart view that paints with the palette it is handed.
 
+## Text
+
+In Tokyo Night and Tokyo Night Storm, comments under the rows of the trees (a table's or a column's comment) are written in the theme's comment color, the one the editor writes a SQL comment in. Tokyo Night Day keeps the trees' usual grey there, because its comment color is too faint to read at that size. This needs PlumeSQL 0.35.0 or later.
+
 ## Credits
 
 The palettes of [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) by enkia and folke's ports (MIT).

@@ -2,8 +2,8 @@
   "format": 1,
   "id": "everforest",
   "kind": "theme",
-  "version": "1.0.0",
-  "plumesql": ">=0.22.0",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
   "name": "Everforest",
   "description": "A green, forest-inspired scheme designed to be warm and soft for the eyes, dark and light",
   "categories": [
