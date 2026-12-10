@@ -570,6 +570,19 @@ files of the theme worn as the file icon theme. What cannot be
 plain shapes (an emoji, a VS Code theme's font glyph or picture) is left
 out, and the Console says what.
 
+The editor helps with the pictures' file as with the colors'
+(docs/THEMES.md 4): completions of its sections, of every kind of
+database object under `icons`, of every name of the window's icons
+under `ui`, of the `files` maps, of `svg` and `color` in a picture
+written as an object, of the named colors, and of the file's own
+definitions once a value starts with `#`; what each key is on hover,
+with the picture it draws above the words (a definition named or a
+color given followed, in the color it would have; drawn only when it
+passes the grammar);
+and the file checked as it is written, what the app would leave out
+marked as a warning on its key and what makes it refuse the file as an
+error.
+
 Its page says first what the theme changes, a line for each part and how
 much of it: the window's colors with the names of its color themes, the
 icons of database objects (how many of the kinds), the icons of files
