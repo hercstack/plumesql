@@ -435,6 +435,11 @@ its own.
 - **Window logo.** Pick a picture that stands at the left end of the
   title bar. You choose it from the same gallery of icons a
   connection's icon comes from, and an emoji works too.
+  **From a File…** in the gallery takes a picture of your own: an
+  application's icon (an `.ico` file on Windows, an `.icns` file on
+  macOS) or an image (PNG, SVG, JPEG, WebP or GIF). PlumeSQL keeps a
+  small copy of the picture in its settings, so the logo stays if you
+  move or delete the file.
 
 Each of the two can be set for one workspace or for all of them
 (Global). A workspace's own color or logo wins over the global one. The
@@ -444,7 +449,7 @@ find both under Settings, Appearance, as Window color and Window logo.
 The color is picked from twelve ready colors or from the system's color
 picker, and the crossed-out circle takes it off again.
 
-A workspace's color is kept with the rest of that workspace's settings,
+A workspace's color and logo are kept with the rest of that workspace's settings,
 outside your folder unless you chose to keep those settings in it.
 
 ## A report from a script
