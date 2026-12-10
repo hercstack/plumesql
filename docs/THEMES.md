@@ -275,8 +275,14 @@ shadows. A theme's `text` SHOULD read at 4.5:1 or better on its
   makes it the theme showing (the window looks the same), so every save
   repaints the window.
   The editor helps with the file: a swatch and the color picker on
-  every hex value, the tokens a group still lacks as completions, and
-  what each token paints on hover.
+  every hex value, completions of what a place may still hold (the
+  document's fields, a theme's fields with `base` as a choice, the
+  tokens a group lacks), what each field and token is on hover, and
+  the file checked as it is written by the parser the app loads it
+  with: each problem is marked on the place it names (an unknown token
+  on its key, a missing required color on its group, a low contrast as
+  a warning) and listed in Problems. The pictures' file gets the same
+  help (the catalog specification, section 4.10).
   Prepare to Publish checks it with the same parser the application
   loads it with.
 - **The Appearance tab's Theme Editor.** A sample of the window to select in, what is selected
