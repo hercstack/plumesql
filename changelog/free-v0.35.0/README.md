@@ -963,19 +963,22 @@ query's result has.
   written yet: a bar above the rows counts your changes, with **Revert**
   to drop them and **Save** to write them.
 - **Save writes into the file itself.** The lines you did not change
-  stay exactly as they were, character for character. Either every
+  stay exactly as they were, character for character, and in a line you
+  did change only the cells you changed are rewritten. Either every
   change is written or none is. If another program changed the file
   after PlumeSQL read it, Save writes nothing and the Console (the panel
   at the bottom that records what the app does) says why. The same holds
   for a file marked read only.
 - **Undo a Save.** The Console's entry for a Save has an **Undo** button
   that puts the rows back as they were. It is offered until you close
-  PlumeSQL, and it is refused if the file was changed again since.
+  PlumeSQL or save that file again, and it is refused if another
+  program changed the file since.
 - **What editing does not do.** A file's columns have no fixed type, so
   nothing stops you from typing text into a column of numbers; the
   column is then read as text. The row form that tables have is not
   offered for a file. While Source has unsaved changes the grid offers
-  no editing, and says so above the rows.
+  no editing, and says so above the rows. A file larger than 1 GB opens
+  as a grid but cannot be edited there.
 - **Your choices are kept apart from the file.** What you choose for a
   file (an extension, how its view shows, the answers you save in an
   extension's form, a column's format) is kept by PlumeSQL in its own
@@ -1085,6 +1088,10 @@ when the script is closed or disconnected.
   PlumeSQL or disconnecting. Your saved script is still there, and a bar
   above it says the file is not loaded, with a **Load** button that makes
   the table again.
+- **Finish your transaction first.** If the script has a transaction
+  open (you ran `begin` and have not yet run `commit` or `rollback`),
+  PlumeSQL does not load a file into it and says so in the Console: a
+  table made inside a transaction would disappear if you rolled it back.
 - **Easy to find.** The Objects tab lists the table under **New in this
   session**, and the table's comment says which file it came from and
   when.
