@@ -483,50 +483,94 @@ shared with your team.
 ## A report from a script
 
 A script that asks a server a few questions every morning can now write
-its answers down. **Create Report**, in the script's menu in the
-Explorer (right-click the script) and in the command palette (F1),
-makes a document beside the script: `morning.sql` gives
-`morning.report.md`. It is a Markdown file, the plain text format
-GitHub and Bitbucket show as a formatted page, so you can commit it and
-your team reads it there.
+its answers down. **Create Report**, in the script's right-click menu in
+the Explorer (or **Create Report from This Script** in the command
+palette, F1), makes a document beside the script: `morning.sql` gives
+`morning.report.md`. It is a Markdown file, the plain text format GitHub
+and Bitbucket show as a formatted page, so you can commit it and your
+team reads it there.
 
-- **What the report holds.** The script's comments become the report's
-  text: a comment line that starts with `#` is a heading, the rest are
-  paragraphs and lists. Each statement stands as a block of SQL, and
-  under each statement that only reads (a `SELECT`, for example) stands
-  its result as a table, 50 rows at most, with the connection's name,
-  the time it was read and how long it took.
-- **Charts.** A statement that opens on a chart (a line
+Creating a report runs nothing. Press **Refresh Results** at its top and
+PlumeSQL runs the script's queries and writes their answers into it.
+
+### What a report holds
+
+- **Your comments, as text.** A comment line that starts with `#` is a
+  heading, the rest are paragraphs and lists. Each statement stands
+  under them as a block of SQL.
+- **Results, as tables.** Under each statement that only reads (a
+  `SELECT`, for example) stands its result: 50 rows at most unless you
+  change it, with the connection's name, the time it was read and how
+  long it took. A very long value is cut, and a binary value is written
+  as its size. If the statement formats its result (a `-- @format` line
+  that shows a date as "53 minutes ago", or a format extension), the
+  table shows the formatted text.
+- **Charts, as pictures.** A statement that opens on a chart (a line
   `-- @extension vega-lite open` above it, with the Vega-Lite extension
-  installed) is drawn, and the report holds the chart as a picture. The
-  pictures are files in a folder beside the report
-  (`morning.report/`), so they travel with it. A chart extension that
-  draws neither an SVG nor a canvas gives no picture; the report shows
-  that statement's rows and says so.
-- **Only reading runs.** A statement that changes something (an
-  `UPDATE`, a `CREATE`) is shown in the report and is not run. The
-  statements that read run on a connection of the report's own that
-  PlumeSQL opens read-only, so a `SELECT` that calls a function that
-  writes is refused by the server. The Refresh button's tooltip says so.
-- **When it runs.** **Refresh** in the report's header runs the whole
-  report, and the small button beside a statement runs that statement
-  alone. Opening the report from the Explorer refreshes it too, unless
-  it is open already. Saving the script brings the report's text up to
-  date and runs nothing, and a report tab that was open when you last
-  closed PlumeSQL runs nothing when you start it again.
+  installed) is drawn. The pictures are files in a folder beside the
+  report (`morning.report/`), so they travel with it. A chart extension
+  that draws neither an SVG nor a canvas gives no picture; the report
+  then shows that statement's rows and says so.
+- **Errors, where the result would be.** When a statement fails, the
+  server's message stands in its place and the rest of the report still
+  runs. The Console (the panel at the bottom of the window) says that the
+  report has errors, with a button that opens it. A server that cannot
+  be reached is said there once, not once for each statement.
+- **Lines meant for PlumeSQL, in words.** A line such as
+  `-- @connection prod`, which tells PlumeSQL where to run the script,
+  reads "Connection is set to `prod` by an annotation in the script." A
+  password written in such a line is written as `***`.
 - **Several servers.** A script with `-- @connection` lines, each
   starting a part that runs on another connection, gives a report whose
   every result names the connection it came from.
-- **Errors.** When a statement fails, the server's message stands in
-  the report where the result would be, and the rest of the report
-  still runs.
-- **Passwords.** A password written in a `-- @connection postgres://…`
-  line of the script is written as `***` in the report.
 
-In PlumeSQL the report opens formatted and read-only, with each SQL
-block folded behind a line you click to open, a search box in its
-header, and a **Script** button that opens the script it comes from.
-In the Explorer it is a row under its script.
+### Only reading runs
+
+A statement that changes something (an `UPDATE`, a `CREATE`) is shown in
+the report, marked, and never run. The statements that read run on a
+connection of the report's own that PlumeSQL opens read-only, so a
+`SELECT` that calls a function that writes is refused by the server.
+
+### Keeping it up to date
+
+A report has two parts that age differently, and each has its own
+button.
+
+- **Refresh Results** asks the database again. It runs the statements
+  that read and writes their results into the report. The small round
+  arrow beside a statement does that for the one statement. Opening a
+  report from the Explorer refreshes it, and so does the first time you
+  see it after you start PlumeSQL. While it runs, the header counts the
+  statements that have answered.
+- **Update** rewrites the text from the script and runs nothing. You
+  rarely need it, because it happens on its own each time you save the
+  script. Results already read stay under the statements that did not
+  change; a statement you changed says it was not run yet. The button
+  appears in the report's header if you turn the update on save off.
+
+### Reading it in PlumeSQL
+
+The report opens formatted and read-only, with the SQL blocks folded.
+Each has three small icons: show the SQL, run that statement again, and
+go to it in the script. Tables look like the results grid, framed in the
+color of the connection they came from when it has one.
+
+- **An outline for moving around.** With a report open, the Properties
+  side tab has an **Outline** page: the report's headings and, under
+  each, its statements with what they gave (how many rows, a chart, an
+  error). Click one to jump to it.
+- **A menu of its own.** Right-click a statement or its result to
+  refresh it alone, go to it in the script or copy its SQL. The rest of
+  the menu is for the whole report, such as copying it as Markdown.
+- **Its script's connection.** While a report is in front, the title
+  bar, the Connections tree and the Objects tree show the connection of
+  its script. To change it, change the script's.
+- **In the Explorer** the report is a row right after its script.
+
+The **Settings** button in the report's header leads to a **Reports**
+section in Settings, where you choose how many rows and characters a
+table holds, when results are refreshed, whether saving the script
+updates the report, and how the SQL blocks look.
 
 ## The Connections tree
 
@@ -1086,7 +1130,7 @@ when the script is closed or disconnected.
   in Excel.
 - **Keep the script.** When you save the script, PlumeSQL offers the
   file's name with `.sql` added, in the same folder (`people.csv.sql`).
-  The Explorer then shows the script under its file.
+  The Explorer then shows the script right after its file.
 - **After a restart.** A temporary table does not survive closing
   PlumeSQL or disconnecting. Your saved script is still there, and a bar
   above it says the file is not loaded, with a **Load** button that makes
@@ -1312,8 +1356,9 @@ at the editor.
 - **A click switches the tab's connection** in a script or a diagram.
   Some tabs belong to one connection and never change it: a connection's
   settings, a Database Dictionary (a Markdown document PlumeSQL keeps up
-  to date from one database), an object's definition, a saved result.
-  There the label names that connection and offers no change.
+  to date from one database), a script's report, an object's definition,
+  a saved result. There the label names that connection and offers no
+  change.
 - **Yours to hide.** Right-click the title bar and uncheck **Connection
   Environment**.
 - **Or in the title's centre.** The **Connection in the title** setting
@@ -1422,6 +1467,16 @@ the same.
 
 ## Smaller changes
 
+- **An outline of a Database Dictionary.** A Database Dictionary is a
+  Markdown document PlumeSQL keeps up to date from a database. With one
+  open, the Properties side tab now has an **Outline** page: the
+  document's headings, with the tables, views, functions and types it
+  describes under theirs. Click one to jump to it, or right-click it for
+  the menu it has in the document (Browse Data, Open DDL, Edit Comment
+  and more).
+- **The right menu beside the text.** A right click in the empty margin
+  of a Database Dictionary opened the app's general menu. It now opens
+  the document's own.
 - **Open in Default App.** Right-click a file in the Explorer and choose
   **Open in Default App** to open it in the program your system uses for
   that kind of file, as a double click in the system's file browser
