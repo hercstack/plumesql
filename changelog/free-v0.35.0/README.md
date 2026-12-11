@@ -25,6 +25,9 @@ their own, and keeps very large results steady while they load.
 - **A report from a script.** A script of queries becomes a document
   with their results as tables and charts, a plain Markdown file you
   can share.
+- **Your AI tool works inside PlumeSQL.** When you allow it, Claude
+  Code or Cursor can open files, write into a script, run it and read
+  the result in the PlumeSQL window, while you watch.
 - **Icons of your choosing for anything in a tree.** Pick from over 2,000
   icons (animals, food, transport and more) or an emoji for a table, a
   folder, a file or a whole kind of object, and color each kind.
@@ -1114,6 +1117,74 @@ when the script is closed or disconnected.
   row is which. It then stops writing into the file and says so in the
   Console. A bar above the script then offers **Load Again**, which
   drops the temporary table and loads the file anew.
+
+## An AI tool that works in your PlumeSQL window
+
+PlumeSQL has an MCP server: a door on your own computer that an AI
+tool you run, such as Claude Code or Cursor, connects to (**Help ▸
+AI**, the **MCP server** page). Until now it answered one kind of
+question: what your databases look like. In this release the same AI
+tool can also learn about PlumeSQL itself and, when you allow it, work
+in the PlumeSQL window the way you do. Everything it does there happens
+on your screen.
+
+Each step further is a switch of its own on the **MCP server** page,
+and every one of them is off until you turn it on.
+
+- **It knows PlumeSQL.** With the MCP server on, an AI tool can look up
+  PlumeSQL's settings and what each is set to, the annotations a script
+  understands, what an extension can do and how one is written, what a
+  theme file may say, which extensions you have installed and what the
+  Marketplace offers. This needs no further switch.
+- **Window.** Turned on, the AI tool sees what you see: the open tabs,
+  the script in front with its selection, which columns a result has
+  and how many rows, the problems the editor marks, the Console. And it
+  can change the window: open a file, start a new script, write into
+  the script at the cursor, move the cursor or the selection, show,
+  hide or move a side tab, change a setting or the theme. It can put an
+  extension you have on a result, copy one to change it, and ask to
+  install one from the Marketplace, which asks you first as an install
+  does. What it writes into a script is not run.
+- **You can follow and take back what it did.** Each change the AI tool
+  makes is a line in the Console. A
+  changed setting or theme has **Undo** on its line, and what it wrote
+  into a script is one step of the editor's undo.
+- **Result rows.** Off, the AI tool learns a result's columns and row
+  count only. On, it may also read the first 20 rows of a result the
+  window shows. Those rows go to the company whose AI tool you use.
+- **Run.** Off, the AI tool cannot run anything: it can ask you, and
+  the Console then shows the script's SQL with a **Run** button for you
+  to press. On, it runs the script in front, or a part of it, and the
+  commands of the command palette, on the same path as your own Run.
+  The same rules hold as for you: a script or a connection that is read
+  only stays read only, and when PlumeSQL asks before a statement that
+  changes data, it asks you, on your screen. The AI tool cannot answer
+  such a question itself.
+- **Run read-only statements.** A narrower permission: the AI tool may
+  run one statement that only reads (a SELECT, WITH, EXPLAIN, SHOW,
+  TABLE or VALUES) and read its first 50 rows. The statement runs in a
+  tab named **AI query** that opens in front of you, on a connection
+  that refuses changes.
+- **Never on production.** Whatever is switched on, an AI tool runs
+  nothing on a connection in the **Production** group, and nothing on
+  a connection you have hidden from AI tools.
+- **What stays yours alone.** An AI tool cannot change the switches
+  described here, the questions PlumeSQL asks before a run or an
+  install, the SQL that runs when a tab connects, or the terminal's
+  program, and it is never shown a password.
+- **The switches at a glance.** While the MCP server runs, five small
+  icons beside its button in the title bar show which switches are on:
+  Window, Result rows, Run, Run read-only statements and Production
+  connections. A lit icon is on, a dimmed one is off, and each says its
+  name when you point at it.
+- **Several PlumeSQL windows.** Each open window now has its own MCP
+  address: the first on the port you set (7434 unless you changed it),
+  each later window on the next free port. Before, the MCP server of a
+  second window did not start, because the port was taken. Your AI tool
+  stays set up for the first address; it can tell you which window it
+  works in, list the others, and switch to one of them. If the window
+  it works in is closed, its next answer says so instead of carrying on
+  silently in another workspace.
 
 ## A language for a value opened in a tab
 
