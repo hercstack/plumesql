@@ -966,7 +966,8 @@ query's result has.
   stay exactly as they were, character for character. Either every
   change is written or none is. If another program changed the file
   after PlumeSQL read it, Save writes nothing and the Console (the panel
-  at the bottom that records what the app does) says why.
+  at the bottom that records what the app does) says why. The same holds
+  for a file marked read only.
 - **Undo a Save.** The Console's entry for a Save has an **Undo** button
   that puts the rows back as they were. It is offered until you close
   PlumeSQL, and it is refused if the file was changed again since.
@@ -1048,26 +1049,42 @@ read.
 
 A CSV, TSV or Excel file's tab has a new button, **Query with SQL**. It
 copies the file's rows (for a workbook, the sheet you are looking at)
-into a temporary table and opens a new script with `select * from` that
-table, ready to run. A temporary table exists only for that script: no
-other user of the database sees it, and it disappears when the script is
-closed.
+into a temporary table and opens a script with `select * from` that
+table, ready to run. A temporary table exists only for that script's
+connection: no other user of the database sees it, and it disappears
+when the script is closed or disconnected.
 
-- **Which database.** The script opens on the connection your new tabs
-  use, the one of the tab you worked in last. The button's tooltip names
-  it. With no connection, or on a connection marked read only, the
-  button is switched off and its tooltip says why.
-- **It asks first when it matters.** When the server is on another
-  computer, or the connection asks before data changes (as connections
-  in the Production group do), PlumeSQL first shows what it is about to
-  send and where, and waits for your answer.
+- **It asks first.** Before anything is sent, PlumeSQL shows what it is
+  about to do: which file is loaded, that a temporary table is created
+  and that none of your database's own tables is created or changed. In
+  the same window you choose the connection (the database the table is
+  made in) and, for a CSV or TSV file, whether changes you make to the
+  table with SQL are written back into the file. **Cancel** creates
+  nothing.
+- **Which database.** The window offers your connections, starting on
+  the one of the tab you worked in last. Connections marked read only,
+  and those set to refuse changes to data, are not offered.
 - **The table's name.** The table is named after the file: `people.csv`
-  becomes `people`. For a workbook it is named after the sheet. If your
+  becomes `people`. A workbook's sheet is named after the file and the
+  sheet: the sheet `Sales` of `report.xlsx` becomes `report_sales`. The
+  names are written so that SQL needs no quotes around them. If your
   database already has a table or view with that name, the temporary
   table is named `people_file` instead, so your queries do not read the
   wrong one.
-- **A row number.** The table gets one more column, `_row`, which numbers
-  the rows in the order they have in the file.
+- **Several sheets, one script.** Open another sheet of the same workbook
+  and press **Query with SQL** again: that sheet becomes a second table
+  in the same script, so you can join the sheets in one query.
+- **A row number.** The table gets one more column, `_row`. For a CSV or
+  TSV file it is the row's number in the file. For an Excel sheet it is
+  the row number Excel shows, so a row you find with SQL is easy to find
+  in Excel.
+- **Keep the script.** When you save the script, PlumeSQL offers the
+  file's name with `.sql` added, in the same folder (`people.csv.sql`).
+  The Explorer then shows the script under its file.
+- **After a restart.** A temporary table does not survive closing
+  PlumeSQL or disconnecting. Your saved script is still there, and a bar
+  above it says the file is not loaded, with a **Load** button that makes
+  the table again.
 - **Easy to find.** The Objects tab lists the table under **New in this
   session**, and the table's comment says which file it came from and
   when.
@@ -1075,7 +1092,8 @@ closed.
   rows are sent, a bar above the script counts them, and **Cancel**
   stops the load and leaves no table behind.
 - **Everything it ran is in the Console,** statement by statement.
-- **A CSV or TSV file follows the table.** When you change the table
+- **A CSV or TSV file follows the table,** unless you unticked that box
+  when loading. When you change the table
   with SQL (`update`, `delete`, `insert`) and the change is committed,
   PlumeSQL writes the same change into the file. A change you roll back
   is not written. This works through triggers (small programs the
@@ -1087,8 +1105,8 @@ closed.
 - **When the two no longer match.** If you add a column to the table, or
   another program changes the file, PlumeSQL can no longer tell which
   row is which. It then stops writing into the file and says so in the
-  Console. To start over from the file, close that script and press
-  **Query with SQL** again.
+  Console. A bar above the script then offers **Load Again**, which
+  drops the temporary table and loads the file anew.
 
 ## A language for a value opened in a tab
 
