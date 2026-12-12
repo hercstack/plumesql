@@ -1412,6 +1412,7 @@ the same.
 | Open a script of 1,500 statements | 173 ms | 114 ms |
 | Come back to an Excel sheet you already looked at | about 800 ms | about 150 ms |
 | Open a CSV file of 100,000 rows (22 MB) | refused | about 300 ms |
+| Memory still used after closing a diagram of 300 tables, with a script open | about 80 MB | about 9 MB |
 
 - **Refreshing a faraway database is faster.** PlumeSQL keeps a local
   copy of a database's structure and checks the server for changes when
@@ -1464,6 +1465,16 @@ the same.
   for selections you had already left. It now stops those.
 - **A slightly quicker start.** The code of the SQL editor is loaded when
   the first editor opens, not while the window starts.
+- **A closed diagram gives its memory back.** PlumeSQL remembered the
+  last key you pressed, and with it the place where you pressed it. When
+  that place was a diagram you then closed, the whole diagram stayed in
+  memory until you pressed another key. PlumeSQL now remembers only
+  which key it was, so with another tab open the memory is given back as
+  soon as the diagram closes.
+- **Closed editors are let go.** Every SQL editor PlumeSQL closed stayed
+  in memory, emptied, until you quit PlumeSQL, and PlumeSQL closes one
+  each time you leave the tab of a script or a file. They are now removed
+  with the editor.
 
 ## Smaller changes
 
