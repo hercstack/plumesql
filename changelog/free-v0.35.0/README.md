@@ -77,6 +77,10 @@ their own, and keeps very large results steady while they load.
 - **Extensions managed from one menu.** Add an extension to a result,
   choose how its view shows and take it off again, all from the result's
   menu.
+- **PlumeSQL on Discord.** A place for questions, ideas and what you make
+  with PlumeSQL. **Join Us on Discord**, in the Help menu and as a button
+  in the title bar, opens it in your browser. Right-click the title bar to
+  remove the button.
 
 ## Writing SQL
 
@@ -1592,6 +1596,21 @@ the same.
   each time you leave the tab of a script or a file. They are now removed
   with the editor.
 
+## PlumeSQL on Discord
+
+PlumeSQL now has a community on Discord, a free chat app: a place for
+questions, ideas and what you make with PlumeSQL. Every way in opens
+[plumesql.com/discord](https://plumesql.com/discord) in your browser.
+
+- **Join Us on Discord** is in the Help menu, in the command palette and
+  on the About page.
+- A small Discord button now leads the buttons at the right end of the
+  title bar. To remove it, right-click the title bar and uncheck **Join
+  Us on Discord**; it stays in the Help menu.
+- After this update the Console mentions it once, with a **Join Us on
+  Discord** button. A new installation finds the link on the Welcome tab
+  instead.
+
 ## Smaller changes
 
 - **An outline of a Database Dictionary.** A Database Dictionary is a
@@ -1748,7 +1767,8 @@ The window:
 ## Tell us what you think
 
 Questions and ideas go to
-[Discussions](https://github.com/hercstack/plumesql/discussions), bugs to
+[Discussions](https://github.com/hercstack/plumesql/discussions) or to our
+community on [Discord](https://plumesql.com/discord), bugs to
 [Issues](https://github.com/hercstack/plumesql/issues) or Report a Bug in
 the app's menu. More videos are on
 [YouTube](https://www.youtube.com/@plumesql).
