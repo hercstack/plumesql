@@ -67,8 +67,10 @@ their own, and keeps very large results steady while they load.
 - **Excel workbooks open as a grid too.** An `.xlsx` file opens with its
   sheets on a strip under the rows, as a table or exactly as the sheet
   is laid out in Excel. The values in its cells can be changed.
-- **Ask a file with SQL.** One button loads a CSV file or an Excel sheet
-  into a temporary table of your database and opens a script on it.
+- **Ask a file with SQL.** One button loads a CSV file, or the sheets of
+  an Excel workbook, into temporary tables of your database and opens a
+  script on them. What you change in a table with SQL is written into
+  the file, and what you change in the file reaches the table.
 - **Faster where it counts.** Grids scroll smoothly, a faraway
   database refreshes in less than half the time, an Excel sheet you
   already opened comes back at once, and large CSV files now open.
@@ -1024,12 +1026,23 @@ query's result has.
 - **Sort, filter and charts.** The grid sorts and filters as a result's
   does, and extensions (add-ons from the Extensions tab, such as a bar
   chart or a format for a column) work on it too.
-- **Edit the rows in the grid.** Double-click a cell, or select it and
-  type, to change its value. **New row** adds a row at the end of the
-  file and **Delete** marks the selected row for deletion. A block
-  copied from a spreadsheet can be pasted over the cells. Nothing is
-  written yet: a bar above the rows counts your changes, with **Revert**
-  to drop them and **Save** to write them.
+- **Edit the rows in a form or in the cells.** It works as it does for a
+  table's rows, and the switch at the start of the edit buttons chooses
+  how. The default for every tab is the **Editing a result** setting
+  (Settings, Results).
+  - **Form**, the default: double-click a row's cell or press **Edit**
+    and a form opens with every column of the row; **New row** opens an
+    empty one. **Update** or **Insert** writes the row into the file
+    right away. **Delete** asks first, then deletes the row from the
+    file. A block copied from a spreadsheet and pasted over the cells is
+    written when you press **Paste**.
+  - **Inline**: double-click a cell, or select it and type, to change its
+    value. **New row** adds a row at the end and **Delete** marks the
+    selected row. Nothing is written yet: a bar above the rows counts
+    your changes, with **Revert** to drop them and **Save** to write
+    them. A table's cells can also be saved one change at a time; a
+    file's always wait for **Save**, which writes the file out again
+    each time.
 - **Save writes into the file itself.** The lines you did not change
   stay exactly as they were, character for character, and in a line you
   did change only the cells you changed are rewritten. Either every
@@ -1037,16 +1050,27 @@ query's result has.
   after PlumeSQL read it, Save writes nothing and the Console (the panel
   at the bottom that records what the app does) says why. The same holds
   for a file marked read only.
-- **Undo a Save.** The Console's entry for a Save has an **Undo** button
-  that puts the rows back as they were. It is offered until you close
-  PlumeSQL or save that file again, and it is refused if another
-  program changed the file since.
-- **What editing does not do.** A file's columns have no fixed type, so
-  nothing stops you from typing text into a column of numbers; the
-  column is then read as text. The row form that tables have is not
-  offered for a file. While Source has unsaved changes the grid offers
-  no editing, and says so above the rows. A file larger than 1 GB opens
-  as a grid but cannot be edited there.
+- **Undo a Save.** The Console's entry for a Save, or for a row written
+  from the form, has an **Undo** button that puts the rows back as they
+  were. It is offered until you close PlumeSQL or write that file again,
+  and it is refused if another program changed the file since.
+- **A column keeps its type.** A column read as numbers, as true or
+  false, or as dates is edited the way a table's column of that type is.
+  In the form, a number gets a number box, true or false a TRUE / FALSE
+  switch, and a date a calendar to pick it from; a long text has a button
+  that opens it in a tab of its own. A value that would make PlumeSQL read
+  the column as text next time is refused, in the form, in the cells and
+  when you paste, with the reason: a word in a column of numbers, a
+  number with a leading zero such as `007`, `yes` in a true or false
+  column, a date not written as `2026-12-12`. A table's column takes some
+  of these (PostgreSQL reads `yes` as true); a file's does not, because
+  the file would keep them as you typed them. A value already in the file
+  is never refused.
+- **What editing does not do.** Unlike a table's form, the form shows no
+  SQL, offers no default values and does not pick a value from another
+  table, since a file has none of these. While Source has unsaved changes
+  the grid offers no editing, and says so above the rows. A file larger
+  than 1 GB opens as a grid but cannot be edited there.
 - **Your choices are kept apart from the file.** What you choose for a
   file (an extension, how its view shows, the answers you save in an
   extension's form, a column's format) is kept by PlumeSQL in its own
@@ -1098,30 +1122,48 @@ read.
   belongs to the sheet it was added on. It stays with that sheet when the
   sheet is renamed in Excel.
 - **Change the values in the cells.** In an `.xlsx` workbook you can
-  change what a cell holds, in the same way as in a CSV file: the change
-  waits in the bar above the rows until you press **Save**, and the
-  Console's entry for the Save has an **Undo**. Only the cells you
+  change what a cell holds, in the same way as in a CSV file: in the
+  form it is written when you press **Update**, in the cells it waits in
+  the bar above the rows until you press **Save**, and the Console's
+  entry for it has an **Undo**. A column keeps its type as in a CSV
+  file; a number is written in plain digits, without an exponent such as
+  `1e5`, and with at most 15 digits not counting the zeros it starts with, the
+  most Excel keeps exactly. Only the cells you
   changed are rewritten; the other sheets, the formatting, the charts and
   the rest of the workbook are copied as they are.
+- **Dates and times.** Excel keeps a date as a number shown in a date
+  format. A date, or a date with a time, that you type or pick from the
+  calendar is now written the way Excel itself stores it: as that number,
+  in the cell's own format. A cell formatted as a time takes a time. An
+  empty cell in a column of dates gets the format of the column's other
+  dates. A date before the first day the workbook can hold (1 January
+  1900, or 1 January 1904 in some older Mac workbooks) is refused.
 - **What cannot be changed here.** Rows cannot be added, deleted or
-  pasted over. A cell that holds a formula cannot be edited, and neither
-  can a column of dates or times. Save refuses a cell that is hidden
-  inside a merged cell and names it in the Console. A workbook with
-  macros (`.xlsm`) is not edited at all.
+  pasted over. A cell that holds a formula cannot be edited: Excel
+  calculates it. In the grid such a cell is slightly shaded and marked
+  with a small "fx"; the form shows its value with the formula beneath
+  it and says why it cannot be changed. Save
+  refuses a cell that is hidden inside a merged cell and names it in the
+  Console. A workbook with macros (`.xlsm`) is not edited at all.
 - **Formulas are calculated by Excel, not by PlumeSQL.** After you
   change a cell that a formula uses, the formula still shows its old
   result in PlumeSQL. PlumeSQL marks the workbook so that Excel
   calculates every formula again the next time it opens the file.
-- **For anything else, use Excel.** Right-click the file in the Explorer
-  and choose **Open in Default App**. When you save there and come back
-  to PlumeSQL, the grid shows the saved file again.
+- **Open in Excel.** On a Mac or a Windows computer with Microsoft Excel
+  installed, a workbook's tab has an **Open in Excel** button beside
+  **Query with SQL** (also in the command palette). It opens the file, as
+  last saved, in Excel, which shows the formulas' new results. When you
+  save there and come back to PlumeSQL, the grid shows the saved file
+  again. Without Excel, right-click the file in the Explorer and choose
+  **Open in Default App**.
 
 ## Ask a file with SQL
 
 A CSV, TSV or Excel file's tab has a new button, **Query with SQL**. It
-copies the file's rows (for a workbook, the sheet you are looking at)
-into a temporary table and opens a script with `select * from` that
-table, ready to run. A temporary table exists only for that script's
+copies the file's rows (for a workbook, the sheets you choose, each its
+own table) into a temporary table and opens a script with `select * from`
+that table, ready to run. The `select` orders the rows by `_row` (below), so
+they come in the file's order and a row you change stays in its place. A temporary table exists only for that script's
 connection: no other user of the database sees it, and it disappears
 when the script is closed or disconnected.
 
@@ -1129,26 +1171,47 @@ when the script is closed or disconnected.
   about to do: which file is loaded, that a temporary table is created
   and that none of your database's own tables is created or changed. In
   the same window you choose the connection (the database the table is
-  made in) and, for a CSV or TSV file, whether changes you make to the
-  table with SQL are written back into the file. **Cancel** creates
-  nothing.
+  made in) and whether changes you make to the table with SQL are written
+  back into the file (a CSV, TSV or Excel file, but not an Excel file
+  with macros, `.xlsm`). **Cancel** creates nothing.
 - **Which database.** The window offers your connections, starting on
   the one of the tab you worked in last. Connections marked read only,
   and those set to refuse changes to data, are not offered.
-- **The table's name.** The table is named after the file: `people.csv`
-  becomes `people`. A workbook's sheet is named after the file and the
-  sheet: the sheet `Sales` of `report.xlsx` becomes `report_sales`. The
-  names are written so that SQL needs no quotes around them. If your
-  database already has a table or view with that name, the temporary
-  table is named `people_file` instead, so your queries do not read the
-  wrong one.
-- **Several sheets, one script.** Open another sheet of the same workbook
-  and press **Query with SQL** again: that sheet becomes a second table
-  in the same script, so you can join the sheets in one query.
+- **The table's name.** The window shows the name before anything is
+  created, and you can change it. It is proposed after the file:
+  `people.csv` becomes `people`. A workbook's sheet is named after the
+  file and the sheet: the sheet `Sales` of `report.xlsx` becomes
+  `report_sales`. The names are written so that SQL needs no quotes
+  around them. If your database already has a table or view with that
+  name, the proposal is `people_file` instead, so your queries do not
+  read the wrong one. A name you type is used exactly as typed. If it
+  would need quotes in SQL, the window says so and **Load** waits until
+  you change it. If a table or view of the database already has it, the
+  window says so too when PlumeSQL already knows the database's objects;
+  otherwise the Console says so and nothing is loaded.
+- **What else is created.** The window is short. **Show details** lists
+  everything that will be created, by name. When changes are written back
+  into the file, that includes a function and two triggers on the
+  temporary table, which tell PlumeSQL about every committed change, and
+  for an Excel sheet the triggers that refuse what a sheet's table does not
+  allow (below). Like the table, they exist only for the script's
+  connection.
+- **Every sheet at once.** For an Excel workbook with several sheets,
+  the window lists the sheets, each with a box and the name of its
+  table, such as `book_orders` and `book_products`. Every sheet you can
+  see in Excel is ticked, so one **Load** gives you all of them as
+  tables of the same script, and you can join them in one query. Untick
+  the ones you do not need, or change a name. The box beside **Sheets**
+  ticks or unticks them all, and a long list of sheets scrolls inside
+  the window. A sheet you left out can
+  be added later: open it and press **Query with SQL** again.
 - **A row number.** The table gets one more column, `_row`. For a CSV or
   TSV file it is the row's number in the file. For an Excel sheet it is
   the row number Excel shows, so a row you find with SQL is easy to find
-  in Excel.
+  in Excel. The number cannot be changed: the grid and the edit form show
+  it read only, and an `update` that tries to change it with SQL is
+  refused with an error that says why. A row you insert into a CSV or
+  TSV file's table gets the next number.
 - **Keep the script.** When you save the script, PlumeSQL offers the
   file's name with `.sql` added, in the same folder (`people.csv.sql`).
   The Explorer then shows the script right after its file.
@@ -1167,21 +1230,53 @@ when the script is closed or disconnected.
   rows are sent, a bar above the script counts them, and **Cancel**
   stops the load and leaves no table behind.
 - **Everything it ran is in the Console,** statement by statement.
-- **A CSV or TSV file follows the table,** unless you unticked that box
-  when loading. When you change the table
-  with SQL (`update`, `delete`, `insert`) and the change is committed,
-  PlumeSQL writes the same change into the file. A change you roll back
-  is not written. This works through triggers (small programs the
-  database runs when a row changes) that PlumeSQL adds to the temporary
-  table only. An Excel workbook does not follow its table.
-- **The table can follow the file too.** When you edit the file in its
-  grid and save, PlumeSQL writes the SQL that makes the same change in
-  the table at the end of the script. It does not run it: you do.
+- **The file follows the table,** unless you unticked that box when
+  loading. When you change the table with SQL (`update`, `delete`,
+  `insert`) or in its results, and the change is committed, PlumeSQL
+  writes the same change into the file. A change you roll back is not
+  written. This works through triggers (small programs the database runs
+  when a row changes) that PlumeSQL adds to the temporary table only.
+- **An Excel sheet follows its table cell by cell.** A change you commit
+  to a sheet's table is written into those cells of the sheet. Their
+  formatting stays, and Excel calculates the workbook's formulas again
+  the next time it opens it. A sheet's table does not allow two things,
+  because a sheet's grid in PlumeSQL does not either:
+  - **Adding or deleting rows.** An `insert` or `delete` is refused with
+    an error that says why, and the table's results have no **New row**
+    or **Delete Row**.
+  - **Changing a cell that holds a formula,** whose value Excel
+    calculates. Such a cell is marked **fx** in the results and cannot
+    be edited there, and the edit form shows its formula, so you see
+    why. An `update` that changes one is refused, and the error names
+    the cell.
+
+  A sheet of more than 200,000 rows with empty rows among them, or one
+  with more than 20,000 formulas, is loaded as a copy that does not
+  follow the sheet, and the Console says so. Untick the box when loading
+  if you want copies you can change freely.
+- **The table follows the file too.** When you change the file in its
+  grid (**Update** in the form, or **Save** after editing the cells),
+  PlumeSQL makes the same change in the temporary table at once, in the
+  script's connection. The tooltips of **Query with SQL** and of the
+  **Save** button say so before you press them, and the Console shows
+  the SQL that ran.
+  It does not run when you have a transaction open in the script, or
+  while a query is running there: PlumeSQL then writes that SQL at the
+  end of the script for you to run, and the Console says why. To always
+  get the SQL written instead, untick **Update Query Table on Save** in
+  the grid's right-click menu (or the command palette); PlumeSQL
+  remembers that for the file (for a workbook, for all its sheets).
+- **You can see the connection is open.** While the script's connection
+  holds the file's table, **Query with SQL** shows a small dot: green
+  when the connection is open, amber while it has a transaction open,
+  red when that transaction failed. Its tooltip says whether the table
+  still follows the file.
 - **When the two no longer match.** If you add a column to the table, or
-  another program changes the file, PlumeSQL can no longer tell which
-  row is which. It then stops writing into the file and says so in the
-  Console. A bar above the script then offers **Load Again**, which
-  drops the temporary table and loads the file anew.
+  the file is changed somewhere else (in its Source view or another
+  program), PlumeSQL can no longer tell which row is which. It then
+  stops updating both and says so in the Console. A bar above the
+  script then offers **Load Again**, which drops the temporary table and
+  loads the file anew.
 
 ## An AI tool that works in your PlumeSQL window
 
@@ -1616,6 +1711,12 @@ The window:
   another window and back, or restarted PlumeSQL. It now shows them a
   moment after you press Enter, every few seconds while the program
   works, and once more when it finishes.
+- **A right click on a result's header opens the result's menu.** The
+  line above a result's rows (the statement, the row count and the edit
+  buttons) opened PlumeSQL's general menu, with Command Palette and
+  Settings. It now opens the same menu as the **⋯** button at its end.
+  The headers of Messages, of Problems and of a chart or another view
+  open their own **⋯** menu the same way.
 - **A renamed view's tab fits its name.** A view renamed to a shorter name
   kept the taller tab of its old name in the sidebar.
 - **Commit and Rollback show the right time.** Their tooltips say how
