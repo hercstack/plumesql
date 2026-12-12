@@ -1302,6 +1302,29 @@ and every one of them is off until you turn it on.
   understands, what an extension can do and how one is written, what a
   theme file may say, which extensions you have installed and what the
   Marketplace offers. This needs no further switch.
+- **It knows how a table is used.** Besides what a table looks like,
+  the AI tool now learns what PlumeSQL already knows about it: about
+  how many rows it has and how large it is, how often it was read from
+  start to end or through an index, how many rows were added, changed
+  and deleted, when it was last read, and how often each of its indexes
+  was used. These are the numbers PlumeSQL collects for the **Objects**
+  tree; the AI tool's question does not reach your database. It also
+  learns the group your connection is in, so it can tell numbers from
+  production apart from numbers on your own copy: a table nobody read
+  on production is probably unused, while on a local copy it may only
+  mean that nobody used that copy. And it reads what your team wrote:
+  the comments, the notes attached to a table on a diagram, and your
+  own text in the Database Dictionary of the connection (the Markdown
+  document PlumeSQL keeps up to date from your database). This needs no
+  further switch either.
+- **Ready-made requests, and tables to attach.** Your AI tool now
+  offers five ready-made requests from PlumeSQL (in Claude Code they
+  start with `/mcp__plumesql__`): explain a schema, write a query, make
+  a query faster, write comments for the tables and columns that have
+  none, and review a change to the structure before it runs. It can
+  also offer your tables, views and functions to attach to a message
+  (in Claude Code, type `@`), so the AI tool gets that table's
+  description without first looking for it.
 - **Window.** Turned on, the AI tool sees what you see: the open tabs,
   the script in front with its selection, which columns a result has
   and how many rows, the problems the editor marks, the Console. And it
@@ -1311,6 +1334,20 @@ and every one of them is off until you turn it on.
   extension you have on a result, copy one to change it, and ask to
   install one from the Marketplace, which asks you first as an install
   does. What it writes into a script is not run.
+- **Checking and proposing, without running.** With Window on, the AI
+  tool can check a script without running it: whether each statement
+  is written correctly, whether it reads, changes data or changes the
+  structure, and which tables it names that PlumeSQL has not seen in
+  your database, together with what the editor's own checks mark.
+  Nothing is sent to your database for this. And it can propose changes
+  to the structure instead of making them, such as a comment on a table
+  or a new index: they wait with your own pending changes, where
+  **Review Changes** shows them and **Run Changes** runs them. The AI
+  tool cannot run them.
+- **It reads a result as you do.** When it reads what a run returned,
+  it now also learns how long each statement took, what each one did
+  (for example `UPDATE 3`), and the messages the database sent, such as
+  a NOTICE raised by a function.
 - **You can follow and take back what it did.** Each change the AI tool
   makes is a line in the Console. A
   changed setting or theme has **Undo** on its line, and what it wrote
@@ -1325,7 +1362,13 @@ and every one of them is off until you turn it on.
   The same rules hold as for you: a script or a connection that is read
   only stays read only, and when PlumeSQL asks before a statement that
   changes data, it asks you, on your screen. The AI tool cannot answer
-  such a question itself.
+  such a question itself. With Run on, it can also ask for a
+  statement's plan through PlumeSQL's own **Explain** (how PostgreSQL
+  intends to run it) and reads a summary: where the time goes, where
+  PostgreSQL's guess of the number of rows was far off, and which
+  tables are read from start to end. Explain Analyze runs the
+  statement; one that changes data runs inside a transaction that is
+  undone afterwards, as when you choose it from the Explain menu.
 - **Run read-only statements.** A narrower permission: the AI tool may
   run one statement that only reads (a SELECT, WITH, EXPLAIN, SHOW,
   TABLE or VALUES) and read its first 50 rows. The statement runs in a
