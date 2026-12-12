@@ -1336,11 +1336,16 @@ and every one of them is off until you turn it on.
   described here, the questions PlumeSQL asks before a run or an
   install, the SQL that runs when a tab connects, or the terminal's
   program, and it is never shown a password.
-- **The switches at a glance.** While the MCP server runs, five small
-  icons beside its button in the title bar show which switches are on:
+- **The switches at a glance.** While the MCP server runs, a small icon
+  beside its button in the title bar stands for each switch that is on:
   Window, Result rows, Run, Run read-only statements and Production
-  connections. A lit icon is on, a dimmed one is off, and each says its
-  name when you point at it.
+  connections. An icon appears when you turn its switch on and goes
+  when you turn it off. Result rows, Run and Run read-only statements
+  work only while Window is on, so their icons go with Window's. Point
+  at an icon and it says what it lets an AI tool do. Click it and the AI
+  page opens with that switch briefly highlighted, so you see where to
+  turn it off; the MCP server's own button highlights the switch that
+  turns the server on and off.
 - **Several PlumeSQL windows.** Each open window now has its own MCP
   address: the first on the port you set (7434 unless you changed it),
   each later window on the next free port. Before, the MCP server of a
