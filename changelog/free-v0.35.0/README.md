@@ -508,7 +508,8 @@ PlumeSQL runs the script's queries and writes their answers into it.
 - **Charts, as pictures.** A statement that opens on a chart (a line
   `-- @extension vega-lite open` above it, with the Vega-Lite extension
   installed) is drawn. The pictures are files in a folder beside the
-  report (`morning.report/`), so they travel with it. A chart extension
+  report (`morning.report/`), so they travel with it. The Explorer
+  shows that folder when you choose **Show All Files** in its menu. A chart extension
   that draws neither an SVG nor a canvas gives no picture; the report
   then shows that statement's rows and says so.
 - **Errors, where the result would be.** When a statement fails, the
@@ -565,7 +566,27 @@ color of the connection they came from when it has one.
 - **Its script's connection.** While a report is in front, the title
   bar, the Connections tree and the Objects tree show the connection of
   its script. To change it, change the script's.
-- **In the Explorer** the report is a row right after its script.
+- **In the Explorer** the report is a row right after its script. At
+  the row's end, `read 2h ago` says when its results were last read,
+  shown while the Explorer shows numbers on its rows (the setting
+  **Statistics in the Explorer**). When the last refresh had errors,
+  `1 error` in red stands there instead. An amber arrow pointing up
+  means the script changed after the report was written: **Update from
+  the Script**, in the row's right-click menu, rewrites the text. The
+  same menu copies the report's path, opens it in your system's app for
+  Markdown files, and cuts, copies or deletes it together with the
+  folder of its pictures. With the mouse over the row, a button opens
+  the report and another its script; the script's row has a button
+  that opens its report.
+- **It goes with its script.** A report belongs to its script by its
+  name and folder alone: `morning.report.md` beside `morning.sql`. So
+  it is renamed by renaming the script. Renaming a script in the
+  Explorer or moving it to another folder moves its report too, and
+  deleting a script asks whether to delete its report as well.
+  Renaming or moving the report on its own (where the Explorer shows it
+  as a file, in the Frequent or Pinned list or in a view) asks first,
+  because it then becomes an ordinary Markdown file. Renaming or moving
+  either of the two outside PlumeSQL unties them the same way.
 
 The **Settings** button in the report's header leads to a **Reports**
 section in Settings, where you choose how many rows and characters a
