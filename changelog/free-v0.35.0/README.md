@@ -478,8 +478,10 @@ tab.
   tab is the one in front. If you closed it, it opens again.
 - **Go to it at any time.** **Go to Home Tab** in the command palette
   (F1) shows it, even when it is closed.
-- **Change your mind.** Right-click the tab and pick **Remove Home
-  Tab**.
+- **Change your mind.** Click the house, on the tab or in the
+  Explorer, or right-click the tab and pick **Remove Home Tab**. Right
+  after a click the house stays as an outline while the pointer is on
+  it; click it again and the tab is the home tab again.
 
 A script, a diagram, a connection's settings, an extension's page or the
 Settings can be the home tab. A terminal cannot. A script you have not
