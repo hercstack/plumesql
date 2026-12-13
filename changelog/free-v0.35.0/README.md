@@ -498,8 +498,9 @@ palette, F1), makes a document beside the script: `morning.sql` gives
 and Bitbucket show as a formatted page, so you can commit it and your
 team reads it there.
 
-Creating a report runs nothing. Press **Refresh Results** at its top and
-PlumeSQL runs the script's queries and writes their answers into it.
+Creating a report runs the script's queries that only read and writes
+their answers into it. **Refresh Results** at its top runs them again
+whenever you want the answers of now.
 
 ### What a report holds
 
