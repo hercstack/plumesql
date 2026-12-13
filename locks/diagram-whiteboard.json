@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "diagram-whiteboard",
+  "kind": "diagram-style",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Diagram Styles/diagram-whiteboard",
+  "files": [
+    {
+      "path": "diagram-whiteboard.plumesql-diagram-style.json",
+      "sha256": "ac1fae18ef422862db537c284f990ece88b1fff26bb56782cece2add2aa27d99",
+      "bytes": 429
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 261,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

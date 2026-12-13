@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "json-refactors",
+  "kind": "refactor",
+  "version": "1.0.1",
+  "plumesql": ">=0.24.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Data Types/json-refactors",
+  "files": [
+    {
+      "path": "json-refactors.plumesql.js",
+      "sha256": "faba8f59ff260bf88ea62dae80e2cb7394cae382c028c05dee39d706fed3838c",
+      "bytes": 35046
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "scope": {
+    "for": [
+      "global"
+    ],
+    "query": []
+  },
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 238,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

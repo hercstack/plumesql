@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "plumesql-originals",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Themes/plumesql-originals",
+  "files": [
+    {
+      "path": "plumesql-originals.plumesql-theme.json",
+      "sha256": "88e18e98d393bcef17b71c914f7fd7623c1d00bf1a66a88f2c594576d4ea1e09",
+      "bytes": 3554
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/plumesql-originals.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 133,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

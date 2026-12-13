@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "kanagawa",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Themes/kanagawa",
+  "files": [
+    {
+      "path": "kanagawa.plumesql-theme.json",
+      "sha256": "809cb07ed9054226fe14d9c33b89e8e494d1b32f0950ebf4b7916a444e90980f",
+      "bytes": 2780
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/kanagawa.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 124,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

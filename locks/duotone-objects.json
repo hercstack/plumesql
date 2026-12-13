@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "duotone-objects",
+  "kind": "theme",
+  "version": "1.0.0",
+  "plumesql": ">=0.35.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Icon Themes/duotone-objects",
+  "files": [
+    {
+      "path": "duotone-objects.plumesql-icons.json",
+      "sha256": "fd281ad9e519ceabb7099584719cbd0eaab1916ec45e8bef4782ffbaf4ca8ad3",
+      "bytes": 59043
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 275,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "ISC"
+}

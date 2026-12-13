@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "green-screen",
+  "kind": "theme",
+  "version": "1.0.0",
+  "plumesql": ">=0.35.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Themes/green-screen",
+  "files": [
+    {
+      "path": "green-screen.plumesql-theme.json",
+      "sha256": "85b4069fa55750042243c6c76f48a76da03fb2da95b3ff4b1158ff3d26ee4552",
+      "bytes": 1727
+    },
+    {
+      "path": "green-screen.plumesql-icons.json",
+      "sha256": "0f271013a4cacc0c4ef81372d5fafed00952607631143f79637938c3f304d154",
+      "bytes": 48198
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 276,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "ISC"
+}

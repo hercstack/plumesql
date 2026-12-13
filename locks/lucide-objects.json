@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "lucide-objects",
+  "kind": "theme",
+  "version": "1.0.0",
+  "plumesql": ">=0.35.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Icon Themes/lucide-objects",
+  "files": [
+    {
+      "path": "lucide-objects.plumesql-icons.json",
+      "sha256": "da9b92dbdd21e4356b9852a0939804aaac054bf05287a358267ab82afa5b062d",
+      "bytes": 47957
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 277,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "ISC"
+}

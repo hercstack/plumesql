@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "gruvbox",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Themes/gruvbox",
+  "files": [
+    {
+      "path": "gruvbox.plumesql-theme.json",
+      "sha256": "ffcf2a7715f222bec90eb6db8671fe3337dcc07194509d03579204c3cdd83af5",
+      "bytes": 2778
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/gruvbox.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 120,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

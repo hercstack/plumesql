@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "everforest",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Themes/everforest",
+  "files": [
+    {
+      "path": "everforest.plumesql-theme.json",
+      "sha256": "e7de0d8a0af08ae47be48bc499ba5c6bffa7f12976b93888892ad6d4b7f53453",
+      "bytes": 2784
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/everforest.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 114,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

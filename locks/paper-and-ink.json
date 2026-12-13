@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "paper-and-ink",
+  "kind": "theme",
+  "version": "1.0.0",
+  "plumesql": ">=0.35.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Themes/paper-and-ink",
+  "files": [
+    {
+      "path": "paper-and-ink.plumesql-theme.json",
+      "sha256": "fa8e852c6028a463082246b8888c0de7d1112d9c682b173b434612066075d2b8",
+      "bytes": 1667
+    },
+    {
+      "path": "paper-and-ink.plumesql-icons.json",
+      "sha256": "3495e16491ed23341d1193ca9639b12f3c130c3cff8a8bf3b7aa5d5607ffb92c",
+      "bytes": 48199
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 278,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "ISC"
+}

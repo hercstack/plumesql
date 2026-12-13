@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "dracula",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "0dc4f8343c3921bd8df0935e521019c5ea625fe4",
+  "path": "Themes/dracula",
+  "files": [
+    {
+      "path": "dracula.plumesql-theme.json",
+      "sha256": "a32b71aaf64bb393a98f9690f1eef1729ee8cacf8a997406a4479b1891f409ae",
+      "bytes": 1472
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/dracula.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 113,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}
