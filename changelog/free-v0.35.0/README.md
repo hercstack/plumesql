@@ -1,5 +1,11 @@
 # PlumeSQL 0.35.0
 
+[![PlumeSQL 0.35.0: what's new, a tour of the release](media/overview.jpg)](https://youtu.be/P5lOZL0gSDg)
+
+Five minutes of what is new: a color, a logo, icons and themes for the
+window, Excel files you edit and query with SQL, a report made from a
+script, and Claude Code changing a theme through PlumeSQL.
+
 Open your CSV and Excel files as tables, edit them, and query them with
 SQL. Turn a script into a report you can share. Put connections into
 groups inside groups, give each one an icon, and switch a tab to another
