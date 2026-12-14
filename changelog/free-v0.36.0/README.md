@@ -15,8 +15,8 @@ Scripts that run on several connections:
   than one connection, the connection beside the Run button, in the
   status bar and in the title bar shows a small stack of icons and how
   many there are, such as "20 connections", and its tooltip lists each
-  connection with its line. The Objects tree shows no database there and tells
-  you to put the cursor in a part to see its objects. Nothing is
+  connection with its line. The Objects tree shows no database there and
+  tells you to put the cursor in a part to see its objects. Nothing is
   disconnected on the way: move into a part and its database is back as
   you left it.
 - **The Explorer shows how many connections a script runs on.** A
@@ -25,10 +25,92 @@ Scripts that run on several connections:
   four. A script naming more than four now shows a stack of icons and the
   number, and the tooltip counts how many are connected and how many are
   not before listing each line.
+- **The report of such a script shows all of its connections.** A report
+  (the document PlumeSQL makes from a script, new in 0.35.0) showed in
+  the title bar whichever connection the script's tab was on. It now
+  shows the stack of icons and the number, like the top of the script,
+  and the Objects tree says to put the cursor in one of the script's
+  parts to see that database's objects.
 
 ![A script on six databases with the cursor in its top comments: the title bar, the connection beside Run and the Objects tree show "6 connections" with a stack of icons, and the script's row in the Explorer shows the stack and the number 6](media/script-head.webp)
 
+Reports:
+
+- **A report's tables look like the results grid.** In 0.35.0 a long
+  value wrapped onto several lines inside its cell, breaking at any
+  character when it had no spaces. Now each row stays on one line, in the
+  grid's font. A long value is cut short with "…" and shown whole when
+  you hover over it, and a table wider than the tab scrolls sideways
+  inside its own box. Tables and pictures use the whole width of the
+  tab; the text around them keeps a comfortable reading width.
+- **Each table wears its connection's color.** When a connection has a
+  color, its tables already had a border in that color; now their header
+  row takes a tint of it too, so in a report on many databases you can
+  tell the tables apart at a glance. The header text keeps your theme's
+  color, so it stays readable whatever the connection's color is.
+- **"No rows" where a query found nothing.** A query that returns no rows
+  used to show only its column names. Now a row under them says "No
+  rows". This is how PlumeSQL shows the report; the report file itself is
+  unchanged, so GitHub shows the column names alone, as before.
+- **Stop a refresh.** While the results refresh, the **Refresh Results**
+  button at the top of the report turns into **Stop**. Stop cancels the
+  queries still running on their servers. The results that already came
+  are written into the report, and the other queries keep the results
+  they had. A stopped query is not reported as an error, and its
+  connection is not marked as unavailable.
+- **Choose from the report when it refreshes by itself.** The arrow
+  beside **Refresh Results** offers the three choices of the setting
+  **Refresh a report's results when it is shown**, so you no longer go to
+  Settings for them: the first time the report is shown after you start
+  PlumeSQL, every time it is shown, or only when you ask. Your choice is
+  saved for the workspace.
+- **An annotation at the top of a script is a sentence in its report.**
+  A line such as `-- @format time_ago = fmt.ago(value)` at the top of a
+  script changes every result, and its report showed it as a block of
+  SQL. It is now a sentence, such as "Column `time_ago` is shown as
+  `fmt.ago(value)`, by an annotation in the script.", like the script's
+  other annotations.
+- **The button that shows a query's SQL is an arrow.** It was a small
+  triangle that looked like a Play button beside the SQL; it is now the
+  arrow the trees use, pointing right, and down while the SQL is shown.
+
+![A report on three databases: under each heading, a table with its header row tinted in its connection's color (red, green, amber), the times shown as "1 hour ago", and the last table saying "No rows"](media/report-tables.webp)
+
+Files that define connections:
+
+- **A file with several connections unfolds into them.** PlumeSQL finds
+  connections in your project's files: a `.env` file, a Docker Compose
+  file, an `appsettings.json` and others. In the Explorer, a file that
+  defines two or more connections now has an arrow, like a script with
+  several queries. Unfold it to see a row for each connection, in the
+  order of the file, with the variable or service it was found under, the
+  connection's name and its line number. Click a row to open the file
+  with that line selected, or click the connection's icon on the row to
+  show it in the Connections tree.
+- **More than four are stacked.** Such a file showed an icon for each of
+  its first four connections and left the rest out. It now shows a stack
+  of icons and the number; the tooltip names each connection, and a
+  click on the stack lists them so you can show the one you pick in the
+  Connections tree.
+
+![The Explorer with a .env file unfolded into six rows (SALES_URL sales, BILLING_URL billing, and so on, each with its line number) and a Compose file below it; the row of PAYMENTS_URL is selected, and the .env file is open beside it with line 6 selected](media/connection-file-rows.webp)
+
 ## Fixed
+
+Reports and scripts:
+
+- **A report's caption keeps its look when a database name has an
+  underscore.** Under each table a report writes a quiet caption, such as
+  "10 rows · my_db · 2026-12-14 12:56:22 · 119 ms". When the connection's
+  name had an underscore, like `my_db`, the caption showed an underscore
+  at each end and lost its quiet style and the connection's icon. An
+  underscore inside a word no longer starts or ends italics, as on
+  GitHub, wherever PlumeSQL shows Markdown.
+- **No error when a script on several connections changes on disk.**
+  When such a script was open and another program changed its file into
+  a longer one, the Console showed the error "Illegal value for
+  lineNumber" once you came back to the window. The script now shows the
+  new text without an error.
 
 The terminal and AI tools:
 
