@@ -343,6 +343,7 @@ MUST behave exactly as described.
 | `@confirm-writes` | | `@confirm-writes` | action | query | as above |
 | `@parse` | | `@parse off\|markers\|outline\|both` | action | query | the implementation's own live validation configuration applies unchanged |
 | `@allow` | | `@allow <check> [, <check> ...]` | action | query | every check the implementation offers marks what it finds |
+| `@include` | | `@include <path> [<key>=<value> [, <key>=<value> ...]]` | action | query | the file runs the statements written in it and no others |
 | `@button` | `@row-action`, `@action` | `@button <label>` | button | query | the command is not a button, which is why a second command without it is reported |
 | `@open` | | `@open <label>` | button | query | the command ACTS (`@button`) rather than navigating |
 | `@on` | | `@on <column>` | button | query | the button gets a column of its own, placed by `@at` |
@@ -1608,6 +1609,86 @@ Requirements:
 - An implementation that offers none of these checks MUST accept and
   ignore the annotation.
 
+### 8.38 `@include <path> [<key>=<value> [, <key>=<value> ...]]`
+
+Runs the statements of another SQL file where the line stands, as if
+they were written there. It is psql's `\ir` made part of the file's
+comments, so that the same statements kept in one file serve many
+scripts, and the same statements serve many connections of one script
+(8.25's sections) without being written again:
+
+```sql
+-- # 1hotels
+-- @connection 1hotels
+-- @include companies.sql $company='1 Hotels'
+-- @include readings.sql
+
+-- # altor
+-- @connection altor
+-- @include companies.sql $company='Altor'
+-- @include readings.sql
+```
+
+The line is POSITIONAL, as a section's `@connection` (8.25): a `--`
+line comment of its own standing between two statements. A line inside
+a statement includes nothing. The file's text is put in place after the
+line before anything runs, and every way of running the file runs the
+text so made, in the order it is written; the file itself is not
+changed, and the included file is read anew on every run.
+
+The PATH is the first word of the value, or a quoted string (`"top
+10.sql"`) when it holds spaces, and names a `.sql` file. It is read
+relative to the folder of the file the line stands in; an implementation
+that keeps scripts in more than one place MAY name those places by
+prefixes of its own, which start the path at the top of that place (the
+reference implementation: `~files/` for the workspace's files,
+`~scripts/` for the workspace's scripts, `~global/` for the scripts
+every workspace shares). A path MUST NOT leave the place it starts in:
+an absolute path, a path that climbs above the top with `..`, and any
+other form the implementation does not define MUST be diagnosed.
+
+After the path come VALUES for the included file's parameters, written
+as `@inputs` writes a parameter's (8.30): a key as the included file's
+statements spell the parameter (`$1`, `$name`, `:name`, `{name}`) and a
+value the SQL way. They answer the included file's statements and, in
+turn, the files it includes, unless an include line there gives the key
+its own value. They answer nothing else: the including file's own
+statements, and the files its other include lines name, never see them.
+
+Requirements:
+
+- An included statement's parameters MUST be answered from its include
+  line's values, then from the included file's own `@inputs` lines (its
+  defaults, read as in that file), and from nothing else: the including
+  file's `@inputs`, a form's answers and remembered answers MUST NOT
+  reach it. A parameter nothing answers MUST stop the run before its
+  first statement, with the reason; an implementation MUST NOT ask for
+  it in a form (the line is the one place that says which file it is
+  for) and MUST NOT bind NULL in its place. A value MUST travel BOUND,
+  never written into the text that runs.
+- Every include line of the text a run takes MUST be read before
+  anything runs. A file that does not exist or cannot be read, a path
+  that is not allowed, a file that includes itself (directly or through
+  others, said with the chain), and a nesting deeper than the
+  implementation's limit (at least 16) MUST each refuse the whole run,
+  naming the file and the line.
+- The included statements run on the connection of the section the
+  line stands in. An included file MUST NOT name a connection: a
+  `@connection` line in it MUST refuse the run. Its other annotations
+  MUST NOT be read, save its `@inputs` defaults above; its `@include`
+  lines include in turn, relative to its own folder.
+- A run of the line alone (a selection holding it, or the caret on it
+  where the implementation runs the statement under the caret) runs the
+  included file's statements.
+- An implementation that says where a run's statement or message
+  stands MUST say an included statement's file and line, never a place
+  in the including file.
+- What the including file states about its run holds for the included
+  statements as for its own (`@readonly`, `@confirm-writes`).
+- An action (a query extension) carries its statements itself: an
+  implementation MAY refuse the annotation in one, and one that does
+  MUST diagnose it rather than ignore it.
+
 ## 9. Dependencies between annotations
 
 Several annotations exist only in relation to another, and several
@@ -1996,8 +2077,8 @@ diagnosed here. The reference implementation itself already carries a
 second vocabulary over the lenient dialect: plain SQL files that are
 not actions may declare a presentation profile (`@description`,
 `@color`, the `@format-*` family, `@readonly`, `@confirm-writes`,
-`@parse`, `@extension`, and `@connection` with this specification's
-grammar and values) in their first header, where an unknown name is
+`@parse`, `@extension`, `@include`, and `@connection` with this
+specification's grammar and values) in their first header, where an unknown name is
 prose rather than a diagnostic, because such files routinely carry
 other tools'
 annotations; there it MAY hint a name one slip from one it reads (as
