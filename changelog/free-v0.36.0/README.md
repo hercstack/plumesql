@@ -4,6 +4,62 @@
 
 ## What changed
 
+Reusing queries in your scripts:
+
+- **Run another file's queries with `-- @include`.** A line such as
+  `-- @include checks/readings.sql` in a script runs the queries of that
+  file where the line stands, as if they were written there. It works
+  like `\ir` in psql (PostgreSQL's command-line tool), written as a
+  comment. Keep a check in one file and use it in many scripts, or in
+  every part of a script that runs on several databases: the queries run
+  on the connection of the part the line is in. Your script's text does
+  not change, and the file is read again on every run; when it is open
+  in a tab, PlumeSQL runs what the tab shows, unsaved edits included.
+  The path is relative to the script's folder. To reach a file
+  elsewhere, start the path with `~files/` (the top of your workspace
+  folder), `~scripts/` (Workspace Scripts) or `~global/` (Scripts, shared
+  by all your workspaces). It works for every way of running: the whole
+  script, a selection, one part of the script, a report. With the cursor
+  on the line, Run selects it, and Run again runs that file's queries
+  alone.
+- **Give each file its own values.** When the file's queries have
+  parameters, write their values on the line:
+  `-- @include checks/company.sql $company='Northwind Foods'`. Those
+  values are for that file's queries only; the script's own
+  `-- @inputs` values do not reach them, and the file's own `-- @inputs`
+  values serve as defaults. A value is sent to the server apart from
+  the query, as a parameter, and never written into the SQL. If a query
+  needs a value that nothing gives, nothing runs: the Console says which
+  query needs which value and on which line to write it. Nothing runs
+  either when a file is not there, or when a file includes itself, and
+  the Console says which file and line. An included file cannot name a
+  connection (a `-- @connection` line in it stops the run), and its other
+  annotations, apart from `-- @inputs` and `-- @include`, are ignored. A
+  `-- @readonly` line at the top of your script also covers the included
+  queries.
+- **Each result says which file it came from.** Results and messages of
+  an included query show its file and line, such as `company.sql:2`;
+  click it to open the file there. Clicking an error's message opens the
+  included file at the line where the error happened.
+- **Help while you write.** F12, or Ctrl+click (Cmd+click on macOS), on
+  the path opens the file. Hovering over the line lists the queries it
+  runs and the value of each parameter, with where it comes from. While
+  you type the line, PlumeSQL suggests the `.sql` files beside your
+  script, then the file's parameters. What would stop the run (a missing
+  file, a missing value, a file that includes itself) is underlined on
+  the line before you run anything.
+- **Renaming a file keeps your scripts working.** When you rename or
+  move an included file in PlumeSQL, the Console offers **Update**, which
+  writes the new path on every `-- @include` line that named the file.
+  A script with unsaved edits is left as it is, and the Console names it.
+- **Reports run them too.** A report runs the included queries and shows
+  their results where the line stands. The values on the line are said
+  in a sentence, such as "In `checks/company.sql`, `$company` is
+  `'Northwind Foods'`, by an annotation in the script.", and a query
+  that is missing a value says so instead of a result.
+
+![A script with two parts, North and South, each running checks/company.sql with its own company name and checks/readings.sql. The hover over the first include line shows the query it runs and that $company is 'Northwind Foods', given on this line. Below, each result names its file, such as company.sql:2 and readings.sql:2](media/include-files.webp)
+
 Scripts that run on several connections:
 
 - **The top of such a script no longer pretends to be on one of them.**
