@@ -60,6 +60,34 @@ Reusing queries in your scripts:
 
 ![A script with two parts, North and South, each running checks/company.sql with its own company name and checks/readings.sql. The hover over the first include line shows the query it runs and that $company is 'Northwind Foods', given on this line. Below, each result names its file, such as company.sql:2 and readings.sql:2](media/include-files.webp)
 
+Writing PL/pgSQL:
+
+- **The whole block comes first.** In the body of a function, a
+  procedure or a DO block (`do $$ … $$`), where a new statement begins,
+  typing `if` now lists the whole block first, `if … then … end if;`,
+  and the plain word `if` after it. Press Enter and the block is
+  written: type the condition, press Tab and write what goes inside.
+  Until now the plain word came first, so Enter wrote only `if`. The
+  same goes for the loops (`for` over a query, over a range of numbers,
+  over a query built with `format`, over an array's positions;
+  `foreach` over an array's elements; `while`; `loop`), `case`, `begin`
+  with an exception handler, `raise`, `return` and the other statements
+  that have a ready-made form. Inside a query, such as after the `then`
+  of a SELECT's CASE, no block is offered.
+- **More ready-made forms.** New: an `if not exists (select …) then
+  raise exception … end if;` guard and one over `not found`, `elsif …
+  then`, `exit when …;`, `continue when …;`, an exception handler, a
+  loop that reads a cursor until FETCH finds no more rows, a `case` whose
+  branches each test a condition, `return next`, `insert … returning …
+  into` and `get stacked diagnostics`.
+- **Words explained as PL/pgSQL.** Where a statement begins in such a
+  body, the description the list shows for a word comes from the
+  PL/pgSQL chapter of the PostgreSQL manual: `begin` starts a block
+  there, not a transaction, and `execute` runs a command built at run
+  time, not a prepared statement.
+
+![A DO block with "if" typed on an empty line after a SELECT INTO: the list shows four IF blocks first (if then … end if, if then … elsif … else … end if, and two guards that raise an exception), then the plain word if](media/plpgsql-blocks.webp)
+
 Scripts that run on several connections:
 
 - **The top of such a script no longer pretends to be on one of them.**
@@ -171,6 +199,15 @@ Tabs:
 ![Four script tabs: north.sql with a red rocket after its SQL label, south.sql with a green cloud, west.sql in yellow with no icon because its connection has the default one, and sites.sql, a script on two connections with the cursor in its south part, with the green cloud](media/tab-connection-icons.webp)
 
 ## Fixed
+
+Writing PL/pgSQL:
+
+- **Help inside a body without a connection.** In a script with no
+  connection, or before PlumeSQL had read the database's objects, the
+  body of a function or a DO block got SQL's words alone: no PL/pgSQL
+  words, no ready-made blocks and no variables in the list, and Go to
+  Definition (F12), Find All References and Rename did not work on a
+  variable. All of them work now, with or without a connection.
 
 Reports and scripts:
 
