@@ -58,8 +58,11 @@ export const ANNOTATIONS = new Set([
   'inputs', 'ask', 'noask', 'format', 'computed', 'for', 'env', 'file', 'dir', 'var', 'open-on-success', 'open-on-failure',
   'open-on-done', 'alert-on-success', 'alert-on-failure', 'alert-on-done', 'format-keywords', 'format-commas',
   'format-indent', 'format-width', 'readonly', 'confirm-writes', 'parse', 'button', 'row-action', 'action',
-  'open', 'on', 'confirm', 'at', 'inline', 'pick', 'choices', 'help', 'allow'
+  'open', 'on', 'confirm', 'at', 'inline', 'pick', 'choices', 'help', 'allow', 'include'
 ])
+// Names a script reads and an extension never does: known (so a script's own word is no typo),
+// and refused in an extension with the reason the app gives (docs/ACTIONSPEC.md 8.38).
+const SCRIPT_ONLY = new Map([['include', 'an extension cannot include another file: @include is read in scripts, and an installed extension has no folder for its path']])
 // The markers a grid extension's leading comments may carry (docs/GRIDJSSPEC.md).
 export const GRID_MARKERS = new Set(['ts-check', 'description', 'color', 'for', 'query', 'ask', 'noask', 'extension'])
 
@@ -811,6 +814,7 @@ function checkHeaders(file, kind, where) {
     lines.forEach((l, i) => {
       const m = opener.exec(l)
       if (m && !ANNOTATIONS.has(m[1].toLowerCase())) fail(where, `line ${i + 1}: unknown annotation @${m[1]}`)
+      else if (m && SCRIPT_ONLY.has(m[1].toLowerCase())) fail(where, `line ${i + 1}: ${SCRIPT_ONLY.get(m[1].toLowerCase())}`)
     })
     if (kind === 'query' && !/^\s*--+\s*@description\b/im.test(text) && !/^\s*--+\s*@desc\b/im.test(text)) fail(where, 'a query extension starts with a -- @description line')
     if (kind === 'command' && !/^\s*#+\s*@description\b/im.test(text) && !/^\s*#+\s*@desc\b/im.test(text)) fail(where, 'a command extension starts with a # @description line')
