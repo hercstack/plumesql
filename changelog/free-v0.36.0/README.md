@@ -2,6 +2,32 @@
 
 ## Highlights
 
+## What changed
+
+Scripts that run on several connections:
+
+- **The top of such a script no longer pretends to be on one of them.**
+  A script can run its parts on different databases, each part under a
+  `-- @connection` line, and PlumeSQL follows the cursor from part to
+  part. The comments at the top, above the first of those lines, belong
+  to no part, but with the cursor there the window kept showing whichever
+  database the cursor had visited last. Now, in a script that names more
+  than one connection, the connection beside the Run button, in the
+  status bar and in the title bar shows a small stack of icons and how
+  many there are, such as "20 connections", and its tooltip lists each
+  connection with its line. The Objects tree shows no database there and tells
+  you to put the cursor in a part to see its objects. Nothing is
+  disconnected on the way: move into a part and its database is back as
+  you left it.
+- **The Explorer shows how many connections a script runs on.** A
+  script's row shows a small icon for each connection it names, but only
+  the first four fit, and a script naming twenty looked like one naming
+  four. A script naming more than four now shows a stack of icons and the
+  number, and the tooltip counts how many are connected and how many are
+  not before listing each line.
+
+![A script on six databases with the cursor in its top comments: the title bar, the connection beside Run and the Objects tree show "6 connections" with a stack of icons, and the script's row in the Explorer shows the stack and the number 6](media/script-head.webp)
+
 ## Fixed
 
 The terminal and AI tools:
