@@ -72,9 +72,11 @@ Scripts that run on several connections:
   status bar and in the title bar shows a small stack of icons and how
   many there are, such as "20 connections", and its tooltip lists each
   connection with its line. The Objects tree shows no database there and
-  tells you to put the cursor in a part to see its objects. Nothing is
-  disconnected on the way: move into a part and its database is back as
-  you left it.
+  tells you to put the cursor in a part to see its objects. The script's
+  tab shows no single connection there either: no connection's icon, and
+  the connections' color only when all of them have the same one. Its
+  tooltip says how many connections the script runs on. Nothing is disconnected on the way: move
+  into a part and its database is back as you left it.
 - **The Explorer shows how many connections a script runs on.** A
   script's row shows a small icon for each connection it names, but only
   the first four fit, and a script naming twenty looked like one naming
@@ -150,6 +152,23 @@ Files that define connections:
   Connections tree.
 
 ![The Explorer with a .env file unfolded into six rows (SALES_URL sales, BILLING_URL billing, and so on, each with its line number) and a Compose file below it; the row of PAYMENTS_URL is selected, and the .env file is open beside it with line 6 selected](media/connection-file-rows.webp)
+
+Tabs:
+
+- **A tab shows its connection's icon.** When you have chosen an icon
+  for a connection, or for the group it is in, the tab of a script on
+  that connection now shows the icon after the small "SQL" label, in the
+  connection's color. Until now a tab showed only the connection's color,
+  so the tabs of connections with the same color, such as connections
+  that take their color from one group, looked alike. A result you open
+  with **Open in Tab** shows it too. A connection with the default
+  elephant icon adds nothing, so its tabs stay as wide as before. When a
+  script has a color of its own (a `-- @color` line), the tab takes the
+  script's color and the icon keeps the connection's. In a script that
+  runs on several connections, the tab shows the icon of the part the
+  cursor is in.
+
+![Four script tabs: north.sql with a red rocket after its SQL label, south.sql with a green cloud, west.sql in yellow with no icon because its connection has the default one, and sites.sql, a script on two connections with the cursor in its south part, with the green cloud](media/tab-connection-icons.webp)
 
 ## Fixed
 
