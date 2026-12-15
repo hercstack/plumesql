@@ -198,6 +198,28 @@ Tabs:
 
 ![Four script tabs: north.sql with a red rocket after its SQL label, south.sql with a green cloud, west.sql in yellow with no icon because its connection has the default one, and sites.sql, a script on two connections with the cursor in its south part, with the green cloud](media/tab-connection-icons.webp)
 
+Your database's objects:
+
+- **Collations and full-text search settings in the Objects tree.** A
+  collation decides how text is sorted and compared, for example without
+  regard to upper and lower case. A text search configuration and its
+  dictionaries decide how PostgreSQL's full-text search splits text into
+  words and which words it leaves out. The ones you make in a database
+  now have their folders in the schema they belong to (Collations, Text
+  search configurations and Text search dictionaries), and each opens on
+  the SQL that creates it, with its comment and its owner; a
+  configuration's SQL also says which dictionaries it uses for each kind
+  of word. The Script menu of their rows offers rename and drop. The
+  hundreds that PostgreSQL comes with, and the ones an extension brings,
+  are not listed.
+- **The access that objects made later will get.** `ALTER DEFAULT
+  PRIVILEGES` decides who gets access to the tables, functions and other
+  objects made from then on. A schema's SQL now ends with the access set
+  for what is made in that schema, and a role's SQL with the access set
+  for what that role makes anywhere in the database, access taken away
+  from everyone (PUBLIC) included. Both follow the setting **Include
+  privileges** (Snapshot settings), which is on unless you turned it off.
+
 ## Fixed
 
 Writing PL/pgSQL:
@@ -253,6 +275,34 @@ Themes:
   see-through selection color turned the selection red. The editor now
   shows the theme's color. The themes in the Marketplace were not
   affected.
+
+The SQL of your database's objects:
+
+- **A table's SQL no longer leaves out some of its settings.** When you
+  open a table, a sequence or a domain, PlumeSQL shows the SQL that
+  creates it. Run on another database, that SQL made an object that
+  differed from the original, with nothing to say so, because it left
+  out:
+  - a sequence's tie to the column it belongs to (`OWNED BY`), when the
+    column does not take its values from that sequence;
+  - a default that a partition, or a table that inherits from another,
+    set for itself on a column it takes from its parent (the parent's
+    default came back instead);
+  - a column's storage, statistics target, `n_distinct` and compression;
+  - a table's settings for its large values (TOAST) and the index it is
+    clustered on;
+  - the names of a domain's CHECK constraints;
+  - on PostgreSQL 18 and later, the name of a column's NOT NULL
+    constraint, and its NO INHERIT and NOT VALID.
+
+  All of them are in the SQL now. The first time PlumeSQL checks a
+  database after the update, it reads all of its objects again, so the
+  fixed SQL shows with nothing for you to do.
+- **A PostgreSQL 18 key WITHOUT OVERLAPS opens on SQL that runs.** For a
+  primary key or a unique constraint `WITHOUT OVERLAPS`, the SQL of its
+  index (`CREATE UNIQUE INDEX ... USING gist`) was refused by every
+  server. It is now the statement that creates the constraint, which
+  makes the index.
 
 ## Tell us what you think
 
