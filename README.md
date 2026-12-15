@@ -200,6 +200,37 @@ chart libraries and map tiles come only from hosts you allow, and the
 System page lists every host PlumeSQL reaches. Signing in to GitHub, to
 comment on extensions and releases, is optional.
 
+## How it is tested
+
+PlumeSQL is tested against PostgreSQL itself, so a test passes only when
+the server agrees:
+
+- **On every PostgreSQL from 13 to 19, and on TimescaleDB and Citus.**
+  When you open a table, a function or a view, PlumeSQL shows the SQL
+  that creates it. A database holding every kind of object PlumeSQL
+  shows, in many variants, is rebuilt from that SQL alone in an empty database on each of
+  those servers. Every file has to run; the rebuilt database's SQL has to
+  match the original's byte for byte; and on plain PostgreSQL its system
+  catalog has to hold what the original's does, so a detail the SQL left
+  out cannot go unseen.
+- **The table editor's scripts, on every version.** More than 200
+  changes to tables are made in the editor, its ALTER script runs on
+  PostgreSQL 13 to 19, and the tables are read back: each must be what
+  the editor said, field by field.
+- **The app, driven as you would drive it.** More than 2,000 scenarios
+  click and type through the running app in Chrome, and again in WebKit,
+  the engine behind the desktop app on macOS and Linux.
+- **Speed has budgets.** More than 150 performance scenarios (starting,
+  scrolling a large result, typing in a long script, drawing a diagram)
+  fail when they take longer than their budget.
+- **More than 2,500 unit tests** cover the server and the interface.
+- **Every extension in this repository** is installed in the running
+  app, run on a disposable database, updated and removed; an error in
+  the Console fails it.
+
+At the end of each working day, everything above runs from start to
+finish.
+
 ## Who makes it
 
 PlumeSQL is made by [Vedran Bilopavlović](https://github.com/vbilopav)
