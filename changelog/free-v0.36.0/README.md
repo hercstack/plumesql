@@ -310,6 +310,32 @@ The Connections tree:
 
 ![The Connections tree with the strip "Filtered: 1 of other workspaces hidden" and Show All under its header; the connection billing is unfolded: a note with "Migration" in bold, "orders" as code and a list item, ending in 2 hours, its description with "billing" in bold, its color "Red, by its group", its icon "Cloud", its workspace "shop (this one)", then its host, port, database, user and read only](media/connection-details.webp)
 
+Results:
+
+- **Results stay when you switch a tab's connection.** When you choose
+  another connection for a script tab, or another database with **Switch
+  Database**, the results on screen now stay with all their rows: you can
+  scroll to the last row, sort, filter and save them, and read them in the
+  Console as before. A line above them says which connection they came
+  from and which one the tab runs on now, and each result's header names
+  that connection, with its icon. They are read only: you cannot edit
+  them or paste into them, because the tab now runs on another database.
+  They stay until you run something on the tab or close it (or until
+  nobody has read them for two hours). Until now the results stayed on
+  screen with nothing saying where they came from, and scrolling past the
+  rows already loaded, sorting and filtering them failed.
+- **Unsaved changes are named before the switch.** When you have typed
+  changes into a result and not saved them, the question PlumeSQL asks
+  before it switches the tab's connection now names them, as it names an
+  open transaction and temporary tables. **Cancel** keeps everything;
+  **Switch** discards the changes.
+- **The same rule in a script on several connections.** In a script with
+  `-- @connection` lines, a result of a part on another connection than
+  the one the cursor is in is read only, until you put the cursor back in
+  its part. Its header shows its connection's icon beside its name.
+
+![The result of SELECT orders after the tab moved to the connection reports: above it the line "These rows are from postgres (.env); the tab runs on reports now. They stay, read only, until the next run.", and postgres (.env) with its icon in the result's header, before "800 rows"](media/moved-results.webp)
+
 The Console:
 
 - **Rows printed in the Console look like a query's results.** The
@@ -426,6 +452,20 @@ The SQL editor:
   offers, and waits for what extensions offer; when the tab had been
   switched meanwhile, the check read an editor that was gone. It now
   reads the editor before it waits, and stops when the editor is gone.
+
+Results and the Console:
+
+- **A change saved in old results no longer goes to another database.**
+  After you switched a tab's connection, the results of the previous
+  connection could still be edited, and a change you saved in them was
+  written through the tab's new connection, into the other database,
+  wherever it had a table of the same name. Such results are read only
+  now.
+- **The Console no longer answers an empty list for rows on screen.**
+  After you switched a tab's connection, `results` in the Console gave an
+  empty list (`Array(0)`) although the rows were on screen. It reads them
+  now. When PlumeSQL no longer holds the rows of a result, `results` says
+  so and asks you to run the query again, instead of an empty list.
 
 Themes:
 
