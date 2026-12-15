@@ -1,4 +1,5 @@
 # @description Write the server's roles and tablespaces, and open the file
+# @args
 # @env PGPASSWORD={password}
 # @var file=globals-{timestamp}.sql
 # @open-on-success {file}

@@ -27,6 +27,19 @@ A backup file put back into the tab's database: the way back from **Backup**.
 |---|---|---|
 | dump | asked | The backup file to restore, picked from the workspace. |
 
+## Options of your own
+
+pg_restore's own options go after the extension's name, as in any terminal:
+
+- In PlumeSQL's terminal: `pl restore --schema=sales --jobs=4`
+- On the Console's line: `restore('--schema=sales', '--jobs=4')`
+- From the menu of its toolbar button, of its row in the Extensions side tab or of its tab: **Run with Arguments…** asks for them in a box.
+
+The terminal and the Console's line complete the option names and say what each one does; `pl help restore` lists them. They are added after the extension's own command.
+
+- **The connection stays the tab's.** An option that would pick another server, database or user (`-h`, `-p`, `-U`, `-d`, a connection string) is refused.
+- **Every option asks first when a program gave it**, not you at the terminal's prompt: a restore writes into the database, so PlumeSQL shows the options before pg_restore starts. What you type yourself runs after the restore's own question, as without options. On Windows PlumeSQL cannot tell who typed a command in its terminal, so there these options always ask.
+
 ## Good to know
 
 - **Check the tab's connection before you run it**: the restore goes into the database the tab is connected to, and objects with the same names there are replaced. Restore into a new, empty database when in doubt (`create database restored;`, connect to it, then run).
