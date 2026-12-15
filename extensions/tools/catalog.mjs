@@ -58,7 +58,7 @@ export const ANNOTATIONS = new Set([
   'inputs', 'ask', 'noask', 'format', 'computed', 'for', 'env', 'file', 'dir', 'var', 'open-on-success', 'open-on-failure',
   'open-on-done', 'alert-on-success', 'alert-on-failure', 'alert-on-done', 'format-keywords', 'format-commas',
   'format-indent', 'format-width', 'readonly', 'confirm-writes', 'parse', 'button', 'row-action', 'action',
-  'open', 'on', 'confirm', 'at', 'inline', 'pick', 'choices', 'help', 'allow', 'include'
+  'open', 'on', 'confirm', 'at', 'inline', 'pick', 'choices', 'help', 'allow', 'include', 'args'
 ])
 // Names a script reads and an extension never does: known (so a script's own word is no typo),
 // and refused in an extension with the reason the app gives (docs/ACTIONSPEC.md 8.38).
@@ -247,6 +247,9 @@ function collect(category, id) {
     if (!/^>=\s*(0\.(3[5-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a theme with pictures (its .plumesql-icons.json) needs "plumesql": ">=0.35.0"')
     if ((m.externals ?? []).length) fail(where, 'a theme with pictures has no externals')
   }
+  // rule 8l: a command extension that takes its caller's arguments (# @args) is read from 0.36.0;
+  // an older PlumeSQL reads the line as an unknown annotation and refuses to run the file.
+  if (kind === 'command' && /^\s*#+\s*@args\b/im.test(mainText) && !/^>=\s*(0\.(3[6-9]|[4-9]\d)|[1-9])/.test(String(m.plumesql ?? ''))) fail(where, 'a command extension with # @args needs "plumesql": ">=0.36.0"')
   // rule 3b: a pack is its member list alone, and no code (it names what it
   // installs; each member installs the way its own kind does)
   if (kind === 'pack' && present.length !== 1) fail(where, 'a pack is its pack file alone')
@@ -815,6 +818,8 @@ function checkHeaders(file, kind, where) {
       const m = opener.exec(l)
       if (m && !ANNOTATIONS.has(m[1].toLowerCase())) fail(where, `line ${i + 1}: unknown annotation @${m[1]}`)
       else if (m && SCRIPT_ONLY.has(m[1].toLowerCase())) fail(where, `line ${i + 1}: ${SCRIPT_ONLY.get(m[1].toLowerCase())}`)
+      else if (m && m[1].toLowerCase() === 'args' && kind !== 'command') fail(where, `line ${i + 1}: @args is a command extension's: it hands the caller's arguments to the program`)
+      else if (m && m[1].toLowerCase() === 'args' && l.slice(m.index + m[0].length).trim() !== '') fail(where, `line ${i + 1}: @args takes no value: the arguments are the caller's`)
     })
     if (kind === 'query' && !/^\s*--+\s*@description\b/im.test(text) && !/^\s*--+\s*@desc\b/im.test(text)) fail(where, 'a query extension starts with a -- @description line')
     if (kind === 'command' && !/^\s*#+\s*@description\b/im.test(text) && !/^\s*#+\s*@desc\b/im.test(text)) fail(where, 'a command extension starts with a # @description line')
