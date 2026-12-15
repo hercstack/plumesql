@@ -88,6 +88,43 @@ Writing PL/pgSQL:
 
 ![A DO block with "if" typed on an empty line after a SELECT INTO: the list shows four IF blocks first (if then … end if, if then … elsif … else … end if, and two guards that raise an exception), then the plain word if](media/plpgsql-blocks.webp)
 
+Loading and exporting rows with COPY:
+
+- **COPY is completed as you type, for your server's version.** COPY
+  moves rows between a table and a file or a program: `copy … from`
+  loads rows into a table, `copy … to` writes them out. Until now the
+  list offered two ready-made forms and nothing more. Now it follows the
+  statement. After `copy` it offers your tables and `( … )` for a query,
+  but no view, which COPY does not read, and a materialized view only on
+  PostgreSQL 19, the first version that copies one out. After the table
+  it offers `from` and `to`, after a query `to` alone; after `from`,
+  `stdin`, a file on the server or `program`, a command the server runs
+  (after `to`, `stdout` in place of `stdin`); then the options, in
+  `with ( … )`. A space opens the list at each of these places.
+- **Only the options your COPY takes.** Inside the parentheses the list
+  names only what the server accepts for that statement: the options
+  for loading (such as `freeze` and `on_error`) only with `from`,
+  `force_quote` only with `to`, `quote` and `escape` only with `format
+  csv`, and the newer ones only from the version that brought them
+  (`default` from PostgreSQL 16, `on_error` from 17, `reject_limit` from
+  18, `force_array` from 19). An option already written is not offered
+  again. Until now only the server said what did not fit, when the
+  statement ran.
+- **Each option's values.** After `format`: `csv`, `text`, `binary`,
+  and `json`, new in PostgreSQL 19, which writes one JSON object per row
+  and works only with `to`. With `json` the list offers the three
+  options it takes: `encoding`, `log_verbosity` and `force_array`, which
+  writes the rows as one JSON array. After `header`, `match` (the file's
+  first line must name the columns) with `from`, from PostgreSQL 15;
+  after `on_error`, `set_null` from 19. Inside the parentheses of
+  `force_quote`, `force_not_null` or `force_null`, the table's columns.
+  An option that takes text, such as `delimiter`, leaves the cursor
+  between its quotes.
+- **Without a connection** the list offers every option the statement
+  takes, and each one's description says from which version. A
+  ready-made `copy … to json` form joins the others, offered unless the
+  tab's server is older than PostgreSQL 19.
+
 Scripts that run on several connections:
 
 - **The top of such a script no longer pretends to be on one of them.**
