@@ -235,6 +235,81 @@ Tabs:
 
 ![Four script tabs: north.sql with a red rocket after its SQL label, south.sql with a green cloud, west.sql in yellow with no icon because its connection has the default one, and sites.sql, a script on two connections with the cursor in its south part, with the green cloud](media/tab-connection-icons.webp)
 
+The Connections tree:
+
+- **Choose several connections at once.** Hold Cmd (Ctrl on Windows and
+  Linux) and click to add a connection to the selection, or hold Shift
+  and click (or press Shift with the Up and Down arrows) to take every
+  connection in between. Drag them into a group together, or right-click
+  one of them for a menu that acts on all of them: Move to group, Pin to
+  Top, Workspaces, Delete (for the ones in the Vault, PlumeSQL's own
+  store of connections) and Hide (for the ones found in your project's
+  files). Escape lets the selection go.
+- **See a connection's details without opening it.** Each connection has
+  an arrow in front of its name (or press the Right and Left arrows).
+  Unfolded, it shows its notes, its description, its color, its icon, the
+  workspaces it belongs to, where it connects (host, port, database, user,
+  and SSL and the SSH tunnel when they are set; for a connection found in
+  a project's file, that file) and whether it is read only. You change
+  most of them right there: double-click the description to write it, and
+  double-click the color, the icon, the workspaces or read only to choose.
+  A color or an icon that comes from the connection's group says so
+  ("Red, by its group"). Double-clicking where it connects opens the
+  connection's editor at that setting, or the file the connection was
+  found in. What you unfold is unfolded again when you come back to the
+  workspace.
+- **Notes on a connection, with an end.** A note says what is happening
+  to a connection right now ("the migration runs until noon, do not
+  touch"), apart from its description, which says what the connection
+  is. Double-click **Add a note…** among its details to write one. A
+  note's right-click menu sets when it ends: in 1, 2 or 4 hours, at the
+  end of today or of tomorrow, in a week, at a time you type, or never.
+  Past its end a note turns grey and stays until you delete it. A
+  connection with notes that still hold has an amber note mark after its
+  name in the tree, and so does its name beside Run and in the status bar
+  when a script runs on it; their tooltips show the notes. The first
+  time a tab connects to it after PlumeSQL starts, the Console shows its
+  notes once. A group can have notes too (**Add Note…** in its
+  right-click menu), which every connection in it shows. Any connection
+  can have notes, also one found in a project's file. Notes, like
+  descriptions, are never given to an extension or to an AI tool.
+- **Notes and descriptions take Markdown.** Write `**bold**`, `*italic*`,
+  `` `code` ``, lists, quotes and headings, and the tree shows them
+  formatted, at the size of its lines. A link shows its words, with its
+  address in its tooltip; clicking it opens nothing. Both are written on
+  as many lines as they need: in the tree, Enter saves and Shift+Enter
+  starts a new line, and the description field in the connection editor
+  and in the Properties tab now takes several lines too. Where formatting
+  cannot show, such as a tooltip or the line under a folded connection,
+  you read the words without the marks.
+- **Connections that belong to some workspaces only.** A workspace is a
+  folder you open in PlumeSQL, and until now every connection in your
+  Vault showed in every workspace. Now you can say where each belongs:
+  right-click it, a group or several selected connections, and choose
+  **Workspaces**: Every Workspace (the default, as before), Only This
+  Workspace, or tick the workspaces it belongs to, among this one and
+  the ones you opened recently. A connection can belong to several, and
+  one with no choice of its own follows its group. In a workspace it
+  does not belong to, it is left out of the Connections tree, of the
+  connection lists beside Run, in the status bar and in the Objects tab,
+  of the names offered after `-- @connection`, and of the connections an
+  AI tool (such as Claude Code) is given through PlumeSQL's MCP server,
+  the way AI tools read from PlumeSQL; **Check Every Connection** and the
+  automatic check leave it out too. A tab that already uses such a
+  connection keeps it, and a script's `-- @connection` line still finds
+  it. Connections found in a project's files already belong to the
+  workspace they were found in. PlumeSQL knows a workspace by its
+  folder's location: after you move or rename the folder, choose its
+  workspaces again.
+- **A filter in the tree's header.** A strip under the header says how
+  many connections of other workspaces are hidden, with **Show All**,
+  which shows them greyed, and then **Filter Again**. The new filter
+  button beside the search button is highlighted while the tree hides any
+  connection, and its menu turns on or off the connections of other
+  workspaces and the ones that are not available.
+
+![The Connections tree with the strip "Filtered: 1 of other workspaces hidden" and Show All under its header; the connection billing is unfolded: a note with "Migration" in bold, "orders" as code and a list item, ending in 2 hours, its description with "billing" in bold, its color "Red, by its group", its icon "Cloud", its workspace "shop (this one)", then its host, port, database, user and read only](media/connection-details.webp)
+
 Your database's objects:
 
 - **Collations and full-text search settings in the Objects tree.** A
@@ -340,6 +415,20 @@ The SQL of your database's objects:
   index (`CREATE UNIQUE INDEX ... USING gist`) was refused by every
   server. It is now the statement that creates the constraint, which
   makes the index.
+
+Connections:
+
+- **A connection through an SSH tunnel no longer shows as not available
+  right after a start.** When PlumeSQL starts, it checks the connections
+  your open tabs use. Each check gave up after 3 seconds (the **Connection
+  check timeout** setting), and for a connection through an SSH tunnel
+  (one that reaches the database through another server first), setting
+  up the tunnel could take most of that time, above all when several
+  were checked at once. The connection then showed in red as not
+  available, with the message "context deadline exceeded", although the
+  database was there. A check through a tunnel now gets up to 10 seconds
+  more, and when the tunnel is what did not come up in time, the message
+  says so.
 
 ## Tell us what you think
 
