@@ -363,6 +363,110 @@ The Console:
 
 ![A tab named after results.filter(r => r.status === 'late') showing five late orders in the results grid, with the expression as the result's name; below it, the Console with the same rows drawn as a table with NULL in color and numbers on the right, Show Tab under it, and the line "Opened results.filter(r => r.status === 'late') in a tab: 5 rows."](media/console-tables.webp)
 
+psql, backups and restores, with options of your own:
+
+- **Give psql and the other PostgreSQL programs your own options.**
+  Six extensions run one of PostgreSQL's programs for you, on the
+  connection you are using: Psql (psql, the command-line client), Run SQL
+  file (psql), Backup and Dump schema (pg_dump), Backup globals
+  (pg_dumpall, for the server's roles and tablespaces) and Restore
+  (pg_restore). You can now add the program's own options after the
+  extension's name, as you would after the program's:
+  `pl psql --csv -c "select 1"` in PlumeSQL's terminal,
+  `psql('--csv', '-c', 'select 1')` on the Console's line, or **Run with
+  Arguments…**, which asks for them in a box: in the menus of the
+  extension's toolbar button and of its row in the Extensions tab, and in
+  its tab's header while its program is not running. Update the six
+  extensions in the Extensions tab to get it (their version 1.1.0 needs
+  PlumeSQL 0.36.0).
+- **Tab lists the options and says what each does.** In PlumeSQL's
+  terminal (zsh and bash), Tab after `pl psql` lists psql's options; in
+  zsh each comes with a short description. On the Console's line they
+  are suggested as you type, and hovering over one explains it.
+  `pl help psql` lists them all.
+- **The connection stays the one you chose.** An option that would
+  connect elsewhere (another server, port, database or user, or a
+  connection string) is refused, and so is one that could reach the
+  connection's password or start a shell command: psql's `-f`, a
+  backslash command other than the ones that only show information (such
+  as `\d`, `\l` and `\sf`), output piped into a program with `-o`, a
+  backquote. The refusal names the option and says why, in the terminal,
+  on the Console's line or in the box, and nothing runs.
+- **Options a program gives ask you first.** When the options come from a
+  program running in PlumeSQL's terminal (a script, or an AI agent such as
+  Claude Code) rather than from you typing at its prompt, PlumeSQL asks
+  you before it runs SQL given with `-c`, writes a file (such as `-o` or
+  pg_dump's `-f`), uses an option it does not know, or restores with any
+  option at all. On macOS and Linux PlumeSQL tells the two apart by the
+  process that asked; on Windows it cannot, so it always asks there. A
+  psql started by a program also skips your `~/.psqlrc` (on Windows, every
+  one started from the terminal). Options you give on the Console's line
+  or in the Run with Arguments… box are not asked about.
+
+![PlumeSQL's terminal after typing pl psql -- and Tab: psql's long options listed one per line, each with what it does, such as --csv "CSV output" and --output "write query output to a file (asks first when a program gives it)"](media/pl-psql-options.webp)
+
+- **A new or changed command extension asks before its first run.** A
+  command extension runs a program on your machine. One of your own (in
+  My Extensions, in your workspace or among your scripts) now shows the
+  command it runs and asks once before running it. Your yes holds for
+  that exact text: when the file changes, whether you, another editor, a
+  program or an AI tool changed it, it asks again. In the desktop app
+  the question comes from the system, not from the page: on macOS you
+  confirm with Touch ID or your password, on Windows and Linux in a
+  dialog of the app. Extensions installed from the Marketplace do not
+  ask, since their install already showed what they run and PlumeSQL
+  checks that their files are still the ones installed. Your own command
+  extensions therefore ask once after this update.
+- **An extension's page shows how to run it by its name.** For an
+  extension you run by its name (not one that runs from a table's or a
+  result's menu), the page now lists the line to type in PlumeSQL's
+  terminal (`pl psql`) and on the Console's line (`psql()`), each with a
+  copy button. For one that takes your options, a folded line such as
+  "psql's options it takes (28)" opens the list: what each option does,
+  the PostgreSQL versions that have it when not all of them do, and which
+  ones ask first when a program gives them.
+
+![The Psql extension's page: under "Run it from the terminal or the Console", the lines pl psql and psql() with copy buttons, and the unfolded list "psql's options it takes (28)" with -c, --command, -l, --list, --csv and more, each with what it does](media/extension-run-options.webp)
+
+- **The next run uses the tab of a run that has finished.** A command
+  extension opens a tab where its program runs. When that program had
+  finished, the next extension you ran opened one more tab beside it, so
+  running psql, a backup and a restore one after another left three
+  tabs. Now the next run takes over the finished run's tab, in the same
+  place, the way VS Code reuses the terminal of a finished task. A tab
+  you pinned (right-click it, **Pin Tab**) is kept, so pin a run whose
+  output you want to keep. A tab whose program still runs is never
+  taken, and when the new run cannot start, the old tab keeps what it
+  showed. An extension set to open in the Panel or a sidebar (its
+  **Opens In** choice) takes over a finished run's terminal there in the
+  same way.
+
+PlumeSQL's terminal:
+
+- **Type a file's name to open it.** In PlumeSQL's terminal, typing a
+  file's name and pressing Enter, such as `notes.sql`, `.env` or
+  `README`, opens it in a tab, as `plumesql open notes.sql` already did.
+  With zsh, the shell macOS starts by default, a path works too
+  (`docs/schema.md`), and Tab at the start of the line offers SQL,
+  Markdown, JSON, CSV, Excel, YAML and text files among the commands;
+  each further Tab goes to the next one. A program or an extension with
+  the same name still runs, and a file you start as a program, such as
+  `./build.sh`, still runs too. If your own zsh settings already open a
+  kind of file with another program this way (`alias -s md=code`), yours
+  is kept. With bash it works for a name without a folder, from bash 4
+  on; the bash that comes with macOS (3.2) cannot do it.
+- **`pl open`, with your scripts one Tab away.** `pl open` opens files
+  too, and Tab after it offers only files and folders, not every
+  command; each further Tab goes to the next. It also offers `~global/`
+  (the scripts shared by all your workspaces) and `~scripts/` (this
+  workspace's scripts, once it has one), the names the Explorer gives
+  them, so you never have to type the `~`: `pl open gl` and Tab writes
+  `~global/`, and Tab again lists the scripts in it. A script opened this
+  way opens in the same tab as from the Explorer. With zsh, `~scripts`
+  and `~global` work everywhere in the terminal: `cd ~global` goes there,
+  and a script typed by its path opens. In any shell the variables
+  `$PLUMESQL_SCRIPTS` and `$PLUMESQL_GLOBAL_SCRIPTS` hold their folders.
+
 AI tools:
 
 - **An AI tool can color your connections and put them in groups.** An
