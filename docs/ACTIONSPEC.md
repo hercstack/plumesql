@@ -1911,7 +1911,7 @@ subsections say so.
 
 | From the connection | |
 |---|---|
-| `{host}` `{port}` `{db}` `{user}` | what it dials with |
+| `{host}` `{port}` `{db}` `{user}` | what it dials with; `{host}` and `{port}` in a command, where the program reaches the server (below) |
 | `{sslmode}` | its sslmode, empty when it has none |
 | `{conn}` | its display name |
 | `{server}` | the server's major version number |
@@ -1936,6 +1936,14 @@ subsections say so.
 | `{column}` | the column's name, for an action opened on a result's column (`@for column`) or on one of its values (`@for value(...)`); `{schema}`, `{name}` and `{object}` are then the relation's |
 | `{value}` | the cell's value as the server wrote it, for an action opened on one value (`@for value(...)`); a query action's alone, always bound |
 | `{statement}` | the statement's text, for an action opened on a statement (`@for statement`); `{object}` is the same text |
+
+In a command, `{host}` and `{port}` MUST name where the PROGRAM reaches
+the server. When the application reaches it through a tunnel of its own
+(an SSH tunnel it holds in its process), the server's host may be a name
+only the tunnel's far end resolves: the implementation MUST then give the
+command a forward on the local machine that leads through the tunnel,
+listening on the loopback alone, open until the program exits, and
+`{host}` and `{port}` its address.
 
 `{time}` and `{timestamp}` use dashes rather than colons deliberately:
 they are written into file names. The object placeholders are defined

@@ -442,6 +442,16 @@ The terminal and AI tools:
   unsaved edits shows the new text. A file with unsaved edits keeps them:
   its tab is marked as changed on disk, its auto save pauses, and the
   Console says so.
+- **PostgreSQL tools work on a connection through an SSH tunnel.** An SSH
+  tunnel is how PlumeSQL reaches a database that only another machine,
+  the SSH host, can reach. When a command extension (an extension that
+  runs a program, such as psql or pg_dump, in PlumeSQL's terminal) ran
+  on such a connection, the program was given the database's own host,
+  often a name only the SSH host knows, and failed with "could not
+  translate host name". Now the program gets a port on your machine that
+  leads through PlumeSQL's tunnel, as `ssh -L` does. The terminal says
+  which port it is and where it leads, and the port closes when the
+  program ends. It is open on your own machine only (127.0.0.1).
 
 The SQL editor:
 
