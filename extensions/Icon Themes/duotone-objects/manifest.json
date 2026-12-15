@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "duotone-objects",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "plumesql": ">=0.35.0",
   "name": "Duotone Objects",
   "description": "Pictures with a soft tinted fill from the Lucide icon set in color, for database objects, files and folders, and the window's own icons",

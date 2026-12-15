@@ -489,7 +489,7 @@ const DS_DISPLAY_BOOL = ['kindIcon', 'kindWord', 'types', 'defaults', 'columnCom
 // An icon theme's file (catalog section 4.10): `iconTheme` 1, a name, and a picture for each key,
 // written in plain shapes only. The same rules as the app's reader (web/src/lib/icontheme.ts in the
 // application), which draws nothing it refuses.
-const IT_KEYS = ['schema', 'extensions', 'roles', 'tables', 'views', 'materialized_views', 'functions', 'procedures', 'sequences', 'types', 'enums', 'ranges', 'domains', 'aggregates', 'constraints', 'indexes', 'foreign_tables', 'servers', 'foreign_data_wrappers', 'statistics', 'event_triggers', 'publications', 'column', 'option', 'mapping', 'parameter', 'triggers', 'policies', 'rules']
+const IT_KEYS = ['schema', 'extensions', 'roles', 'tables', 'views', 'materialized_views', 'functions', 'procedures', 'sequences', 'types', 'enums', 'ranges', 'domains', 'aggregates', 'constraints', 'indexes', 'foreign_tables', 'servers', 'foreign_data_wrappers', 'statistics', 'event_triggers', 'publications', 'column', 'option', 'mapping', 'parameter', 'triggers', 'policies', 'rules', 'collations', 'text_search_configurations', 'text_search_dictionaries']
 const IT_ELEMENTS = ['path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'g']
 const IT_NUM = /^-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?$/i
 const IT_OPACITY = (v) => IT_NUM.test(v) && +v >= 0 && +v <= 1
