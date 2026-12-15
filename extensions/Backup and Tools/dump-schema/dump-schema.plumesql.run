@@ -1,4 +1,5 @@
 # @description Write this database's DDL, without a row of data, and open it
+# @args
 # @env PGPASSWORD={password}
 # @var file={db}-ddl-{timestamp}.sql
 # @open-on-success {file}

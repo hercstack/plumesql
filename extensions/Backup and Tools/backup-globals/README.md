@@ -27,9 +27,22 @@ pg_dumpall connects through the connection's own database (`--database`), not th
 |---|---|---|
 | file | `globals-{timestamp}.sql` | The file's name in the workspace, declared once so the command and the tab that opens agree. |
 
+## Options of your own
+
+pg_dumpall's own options go after the extension's name, as in any terminal:
+
+- In PlumeSQL's terminal: `pl backup-globals --no-role-passwords`
+- On the Console's line: `backup_globals('--no-role-passwords')`
+- From the menu of its toolbar button, of its row in the Extensions side tab or of its tab: **Run with Arguments…** asks for them in a box.
+
+The terminal and the Console's line complete the option names and say what each one does; `pl help backup-globals` lists them. They are added after the extension's own command.
+
+- **The connection stays the tab's.** An option that would pick another server, database or user (`-h`, `-p`, `-U`, `-d`, `-l`, a connection string) is refused.
+- **A file of your own asks first.** `-f` / `--file` or an option PlumeSQL does not know asks before pg_dumpall starts when a program gave it, not you at the terminal's prompt. On Windows PlumeSQL cannot tell who typed a command in its terminal, so there these options always ask.
+
 ## Good to know
 
-- **Who may run it.** Reading the role passwords needs a superuser, or a role granted `pg_read_all_data`. Any other role gets `permission denied for table pg_authid`. On a hosted service that gives you no such role, a copy of the extension (**Copy to My Extensions** in its file's header) with `--no-role-passwords` added reads everything but the passwords.
+- **Who may run it.** Reading the role passwords needs a superuser, or a role granted `pg_read_all_data`. Any other role gets `permission denied for table pg_authid`. On a hosted service that gives you no such role, run it with `--no-role-passwords` (**Run with Arguments…**, or `pl backup-globals --no-role-passwords`): it reads everything but the passwords.
 - **The password stays secret.** It reaches pg_dumpall through the environment (`PGPASSWORD`), never the command line.
 - **No setup.** PlumeSQL finds the PostgreSQL client tools on this machine and runs a `pg_dumpall` new enough for the server, or, for a server in Docker here, the server's own image (System, Client tools).
 - The file holds password hashes when a superuser wrote it: keep it where you keep backups, not in a public repository.

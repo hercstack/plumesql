@@ -29,6 +29,20 @@ select code, model, range from postgres_air.aircraft order by range desc limit 5
 |---|---|---|
 | script | asked | The SQL file to run, picked from the workspace. |
 
+## Options of your own
+
+psql's own options go after the extension's name, as in any terminal:
+
+- In PlumeSQL's terminal: `pl run-sql-file -v tenant=acme --single-transaction`
+- On the Console's line: `run_sql_file('-v', 'tenant=acme', '--single-transaction')`
+- From the menu of its toolbar button, of its row in the Extensions side tab or of its tab: **Run with Arguments…** asks for them in a box.
+
+The terminal and the Console's line complete the option names and say what each one does; `pl help run-sql-file` lists them. They are added after the extension's own command.
+
+- **The connection stays the tab's.** An option that would pick another server, database or user (`-h`, `-p`, `-U`, `-d`, a connection string) is refused, and so is one that could reach the password: a second `-f`, a backslash command in `-c` other than the ones that only read, a pipe in `-o` or `-L`, a `` ` `` in a value.
+- **Some options ask first.** An SQL command (`-c`), a file to write (`-o`, `-L`) or an option PlumeSQL does not know asks before psql starts when a program gave it, not you at the terminal's prompt. On Windows PlumeSQL cannot tell who typed a command in its terminal, so there these options always ask.
+- **Started by a program, psql skips your `~/.psqlrc`** (`-X`).
+
 ## Good to know
 
 - **Each statement commits on its own**, as psql runs them. When every statement must land or none, put `begin;` at the top of the file and `commit;` at the end.

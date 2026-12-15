@@ -29,6 +29,19 @@ The file is pg_dump's custom format: compressed, and read by `pg_restore`, which
 
 To name it differently, open the extension's file, use **Copy to My Extensions** in its header, and edit the `@var dump=` line of your copy.
 
+## Options of your own
+
+pg_dump's own options go after the extension's name, as in any terminal:
+
+- In PlumeSQL's terminal: `pl backup --exclude-table=audit_log --compress=9`
+- On the Console's line: `backup('--exclude-table=audit_log', '--compress=9')`
+- From the menu of its toolbar button, of its row in the Extensions side tab or of its tab: **Run with Arguments…** asks for them in a box.
+
+The terminal and the Console's line complete the option names and say what each one does; `pl help backup` lists them. They are added after the extension's own command.
+
+- **The connection stays the tab's.** An option that would pick another server, database or user (`-h`, `-p`, `-U`, `-d`, a connection string) is refused.
+- **A file of your own asks first.** `-f` / `--file` (the backup already has its file) or an option PlumeSQL does not know asks before pg_dump starts when a program gave it, not you at the terminal's prompt. On Windows PlumeSQL cannot tell who typed a command in its terminal, so there these options always ask.
+
 ## Good to know
 
 - **The password stays secret.** It reaches pg_dump through the environment (`PGPASSWORD`), never the command line, so no other program on the machine can read it from the process list.

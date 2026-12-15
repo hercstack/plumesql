@@ -25,6 +25,19 @@ It only reads, so it asks nothing first. Every run writes a new file.
 |---|---|---|
 | file | `{db}-ddl-{timestamp}.sql` | The file's name in the workspace, declared once so the command and the tab that opens agree. |
 
+## Options of your own
+
+pg_dump's own options go after the extension's name, as in any terminal:
+
+- In PlumeSQL's terminal: `pl dump-schema --schema=sales --no-owner`
+- On the Console's line: `dump_schema('--schema=sales', '--no-owner')`
+- From the menu of its toolbar button, of its row in the Extensions side tab or of its tab: **Run with Arguments…** asks for them in a box.
+
+The terminal and the Console's line complete the option names and say what each one does; `pl help dump-schema` lists them. They are added after the extension's own command.
+
+- **The connection stays the tab's.** An option that would pick another server, database or user (`-h`, `-p`, `-U`, `-d`, a connection string) is refused.
+- **A file of your own asks first.** `-f` / `--file` or an option PlumeSQL does not know asks before pg_dump starts when a program gave it, not you at the terminal's prompt. On Windows PlumeSQL cannot tell who typed a command in its terminal, so there these options always ask.
+
 ## Good to know
 
 - **The password stays secret.** It reaches pg_dump through the environment (`PGPASSWORD`), never the command line.
