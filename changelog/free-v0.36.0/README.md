@@ -697,6 +697,22 @@ Connections:
   more, and when the tunnel is what did not come up in time, the message
   says so.
 
+The desktop app on macOS:
+
+- **⌘Enter runs a script's form after a click inside it.** When a script
+  asks for values before it runs, a click on one of the form's
+  checkboxes (such as **Save in the script**) or on a field's **NULL**
+  left the keyboard nowhere, and ⌘Enter did nothing until you clicked a
+  field again. It now runs the form.
+- **Alt+F5 keeps stepping through compared results.** After a click on
+  the **Next difference** or **Previous difference** button above two
+  compared results, Alt+F5 and Shift+Alt+F5 did nothing until you
+  clicked the grid. The buttons now leave the keyboard in the grid.
+- **Right-click menus are no longer cut off.** With the cursor still in
+  the Console's line, a right-click on the Console's tab or on a row of
+  the Extensions tab opened its menu inside that line, cut off at the
+  edge of the bottom panel. The menu now opens whole.
+
 ## Tell us what you think
 
 Questions and ideas go to
