@@ -310,6 +310,33 @@ The Connections tree:
 
 ![The Connections tree with the strip "Filtered: 1 of other workspaces hidden" and Show All under its header; the connection billing is unfolded: a note with "Migration" in bold, "orders" as code and a list item, ending in 2 hours, its description with "billing" in bold, its color "Red, by its group", its icon "Cloud", its workspace "shop (this one)", then its host, port, database, user and read only](media/connection-details.webp)
 
+The Console:
+
+- **Rows printed in the Console look like a query's results.** The
+  Console is the panel at the bottom of the window where you can type
+  JavaScript, for example `results.filter(r => r.status === 'late')` to
+  pick rows from the result on screen. When the answer is a list of rows,
+  it is now drawn as the results grid draws rows, as a report's tables
+  already are: the grid's font and header, a line between rows, NULL in
+  the grid's color, numbers aligned to the right, and a value longer than
+  40 characters cut short, with the whole text when you hover over it.
+- **Open those rows in a tab of their own.** Under such a table, **Open in
+  New Tab** takes the place of **Copy as Markdown**. It opens the rows in
+  a new tab, in the results grid, where you sort, filter, copy, save and
+  use extensions on them as on any result. Rows taken from a result keep
+  its column types; other rows get theirs from their values, as a CSV
+  file does. A tab holds up to 100,000 rows. It keeps the rows as
+  they were printed (the expression never runs again), and it comes back
+  after a restart. The Console says that the tab opened, and while the
+  tab is open the button reads **Show Tab** and brings it to the front,
+  so a second click does not open a second tab. Above the grid, the
+  expression is the result's name: its copy button copies the
+  expression, and a click on it takes you back to the tab you typed it
+  on (when it is still open), with the Console showing where the rows
+  were printed.
+
+![A tab named after results.filter(r => r.status === 'late') showing five late orders in the results grid, with the expression as the result's name; below it, the Console with the same rows drawn as a table with NULL in color and numbers on the right, Show Tab under it, and the line "Opened results.filter(r => r.status === 'late') in a tab: 5 rows."](media/console-tables.webp)
+
 AI tools:
 
 - **An AI tool can color your connections and put them in groups.** An
@@ -389,6 +416,16 @@ The terminal and AI tools:
   unsaved edits shows the new text. A file with unsaved edits keeps them:
   its tab is marked as changed on disk, its auto save pauses, and the
   Console says so.
+
+The SQL editor:
+
+- **No "Model is disposed!" error after switching tabs.** With text
+  selected in a SQL editor, switching to another tab right after could
+  show the error "Model is disposed!" in the Console. For the lightbulb,
+  PlumeSQL checks in the background which refactors the selection
+  offers, and waits for what extensions offer; when the tab had been
+  switched meanwhile, the check read an editor that was gone. It now
+  reads the editor before it waits, and stops when the editor is gone.
 
 Themes:
 
