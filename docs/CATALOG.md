@@ -528,7 +528,11 @@ say otherwise.
 A name the app does not draw is left out (the Console says which); the
 validator holds a name only to its shape, lowercase words and dashes
 joined by dots, so a theme keeps installing when a later release adds a
-name or retires one.
+name or retires one. A name the app RETIRED, one it drew in an earlier
+release, is left out without a word, so a theme made then reads clean:
+`conn-tree.kind-vault`, the Connections tree's mark of a Vault
+connection, which PlumeSQL draws no more from 0.36.0 (a Vault connection
+wears no mark there; a discovered one keeps `conn-tree.kind-discovered`).
 
 A picture's shapes are PLAIN SHAPES and nothing else: the elements
 `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon` and
