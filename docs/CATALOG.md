@@ -886,6 +886,11 @@ when:
    its pictures' file breaks section 4.10 (not JSON, no `iconTheme: 1`, a
    field besides `iconTheme`, `name` and `icons`, no `name`, a key that is
    not a kind, a picture that is not plain shapes as listed there);
+8l. a command extension carries `# @args` (docs/ACTIONSPEC.md 8.39) and
+   asks for a PlumeSQL older than 0.36.0, which reads the line as an
+   unknown annotation and refuses to run the file, or the line carries
+   a value (the arguments are the caller's, never the file's), or a
+   query extension carries it;
 9. `permissions` has an unknown key;
 10. reserved;
 11. a `.plumesql.sql` or `.plumesql.run` does not parse under the action

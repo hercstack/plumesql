@@ -326,6 +326,7 @@ MUST behave exactly as described.
 | `@computed` | | `@computed <column> [at start\|at end\|after <column>\|before <column>] = <formula>` | action | query | the result has the columns the query selects and no others of the file's making |
 | `@for` | | `@for <object type> [, <object type> ...]` | action | query, command | the action belongs to no object: it is opened from the actions list alone, and the object placeholders (11.1) are undefined |
 | `@env` | | `@env <key>=<value>` | action | command | the command inherits the application's own environment and nothing more |
+| `@args` | | `@args` | action | command | the command takes no arguments from whoever runs it: running it with some MUST be refused |
 | `@file` | | `@file <name> ["<prompt>", "<default>"]` | action, button | query, command | nothing is asked for: the command runs on what it already knows |
 | `@dir` | | `@dir <name> ["<prompt>", "<default>"]` | action, button | query, command | no directory is asked for either |
 | `@var` | | `@var <name>=<value> or @var <name> ["<prompt>", "<default>"]` | action, button | query, command | no names open beyond the registry's and the inputs' |
@@ -1689,6 +1690,66 @@ Requirements:
   implementation MAY refuse the annotation in one, and one that does
   MUST diagnose it rather than ignore it.
 
+### 8.39 `@args`
+
+Lets whoever RUNS a command action add arguments to its command, the
+way a program takes them after its name. An implementation that runs
+actions from a terminal or a command line passes what follows the
+action's name there; one that runs them from a button or a menu MAY
+offer a way to type them.
+
+```
+# @description An interactive psql on this connection
+# @args
+# @env PGPASSWORD={password}
+psql --host={host} --port={port} --username={user} --dbname={db} --no-password
+```
+
+Run with `--csv -c "select 1"`, this starts psql with those three
+arguments after the file's own.
+
+Requirements:
+
+- The annotation takes no value; a value MUST be diagnosed.
+- A caller's arguments MUST be appended after the command's last
+  argument, each one argv element as given (12.1), and MUST NOT be
+  expanded as placeholders (11.2): a brace in them is a brace. They
+  MUST NOT reach the environment, the completion hooks or any other
+  annotation's value.
+- An action without the annotation MUST refuse to run with arguments,
+  rather than drop them.
+- The arguments are the CALLER's, and the program they reach holds the
+  connection's secret in its environment (11.3). An implementation MUST
+  judge them before the program starts, reading them as the program
+  reads its options: short and long forms, a value attached
+  (`-cVALUE`, `--command=VALUE`) or in the next element, grouped
+  switches (`-tA`), an unambiguous prefix of a long name, and `--`
+  ending the options. A prefix several options share MUST be judged as
+  the most restricted of them. Then:
+  - An argument that chooses the CONNECTION MUST be refused: an option
+    naming the host, the port, the user, the database or a password
+    prompt, a positional database or user name, a connection string in
+    any argument. The action runs on the connection it was run on
+    (12.4).
+  - An argument that could make the program reveal the secret or run a
+    shell MUST be refused. For `psql`: a file of commands (`-f`), a
+    backslash command other than those that only read the catalog (the
+    `\d` family, `\l`, `\sf`, `\sv`, `\conninfo`, `\h`, `\?`,
+    `\lo_list`), more than one backslash command in one argument, an
+    output or log file that is a `|command`, a backquote in a backslash
+    command or a variable, a prompt variable (`PROMPT1` to `PROMPT3`).
+  - An argument that runs SQL (psql's `-c` with SQL, which reaches the
+    server past whatever the implementation guards its own runs with),
+    writes a file, changes what a restore writes into the database, or
+    is not known to the implementation, SHOULD be confirmed by the
+    person before the program starts when a PROGRAM gave it rather than
+    the person themselves. An implementation that cannot tell the two
+    apart MUST treat the arguments as a program's.
+- When the arguments are a program's, an implementation that starts
+  `psql` SHOULD start it without the user's start-up file (`-X`), which
+  another program could have written.
+- A refusal MUST name the argument and why, and MUST run nothing.
+
 ## 9. Dependencies between annotations
 
 Several annotations exist only in relation to another, and several
@@ -1707,9 +1768,9 @@ their own sections):
   `@confirm`: both kinds, action scope (`@confirm` is also legal in the
   button scope; it means the same thing in either, "ask this first").
 - `@refresh`, `@hide`: query kind, action scope only.
-- `@env` and the completion hooks (the `@open-on-*` and `@alert-on-*`
-  families, six annotations): command kind, action scope only (a
-  command action has only that scope).
+- `@env`, `@args` and the completion hooks (the `@open-on-*` and
+  `@alert-on-*` families, six annotations): command kind, action scope
+  only (a command action has only that scope).
 - The declarations (`@file`, `@dir`, `@var`): both kinds, both scopes
   (8.7); a command action has only the action scope.
 - `@pick`: both kinds, both scopes (8.26), naming an asked `@var` of the
@@ -2066,6 +2127,17 @@ The format's security posture is structural rather than filtered:
   icon is reassembled from a whitelist (8.4).
 - No shell exists in the pipeline (12.1); an action file cannot express
   pipes, redirection or expansion, and a value cannot smuggle them in.
+- A caller's arguments (8.39) are judged before the program starts: what
+  chooses the connection or could reach the secret is refused from every
+  caller, and what runs SQL or writes is confirmed when a program gave it.
+- A command action is a program the implementation starts with the
+  connection's secret in its environment, and another program on the
+  same machine can write one. An implementation that runs a command
+  action from a file it has not run before, or whose text changed since,
+  SHOULD show the command and have the person confirm it first, and
+  SHOULD remember the confirmation by the file's exact text. Files the
+  implementation verified itself (an installed package whose content it
+  checks) MAY run without the question.
 
 ## 14. Extensibility and versioning
 
