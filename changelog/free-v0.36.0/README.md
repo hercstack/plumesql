@@ -310,6 +310,26 @@ The Connections tree:
 
 ![The Connections tree with the strip "Filtered: 1 of other workspaces hidden" and Show All under its header; the connection billing is unfolded: a note with "Migration" in bold, "orders" as code and a list item, ending in 2 hours, its description with "billing" in bold, its color "Red, by its group", its icon "Cloud", its workspace "shop (this one)", then its host, port, database, user and read only](media/connection-details.webp)
 
+AI tools:
+
+- **An AI tool can color your connections and put them in groups.** An
+  AI tool you use with PlumeSQL, such as Claude Code, can now give a
+  connection or a group a color and an icon, and move a connection to
+  another group, when you ask it to. It can while **Window** is on in the
+  MCP server's settings (the AI page, MCP server). The tree shows the
+  change at once, and the Console records what it was before, with an
+  **Undo** button that puts it back (offered until you change it
+  yourself). A move that would take away a protection the connection
+  has from its group is refused, and the AI tool is told why: leaving the
+  Production group, or moving to a group that is not read only when the
+  old one was, that guards changes to the structure or the data less
+  strictly, that does not ask before a commit when the old one did, that
+  differs in Run on connect, or that runs commands with another
+  installation of PostgreSQL's programs (psql, pg_dump). Everything else
+  about a connection stays yours alone to change: its name, description,
+  notes, workspaces, read only, guards and where it connects. Until now
+  an AI tool had no way to change any of this.
+
 Your database's objects:
 
 - **Collations and full-text search settings in the Objects tree.** A
