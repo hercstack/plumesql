@@ -4,6 +4,62 @@
 
 ## What changed
 
+PostgreSQL's documentation, inside PlumeSQL:
+
+- **The documentation opens in a tab of PlumeSQL.** In the hover of a
+  keyword, a function, an operator or a condition, the **PostgreSQL
+  reference** link now opens the documentation's page in a tab of
+  PlumeSQL, scrolled to the place it is about, which is marked. Until now
+  it opened postgresql.org in your browser; the small icon beside the
+  link still does. F12 on a keyword or on one of PostgreSQL's own
+  functions opens the whole page too, where it showed only the syntax. The page is the one for
+  the PostgreSQL version your connection's server runs, or for the latest
+  release while PlumeSQL does not know that version yet.
+
+![The hover over COPY in a script: "COPY · PostgreSQL reference" with a small icon to open it in the browser, then "COPY — copy data between a file and a table" and the command's syntax](media/docs-hover.webp)
+
+- **Read it as in a browser.** A link to another page opens in the same
+  tab, and ⌘-click (Ctrl+click on Windows and Linux) opens it in a tab of
+  its own, behind the one you are reading. Go Back and Go Forward walk
+  the pages you read. The picker in the tab's header shows the same page
+  in another version of PostgreSQL, and says so when that version has no
+  such page. **Find in the page** searches the page you see, and the SQL
+  examples are colored as in the editor.
+- **It works offline.** A page is downloaded from postgresql.org the
+  first time you open it and kept on your disk, so it opens again without
+  the network and after a restart. The System page lists it under
+  Storage as PostgreSQL documentation, where **Clean** removes it.
+- **Search the whole documentation.** **Search PostgreSQL
+  Documentation…** in the command palette (F1) finds a function, a type,
+  a setting or a system catalog by its name anywhere in that version's
+  documentation, and any word in the pages you have read. Enter opens
+  the page at the place found: `jsonb_set` opens the JSON functions'
+  page at the row of `jsonb_set`.
+
+![The documentation tab on PostgreSQL 17, opened from the search for jsonb_set: the row of jsonb_set is marked, with its syntax, what it returns and two examples, and the version picker in the header reads PostgreSQL 17](media/docs-tab.webp)
+
+- **Download a whole version in seconds.** **Download PostgreSQL
+  Documentation** in the command palette, or the download button in the
+  tab's header, puts the whole documentation of that version on your
+  disk, so the search reads every page and every page opens offline. It
+  downloads only when you ask, as one file the PostgreSQL project
+  publishes for each release on ftp.postgresql.org: about 4 MB for
+  PostgreSQL 17 and later. For 13 to 16, whose documentation comes only
+  inside the source code's package, that file is 28 to 34 MB, and only
+  the documentation is kept from it.
+- **The download carries on by itself.** It runs in the background, and
+  the tab shows how far it got. If you quit PlumeSQL in the middle, it
+  goes on when you start PlumeSQL again. If the network goes away, it
+  waits and tries again on its own; the Console says so once, with **Try
+  again** to try at once. With two PlumeSQL windows open, one downloads
+  and the other shows its progress, and either can stop it.
+- **AI tools can read it too.** The MCP server (the way AI tools such as
+  Claude Code work with PlumeSQL) has a new `docs` tool: an AI tool
+  searches the documentation and reads a page, or only the section it
+  needs, for a PostgreSQL version it names or for the version one of
+  your connections runs. It reads the same pages on your disk, so a page
+  read once is not downloaded again.
+
 Reusing queries in your scripts:
 
 - **Run another file's queries with `-- @include`.** A line such as
