@@ -497,8 +497,11 @@ shapes, never another definition.
 `servers`, `foreign_data_wrappers`, `statistics`, `event_triggers`,
 `publications`, `column` (a relation's column), `option` (a foreign
 server's or table's option), `mapping` (a user mapping), `parameter` (a
-routine's parameter), `triggers`, `policies` and `rules`. A kind the
-theme has no picture for keeps PlumeSQL's own.
+routine's parameter), `triggers`, `policies`, `rules`, and from PlumeSQL
+0.36.0 `collations`, `text_search_configurations` and
+`text_search_dictionaries` (an older app leaves a key it does not know
+out, with a warning). A kind the theme has no picture for keeps PlumeSQL's
+own.
 
 `files` holds VS Code's file icon theme maps by their VS Code names
 (docs/VSCODEIMPORT.md 5), read by VS Code's rules, each value a picture:
