@@ -612,7 +612,8 @@ form runs nothing, and the value is data, never code (11.2, 12.1). The
 typed value is VISIBLE: it travels where the file's other values travel
 (an argument list, a message), and an implementation SHOULD say so
 where it asks; it can never become the secret, whose only channel is
-11.3.
+11.3: the value is substituted as given and MUST NOT be read again for
+placeholders (11.2), so a typed `{password}` stays those characters.
 
 **A default.** The asked form's value MAY take the two-parameter shape
 of 6.4, `"<prompt>", "<default>"`: the default fills the field when the
@@ -1632,7 +1633,9 @@ scripts, and the same statements serve many connections of one script
 
 The line is POSITIONAL, as a section's `@connection` (8.25): a `--`
 line comment of its own standing between two statements. A line inside
-a statement includes nothing. The file's text is put in place after the
+a statement includes nothing; a line inside a string, a quoted name or a
+function body is inside its statement whatever the line above it ends
+with. The file's text is put in place after the
 line before anything runs, and every way of running the file runs the
 text so made, in the order it is written; the file itself is not
 changed, and the included file is read anew on every run.
@@ -1675,9 +1678,20 @@ Requirements:
   naming the file and the line.
 - The included statements run on the connection of the section the
   line stands in. An included file MUST NOT name a connection: a
-  `@connection` line in it MUST refuse the run. Its other annotations
-  MUST NOT be read, save its `@inputs` defaults above; its `@include`
-  lines include in turn, relative to its own folder.
+  `@connection` line standing between its statements MUST refuse the
+  run. Its other annotations MUST NOT be read, save its `@inputs`
+  defaults above, which MUST be read as the implementation reads a
+  file's own `@inputs` (the same reader, under the same conditions); its
+  `@include` lines include in turn, relative to its own folder. Only a
+  line between statements is an annotation: a line inside a statement
+  (in a string, a quoted name, a function body, or between its words) is
+  that statement's text, MUST NOT be read as an annotation, and MUST run
+  exactly as the included file holds it.
+- In a file whose statements run on several connections (8.25's
+  sections), every included statement's parameters MUST be answered
+  before the first statement of the first section runs: a parameter
+  nothing answers in a later section stops the run as one in the first
+  does.
 - A run of the line alone (a selection holding it, or the caret on it
   where the implementation runs the statement under the caret) runs the
   included file's statements.
@@ -2038,6 +2052,12 @@ What a placeholder becomes depends on the kind:
   element is not a shell word: a database named `a b; rm -rf /` is one
   argument, and there is nothing to quote.
 
+Expansion is ONE pass over the text the file wrote, a declared `@var`'s
+value counting as that text (8.9): a value substituted from an input,
+a row, an object or the registry MUST NOT be read again for
+placeholders, so no value can bring a placeholder, the secret above
+all, into the text.
+
 Braces are read where code is, under the same lexer rule as `$`
 references: an array literal (`'{a,b}'`), a JSON body and a regular
 expression's `{2,3}` live inside strings, and strings are skipped whole.
@@ -2134,10 +2154,22 @@ The format's security posture is structural rather than filtered:
   connection's secret in its environment, and another program on the
   same machine can write one. An implementation that runs a command
   action from a file it has not run before, or whose text changed since,
-  SHOULD show the command and have the person confirm it first, and
-  SHOULD remember the confirmation by the file's exact text. Files the
+  SHOULD show what it runs and have the person confirm it first, and
+  SHOULD remember the confirmation by the file's exact text. What it
+  shows SHOULD be the command with every value the file supplies in
+  place (each declared `@var`, 8.9), every `@env` line with its value
+  and the connection it runs on, whole: a question cut short is a yes
+  to what the person did not see, and an implementation that cannot
+  show all of it SHOULD NOT take the yes there. Files the
   implementation verified itself (an installed package whose content it
   checks) MAY run without the question.
+- What runs SHOULD be what was confirmed. An implementation split
+  between a client and a server SHOULD have the executing side read the
+  confirmed text itself and run what that text says (the program, its
+  arguments, its `@env` lines, its hooks), taking from the client only
+  what is given when it runs (the inputs, the object it was opened on,
+  a caller's arguments, 8.39), and SHOULD refuse a request whose
+  command says anything else.
 
 ## 14. Extensibility and versioning
 
