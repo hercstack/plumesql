@@ -31,6 +31,13 @@ PostgreSQL's documentation, inside PlumeSQL:
   **Open in Browser** and **Copy Link**. Shift+⌘-click
   (Ctrl+Shift+click on Windows and Linux) opens a link in a new tab you
   see at once, and a click with the middle mouse button opens it behind.
+- **Links to the rest of the web open in your browser.** The
+  documentation also links outside postgresql.org: the papers of its
+  bibliography (mostly PDFs), the RFCs, Wikipedia, and in the release
+  notes each change's commit. A click opens them in your browser, and
+  the right click offers **Open in Browser** and **Copy Link**. The
+  address shows when you rest the pointer on the link, and PlumeSQL
+  opens only addresses that the documentation's page itself links to.
 - **See where a link goes before you follow it.** Rest the pointer on a
   link for half a second and a small card shows the start of the page,
   or of the section the link points to, with buttons to open it. With
@@ -39,17 +46,28 @@ PostgreSQL's documentation, inside PlumeSQL:
   the card turns these cards off. A page you have not read yet is
   downloaded for its card, as opening it would.
 - **The pages you read are remembered.** PlumeSQL remembers the pages
-  of the documentation you read, in every workspace. **Search
-  PostgreSQL Documentation…** with nothing typed lists them by when you
-  read them: today, yesterday, earlier this week and before; what you
-  type finds them first too.
-- **The Properties tab finds its way around a page.** For a
-  documentation page it has three pages: **Outline** lists the page's
-  sections and marks the one you are reading, and a click scrolls to
-  one; **Page** says which version and page it is and links the
-  previous and the next page of the documentation, the part it belongs
-  to and the contents; **Recent** lists the pages you read, with a
-  filter, and the × beside one removes it.
+  of the documentation you read, in every workspace, and lists them by
+  when you read them in the new Documentation tab.
+- **The Properties tab outlines the page.** For a documentation page,
+  the Properties tab lists the page's sections and marks the one you are
+  reading; a click scrolls to one.
+- **A Documentation tab in the sidebar.** A new tab in the left sidebar,
+  below Search, with an open book for its icon, keeps the documentation
+  at hand even when no page of it is open. It shows the documentation of
+  the version you work with: the version of the page in front, else the
+  version of the server your script's connection runs, else the latest
+  release, and its first line says which. Under its search field it
+  lists **Pinned**, the pages and sections you pinned with a right click
+  (**Pin to Top**), kept for every version and in every workspace;
+  **Frequent**, the pages you read on the most days; **Recent**, the
+  pages you read, by day (Delete, or **Remove from History** in the
+  right click, removes one); and **Contents**, the table of contents of
+  the whole documentation, from its parts down to their sections, with
+  the page you are reading marked and its part opened. The contents
+  come with a version downloaded whole (below); until then the tab
+  recommends the download and offers it. The arrow keys walk and fold
+  the list, Enter opens a page, and ⌘-click (Ctrl+click on Windows and
+  Linux) or ⌘Enter opens it in a tab of its own.
 - **From your table to how tables are made.** In a script, the hover of
   your own table, view, index or function ends with a small book icon
   that opens the reference page of the statement that creates such an
@@ -58,12 +76,15 @@ PostgreSQL's documentation, inside PlumeSQL:
   first time you open it and kept on your disk, so it opens again without
   the network and after a restart. The System page lists it under
   Storage as PostgreSQL documentation, where **Clean** removes it.
-- **Search the whole documentation.** **Search PostgreSQL
-  Documentation…** in the command palette (F1) finds a function, a type,
-  a setting or a system catalog by its name anywhere in that version's
-  documentation, and any word in the pages you have read. Enter opens
-  the page at the place found: `jsonb_set` opens the JSON functions'
-  page at the row of `jsonb_set`.
+- **Search the whole documentation.** The search field at the top of
+  the Documentation tab, which **Search PostgreSQL Documentation…** in
+  the command palette (F1) and the search button in a page's header take
+  you to, finds a function, a type, a setting or a system catalog by its
+  name anywhere in that version's documentation, and any word in the
+  pages you have read. It lists the pages you read first, then the
+  entries of the table of contents, then the places in the text. Enter
+  opens the first at the place found: `jsonb_set` opens the JSON
+  functions' page at the row of `jsonb_set`.
 
 ![The documentation tab on PostgreSQL 17, opened from the search for jsonb_set: the row of jsonb_set is marked, with its syntax, what it returns and two examples, and the version picker in the header reads PostgreSQL 17](media/docs-tab.webp)
 
