@@ -71,8 +71,9 @@ PostgreSQL's documentation, inside PlumeSQL:
   Documentation** in the command palette, or the download button in the
   tab's header, puts the whole documentation of that version on your
   disk, so the search reads every page and every page opens offline. It
-  downloads only when you ask, as one file the PostgreSQL project
-  publishes for each release on ftp.postgresql.org: about 4 MB for
+  downloads when you ask, or by itself once you have said so (below), as
+  one file the PostgreSQL project publishes for each release on
+  ftp.postgresql.org: about 4 MB for
   PostgreSQL 17 and later. For 13 to 16, whose documentation comes only
   inside the source code's package, that file is 28 to 34 MB, and only
   the documentation is kept from it. Where the project publishes a
@@ -84,6 +85,29 @@ PostgreSQL's documentation, inside PlumeSQL:
   waits and tries again on its own; the Console says so once, with **Try
   again** to try at once. With two PlumeSQL windows open, one downloads
   and the other shows its progress, and either can stop it.
+- **PlumeSQL offers the versions your servers run.** When your
+  connections run PostgreSQL versions whose documentation is not on your
+  disk, the Console names them and recommends downloading them; each
+  takes about 15 MB on your disk. **Download** downloads them, and from
+  then on, when your connections reach a server of a version you do not
+  have yet, its documentation downloads by itself. **Later** asks again
+  the next time you start PlumeSQL. **Don't Ask Again** keeps the
+  documentation online: a page comes from www.postgresql.org the first
+  time you open it, and no version is downloaded whole. PlumeSQL takes a
+  server's version from the last time that connection connected, so
+  nothing is asked of your servers for this. If you already use PlumeSQL
+  and your connections run such versions, the question comes on the
+  first start of 0.36.0.
+- **Manage the documentation on the System page.** **System**, in the
+  app menu, has a new **Documentation** page. It shows what downloads by
+  itself (ask first, automatically, or never) and lists each version
+  your connections run, and any other version you have downloaded, with
+  the connections that run it, its release, when it was downloaded and
+  its size. **Download** downloads a version. **Update** downloads the
+  version's newest release when one has come out since, and says so when
+  you have it already. **Delete** removes the version from your disk; it
+  is then read online, and it does not download by itself until you
+  download it again.
 - **AI tools can read it too.** The MCP server (the way AI tools such as
   Claude Code work with PlumeSQL) has a new `docs` tool: an AI tool
   searches the documentation and reads a page, or only the section it
