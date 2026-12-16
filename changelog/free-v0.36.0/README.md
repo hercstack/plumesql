@@ -49,8 +49,19 @@ PostgreSQL's documentation, inside PlumeSQL:
   of the documentation you read, in every workspace, and lists them by
   when you read them in the new Documentation tab.
 - **The Properties tab outlines the page.** For a documentation page,
-  the Properties tab lists the page's sections and marks the one you are
-  reading; a click scrolls to one.
+  the Properties tab lists the page's sections and, under each, what it
+  holds: its SQL examples, the terms it explains (a command's
+  parameters, the settings, the glossary's words, psql's commands), its
+  numbered tables and examples, and its notes and warnings. Half the
+  pages of the documentation have a single heading, so on a page such
+  as 2.6. Joins Between Tables in PostgreSQL 17 the outline lists its
+  seven queries, and on 19.17. Developer Options its 33 settings. It
+  marks the place you are reading, a click scrolls to one, and the
+  Properties tab's menu (**Show SQL Examples**, **Show Terms**, **Show
+  Tables and Examples**, **Show Notes**) turns each kind off.
+
+![The COPY page with its outline in the Properties tab: the sections COPY, Synopsis with its SQL, Description and Parameters, under Parameters each parameter from table_name to LOG_VERBOSITY, FORMAT marked as the one shown at the top of the page, a note under NULL and an example under WHERE](media/docs-outline.webp)
+
 - **A Documentation tab in the sidebar.** A new tab in the left sidebar,
   below Search, with an open book for its icon, keeps the documentation
   at hand even when no page of it is open. It shows the documentation of
