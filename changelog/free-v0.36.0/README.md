@@ -93,9 +93,23 @@ PostgreSQL's documentation, inside PlumeSQL:
   you to, finds a function, a type, a setting or a system catalog by its
   name anywhere in that version's documentation, and any word in the
   pages you have read. It lists the pages you read first, then the
-  entries of the table of contents, then the places in the text. Enter
-  opens the first at the place found: `jsonb_set` opens the JSON
-  functions' page at the row of `jsonb_set`.
+  entries of the table of contents, then the places in the text, each
+  group with its best answers on top: a contents entry titled exactly
+  with your words comes before one that only mentions them, and in the
+  text a rare word counts for more than a common one, and a section
+  whose heading names your word counts for more than one that only
+  mentions it. A place already listed in the table of contents or from
+  the documentation's own index is not listed a second time. The words
+  you searched for are marked in every answer, as in the Search tab, and
+  in the pages of the documentation while they are in the search field.
+  Each answer found in the text shows up to three lines of what it is:
+  the setting, parameter, function or glossary word it explains
+  (`work_mem (integer) Sets the base maximum amount of memory…`), or the
+  sentence where the word stands. Enter opens the first at the place
+  found: `jsonb_set` opens the JSON functions' page at the row of
+  `jsonb_set`.
+
+![The Documentation tab searching for join: in the sidebar the table of contents entries come first, 36.15.4. JOIN, 2.6. Joins Between Tables, 14.3. Controlling the Planner with Explicit JOIN Clauses, then the answers in the text, each with up to three lines of what it is, join_collapse_limit beginning with its setting; every join is marked, in the sidebar and in the page 7.2.1.1. Joined Tables opened beside it, in its text and in its SQL](media/docs-search.webp)
 
 ![The documentation tab on PostgreSQL 17, opened from the search for jsonb_set: the row of jsonb_set is marked, with its syntax, what it returns and two examples, and the version picker in the header reads PostgreSQL 17](media/docs-tab.webp)
 
