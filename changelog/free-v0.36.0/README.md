@@ -271,12 +271,20 @@ Reports:
   are written into the report, and the other queries keep the results
   they had. A stopped query is not reported as an error, and its
   connection is not marked as unavailable.
-- **Choose from the report when it refreshes by itself.** The arrow
-  beside **Refresh Results** offers the three choices of the setting
-  **Refresh a report's results when it is shown**, so you no longer go to
-  Settings for them: the first time the report is shown after you start
-  PlumeSQL, every time it is shown, or only when you ask. Your choice is
-  saved for the workspace.
+- **Choose from the report when it refreshes by itself.** Beside
+  **Refresh Results**, a button says in words when the results refresh
+  by themselves: **When First Shown** (the first time the report is
+  shown after you start PlumeSQL), **Every Time Shown** or **Only on
+  Request**. A click on it offers the three choices of the setting
+  **Refresh a report's results when it is shown**, so you no longer go
+  to Settings for them. Your choice is saved for the workspace.
+- **The header says when the results were read.** In 0.35.0 a report's
+  header said "written 1 minute ago", the time its file was last
+  written, which also changes when only its text is brought up to date
+  with the script. It now says "Results read 1 minute ago", the time its
+  results were last refreshed, as the report's row in the Explorer does,
+  and its tooltip shows both times. A report never refreshed says "No
+  results read yet".
 - **An annotation at the top of a script is a sentence in its report.**
   A line such as `-- @format time_ago = fmt.ago(value)` at the top of a
   script changes every result, and its report showed it as a block of
@@ -313,15 +321,25 @@ Tabs:
 - **Text size and width in the header of every page.** A page you read
   in a tab (the documentation, a Markdown file's preview, the release
   notes, the references, an extension's page, a report, a Database
-  Dictionary) has buttons in its header for smaller and bigger text,
-  and for its width: the text in a column of comfortable length, which
-  can leave a wide margin on the right in a wide window, or across the
-  whole tab. Settings, System and the settings of a connection or a
-  group have the text size buttons. Until now the text size was in a
+  Dictionary) has a **View** button in its header, before its settings.
+  Its menu makes the text smaller or bigger or brings back the default
+  size, and sets the width: the text in a column of comfortable length,
+  which can leave a wide margin on the right in a wide window, or across
+  the whole tab. On Settings, System and the settings of a connection or
+  a group, its menu has the text sizes. Until now the text size was in a
   page's right-click menu, the command palette, Appearance and Settings,
   and the width could not be changed. The same choices are under
   **View** in a page's right-click menu, and in its ⋯ menu where it has
   one. A change applies to every page.
+- **Every page's header has the same height.** The header of a report
+  and of a Database Dictionary was a thin strip, lower than the others,
+  and Settings, System, the AI page and the references had a taller one
+  whose description could take several lines. Every page now has the
+  same header: its icon, its title with what kind of page it is, one
+  line under them (cut short when it does not fit, the whole text in its
+  tooltip), then its search and its buttons. In a narrow tab, the
+  buttons of a report and of a Database Dictionary keep only their
+  icons, and the title stays.
 - **A tab shows its connection's icon.** When you have chosen an icon
   for a connection, or for the group it is in, the tab of a script on
   that connection now shows the icon after the small "SQL" label, in the
@@ -635,6 +653,13 @@ Writing PL/pgSQL:
 
 Reports and scripts:
 
+- **A report set to refresh only on request no longer refreshes when you
+  open it again.** With **Refresh a report's results when it is shown**
+  set to only when you ask, closing a report and opening it again from
+  the Explorer ran every one of its queries on their servers. Opening a
+  report now follows that setting, as switching to its tab does: the
+  first time after you start PlumeSQL, every time, or only when you
+  press **Refresh Results**.
 - **A report's caption keeps its look when a database name has an
   underscore.** Under each table a report writes a quiet caption, such as
   "10 rows · my_db · 2026-12-14 12:56:22 · 119 ms". When the connection's
