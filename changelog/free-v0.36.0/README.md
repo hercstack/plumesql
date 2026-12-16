@@ -25,6 +25,35 @@ PostgreSQL's documentation, inside PlumeSQL:
   in another version of PostgreSQL, and says so when that version has no
   such page. **Find in the page** searches the page you see, and the SQL
   examples are colored as in the editor.
+- **Open a link where you want it.** Right-clicking a link offers
+  **Open**, **Open in New Tab**, which shows the new tab, **Open in
+  Background Tab**, which leaves the page you are reading in front,
+  **Open in Browser** and **Copy Link**. Shift+⌘-click
+  (Ctrl+Shift+click on Windows and Linux) opens a link in a new tab you
+  see at once, and a click with the middle mouse button opens it behind.
+- **See where a link goes before you follow it.** Rest the pointer on a
+  link for half a second and a small card shows the start of the page,
+  or of the section the link points to, with buttons to open it. With
+  the keyboard, move to a link with Tab and press ⌘K, then ⌘I (Ctrl+K,
+  then Ctrl+I on Windows and Linux); Escape closes the card. The eye on
+  the card turns these cards off. A page you have not read yet is
+  downloaded for its card, as opening it would.
+- **The pages you read are remembered.** PlumeSQL remembers the pages
+  of the documentation you read, in every workspace. **Search
+  PostgreSQL Documentation…** with nothing typed lists them by when you
+  read them: today, yesterday, earlier this week and before; what you
+  type finds them first too.
+- **The Properties tab finds its way around a page.** For a
+  documentation page it has three pages: **Outline** lists the page's
+  sections and marks the one you are reading, and a click scrolls to
+  one; **Page** says which version and page it is and links the
+  previous and the next page of the documentation, the part it belongs
+  to and the contents; **Recent** lists the pages you read, with a
+  filter, and the × beside one removes it.
+- **From your table to how tables are made.** In a script, the hover of
+  your own table, view, index or function ends with a small book icon
+  that opens the reference page of the statement that creates such an
+  object, such as CREATE TABLE or CREATE INDEX.
 - **It works offline.** A page is downloaded from postgresql.org the
   first time you open it and kept on your disk, so it opens again without
   the network and after a restart. The System page lists it under
@@ -276,6 +305,18 @@ Files that define connections:
 
 Tabs:
 
+- **Text size and width in the header of every page.** A page you read
+  in a tab (the documentation, a Markdown file's preview, the release
+  notes, the references, an extension's page, a report, a Database
+  Dictionary) has buttons in its header for smaller and bigger text,
+  and for its width: the text in a column of comfortable length, which
+  can leave a wide margin on the right in a wide window, or across the
+  whole tab. Settings, System and the settings of a connection or a
+  group have the text size buttons. Until now the text size was in a
+  page's right-click menu, the command palette, Appearance and Settings,
+  and the width could not be changed. The same choices are under
+  **View** in a page's right-click menu, and in its ⋯ menu where it has
+  one. A change applies to every page.
 - **A tab shows its connection's icon.** When you have chosen an icon
   for a connection, or for the group it is in, the tab of a script on
   that connection now shows the icon after the small "SQL" label, in the
