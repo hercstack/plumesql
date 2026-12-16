@@ -75,7 +75,9 @@ PostgreSQL's documentation, inside PlumeSQL:
   publishes for each release on ftp.postgresql.org: about 4 MB for
   PostgreSQL 17 and later. For 13 to 16, whose documentation comes only
   inside the source code's package, that file is 28 to 34 MB, and only
-  the documentation is kept from it.
+  the documentation is kept from it. Where the project publishes a
+  checksum beside the file, PlumeSQL checks the file against it, and it
+  downloads only from postgresql.org's own https addresses.
 - **The download carries on by itself.** It runs in the background, and
   the tab shows how far it got. If you quit PlumeSQL in the middle, it
   goes on when you start PlumeSQL again. If the network goes away, it
@@ -104,8 +106,10 @@ Reusing queries in your scripts:
   elsewhere, start the path with `~files/` (the top of your workspace
   folder), `~scripts/` (Workspace Scripts) or `~global/` (Scripts, shared
   by all your workspaces). It works for every way of running: the whole
-  script, a selection, one part of the script, a report. With the cursor
-  on the line, Run selects it, and Run again runs that file's queries
+  script, a selection, one part of the script, a report. A connection's
+  Run on connect command is the one exception: there the line stays a
+  comment, so what runs is the text you approved. With the cursor on
+  the line, Run selects it, and Run again runs that file's queries
   alone.
 - **Give each file its own values.** When the file's queries have
   parameters, write their values on the line:
@@ -114,8 +118,9 @@ Reusing queries in your scripts:
   `-- @inputs` values do not reach them, and the file's own `-- @inputs`
   values serve as defaults. A value is sent to the server apart from
   the query, as a parameter, and never written into the SQL. If a query
-  needs a value that nothing gives, nothing runs: the Console says which
-  query needs which value and on which line to write it. Nothing runs
+  needs a value that nothing gives, nothing runs, in any part of the
+  script: the Console says which query needs which value and on which
+  line to write it. Nothing runs
   either when a file is not there, or when a file includes itself, and
   the Console says which file and line. An included file cannot name a
   connection (a `-- @connection` line in it stops the run), and its other
@@ -393,17 +398,20 @@ The Connections tree:
   AI tool (such as Claude Code) is given through PlumeSQL's MCP server,
   the way AI tools read from PlumeSQL; **Check Every Connection** and the
   automatic check leave it out too. A tab that already uses such a
-  connection keeps it, and a script's `-- @connection` line still finds
-  it. Connections found in a project's files already belong to the
-  workspace they were found in. PlumeSQL knows a workspace by its
-  folder's location: after you move or rename the folder, choose its
-  workspaces again.
+  connection keeps it, and while a tab uses it, the tree shows it and
+  the MCP server and **Check Every Connection** count it in as well. A
+  script's `-- @connection` line still finds it. Connections found in a
+  project's files already belong to the workspace they were found in.
+  PlumeSQL knows a workspace by its folder's location: after you move or
+  rename the folder, choose its workspaces again.
 - **A filter in the tree's header.** A strip under the header says how
   many connections of other workspaces are hidden, with **Show All**,
   which shows them greyed, and then **Filter Again**. The new filter
   button beside the search button is highlighted while the tree hides any
   connection, and its menu turns on or off the connections of other
-  workspaces and the ones that are not available.
+  workspaces and the ones that are not available. An AI tool cannot
+  change whether the connections of other workspaces show, since that
+  would change which connections it is given.
 
 ![The Connections tree with the strip "Filtered: 1 of other workspaces hidden" and Show All under its header; the connection billing is unfolded: a note with "Migration" in bold, "orders" as code and a list item, ending in 2 hours, its description with "billing" in bold, its color "Red, by its group", its icon "Cloud", its workspace "shop (this one)", then its host, port, database, user and read only](media/connection-details.webp)
 
@@ -504,16 +512,22 @@ psql, backups and restores, with options of your own:
 
 - **A new or changed command extension asks before its first run.** A
   command extension runs a program on your machine. One of your own (in
-  My Extensions, in your workspace or among your scripts) now shows the
-  command it runs and asks once before running it. Your yes holds for
+  My Extensions, in your workspace or among your scripts) now asks once
+  before running it, and shows what it runs: the command with the
+  file's own `-- @var` values in place, each environment line
+  (`-- @env`) with its value, and the connection. Your yes holds for
   that exact text: when the file changes, whether you, another editor, a
-  program or an AI tool changed it, it asks again. In the desktop app
-  the question comes from the system, not from the page: on macOS you
-  confirm with Touch ID or your password, on Windows and Linux in a
-  dialog of the app. Extensions installed from the Marketplace do not
-  ask, since their install already showed what they run and PlumeSQL
-  checks that their files are still the ones installed. Your own command
-  extensions therefore ask once after this update.
+  program or an AI tool changed it, it asks again. PlumeSQL reads the
+  file itself when it runs it and refuses a run that differs from what
+  you approved. In the desktop app the question comes from the app, not
+  from the page: a dialog of the app shows all of it, and on macOS you
+  then confirm with Touch ID or your password. A file whose command and
+  environment are too long for that dialog to show whole (over 40 lines
+  or 3,000 characters) is not run there, and the Console says to shorten
+  it. Extensions installed from the Marketplace do not ask, since their
+  install already showed what they run and PlumeSQL checks that their
+  files are still the ones installed. Your own command extensions
+  therefore ask once after this update.
 - **An extension's page shows how to run it by its name.** For an
   extension you run by its name (not one that runs from a table's or a
   result's menu), the page now lists the line to type in PlumeSQL's
@@ -569,20 +583,22 @@ AI tools:
 - **An AI tool can color your connections and put them in groups.** An
   AI tool you use with PlumeSQL, such as Claude Code, can now give a
   connection or a group a color and an icon, and move a connection to
-  another group, when you ask it to. It can while **Window** is on in the
-  MCP server's settings (the AI page, MCP server). The tree shows the
-  change at once, and the Console records what it was before, with an
-  **Undo** button that puts it back (offered until you change it
-  yourself). A move that would take away a protection the connection
-  has from its group is refused, and the AI tool is told why: leaving the
+  another group, when you ask it to. It can while **Window** is on in
+  the MCP server's settings (the AI page, MCP server). The tree shows
+  the change at once, and the Console records what it was before, with
+  an **Undo** button that puts it back (offered until you change it
+  yourself). A move that would take away a protection the connection has
+  from its group is refused, and the AI tool is told why: leaving the
   Production group, or moving to a group that is not read only when the
   old one was, that guards changes to the structure or the data less
-  strictly, that does not ask before a commit when the old one did, that
-  differs in Run on connect, or that runs commands with another
-  installation of PostgreSQL's programs (psql, pg_dump). Everything else
-  about a connection stays yours alone to change: its name, description,
-  notes, workspaces, read only, guards and where it connects. Until now
-  an AI tool had no way to change any of this.
+  strictly (guards set in Settings count too), that does not ask before
+  a commit when the old one did, that lets the SQL editor ask the server
+  while you type when the old one did not, that differs in Run on
+  connect, or that runs commands with another installation of
+  PostgreSQL's programs (psql, pg_dump). Everything else about a
+  connection stays yours alone to change: its name, description, notes,
+  workspaces, read only, guards and where it connects. Until now an AI
+  tool had no way to change any of this.
 
 Your database's objects:
 
@@ -643,16 +659,34 @@ The terminal and AI tools:
   unsaved edits shows the new text. A file with unsaved edits keeps them:
   its tab is marked as changed on disk, its auto save pauses, and the
   Console says so.
-- **PostgreSQL tools work on a connection through an SSH tunnel.** An SSH
-  tunnel is how PlumeSQL reaches a database that only another machine,
-  the SSH host, can reach. When a command extension (an extension that
-  runs a program, such as psql or pg_dump, in PlumeSQL's terminal) ran
-  on such a connection, the program was given the database's own host,
-  often a name only the SSH host knows, and failed with "could not
-  translate host name". Now the program gets a port on your machine that
-  leads through PlumeSQL's tunnel, as `ssh -L` does. The terminal says
-  which port it is and where it leads, and the port closes when the
-  program ends. It is open on your own machine only (127.0.0.1).
+- **PostgreSQL tools work on a connection through an SSH tunnel.** An
+  SSH tunnel is how PlumeSQL reaches a database that only another
+  machine, the SSH host, can reach. When a command extension (an
+  extension that runs a program, such as psql or pg_dump, in PlumeSQL's
+  terminal) ran on such a connection, the program was given the
+  database's own host, often a name only the SSH host knows, and failed
+  with "could not translate host name". Now psql, pg_dump and the other
+  PostgreSQL programs get a private way in that leads through PlumeSQL's
+  tunnel: a socket file in a folder only your user can open. Other
+  programs, a program run in Docker, a command that writes the
+  connection as a URL, and every program on Windows get a port on your
+  machine instead, open on 127.0.0.1 only, as `ssh -L` does. The
+  terminal says which it is and where it leads, and it closes when the
+  program ends. Starting the program connects to the SSH host once.
+- **Tab after `pl` in bash no longer runs a command hidden in an
+  extension's name.** In PlumeSQL's terminal with bash, pressing Tab
+  after `pl ` completes the names of your extensions. A name written
+  like `x$(cmd)` made bash run `cmd` when you pressed Tab; names are now
+  completed quoted, exactly as they are.
+- **AI tools no longer read the results of a connection hidden from them
+  in a script on several connections.** With the MCP server's **Window**
+  on, an AI tool can read the results a tab shows, except those of a
+  connection it is not given (such as one of the Production group, or
+  one you hid from AI tools). In a script whose parts run on several
+  connections, PlumeSQL judged every result by the part the cursor was
+  in, so the results of a hidden connection's part could be read while
+  the cursor stood in another part. Each result is now judged by the
+  connection it ran on.
 
 The SQL editor:
 
@@ -698,6 +732,10 @@ Themes:
 
 The SQL of your database's objects:
 
+- **A table's SQL follows a change of its replica identity.** After
+  `ALTER TABLE … REPLICA IDENTITY USING INDEX` named another index, the
+  table's SQL went on naming the old index until something else in its
+  schema changed.
 - **A table's SQL no longer leaves out some of its settings.** When you
   open a table, a sequence or a domain, PlumeSQL shows the SQL that
   creates it. Run on another database, that SQL made an object that
@@ -715,9 +753,11 @@ The SQL of your database's objects:
   - on PostgreSQL 18 and later, the name of a column's NOT NULL
     constraint, and its NO INHERIT and NOT VALID.
 
-  All of them are in the SQL now. The first time PlumeSQL checks a
-  database after the update, it reads all of its objects again, so the
-  fixed SQL shows with nothing for you to do.
+  All of them are in the SQL now, and changing only the index a table
+  is clustered on, or only a sequence's `OWNED BY`, shows in that SQL at
+  PlumeSQL's next check, like any other change. The first time PlumeSQL
+  checks a database after the update, it reads all of its objects again,
+  so the fixed SQL shows with nothing for you to do.
 - **A PostgreSQL 18 key WITHOUT OVERLAPS opens on SQL that runs.** For a
   primary key or a unique constraint `WITHOUT OVERLAPS`, the SQL of its
   index (`CREATE UNIQUE INDEX ... USING gist`) was refused by every
