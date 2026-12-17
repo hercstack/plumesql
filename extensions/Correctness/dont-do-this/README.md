@@ -1,6 +1,6 @@
 # PostgreSQL Don't Do This
 
-Marks PostgreSQL's well known traps in your scripts while you write them, the ones the PostgreSQL wiki's [Don't Do This](https://wiki.postgresql.org/wiki/Don%27t_Do_This) page warns about. A dotted underline sits under the word, its hover says why, and where the better form is certain the lightbulb (Ctrl+. or ⌘.) writes it for you. Every mark is also a row in Problems.
+Marks PostgreSQL's well known traps in your scripts while you write them, the ones the PostgreSQL wiki's [Don't Do This](https://wiki.postgresql.org/wiki/Don%27t_Do_This) page warns about. A dotted underline sits under the word, its hover says why and links the wiki's section or the documentation's page that tells it at length (with the wiki in PlumeSQL's Documentation, it opens there), and where the better form is certain the lightbulb (Ctrl+. or ⌘.) writes it for you. Every mark is also a row in Problems.
 
 Nothing runs: it reads the statements as you write them, with the column types your connection's tables have.
 

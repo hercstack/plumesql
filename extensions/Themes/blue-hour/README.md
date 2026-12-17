@@ -3,7 +3,7 @@
 A dark theme in the blues of dusk, and icons to go with it. It changes two things, and you can use either without the other:
 
 - **The window's colors.** One color theme, Blue Hour: a blue-black background, soft grey-blue text and one sky-blue accent, with its own syntax colors in the editor and its own terminal colors.
-- **The icons.** Line pictures from the Lucide icon set, in color: every kind of database object in the Objects tab, the files and folders of the Explorer, the tabs and Search, and most of the window's own icons.
+- **The icons.** Line pictures from the Lucide icon set, in color: every kind of database object in the Objects tab, the files and folders of the Explorer, the tabs and Search, most of the window's own icons, and the Documentation's books (the PostgreSQL Wiki and each extension's manual with a picture of its own, a few drawn in Lucide's style).
 
 ## Use it
 

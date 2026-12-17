@@ -119,6 +119,9 @@ const TYPE_RE = /^[a-z_][a-z0-9_$]*(?: [a-z_][a-z0-9_$]*)*$/
 // https URL the code names, in a view's `scripts: [...]` or an import, and
 // nothing the code does not name. The app shows them with their hosts.
 const EXTERNAL_RE = /['"](https:\/\/[^'"\s]+)['"]/g
+// A link into the documentation PlumeSQL reads itself (a check mark's link) is a page to read,
+// never a load: not an external (CATALOG.md, rule 8b).
+const DOC_LINK_RE = /^https:\/\/(?:www\.postgresql\.org\/docs\/|wiki\.postgresql\.org\/wiki\/|postgis\.net\/docs\/)/
 // The logo (rule 8a): one of the extension's files, an image by extension,
 // at most this many bytes; the app refuses a bigger one and draws the kind's
 // glyph instead.
@@ -387,7 +390,7 @@ function collect(category, id) {
     const found = new Set()
     for (const f of present.filter((f) => /\.(js|sql|run)$/.test(f))) {
       const text = readFileSync(join(dir, f), 'utf8')
-      for (const hit of text.matchAll(EXTERNAL_RE)) found.add(hit[1])
+      for (const hit of text.matchAll(EXTERNAL_RE)) if (!DOC_LINK_RE.test(hit[1])) found.add(hit[1])
     }
     for (const x of found) if (!declared.has(x)) fail(where, `the code loads ${x}, which externals does not list`)
     for (const x of declared) if (!found.has(x)) fail(where, `externals lists ${x}, which the code does not load`)
