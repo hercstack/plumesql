@@ -55,7 +55,7 @@ One JSON object per extension, UTF-8, no comments. Fields:
 |---|---|---|
 | `format` | yes | The manifest format version, the integer `1`. A reader refuses a manifest whose `format` it does not know. |
 | `id` | yes | The extension id (4.1). MUST equal the directory name. |
-| `kind` | no | Derived from the files (4.9) and best left out: `query`, `command`, `grid`, `refactor`, `model`, `theme`, `diagram-style` or `pack`. When present it MUST equal what the files say, or the validator refuses it (rule 3). A `.plumesql.js` module is a `refactor` extension when its default export declares refactors, a `model` extension when it declares lenses or exports, and a `grid` extension otherwise. A refactor extension's module declares refactors and nothing else, a model extension's lenses and exports and nothing else (docs/GRIDJSSPEC.md, Refactors; Lenses and exports): the app reads only what the kind allows, and the deep check refuses the rest. A `model` extension needs PlumeSQL 0.34.0 (`"plumesql": ">=0.34.0"`): an older reader skips the kind. The catalog and the lock always carry the derived kind, so an older app that reads it there is unaffected. |
+| `kind` | no | Derived from the files (4.9) and best left out: `query`, `command`, `grid`, `refactor`, `model`, `theme`, `diagram-style` or `pack`. When present it MUST equal what the files say, or the validator refuses it (rule 3). A `.plumesql.js` module is a `refactor` extension when its default export declares refactors (or checks and none of a grid's parts), a `model` extension when it declares lenses or exports, and a `grid` extension otherwise. A refactor extension's module declares refactors, checks and options and nothing else, a model extension's lenses and exports and nothing else (docs/GRIDJSSPEC.md, Refactors; Lenses and exports): the app reads only what the kind allows, and the deep check refuses the rest. A `model` extension needs PlumeSQL 0.34.0 (`"plumesql": ">=0.34.0"`): an older reader skips the kind. The catalog and the lock always carry the derived kind, so an older app that reads it there is unaffected. |
 | `version` | yes | Semantic version `MAJOR.MINOR.PATCH` of this extension. Bumped on every change to a file the app installs (`files`: everything in the directory but `manifest.json`, `README.md` and `media/`; the validator enforces the bump against the previous catalog's lock). A change to the manifest alone (its tags, description, categories) keeps the version: it reaches every reader with the next catalog read and offers no update, since the installed files are the same. |
 | `plumesql` | yes | The minimum PlumeSQL version this extension needs, `">=X.Y.Z"`: the first release that has every feature the extension uses. A release of the app that does not meet it leaves the extension out of Recommended and Available (a search still finds it), refuses to install it, and does not offer an update to a version that needs more; a development build, running ahead of its last release, meets every requirement. |
 | `name` | yes | The display name, at most 40 characters. Title case, no trailing period. |
@@ -668,8 +668,14 @@ The KIND follows from the main file `<id>.<double extension>`:
 kind is its parts: the keys of its default export written `key: value`
 whose value is not an empty list (comments are not read; `export default
 [ ... ]`, the older shape, is a list of rules). Refactors make a refactor
-extension, lenses or exports a model extension, anything else (rules,
-views, inspectors, formats, or none at all) a grid extension.
+extension, lenses or exports a model extension, checks a refactor
+extension too when the module declares no rules, views, inspectors or
+formats, and anything else (rules, views, inspectors, formats, or none at
+all) a grid extension. A module's areas are those of the parts its kind is
+read for (a grid's rules, views, inspectors and formats; a refactor's
+refactors and checks; a model's lenses and exports): a key of another
+kind's name inside the export (a test's data that says `checks:`) changes
+nothing.
 
 The AREAS are the places of the window an extension changes once
 installed, in this order (each with the words a user reads):
@@ -677,7 +683,7 @@ installed, in this order (each with the words a user reads):
 | Area | Label | What lands there |
 |---|---|---|
 | `results` | Results | A module's rules, views, inspectors or formats; a query's `@for` on a column or a value (`column`, `column(...)`, `value(...)`); a query's or command's `@for statement` (the menu of the result the statement gave); a `@toolbar results` button on a result's header |
-| `editor` | SQL editor | A module's refactors (the lightbulb); a query's or command's `@for statement` (the editor's Statement Actions); a `@toolbar editor` button |
+| `editor` | SQL editor | A module's refactors (the lightbulb) and checks (marks on the script); a query's or command's `@for statement` (the editor's Statement Actions); a `@toolbar editor` button |
 | `objects` | Objects | A model's lenses (marks on the tree's rows) and exports (Export as on its rows); a query's `@for` on an object kind (the row menu); a theme's pictures |
 | `diagram` | Diagram | A model's lenses (marks on the cards) and exports; a diagram style |
 | `dictionary` | Dictionary | A model's lenses (badges in a Database Dictionary's preview) and exports |

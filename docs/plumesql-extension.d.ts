@@ -818,6 +818,94 @@ interface RefactorStatement {
    * does, read by PostgreSQL's own parser: absent for anything else and
    * until the parser has loaded. PlumeSQL 0.26.0 and later. */
   routine?: RefactorRoutine;
+  /** The columns the statement defines or changes (CREATE TABLE, ADD COLUMN,
+   * ALTER COLUMN ... TYPE, ALTER COLUMN ... SET DEFAULT), read by PostgreSQL's
+   * own parser: empty for a statement that defines none, absent until the
+   * parser has loaded and for a statement that does not parse. PlumeSQL
+   * 0.36.0 and later. */
+  definitions?: RefactorDefinition[];
+  /** The names the statement makes (a CREATE's, an ADD COLUMN's, an ADD
+   * CONSTRAINT's, a RENAME's new one), never one it only reads; empty and
+   * absent as definitions are. PlumeSQL 0.36.0 and later. */
+  names?: RefactorName[];
+  /** Every SELECT the statement holds, at every level; empty and absent as
+   * definitions are. PlumeSQL 0.36.0 and later. */
+  selects?: RefactorSelect[];
+}
+
+/** A column a statement defines or changes. Offsets index the statement's text. */
+interface RefactorDefinition {
+  how: 'create table' | 'add column' | 'alter type' | 'set default';
+  /** The table's and the column's names as PostgreSQL stores them. */
+  table: string;
+  name: string;
+  /** The column's name as written; absent for an ALTER COLUMN. */
+  written?: { from: number; to: number };
+  /** Its type: the name the parser reads ('int4', 'timestamp',
+   * 'timestamptz', 'bpchar' for char(n), 'varchar', 'serial', 'money'), its
+   * modifiers (varchar(40)'s [40]), array when it is one, and the words that
+   * write it. Absent for SET DEFAULT. */
+  type?: { from: number; to: number; name: string; text: string; modifiers?: number[]; array?: boolean };
+  /** The DEFAULT's expression as written. */
+  default?: { from: number; to: number; text: string };
+  notNull?: boolean;
+  primaryKey?: boolean;
+  unique?: boolean;
+  /** REFERENCES other (column). */
+  references?: { table: string; column?: string };
+  identity?: boolean;
+  generated?: boolean;
+}
+
+/** A name a statement makes. Offsets index the statement's text. */
+interface RefactorName {
+  kind: 'table' | 'column' | 'constraint' | 'index' | 'view' | 'materialized view' | 'sequence' | 'schema' | 'function' | 'procedure' | 'type' | 'domain' | 'trigger';
+  /** As PostgreSQL stores it: a bare name in lower case, a quoted one as
+   * written inside its quotes. '' for a constraint or an index left unnamed. */
+  name: string;
+  /** Where it is written; absent for an unnamed constraint or index, whose
+   * name PostgreSQL makes (orders_pkey). */
+  written?: { from: number; to: number };
+  /** Written in double quotes. */
+  quoted?: boolean;
+  /** An unnamed constraint's or index's spot for a name: 'constraint <name> '
+   * goes at 'at' for a constraint, '<name> ' for an index. */
+  at?: number;
+  /** The table of a column, a constraint, an index or a trigger. */
+  table?: string;
+  constraint?: 'primary key' | 'unique' | 'foreign key' | 'check' | 'exclusion';
+  /** A key's, a unique's, a foreign key's or an index's columns, in order;
+   * none for an index on an expression. */
+  columns?: string[];
+  /** A foreign key's referenced table. */
+  references?: string;
+  /** An index's UNIQUE. */
+  unique?: boolean;
+  /** The name is a RENAME's new one. */
+  renamed?: boolean;
+  /** How many more times the script writes this name, the spot that makes
+   * it not counted: read by the words alone (a bare word in lower case, a
+   * quoted name as written), comments and strings left out, a function's
+   * body read as text. A name another object shares counts too, so 0 is
+   * the sure answer: nothing else in the script names it. */
+  uses?: number;
+}
+
+/** One SELECT of a statement. Offsets index the statement's text. */
+interface RefactorSelect {
+  /** Where it stands: the statement's own query ('statement', an EXPLAIN's
+   * or a cursor's too), a WITH query, a subquery in FROM or an expression, an
+   * EXISTS, an INSERT's rows, a view's or a materialized view's query, CREATE
+   * TABLE AS ('table'), one side of a UNION, INTERSECT or EXCEPT ('branch'). */
+  place: 'statement' | 'with' | 'subquery' | 'exists' | 'insert' | 'view' | 'table' | 'branch';
+  /** It has an ORDER BY of its own. */
+  orderBy: boolean;
+  /** Where its LIMIT (or FETCH) keyword is written; LIMIT ALL is none. */
+  limit?: { from: number; to: number };
+  /** Where its OFFSET keyword is written. */
+  offset?: { from: number; to: number };
+  /** Every * and t.* of its select list. */
+  stars: { from: number; to: number }[];
 }
 
 /** What a CREATE FUNCTION or CREATE PROCEDURE states, and what its body does. */
@@ -990,6 +1078,31 @@ interface RefactorResult {
 }
 
 /** The context of one refactor call. */
+/** The user's naming convention (the Naming settings, the workspace's over
+ * the global ones), the same for every extension. Facts: what breaks it is
+ * the extension's to say. */
+interface NamingConvention {
+  /** The case of a name: snake_case (order_items), camelCase, PascalCase, or any. */
+  case: 'snake_case' | 'camelCase' | 'PascalCase' | 'any';
+  /** With snake_case, the letters a name is written in without quotes:
+   * lower (order_items), upper (ORDER_ITEMS) or any. PostgreSQL keeps both
+   * as lower case, so this is a spelling in a script, never a name. */
+  letters: 'lower' | 'upper' | 'any';
+  /** Table names plural, singular, or any. */
+  tables: 'any' | 'plural' | 'singular';
+  /** The prefix every table name carries (tbl_); empty for none. */
+  prefix: string;
+  /** How keys, constraints and indexes are named: postgresql (orders_pkey,
+   * orders_customer_id_fkey, orders_email_key, orders_created_at_idx), by
+   * the template, or any (not checked). */
+  objectNames: 'postgresql' | 'template' | 'any';
+  /** The template: {table}, {columns} (joined by _), {kind} (pk fk uq ck ex
+   * ix) and {suffix} (pkey fkey key check excl idx). */
+  template: string;
+  /** The longest name, in bytes (PostgreSQL keeps 63). */
+  maxLength: number;
+}
+
 interface RefactorContext {
   /** The connected server's major version (17, 18), when known. */
   serverVersion?: number;
@@ -997,6 +1110,8 @@ interface RefactorContext {
    * from the Refactors settings or its default: a number for a number
    * option, a string otherwise. */
   options: Record<string, string | number>;
+  /** The user's naming convention. Absent before PlumeSQL 0.36.0. */
+  naming?: NamingConvention;
   /** Where the user wants a new statement a refactor writes: 'above' the
    * statement, or in a new 'tab' (answer an offer with tab then). */
   queryPlace: 'above' | 'tab';
@@ -1068,6 +1183,52 @@ interface PlumeSQLRefactor {
   refactor(statement: RefactorStatement, ctx: RefactorContext): RefactorOffer[] | RefactorOffer | null | undefined | Promise<RefactorOffer[] | RefactorOffer | null | undefined>;
 }
 
+/** The context of one check call: a refactor's, without what only a rewrite
+ * needs (queryPlace, paramStyle, result). */
+interface CheckContext {
+  serverVersion?: number;
+  /** The extension's options, each the user's value or its default. */
+  options: Record<string, string | number>;
+  /** The user's naming convention. */
+  naming?: NamingConvention;
+  settings?(names: string[]): Record<string, ServerSetting>;
+  log(...args: unknown[]): void;
+}
+
+/** One mark a check lays on a statement. from and to index the statement's
+ * text and cover at least one character. */
+interface CheckMark {
+  from: number;
+  to: number;
+  /** What its hover and its Problems row say. */
+  message: string;
+  /** Overrides the check's own level for this mark. */
+  level?: 'hint' | 'warning';
+  /** Its Quick Fixes: a title and edits, as a refactor's offer (never a tab). */
+  fixes?: { title: string; edits: { from: number; to: number; text: string }[] }[];
+}
+
+/** A CHECK: marks the SQL editor lays where a statement has something to
+ * say about it, as the editor's own checks do: a 'hint' (dotted, a HINT row
+ * in Problems, never counted) or a 'warning' (a squiggle, counted). Asked
+ * about EVERY statement of a script after a pause in typing, in the editors
+ * the extension is attached to: answer quickly, from what you are given,
+ * and nothing when the statement has nothing for you. Quieted with
+ * '-- @allow <extension id>/<check id>', switched off in the Checks
+ * settings. A module declares checks beside its refactors and options, and
+ * nothing else. PlumeSQL 0.36.0 and later. */
+interface PlumeSQLCheck {
+  /** Its name within the extension: lowercase letters, digits and hyphens. */
+  id: string;
+  /** What the Checks settings call it; its id when absent. */
+  label?: string;
+  /** One sentence on what it marks, under its label in the Checks settings. */
+  description?: string;
+  /** Its marks' level unless a mark says its own; 'hint' when absent. */
+  level?: 'hint' | 'warning';
+  check(statement: RefactorStatement, ctx: CheckContext): CheckMark[] | CheckMark | null | undefined | Promise<CheckMark[] | CheckMark | null | undefined>;
+}
+
 /** A PlumeSQL grid extension's default export: an array of rules, or an object with
  * rules, views, inspectors, formats and / or refactors. The object's inputs belong to its rules: the host asks
  * for them once per result (a script's -- @inputs line answers them), a match
@@ -1119,6 +1280,8 @@ interface ModelColumn {
 interface ModelContext {
   /** The module's options (the same declaration a refactor module's options have): the user's value or the default. */
   options: Record<string, string | number>;
+  /** The user's naming convention. Absent before PlumeSQL 0.36.0. */
+  naming?: NamingConvention;
   appVersion: string;
   theme: 'dark' | 'light';
   purpose: 'lens' | 'export';
@@ -1183,9 +1346,11 @@ interface PlumeSQLTest {
   part: string;
   input?: unknown;
   options?: Record<string, string | number>;
+  /** The naming convention's fields this test sets; the rest are the defaults (snake_case, lower, any, no prefix, postgresql, {kind}_{table}_{columns}, 63). */
+  naming?: Partial<NamingConvention>;
   expect?: unknown;
 }
 
 type PlumeSQLExtension =
   | GridRule[]
-  | { inputs?: ViewInput[]; rules?: GridRule[]; views?: PlumeSQLView[]; inspectors?: PlumeSQLInspector[]; formats?: PlumeSQLFormat[]; refactors?: PlumeSQLRefactor[]; options?: RefactorOption[]; tests?: PlumeSQLTest[]; lenses?: PlumeSQLLens[]; exports?: PlumeSQLExport[] };
+  | { inputs?: ViewInput[]; rules?: GridRule[]; views?: PlumeSQLView[]; inspectors?: PlumeSQLInspector[]; formats?: PlumeSQLFormat[]; refactors?: PlumeSQLRefactor[]; checks?: PlumeSQLCheck[]; options?: RefactorOption[]; follows?: 'naming'[]; tests?: PlumeSQLTest[]; lenses?: PlumeSQLLens[]; exports?: PlumeSQLExport[] };
