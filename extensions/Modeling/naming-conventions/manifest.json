@@ -2,10 +2,10 @@
   "format": 1,
   "id": "naming-conventions",
   "kind": "model",
-  "version": "1.0.0",
-  "plumesql": ">=0.34.0",
-  "name": "Naming conventions",
-  "description": "Marks table and column names not in your case, snake_case, camelCase or PascalCase; optionally table names not plural, singular or prefixed",
+  "version": "1.1.0",
+  "plumesql": ">=0.36.0",
+  "name": "Naming convention marks",
+  "description": "Marks names that break your naming convention: their case, plural or singular tables, a prefix, key and index names, their length",
   "categories": [
     "Modeling"
   ],

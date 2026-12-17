@@ -5,8 +5,9 @@
 // The KIND is how PlumeSQL loads an extension and what installing it asks
 // (a query or a command extension asks first). It follows from the main
 // file: its double extension, and for a .plumesql.js module the parts its
-// default export declares (refactors make a refactor extension, lenses or
-// exports a model extension, anything else a grid extension). A manifest
+// default export declares (refactors, or checks alone, make a refactor
+// extension, lenses or exports a model extension, anything else a grid
+// extension). A manifest
 // no longer has to say it.
 //
 // The AREAS are what a user sees: the places of the PlumeSQL window the
@@ -34,6 +35,7 @@ const PART_AREAS = {
   inspectors: ['results'],
   formats: ['results'],
   refactors: ['editor'],
+  checks: ['editor'],
   lenses: ['diagram', 'objects', 'dictionary', 'properties'],
   exports: ['objects', 'diagram', 'dictionary']
 }
@@ -61,8 +63,15 @@ export function deriveKind(main, text = '') {
   const parts = moduleParts(text)
   if (parts.includes('refactors')) return 'refactor'
   if (parts.includes('lenses') || parts.includes('exports')) return 'model'
+  // Checks alone (a refactor module's other part) are a refactor extension;
+  // beside a result's parts the word is some other key (a test's data).
+  if (parts.includes('checks') && !RESULT_PARTS.some((p) => parts.includes(p))) return 'refactor'
   return 'grid'
 }
+
+// The parts each module kind is read for (the app drops the others).
+const RESULT_PARTS = ['rules', 'views', 'inspectors', 'formats']
+const KIND_PARTS = { grid: RESULT_PARTS, refactor: ['refactors', 'checks'], model: ['lenses', 'exports'] }
 
 // The value of every armed annotation line `@name` of a query or command
 // file (a disarmed one, `-- -@toolbar`, is not read).
@@ -108,7 +117,9 @@ function forAreas(word) {
 export function deriveAreas(kind, text = '') {
   const out = new Set()
   if (kind === 'grid' || kind === 'refactor' || kind === 'model') {
-    for (const p of moduleParts(text)) for (const a of PART_AREAS[p]) out.add(a)
+    // Only the parts the kind reads: a word another kind's part is named by
+    // (a test's `checks:` in a model module) changes nothing.
+    for (const p of moduleParts(text)) if (KIND_PARTS[kind].includes(p)) for (const a of PART_AREAS[p]) out.add(a)
   } else if (kind === 'query' || kind === 'command') {
     // Run from its row in the Extensions side tab, unless @for attaches it
     // to a thing: then from that thing's menu alone. A command runs in a
