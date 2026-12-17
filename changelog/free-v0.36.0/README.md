@@ -503,6 +503,27 @@ The Connections tree:
 
 ![The Connections tree with the strip "Filtered: 1 of other workspaces hidden" and Show All under its header; the connection billing is unfolded: a note with "Migration" in bold, "orders" as code and a list item, ending in 2 hours, its description with "billing" in bold, its color "Red, by its group", its icon "Cloud", its workspace "shop (this one)", then its host, port, database, user and read only](media/connection-details.webp)
 
+The SQL editor:
+
+- **A hint when a table name could mean two tables.** PostgreSQL finds a
+  table written without its schema by looking through the schemas listed
+  in the connection's search path, in order. When two of those schemas
+  each have a table of that name, PostgreSQL uses the first one without
+  saying so. For example, with the search path `sales, public` and an
+  `orders` table in both, `from orders` reads `sales.orders`, while a
+  session or a function with another search path reads `public.orders`.
+  Such a name now has three small dots under it. Point at it to see
+  which table is read and which other table has the same name; the
+  **Quick Fix** (⌘. on macOS, Ctrl+. on Windows and Linux) writes the
+  schema you mean before the name. A temporary table that hides a
+  permanent table of the same name gets the hint too. PostgreSQL's own
+  parser and the list of your database's objects PlumeSQL already holds
+  answer it; nothing is sent to the server. To turn it off, set **Hint at
+  names the search path chooses between** to off in Settings, or write
+  `-- @allow search-path` above the query or at the top of the file.
+
+![A script with "from orders" and three dots under orders; its hover reads "orders is sales.orders: the search path (sales, public) finds it first. public.orders has the same name, and a session or a function with another search path reads that one instead." with Quick Fix... under it](media/search-path-hint.webp)
+
 Results:
 
 - **Results stay when you switch a tab's connection.** When you choose
