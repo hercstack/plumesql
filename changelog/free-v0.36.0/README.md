@@ -830,6 +830,15 @@ Results and the Console:
   empty list (`Array(0)`) although the rows were on screen. It reads them
   now. When PlumeSQL no longer holds the rows of a result, `results` says
   so and asks you to run the query again, instead of an empty list.
+- **Result tabs no longer overlap in a narrow results area.** When
+  several extensions added their own tabs beside a result (a chart, a
+  profile, a data check) and the results area was narrow, the tab names
+  were drawn over each other. Now each name is shortened with "…" as
+  space runs out, and the tab you are looking at keeps more of its
+  name. A tab you are not looking at shows its close button only when
+  you point at it, so its name gets that room; right-clicking the tab
+  still offers **Close**. In a very narrow area the extensions button
+  shows only the number, **⧉ 4**.
 
 Extensions:
 
