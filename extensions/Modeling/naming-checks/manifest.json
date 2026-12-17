@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "naming-checks",
+  "version": "1.0.0",
+  "plumesql": ">=0.36.0",
+  "name": "Naming convention checks",
+  "description": "The names your scripts make, checked against your naming convention as you write them, each with its rename where it is safe",
+  "categories": [
+    "Modeling"
+  ],
+  "tags": [
+    "naming",
+    "conventions",
+    "snake case",
+    "check",
+    "constraint names",
+    "index names",
+    "reserved words"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "naming-checks.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "scope": {
+    "for": [
+      "global"
+    ]
+  },
+  "discussion": 0,
+  "externals": [],
+  "featured": true,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

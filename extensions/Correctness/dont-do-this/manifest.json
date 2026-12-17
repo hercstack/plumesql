@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "dont-do-this",
+  "version": "1.0.0",
+  "plumesql": ">=0.36.0",
+  "name": "PostgreSQL Don't Do This",
+  "description": "PostgreSQL's well known traps marked as you write: DEFAULT 'now', BETWEEN on a timestamp, SELECT * in a view, serial and more",
+  "categories": [
+    "Correctness"
+  ],
+  "tags": [
+    "anti-patterns",
+    "correctness",
+    "check",
+    "serial",
+    "identity",
+    "timestamptz",
+    "between",
+    "offset",
+    "limit",
+    "money",
+    "char"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "dont-do-this.plumesql.js"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "scope": {
+    "for": [
+      "global"
+    ]
+  },
+  "discussion": 0,
+  "externals": [],
+  "featured": true,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

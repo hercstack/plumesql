@@ -223,8 +223,8 @@ function collect(category, id) {
   if (!mainExt) fail(where, `no main file ${id}.plumesql.sql, ${id}.plumesql.run, ${id}.plumesql.js, ${id}.plumesql-theme.json, ${id}.plumesql-diagram-style.json or ${id}.plumesql-icons.json`)
   // The kind follows from the main file (areas.mjs): its double extension,
   // and for a .plumesql.js module the parts its default export declares
-  // (refactors: a refactor extension; lenses or exports: a model one; the
-  // rest: a grid one). A manifest may still say it, and then must agree.
+  // (refactors, or checks alone: a refactor extension; lenses or exports: a
+  // model one; the rest: a grid one). A manifest may still say it, and then must agree.
   const mainText = mainExt && mainExt !== '.plumesql-pack.json' ? readFileSync(join(dir, id + mainExt), 'utf8') : ''
   const kind = mainExt ? deriveKind(id + mainExt, mainText) : undefined
   if (kind && m.kind !== undefined && m.kind !== kind) fail(where, `kind "${m.kind}" does not match the main file (${kind}); leave kind out, the files decide it`)
