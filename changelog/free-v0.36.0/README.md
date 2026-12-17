@@ -529,6 +529,30 @@ Results:
 
 ![The result of SELECT orders after the tab moved to the connection reports: above it the line "These rows are from postgres (.env); the tab runs on reports now. They stay, read only, until the next run.", and postgres (.env) with its icon in the result's header, before "800 rows"](media/moved-results.webp)
 
+- **A result says which extensions change it.** An extension can change
+  how a result looks: show a column's values differently, add a column,
+  or draw the rows as a chart. When one or more do, the bar above the
+  result now shows **⧉ Extensions (1)**, **⧉ Extensions (2)** and so on,
+  at its right end beside the row count. Point at it to see each
+  extension's name and why it applies: it is named above the query, in
+  the file's first lines, set to apply everywhere, or applied to this
+  result once. Click it for a menu with a part for each extension: its
+  name, which opens its page; why it applies; **Show**, for one that
+  draws a view, which chooses where the view opens; a way to take it off, such as **Remove from
+  This Query** or **Stop Applying Everywhere**; and **More…**. At the
+  end, **Add Extension…** applies another one. It is the same menu as
+  **Extensions** when you right-click the grid. Until now the result
+  did not say which extensions had changed it.
+- **No more dots under a statement's first word.** In the SQL editor,
+  a statement that an extension applies to had three small dots under
+  its first characters, and hovering there showed the extensions
+  instead of help for the SQL keyword. The dots are gone, and the hover
+  shows the keyword's help again. The line above the statement still
+  lists its extensions, now always as **⧉ Extensions (1)** or more, also
+  for a single one, and its menu has the same parts as the result's.
+
+![A result with a Bar chart tab and the paid column shown as Yes and No: the bar above it shows "⧉ Extensions (2)", and its menu lists Bar chart (named above this query, Show, Remove from This Query, More…), Yes and No (attached to global, Stop Applying Everywhere, More…) and Add Extension…](media/result-extensions.webp)
+
 The Console:
 
 - **Rows printed in the Console look like a query's results.** The
