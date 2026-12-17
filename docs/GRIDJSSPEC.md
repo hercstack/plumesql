@@ -487,13 +487,16 @@ export type CheckContext = Omit<RefactorContext, 'queryPlace' | 'paramStyle' | '
 
 // spec: one mark a check lays: `from` and `to` index the statement's text
 // (a mark covers at least one character), `message` is what its hover and
-// its Problems row say, `level` overrides the check's own, and `fixes` are
-// the Quick Fixes on it, each an offer's `title` and `edits` (never a tab).
+// its Problems row say, `level` overrides the check's own, `fixes` are
+// the Quick Fixes on it, each an offer's `title` and `edits` (never a tab),
+// and `link` is an https address with more on what it says (a section of the
+// PostgreSQL Wiki, a page of the documentation), at most 400 characters.
 export interface CheckMark {
   from: number
   to: number
   message: string
   level?: 'hint' | 'warning'
+  link?: string
   fixes?: { title: string; edits: { from: number; to: number; text: string }[] }[]
 }
 
@@ -1813,15 +1816,21 @@ check reads has changed (the statement, its context, the module).
 inside `text` covering at least one character (what the mark underlines),
 and what its hover and its row in Problems say (trimmed, at most 500
 characters). A mark MAY carry its own `level`, which overrides the check's,
-and `fixes`: each `{ title, edits }` as a refactor's offer (a title of at
+`fixes`: each `{ title, edits }` as a refactor's offer (a title of at
 most 120 characters, non-overlapping edits inside `text`, one undo step), and
-never a `tab`. A mark or a fix that breaks any of this is dropped; at most
-50 marks of one call are read, and 20 fixes of one mark.
+never a `tab`, and a `link`: an `https:` address with more on what the mark
+says (a section of the PostgreSQL Wiki, a page of the documentation), at most
+400 characters. A mark or a fix that breaks any of this is dropped, a link
+that breaks it is left out and the mark kept; at most 50 marks of one call
+are read, and 20 fixes of one mark.
 
 **How a host shows them.** PlumeSQL draws a `hint` as a dotted underline and
 a HINT row in Problems, never counted, and a `warning` as a squiggle and a
 counted WARNING row, each naming its check (`<extension id>/<id>`) and the
-extension, its hover saying the `message`. The fixes stand in the
+extension, its hover saying the `message` and naming the check as a link to
+its `link` (a page of PostgreSQL's documentation, the wiki or a PostGIS
+manual on disk opens in the docs tab, any other address in the browser). The
+fixes stand in the
 lightbulb's Quick Fix group and on the Problems row. The user quiets a check
 in one query or one file with `-- @allow <extension id>/<id>` (ACTIONSPEC,
 `@allow`), as one of the editor's own, and turns it off in the Checks

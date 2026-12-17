@@ -1204,6 +1204,9 @@ interface CheckMark {
   message: string;
   /** Overrides the check's own level for this mark. */
   level?: 'hint' | 'warning';
+  /** An https address with more on what the mark says (a section of the PostgreSQL Wiki, a page
+   * of the documentation), at most 400 characters: its hover links it. PlumeSQL 0.36.0 and later. */
+  link?: string;
   /** Its Quick Fixes: a title and edits, as a refactor's offer (never a tab). */
   fixes?: { title: string; edits: { from: number; to: number; text: string }[] }[];
 }

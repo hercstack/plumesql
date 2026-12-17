@@ -516,8 +516,14 @@ an area and what the icon is, joined by a dot: `view.search` (the
 Search side tab), `button.terminal` (Toggle Terminal), `more` (the three
 dots of the menu buttons), `app.run` (Run beside the editor),
 `results.copy-all-rows`, `field-control.pick-date`, `tab.settings`.
+The Documentation's books are `docs.` and the book (PlumeSQL 0.36.0 and
+later): `docs.postgresql` (PostgreSQL's own documentation, the elephant,
+whose picture is longer than a theme's may be, so a theme leaves it to
+PlumeSQL), `docs.wiki`, `docs.book` (an extension's manual with no picture
+of its own) and each extension's by its name with dashes for its
+underscores (`docs.postgis`, `docs.pg-cron`, `docs.pg-stat-monitor`).
 The app holds every name it draws (generated from its own components,
-about 260 of them), and the simplest way to read them is to write them
+about 290 of them), and the simplest way to read them is to write them
 out: **Save Current Appearance as Theme…** (below) writes every name with the
 picture showing there now, so a file edited by hand changes one picture
 without looking a name up. Where an icon is drawn by a theme, the whole
@@ -848,7 +854,11 @@ when:
    64 KB;
 8b. `externals` disagrees with the code: an https URL the extension's
    files name (a view's `scripts`, an import) is not listed, a listed
-   one is not in the code, or an entry is not an https URL;
+   one is not in the code, or an entry is not an https URL. A link into
+   the documentation PlumeSQL reads itself (an address under
+   `https://www.postgresql.org/docs/`, `https://wiki.postgresql.org/wiki/`
+   or `https://postgis.net/docs/`, such as a check mark's `link`) is a
+   page to read, never a load, and is not an external;
 8c. `dependencies` disagrees with the code: an id the code references
    (`@extension <id>`, an import from `$ext/<id>/`) is not
    listed, or a listed one is not referenced;
