@@ -524,6 +524,84 @@ The SQL editor:
 
 ![A script with "from orders" and three dots under orders; its hover reads "orders is sales.orders: the search path (sales, public) finds it first. public.orders has the same name, and a session or a function with another search path reads that one instead." with Quick Fix... under it](media/search-path-hint.webp)
 
+- **Did You Mean finds a name written with other capital letters.** A
+  table made as `"Invoices"`, in double quotes, keeps its capital letter,
+  so `select * from invoices` cannot find it. The problem's **Did You
+  Mean** and the Quick Fix list offered nothing for it; they now offer
+  `Replace with "Invoices"`, which writes the name in quotes. The same
+  works the other way round (`"Orders"` written for a table `orders`), and
+  for types and functions.
+- **Fix in the Problems tab shows the fixes before one is applied.** A
+  click on a row's **Fix** applied the first fix at once, even when that
+  part of the script was out of sight. It now scrolls the editor to the
+  problem, selects the words it is about and opens the Quick Fix list
+  there, the one ⌘. (Ctrl+. on Windows and Linux) opens: Enter applies
+  the fix, Escape leaves the script as it was.
+
+![A script with CustomerOrder selected on its line and the Quick Fix list open under it: Rename to customer_order, Allow naming-checks/case in This Query, Allow naming-checks/case in This File; below, the Problems tab with two rows, Rename to customer_order and Rename to order_items_qty_idx in the Fix column](media/problems-fix.webp)
+
+Advice from extensions, while you write:
+
+- **Extensions can now point out problems in your scripts as you
+  write.** Until now only PlumeSQL's own checks did that. Now an
+  extension from the Marketplace can do it too, in the same way: a
+  dotted line under the words (a wavy one for what is likely a mistake),
+  a hover that says why, and where the better form is certain, a fix in
+  the Quick Fix list. Each one is also a row in the **Problems** tab,
+  whose Code names the extension and its check, such as
+  `dont-do-this/serial`. The checks read your script inside PlumeSQL and
+  send nothing to the server.
+- **Two extensions that use it**, each needing PlumeSQL 0.36.0:
+  - [PostgreSQL Don't Do This](https://github.com/hercstack/plumesql/tree/main/extensions/Correctness/dont-do-this)
+    marks the traps the PostgreSQL wiki's page *Don't Do This* warns
+    about: `DEFAULT 'now'` (read once, so every row gets the same
+    moment), `serial`, `timestamp` without a time zone, `char(n)`,
+    `money`, `SELECT *` in a view, `OFFSET` without `ORDER BY` (and
+    `LIMIT` without it where the rows go on to something else, such as
+    an `INSERT` or a view), a `BETWEEN` that ends a range of timestamps
+    at midnight,
+    and, when you turn it on in its options, a division of two whole
+    numbers (`7 / 2` is 3).
+  - [Naming convention checks](https://github.com/hercstack/plumesql/tree/main/extensions/Modeling/naming-checks)
+    marks names that break your naming convention (below): a name in
+    another case (`CustomerOrder` where you write snake_case) or in
+    capitals (`ORDERS` where you write lower case), a table name that is
+    not plural or not singular, a key or an index whose name is not the
+    one PostgreSQL itself would give it (or your template's), a name
+    longer than your limit or than PostgreSQL keeps (63 bytes), and a
+    name that is a reserved word.
+- **When a mark is meant.** For one query or one file, the Quick Fix
+  list offers **Allow … in This Query** and **in This File**, which write
+  a line such as `-- @allow dont-do-this/serial`. To turn a check off
+  everywhere, uncheck it in Settings ▸ Checks, under Extensions' checks.
+- **Writing such an extension.** The Checks section of the
+  [extension guide](https://github.com/hercstack/plumesql/blob/main/docs/GRIDJSSPEC.md)
+  says how.
+
+![A script creating a table events with dotted lines under serial, timestamp, money, char(3) and offset, and a wavy line under 'now'; its hover reads "'now' in a DEFAULT is read once, when the statement runs: every row gets that moment, not its own. now() is read for each row. (dont-do-this/default-now)"; below, the Problems tab lists six rows, each with its fix, such as Write timestamptz, and its code, such as dont-do-this/timestamp](media/checks-hover.webp)
+
+- **One naming convention, set once.** The new **Settings ▸ Naming**
+  holds how you name things: the case (snake_case, camelCase or
+  PascalCase), whether a script writes names in lower case or in
+  capitals (PostgreSQL keeps `ORDER_ITEMS` as `order_items` either way,
+  so this is only how a script spells it), plural or singular table
+  names, a prefix for table names, how keys and indexes are named, and
+  the longest name. Set it for the workspace or for all of them. Every
+  extension that follows it reads the same values, and its page in the
+  Marketplace shows them under Settings, where you can change them too.
+- [Naming convention marks](https://github.com/hercstack/plumesql/tree/main/extensions/Modeling/naming-conventions),
+  the extension that marks names on your diagrams, in the Objects tab
+  and in a Database Dictionary, was called Naming conventions. From its
+  version 1.1.0, which needs PlumeSQL 0.36.0, it follows the convention in
+  Settings ▸ Naming, and the Case, Table names and Table prefix you set
+  in its earlier version keep holding until you set them there. It can
+  also mark a table whose keys or indexes are not named by your
+  convention, with a second badge that says which: **pk**, **fk**,
+  **idx** or **check**. That one stays off until you set its option
+  **Mark key and index names** to yes.
+
+![The Settings section of Naming convention checks' page: Global and Workspace, the line "It follows your naming convention: the same values as the Naming settings, read by every extension that follows it." with a Naming Settings link, then Case snake_case, Letters lower, Table names any, Table prefix empty, Key and index names postgresql, the name template and Longest name 63, each with what it does](media/naming-settings.webp)
+
 Results:
 
 - **Results stay when you switch a tab's connection.** When you choose
@@ -863,6 +941,11 @@ Results and the Console:
 
 Extensions:
 
+- **Links in an extension's README open.** On an extension's page in the
+  Marketplace, and on the page of a package from Open VSX, a link in its
+  README to a web page was plain text. A click now opens it in your
+  browser, and the right click offers **Open in Browser** and **Copy
+  Link**. A link to another extension opens that extension's page.
 - **Extensions no longer fail to load when PlumeSQL starts.** With
   several extensions installed, the Console could show "The .plumesql.js
   file ran longer than 2000 ms and was stopped" for some of them right
