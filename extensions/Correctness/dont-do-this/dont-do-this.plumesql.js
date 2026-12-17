@@ -17,7 +17,7 @@
 /**
  * @typedef {{ from: number, to: number, text: string }} Edit
  * @typedef {{ title: string, edits: Edit[] }} Fix
- * @typedef {{ from: number, to: number, message: string, level?: 'hint' | 'warning', fixes?: Fix[] }} Mark
+ * @typedef {{ from: number, to: number, message: string, level?: 'hint' | 'warning', fixes?: Fix[], link?: string }} Mark
  */
 
 // ---------------------------------------------------------------------------
@@ -410,6 +410,25 @@ function integerDivision(st, ctx) {
   return out
 }
 
+// Where each check's reason is told at length: the wiki's section, or the
+// documentation's page. A mark carries it as its link, which the hover shows
+// (PlumeSQL opens the wiki's page in its docs tab when the wiki is there).
+const WIKI = "https://wiki.postgresql.org/wiki/Don%27t_Do_This#"
+const DOCS = 'https://www.postgresql.org/docs/current/'
+
+/**
+ * A check whose marks carry a link.
+ * @param {(statement: any, ctx: any) => Mark[] | Mark | null | undefined} check
+ * @param {string} link
+ */
+function linked(check, link) {
+  return (/** @type {any} */ statement, /** @type {any} */ ctx) => {
+    const out = check(statement, ctx)
+    if (!out) return out
+    return (Array.isArray(out) ? out : [out]).map((m) => ({ ...m, link }))
+  }
+}
+
 /** @type {PlumeSQLExtension} */
 export default {
   checks: [
@@ -418,13 +437,13 @@ export default {
       label: "DEFAULT 'now'",
       description: "'now', 'today', 'tomorrow' and 'yesterday' in a DEFAULT are read once, when the table is made, so every row gets that moment. now() and current_date are read for each row.",
       level: 'warning',
-      check: defaultNow
+      check: linked(defaultNow, DOCS + 'functions-datetime.html#FUNCTIONS-DATETIME-CURRENT')
     },
     {
       id: 'between-day',
       label: 'BETWEEN on a timestamp, to a day',
       description: "On a timestamp, BETWEEN '2025-06-01' AND '2025-06-30' stops at June 30 00:00 and leaves the rest of that day out. The fix writes >= and < the next day.",
-      check: betweenDay
+      check: linked(betweenDay, WIKI + 'Don.27t_use_BETWEEN_.28especially_with_timestamps.29')
     },
     {
       id: 'view-star',
@@ -436,43 +455,43 @@ export default {
       id: 'offset-order',
       label: 'OFFSET without ORDER BY',
       description: 'Without ORDER BY, which rows OFFSET skips can change from run to run, so pages repeat or miss rows.',
-      check: offsetOrder
+      check: linked(offsetOrder, DOCS + 'queries-limit.html')
     },
     {
       id: 'limit-order',
       label: 'LIMIT without ORDER BY where its rows go on',
       description: 'A LIMIT without ORDER BY in a subquery, a WITH query, an INSERT, a view or CREATE TABLE AS takes whichever rows come first. A query that only looks at rows is never marked.',
-      check: limitOrder
+      check: linked(limitOrder, DOCS + 'queries-limit.html')
     },
     {
       id: 'serial',
       label: 'serial',
       description: 'serial, bigserial and smallserial make a sequence the table’s privileges do not cover. The fix writes an identity column (PostgreSQL 10 and later).',
-      check: serial
+      check: linked(serial, WIKI + 'Don.27t_use_serial')
     },
     {
       id: 'timestamp',
       label: 'timestamp without time zone',
       description: 'timestamp keeps a date and a clock time but not where; timestamptz keeps the moment. The fix writes timestamptz.',
-      check: timestamp
+      check: linked(timestamp, WIKI + 'Don.27t_use_timestamp_.28without_time_zone.29')
     },
     {
       id: 'char',
       label: 'char(n)',
       description: 'char(n) pads with spaces and ignores trailing spaces when it compares, and is no faster than text or varchar. The fixes write text or varchar(n).',
-      check: charN
+      check: linked(charN, WIKI + 'Don.27t_use_char.28n.29')
     },
     {
       id: 'money',
       label: 'money',
       description: "money's decimals and format follow the server's lc_monetary. The fix writes numeric.",
-      check: money
+      check: linked(money, WIKI + 'Don.27t_use_money')
     },
     {
       id: 'integer-division',
       label: 'Integer division',
       description: 'A division of two whole numbers drops the fraction (7 / 2 is 3). Off until its option says Mark, since id / 1000 is often meant.',
-      check: integerDivision
+      check: linked(integerDivision, DOCS + 'functions-math.html')
     }
   ],
   options: [
