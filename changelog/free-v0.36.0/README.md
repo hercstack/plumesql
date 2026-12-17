@@ -807,6 +807,17 @@ Results and the Console:
   now. When PlumeSQL no longer holds the rows of a result, `results` says
   so and asks you to run the query again, instead of an empty list.
 
+Extensions:
+
+- **Extensions no longer fail to load when PlumeSQL starts.** With
+  several extensions installed, the Console could show "The .plumesql.js
+  file ran longer than 2000 ms and was stopped" for some of them right
+  after the start, and what they add to results or to the SQL editor was
+  missing until you restarted. The extensions had not been slow:
+  PlumeSQL counted the time it took to prepare the safe place an
+  extension runs in as the extension's own time. An extension now gets
+  its 2 seconds from the moment it starts to run.
+
 Themes:
 
 - **A theme of your own changed outside PlumeSQL shows its new colors.**
