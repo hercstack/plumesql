@@ -67,9 +67,22 @@ A rewrite of the statement under the caret, or a new statement written from it, 
 - **Types:** `PlumeSQLRefactor`, `RefactorStatement`, `RefactorContext`, `RefactorOffer`, `RefactorOption` (plumesql-extension.d.ts)
 - **Starter:** New Extension ▸ Refactor extension (a soft delete rewrite to read and change)
 - **Runs in:** the sandboxed worker: no page, no network, no database, the module's closure kept between calls
-- **Limits:** each call is stopped after `extensions.runTimeoutMs` (2000 ms by default); asked on every caret move, so it answers from what it is given and cannot ask the server; a module that declares refactors declares nothing else
+- **Limits:** each call is stopped after `extensions.runTimeoutMs` (2000 ms by default); asked on every caret move, so it answers from what it is given and cannot ask the server; a module that declares refactors declares checks and options beside them, nothing else
 - **Since:** PlumeSQL 0.23.0
 - **Specified in:** GRIDJSSPEC.md, section 14. Refactors
+
+### `checks`: check (`refactor.checks`)
+
+Marks on every statement of a script it finds something in, a dotted hint or a squiggle with its message and its Quick Fixes, listed in Problems and quieted with -- @allow.
+
+- **Changes:** SQL editor
+- **File:** `<id>.plumesql.js`
+- **Types:** `PlumeSQLCheck`, `RefactorStatement`, `CheckContext`, `CheckMark`, `RefactorDefinition`, `RefactorName`, `RefactorSelect` (plumesql-extension.d.ts)
+- **Starter:** New Extension ▸ Refactor extension, with a checks list beside its refactors
+- **Runs in:** the sandboxed worker: no page, no network, no database, the module's closure kept between calls
+- **Limits:** each call is stopped after `extensions.runTimeoutMs` (2000 ms by default); asked about every statement after a pause in typing, so it answers from what it is given and cannot ask the server; at most 50 marks a statement; a module that declares checks declares refactors and options beside them, nothing else
+- **Since:** PlumeSQL 0.36.0
+- **Specified in:** GRIDJSSPEC.md, section Checks
 
 ## Model extensions
 

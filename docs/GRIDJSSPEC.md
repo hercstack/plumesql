@@ -77,11 +77,22 @@ export interface GridExtensionFile {
   // attached apart. See GridRefactor below and docs/GRIDJSSPEC.md,
   // Refactors.
   refactors?: GridRefactor[]
+  // CHECKS: marks the SQL editor lays on every statement they find
+  // something in, each with a message, a level (hint or warning) and fixes
+  // (docs/GRIDJSSPEC.md, Checks). A refactor module's other part: a module
+  // with checks declares refactors and options beside them, nothing else.
+  checks?: GridCheck[]
   // OPTIONS of a refactor module: settings its refactors read as
   // ctx.options, set by the user in the Refactors settings or on the
   // extension's page. See RefactorOption below and docs/GRIDJSSPEC.md,
   // Refactors.
   options?: RefactorOption[]
+  // FOLLOWS: the PlumeSQL settings the module's parts read besides its own
+  // options, by name, so its page shows them beside its options and sets
+  // them there: 'naming', the naming convention (ctx.naming,
+  // NamingConvention). An unknown word is dropped with a warning. Every
+  // part is handed ctx.naming whether or not the module says so.
+  follows?: 'naming'[]
   // TESTS: the module's own, run by the host on the editor's check, Run
   // Extension Tests and an update, never on an ordinary load. See GridTest
   // below and docs/GRIDJSSPEC.md, Tests.
@@ -155,6 +166,73 @@ export interface RefactorStatement {
   // (PlumeSQL 0.29.0 and later); a SELECT's is query.where.
   where?: RefactorExpr
   routine?: RefactorRoutine
+  // spec: the columns the statement defines or changes, the names it makes
+  // and every SELECT it holds, read by PostgreSQL's parser
+  // (statementfacts.ts); absent until the parser has loaded and for a
+  // statement that does not parse (PlumeSQL 0.36.0 and later).
+  definitions?: RefactorDefinition[]
+  names?: RefactorName[]
+  selects?: RefactorSelect[]
+}
+
+// spec: a column a statement defines or changes (statement.definitions):
+// CREATE TABLE's columns, ADD COLUMN, ALTER COLUMN ... TYPE and ALTER
+// COLUMN ... SET DEFAULT. `table` and `name` as PostgreSQL stores them;
+// `written` where the column's name stands (absent for an ALTER COLUMN);
+// `type` its name as the parser reads it ('int4', 'timestamp',
+// 'timestamptz', 'bpchar' for char(n), 'serial', 'money'), its modifiers
+// (varchar(40)'s 40) and the words that write it; `default` the DEFAULT's
+// expression as written. Offsets index the statement's text.
+export interface RefactorDefinition {
+  how: 'create table' | 'add column' | 'alter type' | 'set default'
+  table: string
+  name: string
+  written?: { from: number; to: number }
+  type?: { from: number; to: number; name: string; text: string; modifiers?: number[]; array?: boolean }
+  default?: { from: number; to: number; text: string }
+  notNull?: boolean
+  primaryKey?: boolean
+  unique?: boolean
+  references?: { table: string; column?: string }
+  identity?: boolean
+  generated?: boolean
+}
+
+// spec: a name a statement MAKES (statement.names): a CREATE's, an ADD
+// COLUMN's or ADD CONSTRAINT's, a RENAME's new one, never a name it only
+// reads. `name` as PostgreSQL stores it (a bare name in lower case, a quoted
+// one as written; '' for a constraint or an index left unnamed); `written`
+// where it stands; `at` where an unnamed one's name goes ('constraint
+// <name> ' for a constraint, '<name> ' for an index); `uses` how many more
+// times the script writes that name, the making spot not counted (0 is the
+// sure answer: nothing else in the script names it).
+export interface RefactorName {
+  kind: 'table' | 'column' | 'constraint' | 'index' | 'view' | 'materialized view' | 'sequence' | 'schema' | 'function' | 'procedure' | 'type' | 'domain' | 'trigger'
+  name: string
+  written?: { from: number; to: number }
+  quoted?: boolean
+  at?: number
+  table?: string
+  constraint?: 'primary key' | 'unique' | 'foreign key' | 'check' | 'exclusion'
+  columns?: string[]
+  references?: string
+  unique?: boolean
+  renamed?: boolean
+  uses?: number
+}
+
+// spec: one SELECT of the statement at any level (statement.selects):
+// `place` where it stands (the statement's own query, a WITH query, a
+// subquery, an EXISTS, an INSERT's rows, a view's query, CREATE TABLE AS
+// as 'table', a side of a set operation as 'branch'); `limit` and `offset`
+// where its LIMIT (or FETCH) and OFFSET keywords stand (LIMIT ALL is none);
+// `stars` every * and t.* of its select list.
+export interface RefactorSelect {
+  place: 'statement' | 'with' | 'subquery' | 'exists' | 'insert' | 'view' | 'table' | 'branch'
+  orderBy: boolean
+  limit?: { from: number; to: number }
+  offset?: { from: number; to: number }
+  stars: { from: number; to: number }[]
 }
 
 export interface RefactorRoutine {
@@ -302,6 +380,29 @@ export interface RefactorColumn {
   ref?: { schema: string; table: string; column: string }
 }
 
+// spec: the user's NAMING CONVENTION (the Naming settings, workspace over
+// global), the same for every extension: `case` the case of a name
+// (snake_case, camelCase, PascalCase, or any), `letters` with snake_case
+// the letters a name is written in without quotes (lower, upper, or any:
+// PostgreSQL keeps both as lower case), `tables` table names plural or
+// singular (or any), `prefix` the prefix every table name carries (empty
+// for none, in lower case), `objectNames` how keys, constraints and
+// indexes are named (postgresql: the names PostgreSQL gives itself,
+// orders_pkey; template: `template`; any: not checked), `template` such a
+// name's template ({table}, {columns} joined by _, {kind}: pk fk uq ck ex
+// ix, {suffix}: pkey fkey key check excl idx), and `maxLength` the longest
+// name in bytes (PostgreSQL keeps 63). Facts: what breaks it is the
+// extension's to say.
+export interface NamingConvention {
+  case: 'snake_case' | 'camelCase' | 'PascalCase' | 'any'
+  letters: 'lower' | 'upper' | 'any'
+  tables: 'any' | 'plural' | 'singular'
+  prefix: string
+  objectNames: 'postgresql' | 'template' | 'any'
+  template: string
+  maxLength: number
+}
+
 // spec: the context of one refactor call.
 export interface RefactorContext {
   // The connected server's major version (17, 18), when PlumeSQL knows it.
@@ -309,6 +410,9 @@ export interface RefactorContext {
   // spec: the module's options (RefactorOption), each the user's value or
   // its default: a number for a number option, a string otherwise.
   options: Record<string, string | number>
+  // spec: the user's naming convention (NamingConvention). Absent before
+  // PlumeSQL 0.36.0.
+  naming?: NamingConvention
   // spec: where the user wants a NEW statement a refactor writes: 'above'
   // the statement in the same script, or in a new 'tab' (an offer's tab).
   queryPlace: 'above' | 'tab'
@@ -357,6 +461,40 @@ export interface ServerSetting {
 export interface RefactorResult {
   columns: { name: string; type: string }[]
   rows: (string | null)[][]
+}
+
+// spec: a check (docs/GRIDJSSPEC.md, Checks). `id` names it within its
+// extension (lowercase letters, digits and hyphens). `check` reads ONE
+// statement of the SQL editor, the same statement a refactor reads, and
+// answers the marks it lays there, or nothing, in the sandboxed worker. It
+// is asked for EVERY statement of a script after a pause in typing, so it
+// must be quick and must answer from what it is given. `level` is its marks'
+// level unless a mark says its own: a 'hint' (dotted, listed in Problems,
+// never counted) or a 'warning' (a squiggle, counted). `label` and
+// `description` are what the Checks settings say of it.
+export interface GridCheck {
+  id: string
+  label?: string
+  description?: string
+  level?: 'hint' | 'warning'
+  check: (statement: RefactorStatement, ctx: CheckContext) => CheckMark[] | CheckMark | null | undefined | Promise<CheckMark[] | CheckMark | null | undefined>
+}
+
+// spec: what a check is handed beside the statement: a refactor's context
+// without what only a rewrite needs (where a new statement goes, the
+// parameter style, the last result).
+export type CheckContext = Omit<RefactorContext, 'queryPlace' | 'paramStyle' | 'result'>
+
+// spec: one mark a check lays: `from` and `to` index the statement's text
+// (a mark covers at least one character), `message` is what its hover and
+// its Problems row say, `level` overrides the check's own, and `fixes` are
+// the Quick Fixes on it, each an offer's `title` and `edits` (never a tab).
+export interface CheckMark {
+  from: number
+  to: number
+  message: string
+  level?: 'hint' | 'warning'
+  fixes?: { title: string; edits: { from: number; to: number; text: string }[] }[]
 }
 
 // spec: one rewrite offered. `title` is what the lightbulb's list says;
@@ -631,6 +769,7 @@ export interface GridTest {
   part: string
   input?: unknown
   options?: Record<string, string | number>
+  naming?: Partial<NamingConvention>
   expect?: unknown
 }
 
@@ -680,6 +819,9 @@ export interface ModelColumn {
 // for an export, the refs the gesture covers.
 export interface ModelContext {
   options: Record<string, string | number>
+  // spec: the user's naming convention (NamingConvention), as a refactor's
+  // ctx.naming. Absent before PlumeSQL 0.36.0.
+  naming?: NamingConvention
   appVersion: string
   theme: 'dark' | 'light'
   purpose: 'lens' | 'export'
@@ -1334,8 +1476,8 @@ characters), and an `example`, a short piece of the SQL it writes
 (`limit 100`, at most 200 characters), which a host shows with it.
 
 **Alone in its module.** A module that declares refactors MUST declare
-nothing else: no rules, views, inspectors or formats (empty lists are
-nothing). In the Marketplace such a module is a REFACTOR extension
+nothing else beside them but its checks (below) and its options: no rules,
+views, inspectors or formats (empty lists are nothing). In the Marketplace such a module is a REFACTOR extension
 (`"kind": "refactor"` in its manifest, the same `.plumesql.js` file), and
 a grid extension's module declares no refactors (the Marketplace's kinds). The editor's rewrites and a result's dressing are wanted in
 different places (a refactor everywhere, a sketch only where a script asks
@@ -1479,6 +1621,46 @@ quick and MUST answer from what it is given; it cannot ask the server.
   for a name the dictionary does not know). These are facts, never a
   verdict: whether a body may be declared STABLE, for one, is the
   refactor's to decide.
+- `definitions`, `names` and `selects` (PlumeSQL 0.36.0 and later), read by
+  PostgreSQL's own parser: what a statement defines, what it names and what
+  it selects, every offset inside `text`. Each is an array, empty when the
+  statement has none, and absent until the parser has loaded and for a
+  statement it refuses.
+  `definitions` are the columns the statement defines or changes, each with
+  `how` (`create table`, `add column`, `alter type`, `set default`), the
+  `table` and the column's `name` as PostgreSQL stores them, `written`
+  (where the name stands; absent for an ALTER COLUMN), `type` (`name` as
+  the parser reads it, `int4`, `timestamp`, `timestamptz`, `bpchar` for
+  `char(n)`, `serial`, `money`, with its `modifiers`, `array` when it is one,
+  and the `text` that writes it, `from` and `to`; absent for SET DEFAULT),
+  `default` (the expression's `text`, `from` and `to`) and `notNull`,
+  `primaryKey`, `unique`, `references` (`table`, `column`), `identity` and
+  `generated` when the definition says so.
+  `names` are the names the statement MAKES, never one it only reads: a
+  CREATE's (a table, a view, a materialized view, a sequence, a schema, a
+  function, a procedure, a type, a domain, a trigger, an index), a
+  column's in a CREATE TABLE or an ADD COLUMN, a constraint's, and a
+  RENAME's new one (`renamed`). Each carries `kind`, `name` as stored (a
+  bare name in lower case, a quoted one as written; `''` for a constraint
+  or an index left unnamed, whose name PostgreSQL makes), `written` and
+  `quoted`, `at` for an unnamed constraint or index (where `constraint
+  <name> ` goes, or an index's `<name> `), `table` for what belongs to one,
+  a constraint's kind as `constraint` (`primary key`, `unique`, `foreign
+  key`, `check`, `exclusion`), `columns` for a key and an index on columns,
+  `references` for a foreign key, `unique` for a unique index, and `uses`:
+  how many more times the script writes that name, the making spot not
+  counted, read by the words alone (comments and strings left out, a
+  function's body read as text). A name another object shares counts too,
+  so only `0` is sure: nothing else in the script names it.
+  `selects` are every SELECT the statement holds, at every level, each with
+  its `place` (`statement`, `with`, `subquery`, `exists`, `insert`, `view`,
+  `table` for CREATE TABLE AS, `branch` for a side of UNION, INTERSECT or
+  EXCEPT), `orderBy`, `limit` (where its LIMIT or FETCH keyword stands;
+  LIMIT ALL is none), `offset` (its OFFSET keyword) and `stars` (every `*`
+  and `t.*` of its select list).
+  These are facts, never a verdict: whether a `timestamp` column is wrong
+  for a table, or a LIMIT without ORDER BY in a subquery, is the
+  extension's to judge.
 
 `ctx` carries `serverVersion` (the connected server's major version, when
 known), `options` (below), `queryPlace`, `paramStyle`, `result`, `settings`
@@ -1545,6 +1727,25 @@ stored value that is not one falls back to the default. Options belong to
 refactor modules and model modules (section 16); a grid module's `options`
 are not read (its rules have `inputs`, section 10).
 
+**The naming convention.** Each call's `ctx.naming` (PlumeSQL 0.36.0 and
+later; absent before) is the user's naming convention, one for every
+extension, so a convention is set once wherever it is read: `case`
+(`snake_case`, `camelCase`, `PascalCase` or `any`), `letters` (with
+snake_case, the letters a name is written in without quotes: `lower`,
+`upper` or `any`), `tables` (`any`, `plural` or `singular`), `prefix` (the
+prefix every table name carries, empty for none), `objectNames` (keys,
+constraints and indexes named `postgresql`'s way, by the `template`, or
+`any`), `template` and `maxLength` (the longest name in bytes, at most 63).
+They are facts: what breaks the convention is the extension's to say, and a
+module that reads them declares no options of its own for them. (PlumeSQL:
+the Naming settings, `naming.*`, a workspace's value over the global one.)
+A module that reads them SHOULD say so with `follows: ['naming']` in its
+default export; its page then shows the convention beside its own options,
+and sets it there. `follows` names the PlumeSQL settings a module reads
+besides its options, `naming` alone today; an unknown word is dropped and
+the editor's check of the file says so. A module that does not say it still
+gets `ctx.naming`.
+
 **The answer.** A refactor answers an offer (`{ title, edits }`), an array of
 them, or `null` / `undefined` for nothing. `title` is what the lightbulb's
 list says (trimmed, at most 120 characters). `edits` replace
@@ -1574,6 +1775,60 @@ all the same.
 nothing, and the host logs the failure once per module version, with the
 module one click away. Its `ctx.log` lines go to the Console as a formula's do.
 
+#### Checks
+
+A refactor module MAY declare `checks` (PlumeSQL 0.36.0 and later): marks the
+SQL editor lays on a statement that has something to say about it, as its own
+checks do. A refactor is offered where the caret stands and changes the
+statement when chosen; a check reads EVERY statement of a script and says
+what it finds, with its fixes for the user to apply. A module MAY declare
+checks alone, or checks beside refactors; it declares options for both
+alike, and nothing else (Alone in its module, above). A module of checks
+alone is a refactor extension too.
+
+A check is an object with an `id` (lowercase letters, digits and hyphens,
+unique among the module's checks; a repeated id keeps the first) and a
+`check(statement, ctx)` function, and MAY carry a `label` (what a host's
+settings call it, at most 80 characters, the id when absent), a
+`description` (one sentence on what it marks, at most 300 characters) and a
+`level`, `hint` (the default) or `warning`. An entry that breaks any of this
+is dropped and the editor's check of the file says why. The host keys a
+check `<extension id>/<id>`.
+
+**Where and when.** A check is scoped as a refactor is (Where, above) and
+turned off with the extensions. The host asks it about every statement of a
+script in its scope after a pause in typing, never on a keystroke, with the
+statement as a refactor reads it, without `caret`'s meaning (it stands at
+the statement's start) and without `selection`. A host MAY leave a large
+script unchecked, as it does with its own checks. `ctx` carries
+`serverVersion`, `options`, `naming`, `settings` and `log` as a refactor's
+does, and nothing of a rewrite (`queryPlace`, `paramStyle`, `result`). Being asked
+about every statement, a check MUST be quick, MUST answer from what it is
+given, and SHOULD answer nothing for a statement it has nothing to say
+about. A host MAY remember an answer and not ask again while nothing the
+check reads has changed (the statement, its context, the module).
+
+**The answer.** A check answers a mark, an array of them, or `null` /
+`undefined` for none. A mark is `{ from, to, message }`: integer offsets
+inside `text` covering at least one character (what the mark underlines),
+and what its hover and its row in Problems say (trimmed, at most 500
+characters). A mark MAY carry its own `level`, which overrides the check's,
+and `fixes`: each `{ title, edits }` as a refactor's offer (a title of at
+most 120 characters, non-overlapping edits inside `text`, one undo step), and
+never a `tab`. A mark or a fix that breaks any of this is dropped; at most
+50 marks of one call are read, and 20 fixes of one mark.
+
+**How a host shows them.** PlumeSQL draws a `hint` as a dotted underline and
+a HINT row in Problems, never counted, and a `warning` as a squiggle and a
+counted WARNING row, each naming its check (`<extension id>/<id>`) and the
+extension, its hover saying the `message`. The fixes stand in the
+lightbulb's Quick Fix group and on the Problems row. The user quiets a check
+in one query or one file with `-- @allow <extension id>/<id>` (ACTIONSPEC,
+`@allow`), as one of the editor's own, and turns it off in the Checks
+settings (`editor.checksOff`, where a module of checks alone also shows its
+options). A check that throws, rejects or runs out of time marks nothing, and
+the host logs the failure once per module version, as a refactor's.
+
 ### 15. Tests
 
 A module MAY declare `tests` (an array of `GridTest`, at most 200 read): its
@@ -1602,6 +1857,9 @@ stays, and the Console names the test and why. A test entry carries:
   `paramStyle` and `settings` (by name) beside it for the context.
 - `options`: a refactor module's option values for this test, over the
   declared defaults (section 14, Options).
+- `naming`: the naming convention's fields this test sets (section 14, The
+  naming convention), over its defaults: `snake_case`, `lower`, `any`, no
+  prefix, `postgresql`, `{kind}_{table}_{columns}` and 63.
 - `expect`: what the part should answer, compared STRUCTURALLY with what the
   host keeps of the answer (an inspector's answer as read, a refactor's offers
   as kept, a rule's and a format's as returned): every key `expect` names must
@@ -1662,7 +1920,8 @@ enum's `values` in order, when the host has read them. A fact the host does
 not have is ABSENT, never guessed. `ctx` (`ModelContext`) carries `options`
 (the module's, declared as a refactor module's are, section 14, Options: the
 user's values or the defaults; PlumeSQL sets them on the extension's page and
-under its lenses in the settings' Lenses shown), `appVersion`, `theme` (the base, `dark` or
+under its lenses in the settings' Lenses shown), `naming` (the user's naming
+convention, as a refactor's, section 14), `appVersion`, `theme` (the base, `dark` or
 `light`), `purpose` (`lens` or `export`), `selection` for an export (the refs
 the gesture covers) and `log`.
 

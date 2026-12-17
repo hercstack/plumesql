@@ -1592,6 +1592,12 @@ version names, each one an implementation MAY offer:
 | `atomic-body` | a `LANGUAGE sql` function or procedure whose body is a string although it could be written as `BEGIN ATOMIC` (or `RETURN` an expression), parsed and bound when it is created |
 | `search-path` | a table, view or foreign table named without its schema where more than one schema on the connection's search path has a relation of that name (a temporary one included), so the name reads the first and another search path reads another |
 
+An implementation that runs checks written by others (an extension, a
+plugin) names each `<source>/<check>`: the source's identifier, a slash,
+the check's (`naming-checks/case`), both in lower case letters,
+digits and hyphens, the source's also dots and underscores. Such an
+identifier quiets that check as one of the table's is quieted.
+
 Requirements:
 
 - A quieted check MUST NOT mark anything in the statements the line
@@ -1608,7 +1614,11 @@ Requirements:
   quieted is what the file says, for everyone who reads it.
 - An identifier that is neither a check the implementation knows nor a
   SQLSTATE MUST be diagnosed and ignored; the other identifiers on the
-  line still apply. A line naming nothing MUST be diagnosed.
+  line still apply. A line naming nothing MUST be diagnosed. A
+  `<source>/<check>` identifier whose source the implementation does not
+  have (not installed, not loaded yet) MUST be accepted silently: the file
+  may be read where it is; one whose source it has without that check
+  SHOULD be diagnosed.
 - An implementation that offers none of these checks MUST accept and
   ignore the annotation.
 
