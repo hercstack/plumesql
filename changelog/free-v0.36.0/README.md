@@ -161,6 +161,109 @@ PostgreSQL's documentation, inside PlumeSQL:
   your connections runs. It reads the same pages on your disk, so a page
   read once is not downloaded again.
 
+The PostgreSQL Wiki and the documentation of your extensions:
+
+- **The PostgreSQL Wiki beside the documentation.** The PostgreSQL Wiki
+  (wiki.postgresql.org) is where the community writes down its advice:
+  pages such as *Don't Do This*, *Lock Monitoring* and *Disk Usage*, and
+  many ready-made queries. The first time you read the documentation,
+  the Console asks once whether to add it: **Add**, **Later** or **Don't
+  Ask Again** (the new setting **PostgreSQL Wiki**). **Add** downloads
+  the pages of its useful categories, such as administration,
+  performance, monitoring, SQL and its ready-made queries, replication,
+  backup and indexes: about 300 pages and 5 MB on your disk, in about a
+  minute. The Documentation tab shows the wiki as a book of its own, its
+  pages under their categories. A wiki page opens in a PlumeSQL tab
+  whose header says that the community wrote it, that the PostgreSQL
+  project did not review it, and when it was last edited. The search
+  answers from the wiki too, under **On the PostgreSQL Wiki**, after the
+  answers from PostgreSQL's documentation. **Update the Wiki** downloads
+  only the pages edited since, and once the wiki on your disk is a week
+  old, PlumeSQL looks by itself and says something only when a page
+  changed.
+
+![The PostgreSQL Wiki's page Don't Do This in a PlumeSQL tab, its header reading "PostgreSQL Wiki · edited 2026-11-11 · by the community"; the Documentation tab beside it searches for serial, with answers from PostgreSQL's documentation and, below them, from the wiki, each with the lines around the word](media/docs-wiki.webp)
+
+- **The documentation of your database's extensions.** An extension
+  adds functions and types to a database: PostGIS for maps and
+  geometry, TimescaleDB for time series, Citus to spread a database over
+  several servers, pgvector to search AI embeddings, and many more.
+  PlumeSQL now records which version of each extension your databases
+  have installed, and when a database has one whose documentation
+  PlumeSQL can get, the Console asks once to download it (the new
+  setting **Extensions**: ask, download automatically, or never). It
+  downloads the documentation of the version you have:
+  - **PostGIS**: its manual for your minor version (3.5's for 3.5.2);
+  - **TimescaleDB** and its Toolkit: Tiger Data's SQL reference, about
+    300 pages and 1 MB. Tiger Data documents only its newest releases,
+    so this is one book whatever version you have, and each page says
+    since which release a function exists;
+  - **Citus**: docs.citusdata.com for your minor version, or the newest
+    of your major version the site has;
+  - **pgvector, pgvectorscale, pg_cron, pg_partman, pgAudit, pg_repack,
+    HypoPG, plpgsql_check, pgTAP, pg_hint_plan, H3, pg_stat_monitor and
+    Orafce**: the documents the project keeps on GitHub, as they were at
+    the release you have installed.
+
+  Each is a book of its own in the Documentation tab, the search answers
+  from it, and AI tools read it through the MCP server's `docs` tool.
+- **Hovers that read your extension's documentation.** With an
+  extension's documentation on your disk, resting the pointer on one of
+  its functions shows what the function does, its arguments with their
+  types, and an example, from the documentation of the version you have
+  and without the network: PostGIS's functions, TimescaleDB's
+  (`create_hypertable`, `time_bucket` ...) and Citus's
+  (`create_distributed_table` ...); on a view of
+  `timescaledb_information` or a metadata table of Citus, what it
+  holds. When a TimescaleDB function came in a
+  newer release than the one your database has, the hover and the
+  completion say so (`Since TimescaleDB 2.20.0, newer than the 2.17.2
+  this database has.`). For a function that takes its arguments in more
+  than one form, the hover now describes the form your call uses,
+  judged by how many arguments it passes, where it always described the
+  first form.
+
+![The hover over create_hypertable in a script: since TimescaleDB 0.1.0, what the function does, and its arguments with their types and what each is for, read from TimescaleDB's documentation on disk](media/docs-timescaledb-hover.webp)
+
+- **Every extension's documentation on the System page.** System ▸
+  Documentation now lists, below PostgreSQL's versions, the wiki and the
+  documentation of each extension your connections' databases have: its
+  connections and the version each has installed (`20 connections,
+  2.17.2 to 2.30.2`; the tooltip lists every connection with its
+  version), its size, **Update** and **Delete**. It counts every
+  connection, also one you have not opened since you started PlumeSQL,
+  from what PlumeSQL recorded the last time it read that connection's
+  objects. Below them come the other extensions PlumeSQL has
+  documentation for, each with **Download**, to read its newest
+  documentation before you install it; such a book is named with
+  "(newest)", as in **pgvector (newest)**, and shows in the
+  Documentation tab whatever connection you are on. A connection whose
+  objects PlumeSQL last read with an older version has no extension
+  versions recorded yet: its row says so, and the versions are recorded
+  the next time that connection's objects are refreshed.
+- **Each book has its own icon.** PostgreSQL's own documentation shows
+  its elephant, the wiki a W, and each extension's documentation a
+  picture of what the extension does: a globe for PostGIS, a chart for
+  TimescaleDB, connected servers for Citus, a hexagon for H3 and so on,
+  in the Documentation tab, on the System page and in a page's header.
+  The new versions of the five themes in the Marketplace that draw
+  pictures (Lucide Objects, Duotone Objects, Blue Hour, Green Screen and
+  Paper and Ink) draw these too, in their own colors, and the
+  Documentation tab's icon with them.
+- **See how far a download has come.** While the documentation of a
+  PostgreSQL version, the wiki or an extension downloads, the status bar
+  says which one and how far it has come (`Downloading PostgreSQL 17,
+  40%`, or for an extension, whose pages are counted as they arrive,
+  `Downloading TimescaleDB, 120 pages`), however you started it,
+  including the Console's **Download**. A click on it opens System ▸
+  Documentation, where you can stop it.
+- **A redesigned site does not break what you have.** If TimescaleDB's
+  or Citus's documentation site changes so that PlumeSQL can no longer
+  read its pages, **Update** leaves the documentation on your disk as it
+  was, and the Console says that the site changed.
+
+![System ▸ Documentation: the Documentation tab on the left with PostGIS 3.6, TimescaleDB, pgvector 0.8.6 and HypoPG (newest), each with its own icon; on the right the list of extension documentation, each row with its icon, its connection and installed version (postgres, 3.6.4), its state and Download, Update or Delete](media/docs-extensions.webp)
+
 Reusing queries in your scripts:
 
 - **Run another file's queries with `-- @include`.** A line such as
@@ -550,7 +653,10 @@ Advice from extensions, while you write:
   the Quick Fix list. Each one is also a row in the **Problems** tab,
   whose Code names the extension and its check, such as
   `dont-do-this/serial`. The checks read your script inside PlumeSQL and
-  send nothing to the server.
+  send nothing to the server. A check can link to the page that
+  explains its reason at length: its hover names the check as that
+  link, and a page of PostgreSQL's documentation or of the PostgreSQL
+  Wiki opens in a PlumeSQL tab.
 - **Two extensions that use it**, each needing PlumeSQL 0.36.0:
   - [PostgreSQL Don't Do This](https://github.com/hercstack/plumesql/tree/main/extensions/Correctness/dont-do-this)
     marks the traps the PostgreSQL wiki's page *Don't Do This* warns
@@ -561,7 +667,9 @@ Advice from extensions, while you write:
     an `INSERT` or a view), a `BETWEEN` that ends a range of timestamps
     at midnight,
     and, when you turn it on in its options, a division of two whole
-    numbers (`7 / 2` is 3).
+    numbers (`7 / 2` is 3). Each of these checks except `SELECT *` in a
+    view links to its section of the wiki's page or to PostgreSQL's
+    documentation.
   - [Naming convention checks](https://github.com/hercstack/plumesql/tree/main/extensions/Modeling/naming-checks)
     marks names that break your naming convention (below): a name in
     another case (`CustomerOrder` where you write snake_case) or in
