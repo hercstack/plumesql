@@ -272,6 +272,13 @@ The PostgreSQL Wiki and the documentation of your extensions:
   palette. To have the Documentation tab come into view every time a
   page opens, check **Show When a Page Opens** in the Documentation
   tab's **···** menu.
+- **Copy any code example with one click.** Every block of code in the
+  documentation now has a copy button in its top right corner. It shows
+  when you point at the block, or when you reach the button with the Tab
+  key, and copies the code exactly as written; the button turns green
+  for a moment to say it worked. The same button is on the code blocks
+  of an extension's page in the Extensions tab, of these release notes
+  in PlumeSQL, of a Markdown file's preview and of the Console.
 - **See how far a download has come.** While the documentation of a
   PostgreSQL version, the wiki or an extension downloads, the status bar
   says which one and how far it has come (`Downloading PostgreSQL 17,
