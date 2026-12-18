@@ -506,6 +506,18 @@ Reports:
 
 Files that define connections:
 
+- **Your diagrams, reports and dictionaries in one place.** The
+  Explorer now has three more groups at the top, under **Frequent**:
+  **Diagrams**, **Reports** and **Database Dictionaries**. Each lists
+  every file of its kind, wherever it is saved, also inside a folder you
+  have not opened, so you no longer have to look for them in the tree.
+  A group appears only once there is at least one such file, starts
+  folded and says how many files it holds. A report looks there as it
+  does under its script: how long ago its results were read, and its
+  errors if it has any. Each file stays in its own folder too. To hide a
+  group, right-click it and choose **Hide Diagrams** (or Reports, or
+  Database Dictionaries); to show it again, check it in the Explorer's
+  **···** menu or in the Explorer filter.
 - **A file with several connections unfolds into them.** PlumeSQL finds
   connections in your project's files: a `.env` file, a Docker Compose
   file, an `appsettings.json` and others. In the Explorer, a file that
