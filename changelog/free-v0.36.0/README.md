@@ -166,9 +166,10 @@ The PostgreSQL Wiki and the documentation of your extensions:
 - **The PostgreSQL Wiki beside the documentation.** The PostgreSQL Wiki
   (wiki.postgresql.org) is where the community writes down its advice:
   pages such as *Don't Do This*, *Lock Monitoring* and *Disk Usage*, and
-  many ready-made queries. The first time you read the documentation,
-  the Console asks once whether to add it: **Add**, **Later** or **Don't
-  Ask Again** (the new setting **PostgreSQL Wiki**). **Add** downloads
+  many ready-made queries. The first time you read the documentation
+  after starting PlumeSQL, the Console asks whether to add it: **Add**,
+  **Later** (it asks again the next time PlumeSQL starts) or **Don't Ask
+  Again** (the new setting **PostgreSQL Wiki**). **Add** downloads
   the pages of its useful categories, such as administration,
   performance, monitoring, SQL and its ready-made queries, replication,
   backup and indexes: about 300 pages and 5 MB on your disk, in about a
@@ -741,8 +742,9 @@ Advice from extensions, while you write:
 
 - **Extensions can now point out problems in your scripts as you
   write.** Until now only PlumeSQL's own checks did that. Now an
-  extension from the Marketplace can do it too, in the same way: a
-  dotted line under the words (a wavy one for what is likely a mistake),
+  extension from the Marketplace can do it too, in the same way: three
+  small dots under the start of the words (a wavy line for what is
+  likely a mistake),
   a hover that says why, and where the better form is certain, a fix in
   the Quick Fix list. Each one is also a row in the **Problems** tab,
   whose Code names the extension and its check, such as
@@ -780,7 +782,7 @@ Advice from extensions, while you write:
   [extension guide](https://github.com/hercstack/plumesql/blob/main/docs/GRIDJSSPEC.md)
   says how.
 
-![A script creating a table events with dotted lines under serial, timestamp, money, char(3) and offset, and a wavy line under 'now'; its hover reads "'now' in a DEFAULT is read once, when the statement runs: every row gets that moment, not its own. now() is read for each row. (dont-do-this/default-now)"; below, the Problems tab lists six rows, each with its fix, such as Write timestamptz, and its code, such as dont-do-this/timestamp](media/checks-hover.webp)
+![A script creating a table events with three small dots under serial, timestamp, money, char(3) and offset, and a wavy line under 'now'; its hover reads "'now' in a DEFAULT is read once, when the statement runs: every row gets that moment, not its own. now() is read for each row. (dont-do-this/default-now)"; below, the Problems tab lists six rows, each with its fix, such as Write timestamptz, and its code, such as dont-do-this/timestamp](media/checks-hover.webp)
 
 - **One naming convention, set once.** The new **Settings ▸ Naming**
   holds how you name things: the case (snake_case, camelCase or
@@ -899,7 +901,10 @@ psql, backups and restores, with options of your own:
   PlumeSQL 0.36.0).
 - **Tab lists the options and says what each does.** In PlumeSQL's
   terminal (zsh and bash), Tab after `pl psql` lists psql's options; in
-  zsh each comes with a short description. On the Console's line they
+  zsh each comes with a short description. (zsh completes after `pl`
+  only when its completion system is on, as it is in most setups; in a
+  zsh where it is not, the line PlumeSQL's terminal prints when it opens
+  now says how to turn it on.) On the Console's line they
   are suggested as you type, and hovering over one explains it.
   `pl help psql` lists them all.
 - **The connection stays the one you chose.** An option that would
