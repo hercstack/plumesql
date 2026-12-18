@@ -506,18 +506,28 @@ Reports:
 
 Files that define connections:
 
-- **Your diagrams, reports and dictionaries in one place.** The
-  Explorer now has three more groups at the top, under **Frequent**:
-  **Diagrams**, **Reports** and **Database Dictionaries**. Each lists
-  every file of its kind, wherever it is saved, also inside a folder you
-  have not opened, so you no longer have to look for them in the tree.
+- **Your diagrams, reports, dictionaries and data files in one place.**
+  The Explorer now has four more groups at the top, under **Frequent**:
+  **Diagrams**, **Reports**, **Database Dictionaries** and **Data
+  Files** (CSV and TSV files and Excel workbooks). Each lists every file
+  of its kind, wherever it is saved, also inside a folder you have not
+  opened, so you no longer have to look for them in the tree.
   A group appears only once there is at least one such file, starts
   folded and says how many files it holds. A report looks there as it
   does under its script: how long ago its results were read, and its
   errors if it has any. Each file stays in its own folder too. To hide a
-  group, right-click it and choose **Hide Diagrams** (or Reports, or
-  Database Dictionaries); to show it again, check it in the Explorer's
-  **···** menu or in the Explorer filter.
+  group, right-click it and choose **Hide Diagrams** (or Reports,
+  Database Dictionaries, Data Files); to show it again, check it under
+  **Roots** in the Explorer's **···** menu, or in the Explorer filter.
+- **A shorter Explorer menu.** The Explorer's **···** menu had grown to
+  more than twenty rows. The switches you set once and leave alone are
+  now one level down, in three groups: **Roots** (which groups the
+  Explorer shows, and Clear Frequent), **Show on Rows** (File
+  Statistics, Descriptions, Connections, Statements) and **Sort By**
+  (Name, Size, Modified). Nothing was removed, and every switch keeps
+  the setting it had.
+
+![The Explorer with the groups Diagrams, Reports, Database Dictionaries and Data Files at the top, Data Files unfolded to three CSV and TSV files; beside it the Explorer's menu, with Roots unfolded to Frequent, Scripts, Workspace Scripts, Workspace Files, Diagrams, Reports, Database Dictionaries and Data Files, each checked](media/explorer-menu-roots.webp)
 - **A file with several connections unfolds into them.** PlumeSQL finds
   connections in your project's files: a `.env` file, a Docker Compose
   file, an `appsettings.json` and others. In the Explorer, a file that
