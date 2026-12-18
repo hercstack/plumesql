@@ -272,6 +272,11 @@ The PostgreSQL Wiki and the documentation of your extensions:
   palette. To have the Documentation tab come into view every time a
   page opens, check **Show When a Page Opens** in the Documentation
   tab's **···** menu.
+- **Bookmark the page you are reading.** Right-click a page of the
+  documentation, or open its **More actions** menu, and choose **Pin to
+  Top**: the page goes to **Pinned** at the top of the Documentation
+  tab, one click away from then on. On a pinned page the same place
+  offers **Unpin from Top**.
 - **Copy any code example with one click.** Every block of code in the
   documentation now has a copy button in its top right corner. It shows
   when you point at the block, or when you reach the button with the Tab
@@ -542,6 +547,27 @@ Tabs:
   tooltip), then its search and its buttons. In a narrow tab, the
   buttons of a report and of a Database Dictionary keep only their
   icons, and the title stays.
+- **A right click shows what you can do where you clicked.** In 0.35.0
+  a right click in some places showed PlumeSQL's general menu (Command
+  Palette, New Script, Settings, Welcome, Join Us on Discord and so on),
+  which had nothing to do with what was under the pointer. Now:
+  - the header of a report shows the report's menu (**Refresh
+    Results**, **Update from the Script**, **Open Script** and the
+    rest), and the header of a Database Dictionary the dictionary's;
+  - a page such as Settings, System, the connection editor or a
+    reference shows **Copy** for the text you selected, **Copy Code**
+    on a block of code, **Search the Page** and the text size and width;
+  - the preview of a Markdown file shows **Copy**, **Copy Code**,
+    **Preview**, **Split** or **Source**, **Reveal in Explorer**, **Copy
+    Path**, **Copy Relative Path**, the text size and width and the
+    Markdown settings;
+  - the header of the bottom panel shows the menu of the tab it shows;
+  - in the status bar, the connection, the parser, the search_path and
+    the selection open the same menu a click opens, and anywhere else
+    the status bar shows the list of buttons you can place in the title
+    bar, the list that decides which of them the status bar carries;
+  - the bar you drag to resize a pane shows no menu, and neither does
+    the dimmed window behind an open dialog.
 - **A tab shows its connection's icon.** When you have chosen an icon
   for a connection, or for the group it is in, the tab of a script on
   that connection now shows the icon after the small "SQL" label, in the
