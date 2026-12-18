@@ -1025,6 +1025,25 @@ Your database's objects:
   from everyone (PUBLIC) included. Both follow the setting **Include
   privileges** (Snapshot settings), which is on unless you turned it off.
 
+Updates:
+
+- **An update downloading in one window shows in the others.** In the
+  desktop app, every PlumeSQL window is a program of its own. Until now,
+  when you pressed **Download Update** in one window, the others knew
+  nothing about it: they kept offering **Download Update**, and pressing
+  it there downloaded the same update a second time. Now the other
+  windows show **Downloading in another window** with its percent in the
+  status bar, and the app menu and the System page say the same; none of
+  them starts a second download. When the download is finished they say
+  that the update is downloaded in the other window. After that window
+  restarts to update, or is closed, the other windows offer **Restart to
+  Update**, which restarts that window into the new version. The Console
+  says each of these steps once. If the window that was downloading is
+  closed before it finishes, the others offer **Download Update** again
+  about half a minute later.
+
+![A PlumeSQL window whose status bar reads Downloading in another window 42%… beside See Notes, and whose Console says Another PlumeSQL window is downloading PlumeSQL 0.37.0](media/update-other-window.webp)
+
 ## Fixed
 
 Writing PL/pgSQL:
