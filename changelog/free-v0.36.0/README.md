@@ -618,6 +618,20 @@ The Connections tree:
   connection's editor at that setting, or the file the connection was
   found in. What you unfold is unfolded again when you come back to the
   workspace.
+- **Another connection's tables, views and functions, right in the
+  tree.** A connection's unfolded details now end with **Objects**.
+  Unfold it to browse that connection's objects (its schemas, tables,
+  views, functions and the rest) as in the Objects tab, without changing
+  which connection a tab uses. A table or a function you open from there
+  opens on that connection. The objects come from the copy of the
+  database's structure that PlumeSQL keeps on your computer (the DDL
+  snapshot), so unfolding them never contacts the server. When there is
+  no such copy yet, it says **No DDL snapshot yet** with a **Build
+  Snapshot** button, and the right-click menu of Objects has **Refresh
+  Snapshot**. What you unfold there is apart from the Objects tab, and
+  it comes back when you return to the workspace. From the keyboard,
+  Down or Right goes into it, and Up from its first line, Left or Escape
+  comes back to Objects.
 - **Notes on a connection, with an end.** A note says what is happening
   to a connection right now ("the migration runs until noon, do not
   touch"), apart from its description, which says what the connection
