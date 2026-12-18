@@ -1035,6 +1035,48 @@ Your database's objects:
   from everyone (PUBLIC) included. Both follow the setting **Include
   privileges** (Snapshot settings), which is on unless you turned it off.
 
+A highlighter for what you read:
+
+- **Mark text the way you would on paper.** The title bar has a new
+  **Highlighter** button, beside the Discord link. It opens a small
+  window with five pens (yellow, green, pink, orange and blue) and an
+  eraser. Click a pen, then select text with the mouse: the text you
+  selected is highlighted in that color, and the pen is put down again.
+  Each stroke takes one click on a pen. While a pen is in your hand the
+  pointer is a pen in its color, and Esc puts it down without marking
+  anything.
+- **Where it works.** In the pages of the documentation, in the preview
+  of a Markdown file, in the text of a saved file in the editor (a
+  script or any other), in the SQL of a database object, and on
+  PlumeSQL's own pages: Settings, a connection's settings, System, About
+  and Welcome. Over anything else (a diagram, the grid of a CSV or Excel
+  file, a picture) the pens are dimmed and the window says that nothing
+  in the tab can be highlighted. A script you have not saved yet has to
+  be saved first, and the window says so.
+- **Removing and overlapping.** Click the eraser, then a highlight, to
+  remove it. When a new stroke crosses an older one, the new color
+  covers the part they share and the rest of the older one stays.
+- **Lighter or stronger.** The **Strength** slider in the same window
+  makes every highlight lighter or stronger at once, those you made
+  earlier too. A double-click on it returns to the strength it started
+  with.
+
+![A Markdown note in PlumeSQL with three lines highlighted in yellow and a part in the middle in green; above it the Highlighter window with five pens in yellow, green, pink, orange and blue, an eraser, the Strength slider at 100 % and the line Pick a pen, then select text](media/highlighter.webp)
+
+- **Every highlight in one list.** Once you have made one, the Explorer
+  shows a **Highlights** group. Each row is a paragraph or a statement
+  with its highlighted parts in their colors, and under it the name of
+  the document it is in. Click a row to open that document at the
+  highlight; the X on the row removes it. The pen on the group's own row
+  opens the Highlighter window from there.
+- **Nothing is written into your files.** Highlights are kept by
+  PlumeSQL on your computer, never in the file you marked and never in
+  your project's folder. Those in a workspace's files show in that
+  workspace; those in the documentation, on PlumeSQL's pages and in a
+  database object's SQL show in every workspace.
+
+![The Explorer's Highlights group: a row with a query whose words from orders are highlighted in blue, under it orders.sql; below, a paragraph of notes.md highlighted in yellow and green; the same from orders is highlighted in the script open beside it](media/highlighter-explorer.webp)
+
 Updates:
 
 - **An update downloading in one window shows in the others.** In the
