@@ -231,6 +231,27 @@ the server agrees:
 At the end of each working day, everything above runs from start to
 finish.
 
+### What the budgets are for: 0.36.0, before and after
+
+The same scenarios say what a change bought. Before 0.36.0 we profiled
+typing, the Explorer and the diagrams, changed what the profiles named,
+and measured again with the same tests on the same computer, in Chrome:
+
+| What you do | Before | After |
+|---|---|---|
+| Type 60 characters quickly in a script of 6,000 lines (PlumeSQL's own work for all of them) | 0.55 s | 0.29 to 0.35 s |
+| Press one key in a script of 1,500 statements | 16.3 ms | 10.3 to 11.1 ms |
+| Press one key inside a function's body, in a file of 300 functions | 14.9 ms | 9.6 to 9.9 ms |
+| Close a folder in an Explorer showing 6,000 files | 0.37 s | 0.09 to 0.11 s |
+| Open it again | 0.38 s | 0.12 to 0.13 s |
+| Drag a table on a diagram of 300 tables (time between two pictures) | 0.10 s | 0.05 s |
+| Select All on that diagram | 0.87 s | 0.24 s |
+
+"After" is the range over three to six runs; the diagram's rows are one
+run each. What we measured and did not manage to make faster yet
+(switching between two very large scripts, opening every folder of a
+6,000-file workspace at once) is on the list for the next versions.
+
 ## Who makes it
 
 PlumeSQL is made by [Vedran Bilopavlović](https://github.com/vbilopav)
