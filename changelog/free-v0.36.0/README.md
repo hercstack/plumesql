@@ -241,15 +241,37 @@ The PostgreSQL Wiki and the documentation of your extensions:
   objects PlumeSQL last read with an older version has no extension
   versions recorded yet: its row says so, and the versions are recorded
   the next time that connection's objects are refreshed.
-- **Each book has its own icon.** PostgreSQL's own documentation shows
-  its elephant, the wiki a W, and each extension's documentation a
-  picture of what the extension does: a globe for PostGIS, a chart for
-  TimescaleDB, connected servers for Citus, a hexagon for H3 and so on,
-  in the Documentation tab, on the System page and in a page's header.
+- **Every page says which documentation it is from.** Every row of the
+  Documentation tab carries the icon of its documentation: PostgreSQL's
+  elephant, the wiki's W, or one puzzle piece for the documentation of
+  any extension, which tells you the page comes from an extension. That
+  holds for the pages of the contents, for **Pinned**, **Frequent** and
+  **Recent**, and for every search result and each group of results; a
+  section inside a page keeps its own mark. The same icons stand on the
+  System page and in a page's header. If you would rather tell the
+  extensions apart, set **Icons of the extensions' documentation** to
+  **each** in Settings: every extension's documentation then shows a
+  picture of what the extension does (a globe for PostGIS, a chart for
+  TimescaleDB, connected servers for Citus, a hexagon for H3 and so on).
   The new versions of the five themes in the Marketplace that draw
   pictures (Lucide Objects, Duotone Objects, Blue Hour, Green Screen and
-  Paper and Ink) draw these too, in their own colors, and the
+  Paper and Ink) draw all of these in their own colors, the shared
+  puzzle piece and the download in the status bar included, and the
   Documentation tab's icon with them.
+- **One search for all the documentation you have.** The search in the
+  Documentation tab also searches the PostgreSQL Wiki and every
+  extension's documentation you have downloaded. Each one's results come
+  under a heading of their own (**On the PostgreSQL Wiki**, **In the
+  PostGIS 3.6 documentation**) with its icon. The field now says
+  **Search the documentation**, and its tooltip lists everything it
+  searches.
+- **Show in Documentation.** Opening a page of the documentation leaves
+  the sidebars as they are. To see the page in the Documentation tab's
+  contents, choose **Show in Documentation** in the page's **More
+  actions** menu, or **PlumeSQL: Show in Documentation** in the command
+  palette. To have the Documentation tab come into view every time a
+  page opens, check **Show When a Page Opens** in the Documentation
+  tab's **···** menu.
 - **See how far a download has come.** While the documentation of a
   PostgreSQL version, the wiki or an extension downloads, the status bar
   says which one and how far it has come (`Downloading PostgreSQL 17,
@@ -262,7 +284,7 @@ The PostgreSQL Wiki and the documentation of your extensions:
   read its pages, **Update** leaves the documentation on your disk as it
   was, and the Console says that the site changed.
 
-![System ▸ Documentation: the Documentation tab on the left with PostGIS 3.6, TimescaleDB, pgvector 0.8.6 and HypoPG (newest), each with its own icon; on the right the list of extension documentation, each row with its icon, its connection and installed version (postgres, 3.6.4), its state and Download, Update or Delete](media/docs-extensions.webp)
+![System ▸ Documentation: the Documentation tab on the left with PostGIS 3.6, TimescaleDB, pgvector 0.8.6 and HypoPG (newest), each with its own icon (Icons of the extensions' documentation set to each); on the right the list of extension documentation, each row with its icon, its connection and installed version (postgres, 3.6.4), its state and Download, Update or Delete](media/docs-extensions.webp)
 
 Reusing queries in your scripts:
 

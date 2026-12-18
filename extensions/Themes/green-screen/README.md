@@ -4,7 +4,7 @@ A dark theme after the green phosphor terminals of the seventies and eighties. I
 
 - **The window's colors.** Green text on black, with amber for what asks for attention and for the editor's keywords.
 - **The text.** The title bar, the tabs, the sidebars, the editor's toolbar, the bottom panel and the status bar are all written in the code font, so the whole window reads like a terminal. Comments under the rows of the trees stand upright in a dimmer green, statistics are amber, and the names of tables are bold. Corners are square and floating windows cast a hard shadow.
-- **The icons.** Line pictures from the Lucide icon set in two greens, amber and one red: every kind of database object in the Objects tab, the files and folders of the Explorer, the tabs and Search, most of the window's own icons, and the Documentation's books (the PostgreSQL Wiki and each extension's manual with a picture of its own, a few drawn in Lucide's style).
+- **The icons.** Line pictures from the Lucide icon set in two greens, amber and one red: every kind of database object in the Objects tab, the files and folders of the Explorer, the tabs and Search, most of the window's own icons, and the Documentation's books (the PostgreSQL Wiki, the extensions' manuals by one shared picture, PlumeSQL 0.36.0's default, or each with a picture of its own, a few drawn in Lucide's style, and a documentation download in progress).
 
 ## Use it
 

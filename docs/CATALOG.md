@@ -519,8 +519,10 @@ dots of the menu buttons), `app.run` (Run beside the editor),
 The Documentation's books are `docs.` and the book (PlumeSQL 0.36.0 and
 later): `docs.postgresql` (PostgreSQL's own documentation, the elephant,
 whose picture is longer than a theme's may be, so a theme leaves it to
-PlumeSQL), `docs.wiki`, `docs.book` (an extension's manual with no picture
-of its own) and each extension's by its name with dashes for its
+PlumeSQL), `docs.wiki`, `docs.extension` (every extension's manual, the
+one picture shown by default), and, shown when the user's setting asks
+for each extension's own, `docs.book` (an extension's manual with no
+picture of its own) and each extension's by its name with dashes for its
 underscores (`docs.postgis`, `docs.pg-cron`, `docs.pg-stat-monitor`).
 The app holds every name it draws (generated from its own components,
 about 290 of them), and the simplest way to read them is to write them
