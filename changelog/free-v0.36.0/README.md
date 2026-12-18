@@ -1032,9 +1032,9 @@ Updates:
   when you pressed **Download Update** in one window, the others knew
   nothing about it: they kept offering **Download Update**, and pressing
   it there downloaded the same update a second time. Now the other
-  windows show **Downloading in another window** with its percent in the
-  status bar, and the app menu and the System page say the same; none of
-  them starts a second download. When the download is finished they say
+  windows show **Downloading** with its percent in the status bar, the
+  app menu and the System page, as the window that downloads does; none
+  of them starts a second download. When the download is finished they say
   that the update is downloaded in the other window. After that window
   restarts to update, or is closed, the other windows offer **Restart to
   Update**, which restarts that window into the new version. The Console
@@ -1042,7 +1042,7 @@ Updates:
   closed before it finishes, the others offer **Download Update** again
   about half a minute later.
 
-![A PlumeSQL window whose status bar reads Downloading in another window 42%… beside See Notes, and whose Console says Another PlumeSQL window is downloading PlumeSQL 0.37.0](media/update-other-window.webp)
+![A PlumeSQL window whose status bar reads Downloading 42%… beside See Notes, and whose Console says Another PlumeSQL window is downloading PlumeSQL 0.37.0](media/update-other-window.webp)
 
 ## Fixed
 
