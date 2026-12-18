@@ -1096,6 +1096,47 @@ Updates:
 
 ![A PlumeSQL window whose status bar reads Downloading 42%… beside See Notes, and whose Console says Another PlumeSQL window is downloading PlumeSQL 0.37.0](media/update-other-window.webp)
 
+Speed:
+
+- **Typing in a long script is lighter.** While you type, PlumeSQL keeps
+  several things beside your code up to date: the Problems list, the
+  marks under the code, the quick fixes, the toolbar. They used to be
+  worked out again on every key you pressed. Now they wait for the short
+  pause when you stop typing, and the script is divided into its
+  statements again only from the place you edited, not from its first
+  line. We measured the work PlumeSQL does for one key, before and after
+  the change, in the same script on the same computer: in a script of
+  1,500 statements it fell from 16.3 to about 10.5 thousandths of a
+  second, and inside the body of a function, in a file of 300 functions,
+  from 14.9 to about 9.8.
+- **Folding a folder in a big Explorer is quicker.** With 6,000 files
+  showing, closing a folder took about 0.37 seconds and now takes about
+  0.1; opening it again took 0.38 and now takes about 0.13. PlumeSQL used
+  to read the folders from the disk again each time; now it reads a
+  folder only the first time you open it. When you come back to the
+  window, save a file or run a program in the terminal, and the files
+  turn out to be the same as before, the Explorer is left as it is.
+- **A big diagram moves more smoothly.** On a diagram of 300 tables and
+  about 600 lines, dragging a table drew a new picture about every 0.1
+  seconds and now draws one about every 0.05; **Select All** took 0.87 seconds and now
+  takes 0.24; while you move from table to table with the arrow keys,
+  the wait for the next picture fell from 0.14 to 0.09 seconds. A line
+  that did not move is no longer drawn again.
+
+| What you do | Before | After |
+|---|---|---|
+| Type 60 characters quickly in a script of 6,000 lines (PlumeSQL's own work for all of them) | 0.55 s | 0.29 to 0.35 s |
+| Press one key in a script of 1,500 statements | 16.3 ms | 10.3 to 11.1 ms |
+| Press one key inside a function's body, in a file of 300 functions | 14.9 ms | 9.6 to 9.9 ms |
+| Close a folder in an Explorer showing 6,000 files | 0.37 s | 0.09 to 0.11 s |
+| Open it again | 0.38 s | 0.12 to 0.13 s |
+| Drag a table on a diagram of 300 tables (time between two pictures) | 0.10 s | 0.05 s |
+| Select All on that diagram | 0.87 s | 0.24 s |
+
+A ms is a thousandth of a second. Each number was measured in Chrome
+on one computer, by the same test before and after; "after" is the
+range over three to six runs, the diagram's rows are one run each.
+
 ## Fixed
 
 Writing PL/pgSQL:
