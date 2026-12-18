@@ -631,7 +631,10 @@ The Connections tree:
   Snapshot**. What you unfold there is apart from the Objects tab, and
   it comes back when you return to the workspace. From the keyboard,
   Down or Right goes into it, and Up from its first line, Left or Escape
-  comes back to Objects.
+  comes back to Objects. The five themes in the Marketplace that draw
+  pictures (Lucide Objects, Duotone Objects, Blue Hour, Green Screen and
+  Paper and Ink) give Objects the same picture as the Objects tab, from
+  their new versions on.
 - **Notes on a connection, with an end.** A note says what is happening
   to a connection right now ("the migration runs until noon, do not
   touch"), apart from its description, which says what the connection
