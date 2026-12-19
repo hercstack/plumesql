@@ -214,6 +214,8 @@ The PostgreSQL Wiki and the documentation of your extensions:
   the server.
   It can also ask which documentation is on your disk, and gets the
   list: PostgreSQL's versions, the wiki and each extension's.
+  A long page answers with its beginning and a list of its parts, so the
+  AI tool reads one option of a command or one setting, not the page.
 - **Hovers that read your extension's documentation.** With an
   extension's documentation on your disk, resting the pointer on one of
   its functions shows what the function does, its arguments with their
