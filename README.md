@@ -204,30 +204,32 @@ structure does not hold, such as sizes and statistics.
 
 | Tool | Tokens | Cost | Time | Right answers |
 |---|---|---|---|---|
-| PlumeSQL | 309,441 | $0.50 | 132 s | 74 of 80 |
+| PlumeSQL, Run read-only statements on | 309,441 | $0.50 | 132 s | 74 of 80 |
 | DBHub 2.3.0 | 381,149 | $0.76 | 186 s | 71 of 80 |
 | psql, with web search | 432,101 | $0.63 | 190 s | 69 of 80 |
+| PlumeSQL, the switch off (as installed) | 480,594 | $0.65 | 156 s | 53 of 80 |
 | Postgres MCP Pro 0.3.0 | 517,257 | $0.77 | 207 s | 71 of 80 |
 
 Tokens, cost and time are sums over the 16 questions of each question's
 median of its five runs; right answers count all 80 answers. On 6
 questions about PostgreSQL's and PostGIS's documentation, PlumeSQL used
-the fewest tokens (134,305) and was the fastest; psql with web search
-cost less ($0.16 against $0.20).
+the fewest tokens (134,305) and was the fastest, but there psql with web
+search cost less ($0.16 against $0.20).
 
 How: Claude Code with Claude Sonnet 5.5, on 2026-12-19, against a test
 database of 234 tables in 12 schemas, with a development build of
 PlumeSQL 0.36.0. The questions, with their answers and how each is
 graded, were written before any run by an AI agent that had seen
 neither the tools nor earlier results. AI agents graded every answer
-first without knowing which tool gave it, and PlumeSQL stays first on
-right answers however their close calls are read. What this does not
+first without knowing which tool gave it, and PlumeSQL with the switch
+on stays first on right answers however their close calls are read. What this does not
 show: other models, longer sessions, or your database. PlumeSQL was
 improved on earlier sets of questions, while the other tools ran as they
 ship, and in the measurement the statements PlumeSQL ran went through a
-window nobody was watching. Without **Run read-only statements**, as
-PlumeSQL ships, it was still faster than the other tools, but not the
-cheapest, and it cannot answer what only the database knows.
+window nobody was watching. With the switch off, as PlumeSQL is
+installed, it was still faster than the other tools, but psql cost less
+and it got fewer answers right, mostly because it cannot read what only
+the database holds: its sizes, its statistics and the rows themselves.
 
 ## Privacy
 
