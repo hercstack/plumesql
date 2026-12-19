@@ -1,8 +1,13 @@
 # <img src="docs/images/logo.png" alt="" height="24"> PlumeSQL
 
+> **The development environment for PostgreSQL professionals and AI agents.**
+>
 > A desktop IDE for PostgreSQL, and only PostgreSQL. It reads your SQL
 > with PostgreSQL's own parser, has your server check it as you type,
-> and turns a SQL file into a tool. Free, a 16 MB download, no account.
+> and turns a SQL file into a tool. An AI tool such as Claude Code works
+> through it too: it reads your database's structure and PostgreSQL's
+> documentation from PlumeSQL, and what it runs, it runs in the window,
+> on your screen. Free, a 16 MB download, no account.
 
 > [!IMPORTANT]
 > **PlumeSQL is in beta.** A new release comes about every week, each
