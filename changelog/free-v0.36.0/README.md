@@ -208,6 +208,12 @@ The PostgreSQL Wiki and the documentation of your extensions:
 
   Each is a book of its own in the Documentation tab, the search answers
   from it, and AI tools read it through the MCP server's `docs` tool.
+  An AI tool asks for it by the extension's name (`postgis`, with the
+  connection's name before it when you have several) and gets the documentation of the version that
+  database has installed, as PlumeSQL last read it, without contacting
+  the server.
+  It can also ask which documentation is on your disk, and gets the
+  list: PostgreSQL's versions, the wiki and each extension's.
 - **Hovers that read your extension's documentation.** With an
   extension's documentation on your disk, resting the pointer on one of
   its functions shows what the function does, its arguments with their
@@ -900,7 +906,8 @@ psql, backups and restores, with options of your own:
   extensions in the Extensions tab to get it (their version 1.1.0 needs
   PlumeSQL 0.36.0).
 - **Tab lists the options and says what each does.** In PlumeSQL's
-  terminal (zsh and bash), Tab after `pl psql` lists psql's options; in
+  terminal (zsh and bash), Tab after `pl psql -` lists psql's short
+  options and after `pl psql --` its long ones; in
   zsh each comes with a short description. (zsh completes after `pl`
   only when its completion system is on, as it is in most setups; in a
   zsh where it is not, the line PlumeSQL's terminal prints when it opens
