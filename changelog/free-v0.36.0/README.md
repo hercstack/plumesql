@@ -216,6 +216,14 @@ The PostgreSQL Wiki and the documentation of your extensions:
   list: PostgreSQL's versions, the wiki and each extension's.
   A long page answers with its beginning and a list of its parts, so the
   AI tool reads one option of a command or one setting, not the page.
+- **AI tools ask about a whole database in one question.** Through the
+  MCP server an AI tool can now list any kind of object (tables, views,
+  indexes, foreign keys, triggers, functions, types) by a condition, such
+  as tables with no primary key, foreign keys with no index, or what
+  uses a type, and choose what it is told about each: columns, keys,
+  indexes, comments. It answers from what PlumeSQL last read of the
+  database, without contacting the server. Before, it read one schema
+  or one object at a time.
 - **Hovers that read your extension's documentation.** With an
   extension's documentation on your disk, resting the pointer on one of
   its functions shows what the function does, its arguments with their
