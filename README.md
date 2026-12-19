@@ -223,7 +223,7 @@ the server agrees:
 - **Speed has budgets.** More than 150 performance scenarios (starting,
   scrolling a large result, typing in a long script, drawing a diagram)
   fail when they take longer than their budget.
-- **More than 2,500 unit tests** cover the server and the interface.
+- **More than 2,800 unit tests** cover the server and the interface.
 - **Every extension in this repository** is installed in the running
   app, run on a disposable database, updated and removed; an error in
   the Console fails it.
