@@ -75,7 +75,9 @@ PostgreSQL has:
 - **Your database for AI tools.** A built-in MCP server gives Claude
   Code or Cursor your real structure, from what PlumeSQL has already
   read. Anything more is a switch you turn on, and runs in the PlumeSQL
-  window, where you see it.
+  window, where you see it. With the read on the database turned on, it
+  was the fastest, the cheapest and the most often right of the tools we
+  measured ([how](#ai-tools-measured)).
 - **It works in your folder.** `plumesql .` opens the project you
   already have, finds its connections in `.env`, docker-compose, Django,
   Prisma, Rails or Spring, and keeps scripts, diagrams and extensions as
@@ -188,6 +190,44 @@ More, about a minute each:
 [Diagrams and the Database Dictionary](https://www.youtube.com/playlist?list=PLJSKXWfnqeb8)
 
 In the app, Help > Videos searches them all, step by step.
+
+## AI tools, measured
+
+We asked Claude Code 16 questions about a database's structure, the
+kind a developer asks while working: what an INSERT into a table must
+supply, which index serves a query, what a change would touch, which
+tables are the largest, three queries to write. Each question was asked
+five times, in a fresh session each time, through each tool on its own.
+PlumeSQL had its **Run read-only statements** switch on (the AI page),
+which lets an AI tool read from the database what PlumeSQL's copy of the
+structure does not hold, such as sizes and statistics.
+
+| Tool | Tokens | Cost | Time | Right answers |
+|---|---|---|---|---|
+| PlumeSQL | 309,441 | $0.50 | 132 s | 74 of 80 |
+| DBHub 2.3.0 | 381,149 | $0.76 | 186 s | 71 of 80 |
+| psql, with web search | 432,101 | $0.63 | 190 s | 69 of 80 |
+| Postgres MCP Pro 0.3.0 | 517,257 | $0.77 | 207 s | 71 of 80 |
+
+Tokens, cost and time are sums over the 16 questions of each question's
+median of its five runs; right answers count all 80 answers. On 6
+questions about PostgreSQL's and PostGIS's documentation, PlumeSQL used
+the fewest tokens (134,305) and was the fastest; psql with web search
+cost less ($0.16 against $0.20).
+
+How: Claude Code with Claude Sonnet 5.5, on 2026-12-19, against a test
+database of 234 tables in 12 schemas, with a development build of
+PlumeSQL 0.36.0. The questions, with their answers and how each is
+graded, were written before any run by an AI agent that had seen
+neither the tools nor earlier results. AI agents graded every answer
+first without knowing which tool gave it, and PlumeSQL stays first on
+right answers however their close calls are read. What this does not
+show: other models, longer sessions, or your database. PlumeSQL was
+improved on earlier sets of questions, while the other tools ran as they
+ship, and in the measurement the statements PlumeSQL ran went through a
+window nobody was watching. Without **Run read-only statements**, as
+PlumeSQL ships, it was still faster than the other tools, but not the
+cheapest, and it cannot answer what only the database knows.
 
 ## Privacy
 

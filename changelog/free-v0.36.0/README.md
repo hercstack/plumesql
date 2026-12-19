@@ -224,6 +224,26 @@ The PostgreSQL Wiki and the documentation of your extensions:
   indexes, comments. It answers from what PlumeSQL last read of the
   database, without contacting the server. Before, it read one schema
   or one object at a time.
+- **AI tools can read the database itself, with one switch.** With
+  **Run read-only statements** on (the AI page, off until you turn it
+  on), an AI tool reads from the database what PlumeSQL's copy of its
+  structure does not hold, such as how large a table is, the statistics
+  PostgreSQL keeps, or a setting of the server. Each read is one
+  statement that only reads, run in a tab named AI query that you see,
+  and never on a connection of the Production group. Before, it needed
+  **Window** turned on too. While it is off, the AI page offers it
+  beside the Claude Code command, with **Turn On**, and an AI tool that
+  asks for something only the database knows is told so in one line,
+  instead of searching for it.
+- **Measured against other tools.** We asked Claude Code 16 questions
+  about a test database's structure, five times each, through PlumeSQL
+  with **Run read-only statements** on, DBHub, Postgres MCP Pro (two
+  other MCP servers for PostgreSQL) and psql with web search. PlumeSQL
+  used the fewest tokens (309,441; DBHub 381,149), cost the least
+  ($0.50; psql $0.63), was the fastest (132 s; DBHub 186 s) and gave
+  the most right answers (74 of 80; DBHub and Postgres MCP Pro 71). How
+  it was measured, and what it does not show, is in
+  [the README](../../README.md#ai-tools-measured).
 - **Hovers that read your extension's documentation.** With an
   extension's documentation on your disk, resting the pointer on one of
   its functions shows what the function does, its arguments with their
