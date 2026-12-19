@@ -241,8 +241,12 @@ The PostgreSQL Wiki and the documentation of your extensions:
   other MCP servers for PostgreSQL) and psql with web search. PlumeSQL
   used the fewest tokens (309,441; DBHub 381,149), cost the least
   ($0.50; psql $0.63), was the fastest (132 s; DBHub 186 s) and gave
-  the most right answers (74 of 80; DBHub and Postgres MCP Pro 71). How
-  it was measured, and what it does not show, is in
+  the most right answers (74 of 80; DBHub and Postgres MCP Pro 71).
+  With the switch off, as PlumeSQL is installed, it was still faster
+  than the others, but psql cost less and it got fewer answers right
+  (53 of 80). On questions about the documentation, PlumeSQL used the
+  fewest tokens and was the fastest, but psql with web search cost less.
+  How it was measured, and what it does not show, is in
   [the README](../../README.md#ai-tools-measured).
 - **Hovers that read your extension's documentation.** With an
   extension's documentation on your disk, resting the pointer on one of
