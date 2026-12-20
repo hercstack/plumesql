@@ -89,12 +89,12 @@ At a glance, on macOS with Apple Silicon:
 | Price | Free for all use | Free for non-commercial use; commercial from EUR 109 a year | Free, open source |
 | Account | None | JetBrains Account | None |
 | Telemetry | None | Mandatory on the free licence | None documented |
-| Download | 18 MB | 1.03 GB | 235 MB |
+| Download | 17 MB | 1.03 GB | 235 MB |
 | Installed | 50 MB | 2.6 GB | 726 MB |
 | Databases | PostgreSQL | Many | PostgreSQL |
 | Tree and completion see your temp and uncommitted tables | By default | With a single shared session switched on | No |
 
-<sub>PlumeSQL's sizes are those of a 0.36.0 build, measured on 20 December 2026; the other tools' prices, terms and sizes as read and measured on 14 October 2026.</sub>
+<sub>PlumeSQL's sizes are those of 0.36.0, measured on 20 December 2026; the other tools' prices, terms and sizes as read and measured on 14 October 2026.</sub>
 
 **When your current tool is still the better choice.** PlumeSQL is young.
 Keep what you have, or keep it beside PlumeSQL, if you need databases
