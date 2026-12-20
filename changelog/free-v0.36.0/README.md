@@ -64,7 +64,7 @@ still does. F12 on a keyword or on one of PostgreSQL's own functions
 opens the whole page too, where it showed only an excerpt. The page is
 for your server's version of PostgreSQL, else for the latest release.
 
-![The hover over COPY in a script: "COPY · PostgreSQL reference" with a small icon to open it in the browser, then "COPY — copy data between a file and a table" and the command's syntax](media/docs-hover.webp)
+![The hover over COPY in a script: "COPY · PostgreSQL reference" with a small icon to open it in the browser, then "COPY: copy data between a file and a table" and the command's syntax](media/docs-hover.webp)
 
 ### Read it as in a browser
 
@@ -411,7 +411,7 @@ Tab after `pl` completes nothing, yet the line the terminal prints when
 it opens said it completes extension names. It now says how to turn
 completion on: `autoload -Uz compinit && compinit`.
 
-![PlumeSQL's terminal after typing pl psql -- and Tab: psql's long options listed one per line, each with what it does, such as --csv "CSV output" and --output "write query output to a file (asks first when a program gives it)"](media/pl-psql-options.webp)
+![PlumeSQL's terminal after Tab on pl psql's long options: psql's long options listed one per line, each with what it does, such as --csv "CSV output" and --output "write query output to a file (asks first when a program gives it)"](media/pl-psql-options.webp)
 
 ### The connection stays the one you chose
 
