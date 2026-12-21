@@ -1,11 +1,14 @@
 # PlumeSQL 0.36.1
 
-Fixes for choices made in one workspace (the folder PlumeSQL has open)
-that the global settings, the ones every workspace shares, quietly
-overruled.
+Fixes for a window that stopped answering for many seconds, and fixes
+for choices made in one workspace (the folder PlumeSQL has open) that the
+global settings, the ones every workspace shares, quietly overruled.
 
 ## Highlights
 
+- **Three causes of a frozen window, fixed:** several terminals showing,
+  several long queries running, and settings changed while an AI tool's
+  access to the window was on.
 - **A sidebar tab moves where you send it:** Move to Right Sidebar and a
   drag to the other sidebar work when the global settings place the tab
   somewhere else.
@@ -13,6 +16,42 @@ overruled.
   the tab went, with Undo.
 - **Turning a lens or a check back on works:** and so does emptying the
   Explorer filter's patterns.
+
+## Three causes of a frozen window, fixed
+
+In the desktop app, a click could go unanswered for many seconds: a
+switch that did not switch, an Explorer that did not list its files, a
+tab that did not connect. Nothing was wrong with the click. The window
+talks to PlumeSQL's own background program over a small number of
+connections, six at a time, and three things could take all of them, so
+everything else waited in line. All three are fixed. The times below were
+measured in the engine the desktop app uses on macOS.
+
+- **Changing settings while an AI tool's access was on.** With **Window**
+  or **Run read-only statements** turned on in the AI page's MCP server
+  settings (MCP is the way an AI tool such as Claude Code or Cursor talks
+  to PlumeSQL), every setting you changed, on any page, left one
+  connection busy for up to twenty seconds. After a few changes in a row
+  the next click waited up to 18 seconds.
+- **Several terminals on screen.** Each terminal that showed kept one
+  connection. With three terminals split in the panel, one more in the
+  editor area and an AI tool's access on, a click waited 5 to 11 seconds;
+  with six terminals showing, longer than 15 seconds, for as long as they
+  stayed on screen.
+- **Several long queries at once.** Each query kept one connection while
+  it ran. With five long queries running, a click waited longer than 12
+  seconds.
+
+Now the terminals and the AI tool's access share one connection, however
+many there are, and no more than three running queries keep a connection
+of their own; a fourth and further ones share that same one. Two
+connections stay free for your clicks. With six terminals showing, or
+seven long queries running, what a click asks is answered in a few
+thousandths of a second.
+
+Changing a setting also does less work than it did: it no longer makes
+the Explorer list its files again or the Connections tree read its
+connections again.
 
 ## A sidebar tab moves where you send it
 
