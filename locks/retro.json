@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "retro",
+  "kind": "theme",
+  "version": "1.2.0",
+  "plumesql": ">=0.35.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Themes/retro",
+  "files": [
+    {
+      "path": "retro.plumesql-theme.json",
+      "sha256": "9a4f62562b831d4fab38a145c3b7504da74e3c84582be614e021ff0852464e25",
+      "bytes": 14476
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/retro.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 233,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

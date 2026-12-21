@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "data-modeling",
+  "kind": "pack",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Packs/data-modeling",
+  "files": [
+    {
+      "path": "data-modeling.plumesql-pack.json",
+      "sha256": "baa336c12e42549ba7ec05b7c0bbff95147b3a6a793de812de3efcba5b32141b",
+      "bytes": 209
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 255,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

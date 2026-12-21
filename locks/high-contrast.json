@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "high-contrast",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Themes/high-contrast",
+  "files": [
+    {
+      "path": "high-contrast.plumesql-theme.json",
+      "sha256": "c9a4675fe3a943d5538ecf16a9698c9ee08e657cd01f79e4441b5be990d4021c",
+      "bytes": 2241
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/high-contrast.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 121,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "naming-checks",
+  "kind": "refactor",
+  "version": "1.0.0",
+  "plumesql": ">=0.36.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Modeling/naming-checks",
+  "files": [
+    {
+      "path": "naming-checks.plumesql.js",
+      "sha256": "b0c0df2176d11bc57d1facbf1e530224c61b44f8b46cb0b5e4067df3e69af3d8",
+      "bytes": 27509
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "scope": {
+    "for": [
+      "global"
+    ],
+    "query": []
+  },
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 281,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

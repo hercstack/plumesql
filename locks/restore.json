@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "restore",
+  "kind": "command",
+  "version": "1.1.0",
+  "plumesql": ">=0.36.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Backup and Tools/restore",
+  "files": [
+    {
+      "path": "restore.plumesql.run",
+      "sha256": "47adc741105154df0e531ea49d72612671a9208218ea08355b1ddd926c67a0e2",
+      "bytes": 660
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/restore.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 75,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

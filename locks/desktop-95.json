@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "desktop-95",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Themes/desktop-95",
+  "files": [
+    {
+      "path": "desktop-95.plumesql-theme.json",
+      "sha256": "e1d4c3e517b18274771203fdb81b38132e2d90b165cc9ba5cca3353a50f06d9f",
+      "bytes": 5824
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/desktop-95.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 237,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

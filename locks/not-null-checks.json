@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "not-null-checks",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Modeling/not-null-checks",
+  "files": [
+    {
+      "path": "not-null-checks.plumesql.js",
+      "sha256": "19880bd044fc7a92d7840482559543cda705058eb3170a64d3be660c512869e2",
+      "bytes": 9442
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 267,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

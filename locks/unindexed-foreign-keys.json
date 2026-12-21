@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "unindexed-foreign-keys",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Modeling/unindexed-foreign-keys",
+  "files": [
+    {
+      "path": "unindexed-foreign-keys.plumesql.js",
+      "sha256": "5cc8dc9a97b662391fb66cbecd49ccaf347a39b791d31c99c0aa02636bf6a1f7",
+      "bytes": 3762
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 272,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

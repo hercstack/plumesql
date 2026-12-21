@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "nord",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Themes/nord",
+  "files": [
+    {
+      "path": "nord.plumesql-theme.json",
+      "sha256": "969d545a15ea1dcd54e9ceb9a8f7c895560c52da16d9d811143e75884c331704",
+      "bytes": 1435
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/nord.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 129,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

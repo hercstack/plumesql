@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "night-owl",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Themes/night-owl",
+  "files": [
+    {
+      "path": "night-owl.plumesql-theme.json",
+      "sha256": "74006465803001fbd2c4e73e92cabdb4c1737166018480c2c1c05082a7118aa2",
+      "bytes": 2780
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/night-owl.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 128,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

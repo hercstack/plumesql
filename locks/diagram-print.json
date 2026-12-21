@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "diagram-print",
+  "kind": "diagram-style",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Diagram Styles/diagram-print",
+  "files": [
+    {
+      "path": "diagram-print.plumesql-diagram-style.json",
+      "sha256": "2b3ce78d0297408aea0b831a4e1357171182aa5e176004c2a1739a2c108f5c90",
+      "bytes": 449
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 260,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

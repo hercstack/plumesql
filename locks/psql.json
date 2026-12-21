@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "psql",
+  "kind": "command",
+  "version": "1.1.0",
+  "plumesql": ">=0.36.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Backup and Tools/psql",
+  "files": [
+    {
+      "path": "psql.plumesql.run",
+      "sha256": "a1ed790a34cb2bb0bb2fc3300a344e7cf04cdf9c31ee94df4e8fba4b2f95d2c9",
+      "bytes": 394
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/psql.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 71,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

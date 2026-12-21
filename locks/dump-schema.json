@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "dump-schema",
+  "kind": "command",
+  "version": "1.1.0",
+  "plumesql": ">=0.36.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Backup and Tools/dump-schema",
+  "files": [
+    {
+      "path": "dump-schema.plumesql.run",
+      "sha256": "7618723965a0cb59c710c7dbe16935b674128e506cd2fc21f46100f962ee2418",
+      "bytes": 297
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/dump-schema.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 33,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

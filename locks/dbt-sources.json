@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "dbt-sources",
+  "kind": "model",
+  "version": "1.0.0",
+  "plumesql": ">=0.34.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Documentation/dbt-sources",
+  "files": [
+    {
+      "path": "dbt-sources.plumesql.js",
+      "sha256": "670c653d067226a3fe78ea67af00fd7e8bd1ad2a585a4fd09acec5b88d330c18",
+      "bytes": 3624
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 257,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

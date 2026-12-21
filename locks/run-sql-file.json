@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "run-sql-file",
+  "kind": "command",
+  "version": "1.1.0",
+  "plumesql": ">=0.36.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Backup and Tools/run-sql-file",
+  "files": [
+    {
+      "path": "run-sql-file.plumesql.run",
+      "sha256": "f576dbabf2cb599d3f7970d965a8ef40a955166717c2790d86ccfcfc2c4c5f3e",
+      "bytes": 388
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/run-sql-file.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 80,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

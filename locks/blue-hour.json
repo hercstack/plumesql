@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "blue-hour",
+  "kind": "theme",
+  "version": "1.3.0",
+  "plumesql": ">=0.35.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Themes/blue-hour",
+  "files": [
+    {
+      "path": "blue-hour.plumesql-theme.json",
+      "sha256": "bd3d3cb5d2cf689a1a069ba1f28179990cf2e401be650875fe7b58c85c860ada",
+      "bytes": 1351
+    },
+    {
+      "path": "blue-hour.plumesql-icons.json",
+      "sha256": "e20e9a42c6b2722b10be281723cee7ab99b6ae610e5b056d816b2db119ee5517",
+      "bytes": 52740
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 274,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "ISC"
+}

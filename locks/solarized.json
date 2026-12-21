@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "solarized",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Themes/solarized",
+  "files": [
+    {
+      "path": "solarized.plumesql-theme.json",
+      "sha256": "488338c16b8b953bab26eecefe0cfc8070c42d77d900ce100c09db1e4f43d7c6",
+      "bytes": 2782
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/solarized.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 138,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "backup",
+  "kind": "command",
+  "version": "1.1.0",
+  "plumesql": ">=0.36.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Backup and Tools/backup",
+  "files": [
+    {
+      "path": "backup.plumesql.run",
+      "sha256": "ec8f9ab7ad08b751f6d32d1d3f33289ec5b93f2b264e68cbdc846095c88615de",
+      "bytes": 1007
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/backup.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 7,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

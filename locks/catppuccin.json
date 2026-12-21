@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "catppuccin",
+  "kind": "theme",
+  "version": "1.1.0",
+  "plumesql": ">=0.35.0",
+  "commit": "9197631f86b8d95c2bd577fe7a01a6e5945b2308",
+  "path": "Themes/catppuccin",
+  "files": [
+    {
+      "path": "catppuccin.plumesql-theme.json",
+      "sha256": "1046f7cb2c8623f54e3210d8065631036810d7e6064542944927ced76e530f59",
+      "bytes": 5271
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "demo": "media/catppuccin.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 108,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}
