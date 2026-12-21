@@ -1,0 +1,45 @@
+# PlumeSQL 0.37.0
+
+## Highlights
+
+- **Several databases behind one SSH server no longer fail together.**
+  The connections that reach their databases through the same SSH
+  server now share one SSH connection to it.
+- **A report's errors say where they are.** The Console names the
+  connection that did not answer and the lines of the statements that
+  did not run, and its button opens the script on the first of them.
+
+## Fixed
+
+- **Several databases behind one SSH server no longer fail together.**
+  When several connections reach their databases through the same SSH
+  server (an SSH tunnel, set in a connection's SSH section), each one
+  opened an SSH connection of its own. A report that runs on several of
+  them refreshes them at the same time, and the check that tells whether
+  a connection answers reaches several of them at once, so PlumeSQL
+  opened that many SSH connections to the same server in the same moment.
+  An SSH server that accepts only a few new connections at a time can
+  close the rest, and the Console filled with errors such as `ssh:
+  handshake failed: read: connection reset by peer` or `ssh: handshake
+  failed: EOF`. Now the connections that go through the same SSH server
+  with the same user and the same key or password share one SSH
+  connection to it, and the check goes through it too. **Test** in the
+  connection editor still opens one of its own, so it tests the settings
+  as you wrote them.
+- **A report's errors in the Console say which connection and which
+  statement.** When refreshing a report failed, the Console's entry
+  named neither the connection nor the statement, and its **Open the
+  file** button opened the report. Now:
+  - when a server did not answer, the entry names its connection, for
+    example *Refreshing the report of server-check.sql on reporting*, and
+    the lines of the statements that did not run;
+  - statements that failed with an error are listed by their lines and
+    connections;
+  - the button opens the script on the first statement that failed, for
+    example **Open server-check.sql at Line 5**;
+  - the entry is marked as the report's (`report`) instead of `files`.
+
+  ![A report whose connection does not answer: each statement's error in the report, and one Console entry, Refreshing the report of server-check.sql on reporting, marked report, with the server's error, the words The statements on lines 5 and 8 did not run, and a button Open server-check.sql at Line 5](media/report-console-entry.webp)
+
+  The Console's buttons that said **Open the file** or **Open at Line**
+  now name the file they open, wherever they stand.
