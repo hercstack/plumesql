@@ -9,6 +9,9 @@
   **AI** page shows what each connection allows.
 - **A script an AI tool writes for you is no longer lost when you close
   it.** Its tab shows it is not saved, and closing it asks first.
+- **What an AI tool does in the window works as when you do it
+  yourself.** Among the fixes: an AI tool no longer connects a script to
+  a connection of the **Production** group.
 - **Several databases behind one SSH server no longer fail together.**
   The connections that reach their databases through the same SSH
   server now share one SSH connection to it.
@@ -100,6 +103,41 @@
   the file. The AI tool cannot close it either: that stays your choice.
 
   ![A script an AI tool wrote, open-orders, its tab marked as not saved, and the question on closing it: Save open-orders? This temporary script is not saved anywhere, so closing it discards it. Save asks where to put it. With Cancel, Don't Save and Save](media/ai-script-close.webp)
+- **What an AI tool does in the window works as when you do it
+  yourself.** An AI tool connected to PlumeSQL's MCP server changes the
+  window with the same steps your own clicks take, and in some places it
+  did not:
+  - **Putting a script on a connection.** When an AI tool chose the
+    connection of a script, PlumeSQL connected to that database, as it
+    does when you pick a connection beside **Run**, while the AI tool was
+    told it had not connected. It could do this on a connection of the
+    **Production** group too, where an AI tool runs nothing. Now the AI
+    tool is told that choosing a connection connects to it, and it is
+    refused on the **Production** group and on a connection where **Run**
+    is off for AI tools. It can still write a `-- @connection` line into
+    the script, which connects when you run the script.
+  - **Its reads and its proposals.** The **AI query** tab in which an AI
+    tool reads the database, and the **AI proposal** script in which it
+    proposes changes, are now marked as not saved, and closing them asks
+    first, like the scripts it writes. An **AI query** tab you changed is
+    no longer closed by the AI tool's next read: the next read opens a
+    tab of its own.
+
+    ![Two AI query tabs, both marked as not saved. The first, in front, holds the AI tool's read of the open orders and a line added by hand below it, -- ask finance about 1003; the second holds the AI tool's next read](media/ai-query-kept.webp)
+  - **Writing into a script.** An AI tool could not write into a script
+    that starts with `-- @readonly`, although you can: that line makes
+    the script's connection read only, not its text. It can now. Where
+    the editor takes no typing (the source of an extension from the
+    **Marketplace**, say), the AI tool is told so, instead of being told
+    the text was written.
+  - **Copying an extension.** When an AI tool copied an extension to
+    **My Extensions**, the copy's main file now opens, as when you choose
+    **Copy to My Extensions**.
+  - **The theme.** A theme an AI tool chooses is now set as one you choose
+    in **Select Color Theme**, for every workspace.
+  - **A database object opened by name** opens in a tab of its own, as
+    from **Go to Tab or File**, instead of the preview tab that the next
+    preview replaces.
 - **Several databases behind one SSH server no longer fail together.**
   When several connections reach their databases through the same SSH
   server (an SSH tunnel, set in a connection's SSH section), each one
