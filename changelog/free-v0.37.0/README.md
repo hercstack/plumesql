@@ -11,6 +11,8 @@
 - **A switch shows its chosen side with a check mark.** On and Off,
   Hide and Show and the other choices that stand side by side no longer
   tell the chosen one by color alone.
+- **A shorter app menu.** Welcome, the videos, the release notes,
+  Discord and Report a Bug moved into a **Help** submenu.
 - **On macOS, PlumeSQL comes back in front after an update.** After
   **Restart to Update** the new version started behind the other open
   windows and looked as if it had not started.
@@ -24,6 +26,14 @@
   themes it was not clear which of two was chosen. Now the chosen one
   has a check mark before its word, and the others are written in
   dimmer text.
+- **A shorter app menu, with Help as a submenu.** The menu that opens
+  from the cog at the foot of the sidebar had grown to seventeen rows.
+  Six of them now stand in a **Help** submenu: **Welcome**, **Videos**,
+  **Show Release Notes**, **Release Notes for a Version…**, **Join Us on
+  Discord** and **Report a Bug…**. The menu that opens on a right-click
+  where nothing has a menu of its own has the same **Help** submenu in
+  place of the same six rows. The commands of the command palette are
+  unchanged.
 
 ## Fixed
 
