@@ -2,6 +2,11 @@
 
 ## Highlights
 
+- **What an AI tool may do, set per connection group and per
+  connection.** A group or a connection can let an AI tool read result
+  rows, run scripts or read the database, or hide itself from AI tools
+  altogether, and an AI tool can set this for you when you ask it. The
+  **AI** page shows what each connection allows.
 - **Several databases behind one SSH server no longer fail together.**
   The connections that reach their databases through the same SSH
   server now share one SSH connection to it.
@@ -19,6 +24,52 @@
 
 ## Changed
 
+- **What an AI tool may do, set per connection group and per
+  connection.** An AI tool such as Claude Code or Cursor, connected to
+  PlumeSQL's MCP server, is allowed what the **AI** page's switches say.
+  Three of them can now be set apart for a connection group or a single
+  connection: **Result rows** (the tool reads the first rows of a result
+  in the window), **Run** (it runs the active script and PlumeSQL's
+  commands, as your own **Run** does) and **Run read-only statements**
+  (it reads the database with one statement of its own that only reads).
+  They are in a new **AI** section of the connection's and the group's
+  editor, and for a connection on the **Properties** tab too. A
+  connection's own choice wins over its group's, and its group's over the
+  **AI** page. Result rows and Run still need **Window** on, on the
+  **AI** page, which stays one switch for the whole window. Below its
+  switches, the **AI** page now has a table, **What each connection
+  allows**: every connection with what an AI tool may do there right
+  now, and where it comes from (its own choice or its group's). Change a
+  switch on the page and the table shows at once which connections it
+  reaches. A switch that cannot apply to a connection is greyed in its
+  editor and says why: on a connection hidden from AI tools, and Run and
+  Run read-only statements on the Production group.
+
+  ![The AI page's switches, Result rows on, Run and Run read-only statements off, and below them the table What each connection allows: archive, hidden from AI tools by itself; sandbox in the group Local, Result rows on, Run off, Run read-only statements on by its own choice; billing in the group Production, hidden from AI tools by the group; orders in the group Staging, Result rows on, Run on by the group Staging, Run read-only statements off](media/ai-each-connection.webp)
+
+  ![The AI section of the editor of the connection orders: Visibility, with Hide from AI tools unticked, and What an AI tool may do, with Result rows ticked, inherited from the AI page, Run ticked, inherited from the group Staging, and Run read-only statements unticked, inherited from the AI page](media/ai-connection-section.webp)
+- **A whole connection group can be hidden from AI tools.** **Hide from
+  AI tools** was a connection's own, under **Properties** in its editor;
+  it is in the editor's new **AI** section now, and a group has it as
+  well, in the same place of the group's editor. A hidden group's
+  connections, and those of the groups inside it, are neither listed nor
+  described to an AI tool, and a connection in it cannot show itself
+  again. The **Production connections** switch of the **AI** page is
+  gone: the Production group that PlumeSQL creates is hidden from AI
+  tools this way instead. On the first start of 0.37.0, if that switch
+  was on **Hide**, as it was unless you changed it, the Production group
+  gets **Hide from AI tools**, and the Console says so, with a button
+  that opens the group. If you had chosen **Show**, the group stays
+  shown. Whether the Production group is hidden or not, an AI tool still
+  runs nothing on its connections.
+- **An AI tool can set these for you.** Asked to, an AI tool can turn
+  Result rows, Run or Run read-only statements on or off for a
+  connection or a group, and hide one from AI tools. Each change is an
+  entry in the Console with an **Undo** button. Hiding goes one way: once
+  a connection or a group is hidden, an AI tool can no longer reach it,
+  so only you can show it again, in its editor or with that entry's
+  **Undo**. An AI tool cannot turn on Run or Run read-only statements for
+  the Production group.
 - **A switch shows its chosen side with a check mark.** Where a setting
   offers a few choices side by side (On and Off, Hide and Show, the
   choices of the Appearance and AI pages and of the Properties tab), the
