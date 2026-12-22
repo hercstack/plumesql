@@ -7,6 +7,8 @@
   rows, run scripts or read the database, or hide itself from AI tools
   altogether, and an AI tool can set this for you when you ask it. The
   **AI** page shows what each connection allows.
+- **A script an AI tool writes for you is no longer lost when you close
+  it.** Its tab shows it is not saved, and closing it asks first.
 - **Several databases behind one SSH server no longer fail together.**
   The connections that reach their databases through the same SSH
   server now share one SSH connection to it.
@@ -88,6 +90,16 @@
 
 ## Fixed
 
+- **A script an AI tool writes for you is no longer lost when you close
+  it.** When an AI tool such as Claude Code, connected to PlumeSQL's MCP
+  server, wrote a new script into the window, its tab did not show that
+  the script was not saved anywhere, and closing the tab discarded it
+  without a question. Now such a script is marked as not saved on its
+  tab, and closing it asks whether to save it, as it does for a script
+  the Objects tree's **Script** menu writes. **Save** asks where to put
+  the file. The AI tool cannot close it either: that stays your choice.
+
+  ![A script an AI tool wrote, open-orders, its tab marked as not saved, and the question on closing it: Save open-orders? This temporary script is not saved anywhere, so closing it discards it. Save asks where to put it. With Cancel, Don't Save and Save](media/ai-script-close.webp)
 - **Several databases behind one SSH server no longer fail together.**
   When several connections reach their databases through the same SSH
   server (an SSH tunnel, set in a connection's SSH section), each one
