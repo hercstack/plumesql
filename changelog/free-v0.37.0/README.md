@@ -124,6 +124,11 @@
   had such a line without the `\.` line that ends its rows, PlumeSQL took
   everything below it for data: the Run links above those statements were
   gone, and Run All skipped them. They are read as SQL now.
+- **`COPY ... FROM STDIN` runs from a script.** It used to run without an
+  end, and stopping it closed the tab's connection to the database. Now
+  PlumeSQL sends the rows you write below it, up to a line with only `\.`,
+  the way psql does. With no rows below it, it stops at once with an error
+  that says so, and the connection stays open.
 - **An error in a script of several statements is marked where it is.**
   When you ran a whole script and a statement other than the first one
   failed, the red mark in the editor and the link in the **Messages**
