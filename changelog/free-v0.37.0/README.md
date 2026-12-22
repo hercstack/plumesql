@@ -55,6 +55,8 @@
   Result** and more. A press writes the question, with the SQL, its error
   and its tables, into the tool's prompt. Nothing is sent until you press
   Enter. For a connection you hid from AI tools, the bar adds nothing.
+
+  ![A statement that failed because of a misspelled column, o.totl, and beside it the view Claude Code. The bar above its terminal says Selection, lines 1 to 5, with the buttons Fix This Error and Explain. After a press on Fix This Error, the prompt holds the question, the statement, the error with PostgreSQL's hint, and the columns of the tables shop.orders and shop.customers](media/ai-tool-bar.webp)
 - **Copy for AI.** When a statement fails, its row in the **Messages**
   tab has a **Copy for AI** button. The same is in the right-click menu
   of a statement in the SQL editor and of any row in **Messages**. It
