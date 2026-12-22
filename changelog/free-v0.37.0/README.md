@@ -120,6 +120,10 @@
 
 ## Fixed
 
+- **Statements after a `COPY ... FROM STDIN` work again.** When a script
+  had such a line without the `\.` line that ends its rows, PlumeSQL took
+  everything below it for data: the Run links above those statements were
+  gone, and Run All skipped them. They are read as SQL now.
 - **An error in a script of several statements is marked where it is.**
   When you ran a whole script and a statement other than the first one
   failed, the red mark in the editor and the link in the **Messages**
