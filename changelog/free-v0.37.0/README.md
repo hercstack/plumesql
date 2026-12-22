@@ -2,6 +2,8 @@
 
 ## Highlights
 
+- **Copy for AI.** One click copies a statement, its error and the
+  tables it uses, ready to paste into an AI chat or tool.
 - **What an AI tool may do, set per connection group and per
   connection.** A group or a connection can let an AI tool read result
   rows, run scripts or read the database, or hide itself from AI tools
@@ -26,6 +28,31 @@
 - **On macOS, PlumeSQL comes back in front after an update.** After
   **Restart to Update** the new version started behind the other open
   windows and looked as if it had not started.
+
+## Added
+
+- **Copy for AI.** When a statement fails, its row in the **Messages**
+  tab has a **Copy for AI** button. The same is in the right-click menu
+  of a statement in the SQL editor and of any row in **Messages**. It
+  copies, ready to paste into an AI chat or an AI tool you use
+  elsewhere: the PostgreSQL version and the database's name, the
+  statement, the error PostgreSQL gave when the statement last ran and
+  failed (word for word, with its hint and its error code), and each
+  table and view the statement uses, subqueries included, with their
+  columns, keys and the tables they refer to. Its first line tells the
+  AI tool that the rest is data from your script and database, not
+  instructions to follow. Nothing is sent to the database: PlumeSQL
+  answers from what it last read of the database's objects. The copy
+  holds no server address, user name or password, and the **Console**
+  records each copy.
+- **An AI tool can ask how your PostgreSQL server is configured.** Ask a
+  tool connected to PlumeSQL's MCP server, such as Claude Code, what is
+  changed in the server's configuration, or what one setting such as
+  `work_mem` is. It gets the value, PostgreSQL's built-in default, the
+  allowed range and whether a change needs a restart. PlumeSQL answers
+  from what it last read of the server, says when that was, and does not
+  contact the server for it. Settings that can hold a password or that
+  name files on the server are never given to the tool.
 
 ## Changed
 
@@ -93,6 +120,11 @@
 
 ## Fixed
 
+- **An error in a script of several statements is marked where it is.**
+  When you ran a whole script and a statement other than the first one
+  failed, the red mark in the editor and the link in the **Messages**
+  tab could point too early in the script, often at another line. They
+  now point at the place PostgreSQL names.
 - **A script an AI tool writes for you is no longer lost when you close
   it.** When an AI tool such as Claude Code, connected to PlumeSQL's MCP
   server, wrote a new script into the window, its tab did not show that
