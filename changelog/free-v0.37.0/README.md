@@ -8,6 +8,9 @@
 - **A report's errors say where they are.** The Console names the
   connection that did not answer and the lines of the statements that
   did not run, and its button opens the script on the first of them.
+- **On macOS, PlumeSQL comes back in front after an update.** After
+  **Restart to Update** the new version started behind the other open
+  windows and looked as if it had not started.
 
 ## Fixed
 
@@ -43,3 +46,12 @@
 
   The Console's buttons that said **Open the file** or **Open at Line**
   now name the file they open, wherever they stand.
+- **On macOS, PlumeSQL comes back in front after Restart to Update.**
+  In the desktop app on macOS, after an update was downloaded and you
+  chose **Restart to Update**, the window closed and the new version
+  started in the background, behind the windows of the other apps that
+  were open. It looked as if PlumeSQL had not started; it was running,
+  and a click on its icon in the Dock showed its window. Now the new
+  version starts in front. The restart is done by the version you
+  update from, so the update to 0.37.0 itself still starts in the
+  background, and updates after it start in front.
