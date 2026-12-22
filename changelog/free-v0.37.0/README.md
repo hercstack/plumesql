@@ -8,9 +8,22 @@
 - **A report's errors say where they are.** The Console names the
   connection that did not answer and the lines of the statements that
   did not run, and its button opens the script on the first of them.
+- **A switch shows its chosen side with a check mark.** On and Off,
+  Hide and Show and the other choices that stand side by side no longer
+  tell the chosen one by color alone.
 - **On macOS, PlumeSQL comes back in front after an update.** After
   **Restart to Update** the new version started behind the other open
   windows and looked as if it had not started.
+
+## Changed
+
+- **A switch shows its chosen side with a check mark.** Where a setting
+  offers a few choices side by side (On and Off, Hide and Show, the
+  choices of the Appearance and AI pages and of the Properties tab), the
+  chosen one was told from the others by its color alone, and under some
+  themes it was not clear which of two was chosen. Now the chosen one
+  has a check mark before its word, and the others are written in
+  dimmer text.
 
 ## Fixed
 
