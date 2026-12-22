@@ -2,6 +2,10 @@
 
 ## Highlights
 
+- **Your AI tool inside PlumeSQL.** Set up Claude Code, or another AI
+  tool that runs in a terminal, and it gets a place of its own beside
+  your scripts, connected to PlumeSQL. Buttons above it ask about the
+  statement you are on: fix its error, explain it, make it faster.
 - **Copy for AI.** One click copies a statement, its error and the
   tables it uses, ready to paste into an AI chat or tool.
 - **What an AI tool may do, set per connection group and per
@@ -31,6 +35,26 @@
 
 ## Added
 
+- **Your AI tool inside PlumeSQL.** If you use an AI tool that runs in a
+  terminal, such as Claude Code, Codex, Gemini CLI or Copilot CLI, set it
+  up on the **AI** page, under **AI tool**. Give the command you start it
+  with, options and aliases included, and PlumeSQL checks that it starts.
+  (On Windows, give the program itself; an alias does not work there.) It
+  then has its own place in the sidebar at the right, with its name on it.
+  Press **Start** and it runs there, connected to PlumeSQL. The first
+  time, PlumeSQL asks before it turns on what the tool needs. It does not
+  change the tool's own configuration; Gemini CLI connects only after you
+  run, once, a command that PlumeSQL shows you. You can set up more than
+  one, for example a private and a work account: one is the default, and
+  a workspace can use another. One runs at a time. You can move it to the
+  left sidebar, the bottom panel or the editor.
+- **Ask your AI tool about what you are working on.** While your AI tool
+  runs in PlumeSQL, a bar above it shows the SQL you have selected or the
+  statement you are on, with buttons for common questions: **Fix This
+  Error** after a failed run, **Explain**, **Make It Faster**, **Chart the
+  Result** and more. A press writes the question, with the SQL, its error
+  and its tables, into the tool's prompt. Nothing is sent until you press
+  Enter. For a connection you hid from AI tools, the bar adds nothing.
 - **Copy for AI.** When a statement fails, its row in the **Messages**
   tab has a **Copy for AI** button. The same is in the right-click menu
   of a statement in the SQL editor and of any row in **Messages**. It
@@ -120,6 +144,10 @@
 
 ## Fixed
 
+- **Pasting several lines into a program in the Terminal.** After the
+  window was reloaded, a program that had already printed a lot could
+  take each pasted line as if you had pressed Enter after it. The lines
+  now arrive as one paste.
 - **Statements after a `COPY ... FROM STDIN` work again.** When a script
   had such a line without the `\.` line that ends its rows, PlumeSQL took
   everything below it for data: the Run links above those statements were
