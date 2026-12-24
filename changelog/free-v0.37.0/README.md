@@ -161,6 +161,26 @@ in every folder you open in PlumeSQL.
   - **Notifications do not cover it.** Where the small messages in the
     corner of the window would stand over the box, they now stand beside
     the tool or above the box.
+- **Put the SQL from Claude Code's answer into a script with one press.**
+  When its last answer has SQL in it, a button stands above Claude Code:
+  **Open SQL in New Script**. It writes the SQL into a new script, on the
+  connection you are working on, and nothing runs until you run it. If the
+  answer has several pieces of SQL, they all go into the script, in order.
+  Only the final message of an answer counts, not what Claude Code showed
+  while it was still working.
+
+  Claude Code itself sends PlumeSQL its last answer, on your computer.
+  PlumeSQL keeps it in memory until the next answer or until Claude Code
+  ends, and does not save it to disk.
+- **See when Claude Code needs you.** While Claude Code is out of sight, a
+  dot on its icon in the title bar and on its tab tells you how it stands.
+  Orange: it is waiting for your answer. The app's highlight color: it has
+  answered. Red: it stopped on an error. Point at the icon to read it in
+  words. When it asks for a permission, the dot comes after about six
+  seconds.
+
+  This and the button for SQL work with Claude Code on macOS and Linux, and
+  not when your own command for it has the option `--settings`.
 - **Easier copy and paste in the Terminal.**
   - **Select text in a program that uses the mouse itself**, such as vim,
     tmux or some AI tools: hold Option on macOS, or Shift on Windows and
@@ -185,7 +205,7 @@ in every folder you open in PlumeSQL.
   last had open in PlumeSQL, not one from your own terminal. With Codex
   it is the last one in the workspace's folder, wherever you had it. With
   Gemini CLI and Copilot CLI it is the one PlumeSQL started; another one
-  you opened inside the tool is not followed. PlumeSQL keeps the
+  you opened inside the tool is not followed. PlumeSQL saves the
   conversation's ID, not its text.
 
   The tool can also start by itself. On the **AI** page, set **When
