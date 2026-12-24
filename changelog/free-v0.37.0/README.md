@@ -6,7 +6,8 @@
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
   statement you are on: fix its error, explain it, make it faster.
-  A workspace can use a tool or an account of its own.
+  A workspace can use a tool or an account of its own, and the tool can
+  go on with your conversation when you open PlumeSQL again.
 - **Copy for AI.** One click copies a statement, its error and the
   tables it uses, ready to paste into an AI chat or tool.
 - **What an AI tool may do, set per connection group and per
@@ -67,7 +68,7 @@
   added automatically and what to do instead. What it adds holds for the
   tool PlumeSQL starts, not for the same tool in your own terminal.
 
-  ![The form Set up Claude Code. Its row MCP server says Added automatically, shows the text added after the command, --mcp-config {config}, explains that {config} is a small file with no password or token in it, and that Claude Code's own configuration is not changed](media/ai-tool-form.webp)
+  ![The form Set up Claude Code. Its row MCP server says Added automatically, shows the text added after the command, --mcp-config {config}, explains that {config} is a small file with no password or token in it, and that Claude Code's own configuration is not changed. The row Conversation says that PlumeSQL also adds --settings, to learn the ID of the open conversation](media/ai-tool-form.webp)
 - **When your AI tool does not start, PlumeSQL says what to change.** For
   common causes it explains the problem in a sentence, for example that
   the tool does not know an option and which one you probably meant.
@@ -79,6 +80,33 @@
   Again**.
 
   ![The view of Claude Code after a start that failed. It says Claude Code did not start. It does not know the option --contnue. Did you mean --continue? Under it is what the tool printed, and the buttons Edit Command and Try Again](media/ai-tool-failed.webp)
+- **Your AI tool goes on where you left it.** If you left Claude Code,
+  Codex, Gemini CLI or Copilot CLI in a conversation, its place in that
+  workspace shows **Continue Conversation**, with **Start New
+  Conversation** beside it. With Claude Code it is the conversation you
+  last had open in PlumeSQL, not one from your own terminal. With Codex
+  it is the last one in the workspace's folder, wherever you had it. With
+  Gemini CLI and Copilot CLI it is the one PlumeSQL started; another one
+  you opened inside the tool is not followed. PlumeSQL keeps the
+  conversation's ID, not its text.
+
+  The tool can also start by itself. On the **AI** page, set **When
+  PlumeSQL starts** to **Continue where I left off**: if the tool is
+  running when you close PlumeSQL, it starts again the next time you open
+  that workspace, in the same conversation. Work it was in the middle of
+  does not go on. This is off until you choose it.
+
+  ![The AI page, where Claude Code has When PlumeSQL starts set to Continue where I left off, a blue color, and the font Editor and terminal. Beside it the view of Claude Code, its icon, edge and background in the same blue, with the buttons Continue Conversation, Start New Conversation and Configure](media/ai-tool-continue.webp)
+- **A color and a font for your AI tool.** On the **AI** page, give each
+  tool a **Color**: its icon, the edge of its place and a light tint of
+  the background wear it, so you see at once whether you are in your own
+  account or the one for work. **Font** is the editor's and the
+  terminal's, or the one of the interface, or another you pick.
+- **See the commands PlumeSQL runs for your AI tool.** The **Console**
+  shows them as they ran: the start, with everything PlumeSQL adds to your
+  command, the check that the tool starts, and what is run to complete the
+  command as you type. Values that look like a key, a token or a password
+  are left out.
 - **A different AI tool or account for each workspace.** If you start
   your work account with a command of its own, such as an alias
   `claude-work`, set it up as a second tool and choose **This workspace
@@ -87,7 +115,7 @@
   one. The list of your tools says where each is used, and **Use in This
   Workspace** and **Make Default** change it. One runs at a time.
 
-  ![Two tools on the AI page. Claude Code, with the command claude, is marked Default in other workspaces. Under it claude-work, with the command claude-work --continue, is marked This workspace](media/ai-tool-two.webp)
+  ![Two tools on the AI page, each with its own color. Claude Code, with the command claude --continue, is marked Default in other workspaces. Under it claude-work, with the command claude-work --continue, is marked This workspace](media/ai-tool-two.webp)
 - **Ask your AI tool about what you are working on.** While your AI tool
   runs in PlumeSQL, a bar above it shows the SQL you have selected or the
   statement you are on, with buttons for common questions: **Fix This
