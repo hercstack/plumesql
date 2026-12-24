@@ -9,7 +9,9 @@
 - **Your AI tool inside PlumeSQL.** Set up Claude Code, or another AI
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
-  statement you are on: fix its error, explain it, make it faster.
+  statement you are on: fix its error, explain it, make it faster. With
+  Claude Code, the SQL it answers can take the place of your statement,
+  after you have seen what changes.
   A workspace can use a tool or an account of its own, and the tool can
   go on with your conversation when you open PlumeSQL again.
 - **Write to your AI tool in a normal text field.** Under the tool stands
@@ -172,6 +174,20 @@ in every folder you open in PlumeSQL.
   Claude Code itself sends PlumeSQL its last answer, on your computer.
   PlumeSQL keeps it in memory until the next answer or until Claude Code
   ends, and does not save it to disk.
+- **Put Claude Code's SQL in place of your statement.** When you ask about
+  a statement in a script and the answer has SQL for it, **Replace
+  Statement…** stands above Claude Code. It shows your statement and the
+  new one together, with the differences marked. **Cancel** leaves your
+  script as it is. **Replace** writes the new statement into it, and one
+  **Undo** in the script brings the old one back. Nothing runs.
+  - The comments above your statement stay.
+  - If the answer has several pieces of SQL, you choose which one to use.
+  - If you have changed the statement since you asked, or closed its
+    script, the button is off and its tooltip says why.
+  - After PlumeSQL's window loads again, an answer from before can only be
+    opened in a new script.
+
+  ![The question Replace the statement in line 1 of ai.sql. Two lines of the old statement, with the misspelled column o.totl, are marked in red, and the same lines with o.total in green. Under them it says that nothing runs and that Undo in the script takes it back, with the buttons Cancel and Replace](media/ai-replace.webp)
 - **See when Claude Code needs you.** While Claude Code is out of sight, a
   dot on its icon in the title bar and on its tab tells you how it stands.
   Orange: it is waiting for your answer. The app's highlight color: it has
@@ -261,7 +277,7 @@ in every folder you open in PlumeSQL.
     **Write a Query** starts a question for you to finish.
   - For a connection you hid from AI tools, the bar adds nothing.
 
-  ![A statement that failed because of a misspelled column, o.totl, and beside it the view Claude Code. The bar above its terminal says in red Error, line 1: column o.totl does not exist, with the buttons Fix This Error and Explain This Error. Under the terminal the box holds the text Fix the error this statement fails with, ready to send, and above it a label says that the error is sent with it](media/ai-tool-bar.webp)
+  ![A statement with a misspelled column, o.totl, and beside it the view Claude Code. The bar above its terminal says in red Error, line 1: column o.totl does not exist, with the buttons Fix This Error and Explain This Error. Under the terminal the box holds the text Fix the error this statement fails with, ready to send, and above it a label says that the statement, the error and 2 tables are sent with it](media/ai-tool-bar.webp)
 - **Ask your AI tool right where the SQL is.** Once you have set up an AI
   tool, the same questions are also in the SQL editor. If the tool is not
   running, PlumeSQL starts it first, and the question waits in the box
@@ -276,7 +292,20 @@ in every folder you open in PlumeSQL.
   - **In the Messages and Problems tabs**, a button on the row of an error
     asks the tool to fix it. The row's right-click menu can also ask it to
     explain the error.
+  - **On a query plan**, the steps PostgreSQL takes to run a statement,
+    which **Explain** above the statement shows: **Explain This Plan** on
+    the result (only the tool's icon where there is little room) asks what
+    takes the most and why. **Make It Faster**, in the result's menu and
+    above the tool, asks how to speed the statement up by that plan. The
+    plan you already have is sent, with the statement and its tables, and
+    nothing runs again.
+  - **In the Objects list**, right-click a table, a view or a function:
+    **Ask Claude Code** can describe it, and offers **Suggest Indexes** or
+    **Write a Query** for a table, and **Find Problems** for a view or a
+    function.
   - On a connection you hid from AI tools, none of these are offered.
+
+  ![The plan of a statement in the results, and beside it Claude Code with the question Explain this plan in plain words, what takes the most, and why, ready to send in its box. The label above it says that the statement, the plan and 2 tables are sent with it](media/ai-plan.webp)
 - **Copy for AI.** When a statement fails, its row in the **Messages**
   tab has a **Copy for AI** button, and so does an error or a warning in
   the **Problems** tab. With an AI tool set up in PlumeSQL, the button asks
