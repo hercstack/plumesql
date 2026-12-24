@@ -144,10 +144,23 @@ in every folder you open in PlumeSQL.
   field now stands under it. **Enter** sends what you wrote,
   **Shift+Enter** starts a new line, and the Up arrow in the empty box
   brings back what you sent before. When the tool asks you something,
-  **Enter** in the empty box and **Escape** go to the tool. The tool's own
-  line works as before. What you have not sent is lost when you close
+  **Enter** in the empty box and **Escape** go to the tool. What you have not sent is lost when you close
   PlumeSQL. To hide the box, right-click the tool's terminal and choose
   **Hide Prompt Box**; **Show Prompt Box** in the same menu brings it back.
+  - **One place to write in, not two.** While the input line of Claude Code
+    itself is empty, PlumeSQL covers it. It shows as soon as there is text
+    in it, when Claude Code asks you something, and when you click into
+    Claude Code. If Claude Code is also attached to an editor such as VS
+    Code, the line shows, because it names the file open there. The setting
+    **Hide the AI tool's empty input line** turns this off.
+  - **The commands of the tool are one key away.** Type `/` first in the
+    empty box, and the tool opens its list of commands. `@` opens its list
+    of files, and `!` runs a command of your system. This works for Claude
+    Code, Codex, Gemini CLI and Copilot CLI. With Claude Code you are back
+    in the box when the command is done; with the others, click the box.
+  - **Notifications do not cover it.** Where the small messages in the
+    corner of the window would stand over the box, they now stand beside
+    the tool or above the box.
 - **Easier copy and paste in the Terminal.**
   - **Select text in a program that uses the mouse itself**, such as vim,
     tmux or some AI tools: hold Option on macOS, or Shift on Windows and
