@@ -1189,9 +1189,9 @@ what writes a marker to attach an unscoped, or otherwise out of scope, extension
   a result run from `report.sql` in any store. A store qualified target,
   `// @for <store>:<name>`, matches only when the result's file lives in that
   store too, telling apart same-named scripts across the stores. The store word
-  mirrors the breadth words: `global:` is the shared store (reads the same as the
-  breadth `global`), `workspace:` the workspace files, and `scripts:` the
-  workspace's own Scripts store (the one realm with no breadth word). The
+  mirrors the breadth words: `global:` is My Scripts, shared by every workspace (reads the same as the
+  breadth `global`), `workspace:` the workspace files, and `scripts:`
+  My Scripts, this workspace's own (the one realm with no breadth word). The
   spelling `globalscripts:` is also accepted. Because the scope is a marker
   and not the file's name, **several files may target the same script**. (A script
   literally named `global` or `workspace` is reached store qualified, e.g.

@@ -2,6 +2,9 @@
 
 ## Highlights
 
+- **My Scripts: one place for your own scripts.** The Explorer's
+  **Scripts** and **Workspace Scripts** are now one. All your scripts are
+  still there, and the update moves none of them on your disk.
 - **Your AI tool inside PlumeSQL.** Set up Claude Code, or another AI
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
@@ -39,6 +42,40 @@
 - **On macOS, PlumeSQL comes back in front after an update.** After
   **Restart to Update** the new version started behind the other open
   windows and looked as if it had not started.
+
+## My Scripts: one place for your own scripts
+
+This is the change you will notice first. The **Explorer** had two places
+for scripts besides the folder you have open, **Scripts** and **Workspace
+Scripts**, and their names did not say how they differ. Now there is one,
+**My Scripts**.
+
+![The Explorer. Under My Scripts, marked not in Git, stand the folder checks and the scripts activity.sql, cleanup.sql and two named report.sql. cleanup.sql and one report.sql have a small folder mark at the end of their rows. Below My Scripts is the open folder, shop, with its own files](media/my-scripts.webp)
+
+- **Two kinds of scripts, told apart by a mark.** A script with a small
+  folder mark at the end of its row shows only in this workspace, the folder
+  you have open. A script without it shows in every workspace.
+
+  | Before | Now, in My Scripts |
+  | --- | --- |
+  | **Workspace Scripts** | with the mark: only in this workspace |
+  | **Scripts** | without the mark: in every workspace |
+
+- **Your files stay where they are.** The update does not move, rename or
+  change any of your scripts. PlumeSQL still keeps them outside the folder
+  you have open, so they do not land in its Git repository.
+- **New scripts.** **New Script** makes one for this workspace. To make one
+  for every workspace, right-click **My Scripts** and choose **New in All
+  Workspaces**.
+- **Scripts of a folder you moved or renamed can be found again.** PlumeSQL
+  treats such a folder as a new workspace, so the scripts that showed only
+  in the old one seemed to be gone. They were still on your disk.
+  Right-click **My Scripts** and choose **Show Scripts of Other
+  Workspaces** to see them, then right-click the old workspace and choose
+  **Move to This Workspace**. A script whose name is already taken in this
+  workspace stays where it was.
+- **If you had hidden one of the two old places**, its scripts stay hidden.
+  **My Scripts** says so, and its **Show** button brings them back.
 
 ## Added
 
@@ -148,12 +185,13 @@
   contact the server for it. Settings that can hold a password or that
   name files on the server are never given to the tool.
 - **An AI tool finds your scripts without searching your disk.** PlumeSQL
-  keeps scripts in three places: the files of your workspace, the folder
-  you have open; **Workspace Scripts**, which belong to that workspace but
-  are stored outside its folder; and **Scripts**, which every workspace
-  shares. A tool connected to PlumeSQL's MCP server could list only the
-  first. With **Window** turned on for the MCP server on the **AI** page,
-  it is now told of all three and can list and open the scripts in each.
+  keeps scripts in two places: the files of your workspace, the folder
+  you have open; and **My Scripts**, which are stored outside that folder.
+  A tool connected to PlumeSQL's MCP server could list only the first. With
+  **Window** turned on for the MCP server on the **AI** page, it is now told
+  of both and can list and open the scripts in each, those of this workspace
+  and those of every workspace. It is not given the scripts of your other
+  workspaces.
   It also needs fewer tries for the rest: it can find a setting by the
   name you see on the **Settings** page, and when it asks for a file, a
   setting or a tab that is not there, PlumeSQL answers with the closest
