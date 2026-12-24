@@ -2,9 +2,10 @@
 
 ## Highlights
 
-- **My Scripts: one place for your own scripts.** The Explorer's
-  **Scripts** and **Workspace Scripts** are now one. All your scripts are
-  still there, and the update moves none of them on your disk.
+- **Global Files: one place for your own files.** The Explorer's
+  **Scripts** and **Workspace Scripts** are now one place, and it takes
+  any file. All your scripts are still there, and the
+  update moves none of them on your disk.
 - **Your AI tool inside PlumeSQL.** Set up Claude Code, or another AI
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
@@ -43,39 +44,55 @@
   **Restart to Update** the new version started behind the other open
   windows and looked as if it had not started.
 
-## My Scripts: one place for your own scripts
+## Global Files: one place for your own files
 
 This is the change you will notice first. The **Explorer** had two places
 for scripts besides the folder you have open, **Scripts** and **Workspace
 Scripts**, and their names did not say how they differ. Now there is one,
-**My Scripts**.
+**Global Files**. What you keep there shows in every workspace, which means
+in every folder you open in PlumeSQL.
 
-![The Explorer. Under My Scripts, marked not in Git, stand the folder checks and the scripts activity.sql, cleanup.sql and two named report.sql. cleanup.sql and one report.sql have a small folder mark at the end of their rows. Below My Scripts is the open folder, shop, with its own files](media/my-scripts.webp)
+![The Explorer. Under Global Files stand the folder checks, the scripts activity.sql, cleanup.sql and two named report.sql, the document notes.md and the table regions.csv. cleanup.sql and one report.sql have a folder mark in the accent color. Below Global Files is the open folder, shop, with its own files](media/global-files.webp)
 
-- **Two kinds of scripts, told apart by a mark.** A script with a small
-  folder mark at the end of its row shows only in this workspace, the folder
-  you have open. A script without it shows in every workspace.
+- **A file can also show in one workspace only.** A folder mark on its row
+  says so. Your old scripts keep the place they had:
 
-  | Before | Now, in My Scripts |
+  | Before | Now, in Global Files |
   | --- | --- |
-  | **Workspace Scripts** | with the mark: only in this workspace |
   | **Scripts** | without the mark: in every workspace |
+  | **Workspace Scripts** | with the mark: only in this workspace |
 
 - **Your files stay where they are.** The update does not move, rename or
   change any of your scripts. PlumeSQL still keeps them outside the folder
   you have open, so they do not land in its Git repository.
-- **New scripts.** **New Script** makes one for this workspace. To make one
-  for every workspace, right-click **My Scripts** and choose **New in All
-  Workspaces**.
+- **Any file, not only scripts.** Until now these places took only scripts,
+  saved commands, diagrams and reports. Now you can keep any file there, as
+  in any other folder: Markdown documents, tables such as `.csv` and
+  `.xlsx`, a Database Dictionary (the document PlumeSQL writes about your
+  database). You connect a dictionary kept there to its database once in
+  each workspace.
+  As in the folder you have open, the Explorer may leave some kinds of
+  files out of sight, such as `.json`: **Show All** at its top shows them.
+- **A new script now shows in every workspace.** Until now, **New Script**
+  made one for the open workspace only. To do that now, right-click
+  **Global Files** and choose **New Only in This Workspace**.
+- **Change where a file shows.** Right-click a file or a folder in
+  **Global Files** and choose **In All Workspaces** or **Only in This
+  Workspace**. A script's report goes with it. If other scripts in this
+  workspace or in **Global Files** include it with an `@include` line,
+  PlumeSQL names them first and then writes the new path for you. If the
+  other place already has a file of that name, yours gets a new name, such
+  as `report-2.sql`, and nothing is overwritten. **Undo** in the
+  **Console** puts it all back, until you close PlumeSQL.
 - **Scripts of a folder you moved or renamed can be found again.** PlumeSQL
   treats such a folder as a new workspace, so the scripts that showed only
   in the old one seemed to be gone. They were still on your disk.
-  Right-click **My Scripts** and choose **Show Scripts of Other
+  Right-click **Global Files** and choose **Show Files of Other
   Workspaces** to see them, then right-click the old workspace and choose
-  **Move to This Workspace**. A script whose name is already taken in this
+  **Move to This Workspace**. A file whose name is already taken in this
   workspace stays where it was.
 - **If you had hidden one of the two old places**, its scripts stay hidden.
-  **My Scripts** says so, and its **Show** button brings them back.
+  **Global Files** says so, and its **Show** button brings them back.
 
 ## Added
 
@@ -186,7 +203,7 @@ Scripts**, and their names did not say how they differ. Now there is one,
   name files on the server are never given to the tool.
 - **An AI tool finds your scripts without searching your disk.** PlumeSQL
   keeps scripts in two places: the files of your workspace, the folder
-  you have open; and **My Scripts**, which are stored outside that folder.
+  you have open; and **Global Files**, which are stored outside that folder.
   A tool connected to PlumeSQL's MCP server could list only the first. With
   **Window** turned on for the MCP server on the **AI** page, it is now told
   of both and can list and open the scripts in each, those of this workspace
