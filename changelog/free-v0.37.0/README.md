@@ -9,9 +9,9 @@
 - **Your AI tool inside PlumeSQL.** Set up Claude Code, or another AI
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
-  statement you are on: fix its error, explain it, make it faster. With
-  Claude Code, one click puts the SQL it answers in place of your
-  statement.
+  statement you are on: fix its error, explain it, make it faster. One
+  click puts the SQL it answers in place of your statement. This works
+  with Claude Code, Codex, Gemini CLI and Copilot CLI.
   A workspace can use a tool or an account of its own, and the tool can
   go on with your conversation when you open PlumeSQL again.
 - **Write to your AI tool in a normal text field.** Under the tool stands
@@ -152,31 +152,43 @@ in every folder you open in PlumeSQL.
   - **The commands of the tool are one key away.** Type `/` first in the
     empty box, and the tool opens its list of commands. `@` opens its list
     of files, and `!` runs a command of your system. This works for Claude
-    Code, Codex, Gemini CLI and Copilot CLI. With Claude Code you are back
-    in the box when the command is done; with the others, click the box.
+    Code, Codex, Gemini CLI and Copilot CLI, and you are back in the box
+    when the command is done.
+  - **Nothing you write answers a question by accident.** While the tool
+    asks you something, such as whether it may run a command, the box does
+    not send text: its Enter could choose Yes. It says so, and keeps your
+    text until you have answered.
   - **Notifications do not cover it.** Where the small messages in the
     corner of the window would stand over the box, they now stand beside
     the tool or above the box.
-- **Put the SQL from Claude Code's answer into a script with one press.**
-  When its last answer has SQL in it, a button stands above Claude Code:
+- **Put the SQL from your AI tool's answer into a script with one press.**
+  When its last answer has SQL in it, a button stands above the tool:
   **Open SQL in New Script**. It writes the SQL into a new script, on the
   connection you are working on, and nothing runs until you run it. If the
   answer has several pieces of SQL, they all go into the script, in order.
-  Only the final message of an answer counts, not what Claude Code showed
-  while it was still working.
+  Only the final message of an answer counts, not what the tool showed
+  while it was still working. This works with Claude Code, Codex, Gemini
+  CLI and Copilot CLI.
 
-  Claude Code itself sends PlumeSQL its last answer, on your computer.
-  PlumeSQL keeps it in memory until the next answer or until Claude Code
-  ends, and does not save it to disk.
-- **Open or copy one piece of code from Claude Code's answer.** When an
+  Claude Code itself sends PlumeSQL its last answer, on your computer. With
+  the other three, PlumeSQL reads it from the file in which the tool saves
+  its conversation. PlumeSQL keeps the answer in memory until the next one
+  or until the tool ends, and does not save it to disk.
+
+  ![Codex beside a script with a misspelled column, o.totl. Codex's answer says that the column is named total, with the corrected statement, and above it stand the buttons Open in New Script, Copy and Replace in Line 1. Over the tool is the button Open SQL in New Script](media/ai-codex.webp)
+
+  ![The same script and the same answer in Gemini CLI, which numbers the lines of the statement. The same three buttons stand above it](media/ai-gemini.webp)
+
+  ![The same script and the same answer in Copilot CLI, with the same three buttons above the statement](media/ai-copilot.webp)
+- **Open or copy one piece of code from an answer.** When an
   answer is finished, two small buttons stand beside each piece of code in
   it: **Open in New Script**, for SQL, and **Copy**. You get the whole
-  text, also where Claude Code cuts a long line on the screen and ends it
+  text, also where the tool cuts a long line on the screen and ends it
   with "…". Opening a script runs nothing. After PlumeSQL's window loads
   again, only the code of the last answer has the buttons.
 
   ![An answer in Claude Code's view: a path, reports/top_customers.sql:5, underlined as a link, and two pieces of SQL, each with the buttons Open in New Script and Copy above it. The file is open in the editor beside it, on line 5](media/ai-answer-code.webp)
-- **Put Claude Code's SQL in place of your statement.** When you ask about
+- **Put the answer's SQL in place of your statement.** When you ask about
   a statement in a script and the answer has SQL for it, that SQL has one
   more button: **Replace in Line 1**, with the line your statement starts
   in. A click writes the SQL over your statement and selects it. One
@@ -189,15 +201,15 @@ in every folder you open in PlumeSQL.
     copied or opened in a new script.
 
   ![A script with a misspelled column, o.totl, and beside it Claude Code's answer: the column is named total, with the corrected statement. Above that statement stand the buttons Open in New Script, Copy and Replace in Line 1](media/ai-replace.webp)
-- **See when Claude Code needs you.** While Claude Code is out of sight, a
+- **See when your AI tool needs you.** While the tool is out of sight, a
   dot on its icon in the title bar and on its tab tells you how it stands.
   Orange: it is waiting for your answer. The app's highlight color: it has
   answered. Red: it stopped on an error. Point at the icon to read it in
-  words. When it asks for a permission, the dot comes after about six
-  seconds.
+  words. This works with Claude Code, Codex, Gemini CLI and Copilot CLI;
+  Gemini CLI does not tell PlumeSQL about an error.
 
-  This and the button for SQL work with Claude Code on macOS and Linux, and
-  not when your own command for it has the option `--settings`.
+  When your command for Claude Code has the option `--settings`, the
+  buttons for its SQL are not there.
 - **Open a file from its name in the Terminal.** When the text in the
   Terminal, or in the view of your AI tool, has the path of a file, such as
   `reports/top_customers.sql`, move the mouse over it and it is underlined.
@@ -233,12 +245,12 @@ in every folder you open in PlumeSQL.
 - **Your AI tool goes on where you left it.** If you left Claude Code,
   Codex, Gemini CLI or Copilot CLI in a conversation, its place in that
   workspace shows **Continue Conversation**, with **Start New
-  Conversation** beside it. With Claude Code it is the conversation you
-  last had open in PlumeSQL, not one from your own terminal. With Codex
-  it is the last one in the workspace's folder, wherever you had it. With
-  Gemini CLI and Copilot CLI it is the one PlumeSQL started; another one
-  you opened inside the tool is not followed. PlumeSQL saves the
-  conversation's ID, not its text.
+  Conversation** beside it. It is the conversation you
+  last had open in PlumeSQL, not one from your own terminal. Codex, Gemini
+  CLI and Copilot CLI are followed from their first answer on: until Codex
+  has answered, it goes on with the last conversation in the workspace's
+  folder, wherever you had it. PlumeSQL saves the conversation's ID, not
+  its text.
 
   The tool can also start by itself. On the **AI** page, set **When
   PlumeSQL starts** to **Continue where I left off**: if the tool is
@@ -247,21 +259,17 @@ in every folder you open in PlumeSQL.
   does not go on. This is off until you choose it.
 
   ![The AI page, where Claude Code has When PlumeSQL starts set to Continue where I left off, a blue color, and the font Editor and terminal. Beside it the view of Claude Code, its icon, edge and background in the same blue, with the buttons Continue Conversation, Start New Conversation and Configure](media/ai-tool-continue.webp)
-- **Quitting does not ask about Claude Code while it waits for you.** When
-  Claude Code has finished its answer and waits for your next prompt,
-  quitting the desktop app, stopping Claude Code or switching to another
-  AI tool stops it without a question.
-  - PlumeSQL still asks while Claude Code is working or waits for your
-    answer to its question. It also asks when it cannot tell: after an
-    answer you interrupted, after one of Claude Code's own commands such
-    as `/compact`, or when an answer left something running in the
-    background.
-  - PlumeSQL cannot tell whether other tools, such as Codex, Gemini CLI or
-    Copilot CLI, are working, so it asks about them. In that question,
-    **Next time** can be set to **Don't ask unless it says it is
-    working**, and PlumeSQL then stops such a tool without asking. The
-    same goes for Claude Code on Windows, or with a `--settings` of your
-    own in its command.
+- **Quitting does not ask about your AI tool while it waits for you.** When
+  Claude Code, Codex, Gemini CLI or Copilot CLI has finished its answer and
+  waits for your next prompt, quitting the desktop app, stopping the tool
+  or switching to another one stops it without a question.
+  - PlumeSQL still asks while the tool is working or waits for your answer
+    to its question, when Claude Code left something running in the
+    background, and when it cannot tell.
+  - Some other tools do not tell PlumeSQL whether they are working, so it
+    asks about them. In that question, **Next time** can be set to **Don't
+    ask unless it says it is working**, and PlumeSQL then stops such a tool
+    without asking.
   - You can change this later in **Settings**, under **Terminal**, with
     **Ask before stopping an AI tool**. Other programs running in a
     terminal are asked about as before.
