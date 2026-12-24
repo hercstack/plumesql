@@ -245,13 +245,15 @@ in every folder you open in PlumeSQL.
   press writes the question into the box under the tool, where you can
   change it or add to it. Nothing is sent until you press **Enter** or
   **Send**. The SQL, its error and the tables it uses are sent with it:
-  a label above the box shows what goes along, and its × leaves it out.
+  a label above the box says what goes along, such as "statement, error,
+  2 tables". Press the label to read the whole text that will be sent, or
+  its × to leave it out. If you have already written something in the box,
+  a press leaves your words as they are and adds only the label.
   - **Errors come first.** When the statement has an error, the bar shows
     it in red, with **Fix This Error** and **Explain This Error**. You do
     not have to run it when PlumeSQL has already marked the error in the
     script. When another statement of the script failed in the last run,
-    the bar offers that one too. While the tool runs, the button on a
-    failed row in the **Messages** tab asks it to fix the error.
+    the bar offers that one too.
   - **Otherwise, what fits the statement:** **Make It Faster**, first in
     the row when the statement took a second or more, **Chart the Result**,
     **Explain the Result**, **Explain**, and **Check Before Running** for
@@ -260,10 +262,26 @@ in every folder you open in PlumeSQL.
   - For a connection you hid from AI tools, the bar adds nothing.
 
   ![A statement that failed because of a misspelled column, o.totl, and beside it the view Claude Code. The bar above its terminal says in red Error, line 1: column o.totl does not exist, with the buttons Fix This Error and Explain This Error. Under the terminal the box holds the text Fix the error this statement fails with, ready to send, and above it a label says that the error is sent with it](media/ai-tool-bar.webp)
+- **Ask your AI tool right where the SQL is.** Once you have set up an AI
+  tool, the same questions are also in the SQL editor. If the tool is not
+  running, PlumeSQL starts it first, and the question waits in the box
+  under it until you send it.
+  - **Above each statement**, beside **Run** and **Explain**, stands
+    **Ask Claude Code**, or the name of the tool you use, with a menu of
+    questions about that statement. If you have changed which commands
+    stand there, turn it on in the menu of the small cog at their end.
+  - **In the lightbulb's list**, on a statement with an error or a
+    warning, are **Fix This Error with Claude Code** and **Explain This
+    Error with Claude Code**, after PlumeSQL's own fixes.
+  - **In the Messages and Problems tabs**, a button on the row of an error
+    asks the tool to fix it. The row's right-click menu can also ask it to
+    explain the error.
+  - On a connection you hid from AI tools, none of these are offered.
 - **Copy for AI.** When a statement fails, its row in the **Messages**
-  tab has a **Copy for AI** button (while your AI tool runs in PlumeSQL,
-  the button asks that tool instead). **Copy for AI** is also in the right-click menu
-  of a statement in the SQL editor and of any row in **Messages**. It
+  tab has a **Copy for AI** button, and so does an error or a warning in
+  the **Problems** tab. With an AI tool set up in PlumeSQL, the button asks
+  that tool instead. **Copy for AI** is also in the right-click menu of a
+  statement in the SQL editor and of these rows. It
   copies, ready to paste into an AI chat or an AI tool you use
   elsewhere: the PostgreSQL version and the database's name, the
   statement, the error PostgreSQL gave when the statement last ran and
