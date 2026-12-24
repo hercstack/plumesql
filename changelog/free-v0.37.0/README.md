@@ -6,6 +6,7 @@
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
   statement you are on: fix its error, explain it, make it faster.
+  A workspace can use a tool or an account of its own.
 - **Copy for AI.** One click copies a statement, its error and the
   tables it uses, ready to paste into an AI chat or tool.
 - **What an AI tool may do, set per connection group and per
@@ -49,10 +50,25 @@
   Press **Start** and it runs there, connected to PlumeSQL. The first
   time, PlumeSQL asks before it turns on what the tool needs. It does not
   change the tool's own configuration; Gemini CLI connects only after you
-  run, once, a command that PlumeSQL shows you. You can set up more than
-  one, for example a private and a work account: one is the default, and
-  a workspace can use another. One runs at a time. You can move it to the
+  run, once, a command that PlumeSQL shows you. You can move it to the
   left sidebar, the bottom panel or the editor.
+- **The command of your AI tool is completed as you type it.** While you
+  set the tool up, PlumeSQL offers the commands and shell aliases on your
+  computer that start it, then its options, each with what it does. They
+  come from the tool's own help (`claude --help`, for example), so they
+  match the version you have. For a tool PlumeSQL does not know, it reads
+  the help only when you choose to in the list.
+
+  ![The form Set up Claude Code. The Command field holds claude-work --con, and the list under it offers -c, --continue, with the words Continue the most recent conversation in the current directory, and four more options, each with a line about what it does](media/ai-tool-complete.webp)
+- **A different AI tool or account for each workspace.** If you start
+  your work account with a command of its own, such as an alias
+  `claude-work`, set it up as a second tool and choose **This workspace
+  only** under **Use it in**. That workspace, the folder you have open in
+  PlumeSQL, then uses your work account, and the others keep the default
+  one. The list of your tools says where each is used, and **Use in This
+  Workspace** and **Make Default** change it. One runs at a time.
+
+  ![Two tools on the AI page. Claude Code, with the command claude, is marked Default in other workspaces. Under it claude-work, with the command claude-work --continue, is marked This workspace](media/ai-tool-two.webp)
 - **Ask your AI tool about what you are working on.** While your AI tool
   runs in PlumeSQL, a bar above it shows the SQL you have selected or the
   statement you are on, with buttons for common questions: **Fix This
