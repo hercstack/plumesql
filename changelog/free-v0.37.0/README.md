@@ -247,6 +247,24 @@ in every folder you open in PlumeSQL.
   does not go on. This is off until you choose it.
 
   ![The AI page, where Claude Code has When PlumeSQL starts set to Continue where I left off, a blue color, and the font Editor and terminal. Beside it the view of Claude Code, its icon, edge and background in the same blue, with the buttons Continue Conversation, Start New Conversation and Configure](media/ai-tool-continue.webp)
+- **Quitting does not ask about Claude Code while it waits for you.** When
+  Claude Code has finished its answer and waits for your next prompt,
+  quitting the desktop app, stopping Claude Code or switching to another
+  AI tool stops it without a question.
+  - PlumeSQL still asks while Claude Code is working or waits for your
+    answer to its question. It also asks when it cannot tell: after an
+    answer you interrupted, after one of Claude Code's own commands such
+    as `/compact`, or when an answer left something running in the
+    background.
+  - PlumeSQL cannot tell whether other tools, such as Codex, Gemini CLI or
+    Copilot CLI, are working, so it asks about them. In that question,
+    **Next time** can be set to **Don't ask unless it says it is
+    working**, and PlumeSQL then stops such a tool without asking. The
+    same goes for Claude Code on Windows, or with a `--settings` of your
+    own in its command.
+  - You can change this later in **Settings**, under **Terminal**, with
+    **Ask before stopping an AI tool**. Other programs running in a
+    terminal are asked about as before.
 - **A color and a font for your AI tool.** On the **AI** page, give each
   tool a **Color**: its icon, the edge of its place and a light tint of
   the background wear it, so you see at once whether you are in your own
