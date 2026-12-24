@@ -12,6 +12,10 @@
   statement you are on: fix its error, explain it, make it faster.
   A workspace can use a tool or an account of its own, and the tool can
   go on with your conversation when you open PlumeSQL again.
+- **Write to your AI tool in a normal text field.** Under the tool stands
+  a box where you select, correct and paste text as anywhere else.
+- **Easier copy and paste in the Terminal**, also in programs that use
+  the mouse themselves, such as vim, tmux and some AI tools.
 - **Copy for AI.** One click copies a statement, its error and the
   tables it uses, ready to paste into an AI chat or tool.
 - **What an AI tool may do, set per connection group and per
@@ -134,6 +138,33 @@ in every folder you open in PlumeSQL.
   Again**.
 
   ![The view of Claude Code after a start that failed. It says Claude Code did not start. It does not know the option --contnue. Did you mean --continue? Under it is what the tool printed, and the buttons Edit Command and Try Again](media/ai-tool-failed.webp)
+- **A prompt box under your AI tool.** An AI tool that runs in a terminal
+  has its own line to write in, where you cannot select a word with the
+  mouse and type over it. While the tool runs in PlumeSQL, a normal text
+  field now stands under it. **Enter** sends what you wrote,
+  **Shift+Enter** starts a new line, and the Up arrow in the empty box
+  brings back what you sent before. When the tool asks you something,
+  **Enter** in the empty box and **Escape** go to the tool. The tool's own
+  line works as before. What you have not sent is lost when you close
+  PlumeSQL. To hide the box, right-click the tool's terminal and choose
+  **Hide Prompt Box**; **Show Prompt Box** in the same menu brings it back.
+- **Easier copy and paste in the Terminal.**
+  - **Select text in a program that uses the mouse itself**, such as vim,
+    tmux or some AI tools: hold Option on macOS, or Shift on Windows and
+    Linux, and drag. The selection now stays when you move the mouse on,
+    so you can copy it.
+  - **The keys are those of VS Code.** On Windows, Ctrl+C copies when text
+    is selected and otherwise stops the program as before, and Ctrl+V
+    pastes. On Linux, Ctrl+Shift+C and Ctrl+Shift+V copy and paste. On
+    macOS they stay Cmd+C and Cmd+V.
+  - **Copy just by selecting.** Turn on **Copy what you select in the
+    terminal** in the settings, and text is copied as you let go of the
+    mouse button. This is off until you choose it.
+  - **A program can copy for you.** When a program in the Terminal copies
+    text itself, as vim, tmux and AI tools can, also on a server you
+    reached over SSH, the text lands on your clipboard and the
+    **Console** notes it. A program cannot read your clipboard this way.
+    The setting **Programs in the terminal can copy** turns this off.
 - **Your AI tool goes on where you left it.** If you left Claude Code,
   Codex, Gemini CLI or Copilot CLI in a conversation, its place in that
   workspace shows **Continue Conversation**, with **Start New
