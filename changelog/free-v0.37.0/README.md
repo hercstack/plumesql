@@ -174,6 +174,14 @@ in every folder you open in PlumeSQL.
   Claude Code itself sends PlumeSQL its last answer, on your computer.
   PlumeSQL keeps it in memory until the next answer or until Claude Code
   ends, and does not save it to disk.
+- **Open or copy one piece of code from Claude Code's answer.** When an
+  answer is finished, two small buttons stand beside each piece of code in
+  it: **Open in New Script**, for SQL, and **Copy**. You get the whole
+  text, also where Claude Code cuts a long line on the screen and ends it
+  with "…". Opening a script runs nothing. After PlumeSQL's window loads
+  again, only the code of the last answer has the buttons.
+
+  ![An answer in Claude Code's view: a path, reports/top_customers.sql:5, underlined as a link, and two pieces of SQL, each with the buttons Open in New Script and Copy above it. The file is open in the editor beside it, on line 5](media/ai-answer-code.webp)
 - **Put Claude Code's SQL in place of your statement.** When you ask about
   a statement in a script and the answer has SQL for it, **Replace
   Statement…** stands above Claude Code. It shows your statement and the
@@ -197,6 +205,21 @@ in every folder you open in PlumeSQL.
 
   This and the button for SQL work with Claude Code on macOS and Linux, and
   not when your own command for it has the option `--settings`.
+- **Open a file from its name in the Terminal.** When the text in the
+  Terminal, or in the view of your AI tool, has the path of a file, such as
+  `reports/top_customers.sql`, move the mouse over it and it is underlined.
+  Hold **⌘** (**Ctrl** on Windows and Linux) and click to open the file in
+  PlumeSQL. With a line number after it, as in
+  `reports/top_customers.sql:5`, it opens at that line.
+  - It works for files that exist in your workspace (the folder PlumeSQL
+    has open), by their path from that folder or their full path, and for
+    files in Global Files by their full path. A path with a space in it is
+    not recognized.
+  - A path that continues on the next row works too. So does one cut short
+    with "…", when only one file fits.
+  - The right-click menu on a path opens it as well, and **Open a File
+    Named in the Terminal** in the command palette lists the files on the
+    screen.
 - **Easier copy and paste in the Terminal.**
   - **Select text in a program that uses the mouse itself**, such as vim,
     tmux or some AI tools: hold Option on macOS, or Shift on Windows and
