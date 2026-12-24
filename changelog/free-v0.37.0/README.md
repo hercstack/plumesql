@@ -27,6 +27,8 @@
 - **When a connection from a file does not answer, the Console takes you
   to it.** A button named after the file, such as **Open .env**, opens it
   at the line where the connection is written.
+- **Disable a connection you do not use.** PlumeSQL stops trying to reach
+  it on its own, so the Console no longer fills with its errors.
 - **A switch shows its chosen side with a check mark.** On and Off,
   Hide and Show and the other choices that stand side by side no longer
   tell the chosen one by color alone.
@@ -82,6 +84,25 @@
   from what it last read of the server, says when that was, and does not
   contact the server for it. Settings that can hold a password or that
   name files on the server are never given to the tool.
+- **Disable a connection you do not use.** PlumeSQL finds connections in
+  the files of your workspace, and some of them lead nowhere: a `.env`
+  file with placeholder values, or a server that is gone. PlumeSQL kept
+  trying to reach them, and each failure was one more entry in the
+  **Console**. Such an entry now has a **Disable connection** button. The
+  same is in the right-click menu of a connection in the Connections tree
+  (**Disable**, for several selected connections at once too), in the
+  connection's editor and on the **Properties** tab. A disabled
+  connection:
+  - is not contacted by PlumeSQL on its own. It still is when you ask for
+    it yourself, for example with **Test**;
+  - stays in the Connections tree, in grey and marked *disabled*;
+  - is not offered when you pick a connection for a script, new scripts
+    do not start on it, and AI tools connected to PlumeSQL's MCP server
+    are not told about it.
+
+  Tabs already connected to it stay connected, and the file it comes from
+  is not changed. **Enable** in the same right-click menu brings it back.
+  Connections you saved in PlumeSQL can be disabled the same way.
 
 ## Changed
 
@@ -261,6 +282,12 @@
   snapshot), the **Edit connection** button of that entry in the
   **Console** did nothing, for any connection. It now opens the
   connection's editor, or the file for a connection that came from one.
+- **Check availability automatically set to Off is respected when you
+  return to the window.** With this setting **Off** for a connection or
+  its group, PlumeSQL still contacted the server when you came back to
+  its window, if what it knew of the database's objects was older than
+  **Recheck when older than** allows (12 hours, unless you changed it).
+  It no longer does.
 - **On macOS, PlumeSQL comes back in front after Restart to Update.**
   In the desktop app on macOS, after an update was downloaded and you
   chose **Restart to Update**, the window closed and the new version
