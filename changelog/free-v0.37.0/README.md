@@ -24,6 +24,9 @@
 - **A report's errors say where they are.** The Console names the
   connection that did not answer and the lines of the statements that
   did not run, and its button opens the script on the first of them.
+- **When a connection from a file does not answer, the Console takes you
+  to it.** A button named after the file, such as **Open .env**, opens it
+  at the line where the connection is written.
 - **A switch shows its chosen side with a check mark.** On and Off,
   Hide and Show and the other choices that stand side by side no longer
   tell the chosen one by color alone.
@@ -241,6 +244,23 @@
 
   The Console's buttons that said **Open the file** or **Open at Line**
   now name the file they open, wherever they stand.
+- **When a connection from a file does not answer, the Console takes you
+  to it.** PlumeSQL finds connections in the files of your workspace (the
+  folder it has open), such as a `.env` file, and only the file can
+  change their server, port or user. When such a connection failed, its
+  entry in the **Console** offered **Edit connection**, which opened the
+  connection's page in PlumeSQL, where these cannot be changed. The
+  button now has the file's name, for example **Open .env**, and opens
+  the file with the line that defines the connection selected. **Open
+  Source File** in the connection's right-click menu, and the links to
+  the file in the connection's editor and on the **Properties** tab, go
+  to that line too; they opened the file at its start before. When
+  PlumeSQL cannot tell the line, the file opens without a selection.
+- **Edit connection works after a failed refresh of the database's
+  objects.** When PlumeSQL could not read a database's objects (its DDL
+  snapshot), the **Edit connection** button of that entry in the
+  **Console** did nothing, for any connection. It now opens the
+  connection's editor, or the file for a connection that came from one.
 - **On macOS, PlumeSQL comes back in front after Restart to Update.**
   In the desktop app on macOS, after an update was downloaded and you
   chose **Restart to Update**, the window closed and the new version
