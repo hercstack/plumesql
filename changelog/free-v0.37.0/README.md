@@ -220,6 +220,11 @@ in every folder you open in PlumeSQL.
   the background wear it, so you see at once whether you are in your own
   account or the one for work. **Font** is the editor's and the
   terminal's, or the one of the interface, or another you pick.
+  With the font of the interface the tool's answers read like ordinary
+  text, and tables in them stay aligned. The space between letters can
+  differ a little from line to line. Any other font whose letters differ
+  in width is now drawn the same way, in every terminal; before, its words
+  fell apart into single letters.
 - **See the commands PlumeSQL runs for your AI tool.** The **Console**
   shows them as they ran: the start, with everything PlumeSQL adds to your
   command, the check that the tool starts, and what is run to complete the
