@@ -10,8 +10,8 @@
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
   statement you are on: fix its error, explain it, make it faster. With
-  Claude Code, the SQL it answers can take the place of your statement,
-  after you have seen what changes.
+  Claude Code, one click puts the SQL it answers in place of your
+  statement.
   A workspace can use a tool or an account of its own, and the tool can
   go on with your conversation when you open PlumeSQL again.
 - **Write to your AI tool in a normal text field.** Under the tool stands
@@ -149,12 +149,6 @@ in every folder you open in PlumeSQL.
   **Enter** in the empty box and **Escape** go to the tool. What you have not sent is lost when you close
   PlumeSQL. To hide the box, right-click the tool's terminal and choose
   **Hide Prompt Box**; **Show Prompt Box** in the same menu brings it back.
-  - **One place to write in, not two.** While the input line of Claude Code
-    itself is empty, PlumeSQL covers it. It shows as soon as there is text
-    in it, when Claude Code asks you something, and when you click into
-    Claude Code. If Claude Code is also attached to an editor such as VS
-    Code, the line shows, because it names the file open there. The setting
-    **Hide the AI tool's empty input line** turns this off.
   - **The commands of the tool are one key away.** Type `/` first in the
     empty box, and the tool opens its list of commands. `@` opens its list
     of files, and `!` runs a command of your system. This works for Claude
@@ -183,19 +177,18 @@ in every folder you open in PlumeSQL.
 
   ![An answer in Claude Code's view: a path, reports/top_customers.sql:5, underlined as a link, and two pieces of SQL, each with the buttons Open in New Script and Copy above it. The file is open in the editor beside it, on line 5](media/ai-answer-code.webp)
 - **Put Claude Code's SQL in place of your statement.** When you ask about
-  a statement in a script and the answer has SQL for it, **Replace
-  Statement…** stands above Claude Code. It shows your statement and the
-  new one together, with the differences marked. **Cancel** leaves your
-  script as it is. **Replace** writes the new statement into it, and one
+  a statement in a script and the answer has SQL for it, that SQL has one
+  more button: **Replace in Line 1**, with the line your statement starts
+  in. A click writes the SQL over your statement and selects it. One
   **Undo** in the script brings the old one back. Nothing runs.
   - The comments above your statement stay.
-  - If the answer has several pieces of SQL, you choose which one to use.
-  - If you have changed the statement since you asked, or closed its
-    script, the button is off and its tooltip says why.
+  - The button is there only while it can be used: not when you have
+    changed the statement since you asked, closed its script, or have that
+    SQL in it already.
   - After PlumeSQL's window loads again, an answer from before can only be
-    opened in a new script.
+    copied or opened in a new script.
 
-  ![The question Replace the statement in line 1 of ai.sql. Two lines of the old statement, with the misspelled column o.totl, are marked in red, and the same lines with o.total in green. Under them it says that nothing runs and that Undo in the script takes it back, with the buttons Cancel and Replace](media/ai-replace.webp)
+  ![A script with a misspelled column, o.totl, and beside it Claude Code's answer: the column is named total, with the corrected statement. Above that statement stand the buttons Open in New Script, Copy and Replace in Line 1](media/ai-replace.webp)
 - **See when Claude Code needs you.** While Claude Code is out of sight, a
   dot on its icon in the title bar and on its tab tells you how it stands.
   Orange: it is waiting for your answer. The app's highlight color: it has
@@ -293,6 +286,10 @@ in every folder you open in PlumeSQL.
     not have to run it when PlumeSQL has already marked the error in the
     script. When another statement of the script failed in the last run,
     the bar offers that one too.
+  - **What goes into your script is yours to decide.** The questions of
+    **Fix This Error** and **Make It Faster** ask the tool only to show
+    you the SQL and not to change the script. You can take that sentence
+    out before you send.
   - **Otherwise, what fits the statement:** **Make It Faster**, first in
     the row when the statement took a second or more, **Chart the Result**,
     **Explain the Result**, **Explain**, and **Check Before Running** for
