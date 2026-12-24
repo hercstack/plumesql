@@ -147,6 +147,18 @@
   from what it last read of the server, says when that was, and does not
   contact the server for it. Settings that can hold a password or that
   name files on the server are never given to the tool.
+- **An AI tool finds your scripts without searching your disk.** PlumeSQL
+  keeps scripts in three places: the files of your workspace, the folder
+  you have open; **Workspace Scripts**, which belong to that workspace but
+  are stored outside its folder; and **Scripts**, which every workspace
+  shares. A tool connected to PlumeSQL's MCP server could list only the
+  first. With **Window** turned on for the MCP server on the **AI** page,
+  it is now told of all three and can list and open the scripts in each.
+  It also needs fewer tries for the rest: it can find a setting by the
+  name you see on the **Settings** page, and when it asks for a file, a
+  setting or a tab that is not there, PlumeSQL answers with the closest
+  names or with what there is. A file name it gets wrong no longer leaves
+  an error in your **Console**.
 - **Disable a connection you do not use.** PlumeSQL finds connections in
   the files of your workspace, and some of them lead nowhere: a `.env`
   file with placeholder values, or a server that is gone. PlumeSQL kept
