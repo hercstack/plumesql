@@ -241,15 +241,28 @@ in every folder you open in PlumeSQL.
   ![Two tools on the AI page, each with its own color. Claude Code, with the command claude --continue, is marked Default in other workspaces. Under it claude-work, with the command claude-work --continue, is marked This workspace](media/ai-tool-two.webp)
 - **Ask your AI tool about what you are working on.** While your AI tool
   runs in PlumeSQL, a bar above it shows the SQL you have selected or the
-  statement you are on, with buttons for common questions: **Fix This
-  Error** after a failed run, **Explain**, **Make It Faster**, **Chart the
-  Result** and more. A press writes the question, with the SQL, its error
-  and its tables, into the tool's prompt. Nothing is sent until you press
-  Enter. For a connection you hid from AI tools, the bar adds nothing.
+  statement you are on, with buttons for the questions that fit it. A
+  press writes the question into the box under the tool, where you can
+  change it or add to it. Nothing is sent until you press **Enter** or
+  **Send**. The SQL, its error and the tables it uses are sent with it:
+  a label above the box shows what goes along, and its × leaves it out.
+  - **Errors come first.** When the statement has an error, the bar shows
+    it in red, with **Fix This Error** and **Explain This Error**. You do
+    not have to run it when PlumeSQL has already marked the error in the
+    script. When another statement of the script failed in the last run,
+    the bar offers that one too. While the tool runs, the button on a
+    failed row in the **Messages** tab asks it to fix the error.
+  - **Otherwise, what fits the statement:** **Make It Faster**, first in
+    the row when the statement took a second or more, **Chart the Result**,
+    **Explain the Result**, **Explain**, and **Check Before Running** for
+    one that changes data or tables and is not run yet. On an empty line,
+    **Write a Query** starts a question for you to finish.
+  - For a connection you hid from AI tools, the bar adds nothing.
 
-  ![A statement that failed because of a misspelled column, o.totl, and beside it the view Claude Code. The bar above its terminal says Selection, lines 1 to 5, with the buttons Fix This Error and Explain. After a press on Fix This Error, the prompt holds the question, the statement, the error with PostgreSQL's hint, and the columns of the tables shop.orders and shop.customers](media/ai-tool-bar.webp)
+  ![A statement that failed because of a misspelled column, o.totl, and beside it the view Claude Code. The bar above its terminal says in red Error, line 1: column o.totl does not exist, with the buttons Fix This Error and Explain This Error. Under the terminal the box holds the text Fix the error this statement fails with, ready to send, and above it a label says that the error is sent with it](media/ai-tool-bar.webp)
 - **Copy for AI.** When a statement fails, its row in the **Messages**
-  tab has a **Copy for AI** button. The same is in the right-click menu
+  tab has a **Copy for AI** button (while your AI tool runs in PlumeSQL,
+  the button asks that tool instead). **Copy for AI** is also in the right-click menu
   of a statement in the SQL editor and of any row in **Messages**. It
   copies, ready to paste into an AI chat or an AI tool you use
   elsewhere: the PostgreSQL version and the database's name, the
