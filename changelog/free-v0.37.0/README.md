@@ -60,6 +60,25 @@
   the help only when you choose to in the list.
 
   ![The form Set up Claude Code. The Command field holds claude-work --con, and the list under it offers -c, --continue, with the words Continue the most recent conversation in the current directory, and four more options, each with a line about what it does](media/ai-tool-complete.webp)
+- **You see how PlumeSQL connects your AI tool.** PlumeSQL connects the
+  tool to its MCP server, the part of PlumeSQL that answers an AI tool's
+  questions about your databases. The form where you set the tool up now
+  says how: what PlumeSQL adds after your command, or that nothing is
+  added automatically and what to do instead. What it adds holds for the
+  tool PlumeSQL starts, not for the same tool in your own terminal.
+
+  ![The form Set up Claude Code. Its row MCP server says Added automatically, shows the text added after the command, --mcp-config {config}, explains that {config} is a small file with no password or token in it, and that Claude Code's own configuration is not changed](media/ai-tool-form.webp)
+- **When your AI tool does not start, PlumeSQL says what to change.** For
+  common causes it explains the problem in a sentence, for example that
+  the tool does not know an option and which one you probably meant.
+  Under it stands what the tool itself printed. **Edit Command** opens
+  the form to correct it. If the command continues an earlier
+  conversation (`claude --continue`) and there is none in this workspace
+  yet, **Start New Conversation** starts the tool without that option,
+  this once. When the tool ends, its place shows **Start** or **Try
+  Again**.
+
+  ![The view of Claude Code after a start that failed. It says Claude Code did not start. It does not know the option --contnue. Did you mean --continue? Under it is what the tool printed, and the buttons Edit Command and Try Again](media/ai-tool-failed.webp)
 - **A different AI tool or account for each workspace.** If you start
   your work account with a command of its own, such as an alias
   `claude-work`, set it up as a second tool and choose **This workspace
