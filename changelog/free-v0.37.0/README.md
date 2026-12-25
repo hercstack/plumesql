@@ -434,6 +434,13 @@ in every folder you open in PlumeSQL.
   once, such as `Customer, Order, Product`, and draws a box for each.
   Right-click a box and choose **Add Fields** when you know what it holds,
   and **Make Table** when it is ready.
+- **See what a box on a diagram is joined to.** **Highlight** and **Focus**
+  worked only from tables and other database objects. Now they also start
+  from a box of a data model or a note, and follow the lines you drew. Select
+  a box and press **T**: what it is joined to stays, its lines light up, and
+  the rest fades. **Shift+T** hides the rest instead, and **Escape** brings
+  everything back. Both are also on the diagram's toolbar and under **Trace**
+  in the box's right-click menu.
 - **New Diagram in the Explorer.** Right-click a folder, **Global Files** or
   the empty area of the Explorer and choose **New Diagram**. PlumeSQL makes
   an empty diagram there and opens it.
