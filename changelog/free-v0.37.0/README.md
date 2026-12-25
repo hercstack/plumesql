@@ -434,6 +434,9 @@ in every folder you open in PlumeSQL.
   once, such as `Customer, Order, Product`, and draws a box for each.
   Right-click a box and choose **Add Fields** when you know what it holds,
   and **Make Table** when it is ready.
+- **New Diagram in the Explorer.** Right-click a folder, **Global Files** or
+  the empty area of the Explorer and choose **New Diagram**. PlumeSQL makes
+  an empty diagram there and opens it.
 - **A box or a note on a diagram can list indexes too**, for example
   `- index (placed desc)`. **Make Table** then makes the index with the
   table.
