@@ -15,6 +15,11 @@
   Or write what you need as a comment in your script, and the tool
   writes the SQL. A workspace can use a tool or an account of its own, and the tool can
   go on with your conversation when you open PlumeSQL again.
+- **Design a database with your AI tool, step by step.** Say what the
+  database is for. The tool asks questions with answers to pick, draws the
+  model on a diagram, and prepares the tables. Nothing runs until you have
+  read the SQL and run it. It can also suggest how to improve a database
+  you already have.
 - **Write to your AI tool in a normal text field.** Under the tool stands
   a box where you select, correct and paste text as anywhere else.
 - **Easier copy and paste in the Terminal**, also in programs that use
@@ -358,7 +363,7 @@ in every folder you open in PlumeSQL.
   is asking you something, and when the button has just started the tool.
 - **Choose where the AI buttons show.** On the **AI** page, **Show AI
   buttons in** has a check box for each place: the editor, comments,
-  results, Messages and Problems, and the Console. You can also
+  results, Messages and Problems, the Console, and diagrams. You can also
   right-click the button in the results, in Messages and Problems, in the
   Console or beside a comment, and hide it there. The same questions stay
   in the right-click menus.
@@ -394,6 +399,44 @@ in every folder you open in PlumeSQL.
   - On a connection you hid from AI tools, none of these are offered.
 
   ![The plan of a statement in the results, and beside it Claude Code with the question Explain this plan in plain words, what takes the most, and why, ready to send in its box. The label above it says that the statement, the plan and 2 tables are sent with it](media/ai-plan.webp)
+- **Design a data model with your AI tool.** A data model says what a
+  database keeps and how those things belong together. Open the command
+  palette (**F1**), choose **Design Data Model with Claude Code**, or with
+  the tool you use, add a sentence about what the database is for, and send
+  it. The tool is told to ask first, with answers to pick, and to check with
+  you before each next step:
+  1. **The things it is about**, such as owner, pet and visit, as boxes on a
+     diagram, and lines that say how they belong together.
+  2. **Their fields**: what each one holds, what must be unique, what may
+     not be empty.
+  3. **The tables**, in your pending changes. Nothing is in the database
+     until you read the SQL in **Review Changes** and press **Run Changes**.
+
+  While you design, the buttons above the tool follow what is on the
+  diagram, for example **Suggest Relationships**, **Add the Fields** and
+  **Make the Tables**. Right-click one box, or several you selected, to ask
+  about those alone. The tool can be wrong, so read what it proposes.
+
+  To draw on a diagram the tool needs the MCP server's **Window**, which you
+  turn on for it on the **AI** page. If it is off, PlumeSQL asks you.
+
+  ![A diagram of a veterinary clinic with ten dashed boxes, among them Owner, Pet, Visit, Invoice and Payment, joined by lines. Beside it Claude Code asks whether vaccinations given elsewhere should be recorded too, with the answers Yes, record them (Recommended) and No, only ours](media/data-model-concepts.webp)
+- **Improve a database you already have.** On a diagram of your tables,
+  **Improve This Model** above the AI tool asks it what will cause trouble
+  later and what to change first. In the Objects list, right-click a schema
+  for **Improve Its Data Model** or a table for **Improve Its Design**, under
+  **Ask Claude Code**.
+
+  ![The same clinic as tables on a diagram. Claude Code says that issued invoices can still change, and asks which improvement to make first. The first answer is Protect issued invoices (Recommended)](media/data-model-improve.webp)
+- **Start a data model by hand, from names alone.** **New Data Model** in
+  the command palette opens an empty diagram, and it needs no connection.
+  **Entities…** in the **Insert** menu of its toolbar takes several names at
+  once, such as `Customer, Order, Product`, and draws a box for each.
+  Right-click a box and choose **Add Fields** when you know what it holds,
+  and **Make Table** when it is ready.
+- **A box or a note on a diagram can list indexes too**, for example
+  `- index (placed desc)`. **Make Table** then makes the index with the
+  table.
 - **Copy for AI.** When a statement fails, its row in the **Messages**
   tab has a **Copy for AI** button, and so does an error or a warning in
   the **Problems** tab. With an AI tool set up in PlumeSQL, the button asks
@@ -521,6 +564,17 @@ in every folder you open in PlumeSQL.
   window was reloaded, a program that had already printed a lot could
   take each pasted line as if you had pressed Enter after it. The lines
   now arrive as one paste.
+- **Make Table on a diagram keeps keys of several columns.** When a note
+  listed a key such as `- unique (pet_id, visited_at)` and `pet_id` came from
+  a line to another note, the key was left out of the new table and nothing
+  said so. The key is made now. If a key names a column that is not there,
+  the **Console** says it was left out.
+- **A new table in a schema that does not exist yet.** Running such a change
+  failed. The script now makes the schema first, and **Review Changes** shows
+  it.
+- **Tables made from several notes at once no longer cover each other** on
+  the diagram, and **Fit the Diagram** works when the diagram holds only
+  notes.
 - **Statements after a `COPY ... FROM STDIN` work again.** When a script
   had such a line without the `\.` line that ends its rows, PlumeSQL took
   everything below it for data: the Run links above those statements were
