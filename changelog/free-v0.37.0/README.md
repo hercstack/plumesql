@@ -12,7 +12,8 @@
   statement you are on: fix its error, explain it, make it faster. One
   click puts the SQL it answers in place of your statement. This works
   with Claude Code, Codex, Gemini CLI and Copilot CLI.
-  A workspace can use a tool or an account of its own, and the tool can
+  Or write what you need as a comment in your script, and the tool
+  writes the SQL. A workspace can use a tool or an account of its own, and the tool can
   go on with your conversation when you open PlumeSQL again.
 - **Write to your AI tool in a normal text field.** Under the tool stands
   a box where you select, correct and paste text as anywhere else.
@@ -113,6 +114,18 @@ in every folder you open in PlumeSQL.
   change the tool's own configuration; Gemini CLI connects only after you
   run, once, a command that PlumeSQL shows you. You can move it to the
   left sidebar, the bottom panel or the editor.
+- **Your first AI tool takes one press.** The **AI** page, under **AI
+  tool**, looks for Claude Code, Codex, Gemini CLI and Copilot CLI on your
+  computer and lists the ones it finds. **Set Up and Start** checks that
+  the tool starts, sets it up for all your workspaces and starts it. The
+  first time, PlumeSQL asks before it turns on what the tool needs. Gemini
+  CLI has **Set Up…** instead, because you add PlumeSQL to its
+  configuration once yourself. If none is found, the page has a button to
+  the installation instructions of each, and **Look Again**. To give a
+  command of your own, or to use another tool, choose it under **Set up
+  with options**.
+
+  ![The AI page of PlumeSQL with no AI tool set up yet. It lists Claude Code, Codex, Gemini CLI and Copilot CLI as found on this computer, the first with the button Set Up and Start](media/ai-first.webp)
 - **The command of your AI tool is completed as you type it.** While you
   set the tool up, PlumeSQL offers the commands and shell aliases on your
   computer that start it, then its options, each with what it does. They
@@ -324,6 +337,31 @@ in every folder you open in PlumeSQL.
   - For a connection you hid from AI tools, the bar adds nothing.
 
   ![A statement with a misspelled column, o.totl, and beside it the view Claude Code. The bar above its terminal says in red Error, line 1: column o.totl does not exist, with the buttons Fix This Error and Explain This Error. Under the terminal the box holds the text Fix the error this statement fails with, ready to send, and above it a label says that the statement, the error and 2 tables are sent with it](media/ai-tool-bar.webp)
+- **Write a comment, get the SQL.** Write what you need as a comment with
+  an empty line after it, or at the end of the script, for example
+  `-- the ten customers with the biggest total of orders`. While the
+  cursor is on it, the icon of your AI tool stands beside the line
+  number. Click it, and the question is ready in the box under the tool,
+  with the columns and keys of the tables the comment names. When the
+  answer comes, **Write Under Line 3**, with the line of your comment,
+  puts the SQL under the comment. One **Undo** takes it out again, and
+  nothing runs. **Write This SQL** is also in the editor's right-click
+  menu.
+
+  ![A script with the comment, the ten customers with the biggest total of orders, and Claude Code's icon beside its line number. In Claude Code's view on the right is the answer, a statement that joins customers and orders, with the buttons Open in New Script, Copy and Write Under Line 3 above it](media/ai-comment.webp)
+- **Questions can be sent at once.** A button such as **Explain** or
+  **Fix This Error** writes its question into the box under the AI tool,
+  and you send it with **Enter**. If you would rather not press Enter each
+  time, check **Send at once** under the box. It is off until you choose
+  it. PlumeSQL still waits for you when the question is one you have to
+  finish, when the box holds something you have not sent, when the tool
+  is asking you something, and when the button has just started the tool.
+- **Choose where the AI buttons show.** On the **AI** page, **Show AI
+  buttons in** has a check box for each place: the editor, comments,
+  results, Messages and Problems, and the Console. You can also
+  right-click the button in the results, in Messages and Problems, in the
+  Console or beside a comment, and hide it there. The same questions stay
+  in the right-click menus.
 - **Ask your AI tool right where the SQL is.** Once you have set up an AI
   tool, the same questions are also in the SQL editor. If the tool is not
   running, PlumeSQL starts it first, and the question waits in the box
@@ -345,6 +383,10 @@ in every folder you open in PlumeSQL.
     above the tool, asks how to speed the statement up by that plan. The
     plan you already have is sent, with the statement and its tables, and
     nothing runs again.
+  - **On an error in the Console**, **Explain** stands beside **Copy** when
+    you point at the row. It asks what the error means and what you can do
+    about it. This is for PlumeSQL's own errors too, such as a connection
+    that failed.
   - **In the Objects list**, right-click a table, a view or a function:
     **Ask Claude Code** can describe it, and offers **Suggest Indexes** or
     **Write a Query** for a table, and **Find Problems** for a view or a
