@@ -411,6 +411,9 @@ in every folder you open in PlumeSQL.
      not be empty.
   3. **The tables**, in your pending changes. Nothing is in the database
      until you read the SQL in **Review Changes** and press **Run Changes**.
+     What the tool adds beside the tables, such as a rule that two periods
+     may not overlap, is in the same script, under the line `Proposed by an
+     AI tool`, and runs together with them.
 
   While you design, the buttons above the tool follow what is on the
   diagram, for example **Suggest Relationships**, **Add the Fields** and
@@ -447,6 +450,15 @@ in every folder you open in PlumeSQL.
 - **A box or a note on a diagram can list indexes too**, for example
   `- index (placed desc)`. **Make Table** then makes the index with the
   table.
+- **A box or a note can say that its table is split into parts**, for
+  example by date, which PostgreSQL calls partitioning:
+  `- partition by range (measured_at)`. **Make Table** makes such a table.
+  Its parts are made separately, and until the first one is there the table
+  takes no rows, which **Review Changes** tells you.
+- **A box of a data model gives way to its table.** When the table of a box
+  was made by a script or by a statement an AI tool proposed, **Run
+  Changes** now puts the table on the diagram in place of the box. If the
+  table is in the database already, **Make Table** on the box does the same.
 - **Copy for AI.** When a statement fails, its row in the **Messages**
   tab has a **Copy for AI** button, and so does an error or a warning in
   the **Problems** tab. With an AI tool set up in PlumeSQL, the button asks
@@ -622,10 +634,16 @@ in every folder you open in PlumeSQL.
     refused on the **Production** group and on a connection where **Run**
     is off for AI tools. It can still write a `-- @connection` line into
     the script, which connects when you run the script.
-  - **Its reads and its proposals.** The **AI query** tab in which an AI
-    tool reads the database, and the **AI proposal** script in which it
-    proposes changes, are now marked as not saved, and closing them asks
-    first, like the scripts it writes. An **AI query** tab you changed is
+  - **Its proposals.** Changes to the database that an AI tool proposed
+    opened as a script of their own, **AI proposal**, beside your other
+    pending changes, and were lost when you closed PlumeSQL. Now they are
+    part of the one script **Review Changes** shows, and they are still
+    there after a restart. To drop them and keep your own changes, choose
+    **Discard the AI Tool's Statements** in the **⋯** menu beside **Run
+    Changes**.
+  - **Its reads.** The **AI query** tab in which an AI tool reads the
+    database is now marked as not saved, and closing it asks first, like
+    the scripts it writes. An **AI query** tab you changed is
     no longer closed by the AI tool's next read: the next read opens a
     tab of its own.
 
