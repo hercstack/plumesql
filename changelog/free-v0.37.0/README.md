@@ -516,8 +516,24 @@ in every folder you open in PlumeSQL.
   is not changed. **Enable** in the same right-click menu brings it back.
   Connections you saved in PlumeSQL can be disabled the same way.
 
+- **Choose colors for each kind of object on a diagram.** With nothing
+  selected on the diagram, **Properties** now has the header, fill, text and
+  border colors for tables, for views, for functions and procedures, and for
+  types, each apart. They are in **Tables and views**, **Routines** and
+  **Types**. Objects you add later take the same colors. A color you set on
+  one object still comes first.
+
 ## Changed
 
+- **Functions and procedures stand apart on a diagram.** **Auto Layout**,
+  the command that arranges a diagram for you, used to put them in among the
+  tables and views, where they were hard to tell from tables. Now it puts
+  them together beside the tables, inside the frame of their schema. This
+  holds for every **Layout Method**. Their cards look different too: violet
+  all over, with a bar down the left edge. A diagram you already have keeps
+  its places until you press **Auto Layout**.
+
+  ![A diagram of a clinic's database. Two procedures and two functions, in violet, stand on the left; the view and the five tables are on the right](media/diagram-routines.webp)
 - **What an AI tool may do, set per connection group and per
   connection.** An AI tool such as Claude Code or Cursor, connected to
   PlumeSQL's MCP server, is allowed what the **AI** page's switches say.
