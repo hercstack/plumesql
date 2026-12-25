@@ -582,6 +582,22 @@ in every folder you open in PlumeSQL.
 
 ## Fixed
 
+- **Messages in the Console use its whole width.** Every row kept empty
+  space on the right for its **Copy**, **Dismiss** and **Explain** buttons,
+  which show only while the mouse is over the row. In a narrow Console that
+  was up to a third of the width, and long messages took more lines than
+  they needed. Now the text goes all the way across, and the buttons appear
+  over the row's top right corner. They are there in a very narrow Console
+  too, where until now you had to right-click the row.
+- **New in this session shows the tables a script made.** This group at the
+  top of the **Objects** tab lists what appeared in the database since you
+  started PlumeSQL. It stopped at 20 names, so after a script that made a
+  whole schema it could be full of keys and checks, with no table in it. Now
+  the schema and its tables come first. The keys and indexes of a new table
+  are no longer listed beside it: open the table's row to see them. The
+  group shows 50 names, and **Show All** under them brings the rest.
+
+  ![The Objects tab after a script made a schema with eight tables. New in this session lists the schema clinic and its tables invoice, owner, payment, pet, species, treatment, vet and visit](media/new-in-session.webp)
 - **Pasting several lines into a program in the Terminal.** After the
   window was reloaded, a program that had already printed a lot could
   take each pasted line as if you had pressed Enter after it. The lines
