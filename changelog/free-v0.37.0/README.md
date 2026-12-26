@@ -13,6 +13,10 @@
 - **Window functions without looking up the syntax.** Running totals,
   rankings and moving averages are written from the list, and each choice
   says what it does.
+- **Start a query with `from`.** Name the table first, and the list offers
+  its columns when you get to `select`. PlumeSQL then puts the query in the
+  usual order. This was an experiment you had to turn on; now it is on for
+  everyone.
 - **Your AI tool inside PlumeSQL.** Set up Claude Code, or another AI
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
@@ -137,6 +141,33 @@ where. The list the SQL editor opens as you type now follows it.
   list offers it whole, with the `returning` it needs.
 - **In functions too.** The same help works for the SQL inside a function's
   body.
+
+### Start a query with `from`
+
+SQL asks for the columns before it knows the table, so the list cannot help
+you when you write `select` first. Now you can write the table first:
+
+```sql
+from sales s
+where s.region = 'north'
+select s.sold_on, s.amount
+```
+
+![A query written from its table: after from sales s and a where, the list after select offers the columns of sales. The semicolon puts the query in the usual order, select first, and the run shows its rows](media/from-first.gif)
+
+When you type the `;`, run the query or explain it, PlumeSQL rewrites it in
+the usual order, `select` first. One **Undo** gives your order back. A short
+`from sales;` becomes `select * from sales;`.
+
+This has been in PlumeSQL since 0.29.0 as an experiment, off until you turned
+it on. It is now on by default. PostgreSQL has no query that starts with
+`from`, so the queries you already have stay as they are. If you prefer the
+error PostgreSQL gives, turn it off here, or in **Settings ▸ Assistance ▸
+Completion**. If you chose On or Off before, your choice stays.
+
+```setting
+editor.fromFirst
+```
 
 ### Window functions
 
