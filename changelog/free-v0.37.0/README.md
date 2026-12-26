@@ -198,6 +198,22 @@ they are taken, and which of them each row counts in.
 
 ![The mouse over the word over: rows with the same region belong together, they are taken in the order of sold_on, and each row counts in the rows from 6 rows before to this row](media/window-hover.webp)
 
+**See which rows a number came from.** Run the query and click a value that a
+window function calculated. PlumeSQL colors the rows it was calculated from,
+and, more faintly, the rest of its group. The status bar says how many there
+are, and the **Selection** page of **Properties** says the rest.
+
+![Clicking down the running_amount column: one row is colored, then two, three and four. A click in previous_amount colors only the row before, and one in share colors the whole region. Two sales of the same day: one of them is striped](media/window-rows.gif)
+
+- **Stripes mean "maybe".** When two rows are equal in the order, such as two
+  sales of the same day, PostgreSQL may take either one first. PlumeSQL does
+  not guess and draws the row it cannot be sure of with stripes.
+- **Nothing more is asked of the database.** The colors come from the rows
+  already in the result. When those are not enough, for example because the
+  query has a `limit`, no rows are colored and PlumeSQL says why.
+- **You can switch it off** with the setting **Mark the rows a window function
+  read**.
+
 **Keep only the top rows of each group.** PostgreSQL does not let `where` use a
 window function, so the first try usually ends with an error. The error now has
 a **Quick Fix** that rewrites the query so that it works. It also takes
