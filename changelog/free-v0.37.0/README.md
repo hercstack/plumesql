@@ -6,6 +6,13 @@
   **Scripts** and **Workspace Scripts** are now one place, and it takes
   any file. All your scripts are still there, and the
   update moves none of them on your disk.
+- **The SQL editor suggests what comes next.** As you write a command, the
+  list holds the words PostgreSQL takes at that spot and the objects that
+  belong there: after `drop schema`, your schemas, then `cascade` and
+  `restrict`. It follows the version of your server.
+- **Window functions without looking up the syntax.** Running totals,
+  rankings and moving averages are written from the list, and each choice
+  says what it does.
 - **Your AI tool inside PlumeSQL.** Set up Claude Code, or another AI
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
@@ -105,6 +112,53 @@ in every folder you open in PlumeSQL.
   workspace stays where it was.
 - **If you had hidden one of the two old places**, its scripts stay hidden.
   **Global Files** says so, and its **Show** button brings them back.
+
+## The editor suggests what comes next
+
+PostgreSQL's documentation says, for every command, which words may stand
+where. The list the SQL editor opens as you type now follows it.
+
+![Two moments of writing a command. After drop schema the list holds if exists and the schemas monitoring, public, reporting, staging and information_schema. After drop schema staging it holds cascade and restrict](media/completion-drop-schema.webp)
+
+- **The right words, in the right order.** After `drop schema` the list used
+  to offer tables. Now it offers `if exists` and your schemas, and after the
+  schema's name `cascade` and `restrict`. Other commands work the same way:
+  `vacuum (` lists its options, and `alter table` what can be changed.
+- **The right objects.** `drop role` lists roles, `drop trigger` lists
+  triggers with their tables, and `alter table ... drop constraint` lists the
+  constraints of that table.
+- **It sees what you have already written.** When the query has its `from`
+  below the cursor, the list no longer offers another one.
+- **It follows your server's version.** PlumeSQL knows the commands of
+  PostgreSQL 13 to 19 and uses those of the server the script is connected
+  to. `merge`, for example, is offered from PostgreSQL 15 on.
+- **New in PostgreSQL 19: `on conflict do select`.** It returns the row that is
+  already in the table when an insert meets it. On a PostgreSQL 19 server the
+  list offers it whole, with the `returning` it needs.
+- **In functions too.** The same help works for the SQL inside a function's
+  body.
+
+### Window functions
+
+A window function calculates over a group of rows and still keeps every row:
+a running total, a ranking, the difference from the row before. They are
+useful, but their syntax is long and hard to remember. Now you can write one
+mostly by picking from the list.
+
+![A running total written in the editor: after sum(amount) the list offers over with partition by and order by, the columns region and sold_on are filled in, the running total is picked from the list, and the query's result shows the total growing within each region](media/completion-window.gif)
+
+- **Start from the function.** Pick `row_number`, `rank` or `lag`, and its
+  `over (...)` is written with it. After `sum(amount)` and a space, the list
+  offers the common forms of `over`. Press **Tab** to go from one place to
+  fill in to the next.
+- **Choose which rows count by what you want.** This is the part most people
+  look up. Each choice says what it does: a running total, this row and the 6
+  before it, the last 7 days, the whole group.
+- **No surprise from `last_value`.** On its own it often returns the current
+  row's value rather than the last one. Picked from the list, it comes with
+  the words that make it look at the whole group.
+
+![The list after order by sold_on. Beside each choice stands what it does: a running total, row by row; moving, this row and the 6 before it; moving, centered on this row; the whole partition; the last 7 days, by date](media/completion-frames.webp)
 
 ## Added
 
@@ -598,6 +652,12 @@ in every folder you open in PlumeSQL.
 
 ## Fixed
 
+- **A new role shows at once.** When a script made a role and also changed
+  something in a schema, the new role was missing from the **Objects** tab and
+  from the editor's list until the objects were read again in full.
+- **The editor's list no longer grows very wide.** One function with a very
+  long name, such as those of the postgres_fdw extension, was enough to
+  stretch the whole list.
 - **Messages in the Console use its whole width.** Every row kept empty
   space on the right for its **Copy**, **Dismiss** and **Explain** buttons,
   which show only while the mouse is over the row. In a narrow Console that
