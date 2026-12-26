@@ -214,6 +214,34 @@ are, and the **Selection** page of **Properties** says the rest.
 - **You can switch it off** with the setting **Mark the rows a window function
   read**.
 
+**Harder questions, written for you.** The **Window function refactors**
+extension writes such calculations into your query from the lightbulb. Its
+version 1.1.0 adds the ones that usually need a clever query. It is free in the
+Marketplace; if you have it already, update it there.
+
+![A query of monthly totals: the lightbulb offers total a year before, and the change in percent, and the result shows both beside each month. Then Missing days, on a table of sales, lists the days on which nothing was sold. Last, a window written twice is moved into a WINDOW clause](media/window-more.gif)
+
+Put the caret on a column and open the lightbulb (Cmd+. on macOS, Ctrl+.
+elsewhere):
+
+- **The same month last year** beside each month, and the percent it changed.
+  A month with no data shows as empty and does not shift the others.
+- **Missing days or numbers.** The days on which nothing was sold, or the
+  invoice numbers that were skipped. The opposite is there too: how long each
+  run without a break lasted.
+- **Sessions.** Visits or events that follow each other closely are put
+  together, and a pause of more than 30 minutes starts a new session. You can
+  set another pause.
+- **Duplicates.** One row for each email address, for example, or all the
+  other copies of it. These only show the rows; nothing is deleted.
+- **The same window written once.** When a query repeats the same
+  `over (...)`, it is written once at the end of the query and used by its
+  name. The other way around works too.
+
+Running totals and the other calculations of this extension also work now when
+the query groups by a name you gave to a column, or by `date_trunc`. Before,
+some of them wrote a query that PostgreSQL refused.
+
 **Keep only the top rows of each group.** PostgreSQL does not let `where` use a
 window function, so the first try usually ends with an error. The error now has
 a **Quick Fix** that rewrites the query so that it works. It also takes
