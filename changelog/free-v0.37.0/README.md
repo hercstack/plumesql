@@ -925,6 +925,39 @@ a **Quick Fix** that rewrites the query so that it works. It also takes
   the file in the connection's editor and on the **Properties** tab, go
   to that line too; they opened the file at its start before. When
   PlumeSQL cannot tell the line, the file opens without a selection.
+- **A script no longer moves to another database when its connection is
+  gone.** You could delete a connection and leave open the scripts that
+  used it. If only one connection was left, the next **Run** of such a
+  script ran it there, on a different database, without asking. A
+  restart of PlumeSQL could also put the script on the connection you
+  had used last. Now the script remembers which connection it lost:
+  **Run** does nothing except say, in the **Console**, that the
+  connection is no longer there, and you choose the next one. The same
+  holds after a restart, and when you close the script's file and open
+  it later.
+- **Deleting a connection tells you what you lose.** The question before
+  the delete said only that open tabs keep their content. It now names
+  the open scripts that will have no connection, and says when an open
+  transaction will be rolled back, temporary tables dropped, a running
+  query cancelled, or changes you have not saved or run yet discarded.
+  After the delete:
+  - a large result already on the screen can still be scrolled to its
+    end; it failed with `session expired` before;
+  - the page with the connection's settings closes; it turned into an
+    empty **New connection** form before;
+  - the **Console** keeps a record of the delete.
+- **A connection removed from its file stays while you are using it.**
+  PlumeSQL finds connections in the files of your workspace, such as a
+  `.env` file. When you removed one from its file while a script was
+  connected to it, the script showed **no connection** although it was
+  still connected, and a connection set to ask before changes, or to
+  block them, no longer did. Now it stays in **Connections**, with a
+  warning sign, until the last tab connected to it disconnects, and it
+  keeps its name and its protection. The **Console** says which tabs
+  were on it. When the connection returns to the file, for example after
+  you switch back to another git branch, your open scripts are on it
+  again, and the changes to its tables that you had prepared and not run
+  are still there.
 - **Edit connection works after a failed refresh of the database's
   objects.** When PlumeSQL could not read a database's objects (its DDL
   snapshot), the **Edit connection** button of that entry in the
