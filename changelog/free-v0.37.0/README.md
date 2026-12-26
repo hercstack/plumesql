@@ -160,6 +160,51 @@ mostly by picking from the list.
 
 ![The list after order by sold_on. Beside each choice stands what it does: a running total, row by row; moving, this row and the 6 before it; moving, centered on this row; the whole partition; the last 7 days, by date](media/completion-frames.webp)
 
+**Type what you want to calculate.** You do not have to know the function. In
+the list of columns, type the first three letters of what you are after, and
+the list offers the whole calculation, written with the columns of your own
+table.
+
+![Typing in a query over a sales table: runn offers "running total of amount", prev offers "previous amount" and shar offers "share of amount". Each is picked and writes a whole column, and the result shows all three beside each sale](media/window-intent.gif)
+
+| Type | You get |
+| --- | --- |
+| `running` | a running total |
+| `moving` | an average of this row and the 6 before it |
+| `previous`, `next` | the value from the row before or after |
+| `change` | the difference from the row before |
+| `share` | the percent of the total |
+| `top` | the place, 1 for the highest |
+| `latest` | a number for each row, 1 for the newest |
+
+PlumeSQL chooses which column divides the rows, which one orders them and
+which number is counted. If it chose another column than you meant, press
+**Tab** to go to it and type yours. The same goes for `over (...)` after a
+function you wrote yourself. In a query with `group by` these are not offered.
+
+**A warning when the numbers would be wrong.** Some window functions run
+without an error and still give something else than you meant: `last_value`
+that returns the current row's value, `lag` with no order, a running total
+that gives two sales of the same day the same number. PlumeSQL marks them in
+the editor and says why, and **Quick Fix** (Cmd+. on macOS, Ctrl+. elsewhere)
+writes the correction. Two settings switch these checks off: **Flag windows
+that stop at the current row** and **Flag windows without a settled order**.
+
+![last_value(amount) underlined in the editor, with the explanation above it: it reads only up to the current row, so it returns the current row's own value](media/window-warning.webp)
+
+**What does this window do?** Hold the mouse over the word `over`, and
+PlumeSQL says it in plain words: which rows belong together, in what order
+they are taken, and which of them each row counts in.
+
+![The mouse over the word over: rows with the same region belong together, they are taken in the order of sold_on, and each row counts in the rows from 6 rows before to this row](media/window-hover.webp)
+
+**Keep only the top rows of each group.** PostgreSQL does not let `where` use a
+window function, so the first try usually ends with an error. The error now has
+a **Quick Fix** that rewrites the query so that it works. It also takes
+`qualify`, which some other databases have and PostgreSQL does not.
+
+![A query with where place <= 2 has an error under place. The Quick Fix list offers Filter outside, around a subquery; it rewrites the query, and the result shows the two highest sales of each region](media/window-filter.gif)
+
 ## Added
 
 - **Your AI tool inside PlumeSQL.** If you use an AI tool that runs in a
@@ -652,6 +697,13 @@ mostly by picking from the list.
 
 ## Fixed
 
+- **A problem in an `@inputs` line is underlined.** An `-- @inputs` line in a
+  script gives a chart or another view its options. When something was wrong in
+  it, only the **Problems** tab said so. Now the line itself is underlined in
+  the editor too.
+- **The lightbulb stays red.** Beside a query with a problem the lightbulb is
+  red, but it turned yellow as soon as the cursor stood in that query. Now it
+  stays red.
 - **A new role shows at once.** When a script made a role and also changed
   something in a schema, the new role was missing from the **Objects** tab and
   from the editor's list until the objects were read again in full.

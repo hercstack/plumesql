@@ -1589,6 +1589,8 @@ version names, each one an implementation MAY offer:
 | `insert-order` | an `INSERT ... SELECT` item whose name is another target column than the one it lands in by position |
 | `ddl-locks` | DDL that blocks a table's readers or writers while it works: `CREATE INDEX`, `DROP INDEX`, `REINDEX` or `REFRESH MATERIALIZED VIEW` without `CONCURRENTLY`, a foreign key or `CHECK` added without `NOT VALID`, a primary key or unique constraint added without `USING INDEX`, a column type change, `SET NOT NULL`, a column added with a volatile default, `VACUUM FULL`, `CLUSTER` |
 | `null-concat` | a text column that can hold NULL joined with `\|\|`, which makes the whole string NULL |
+| `window-frame` | a window with `ORDER BY` and no frame, which ends at the current row: `last_value` and `nth_value` that miss the rows after it, a running aggregate that gives equal rows one value |
+| `window-order` | a window function that depends on an order the window does not give: none written, or one in which rows can be equal |
 | `atomic-body` | a `LANGUAGE sql` function or procedure whose body is a string although it could be written as `BEGIN ATOMIC` (or `RETURN` an expression), parsed and bound when it is created |
 | `search-path` | a table, view or foreign table named without its schema where more than one schema on the connection's search path has a relation of that name (a temporary one included), so the name reads the first and another search path reads another |
 
