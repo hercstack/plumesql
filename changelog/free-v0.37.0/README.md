@@ -946,6 +946,12 @@ a **Quick Fix** that rewrites the query so that it works. It also takes
   - the page with the connection's settings closes; it turned into an
     empty **New connection** form before;
   - the **Console** keeps a record of the delete.
+- **Disconnect keeps the rows on the screen.** PlumeSQL shows a large
+  result a part at a time and reads the rest as you scroll. After
+  **Disconnect**, scrolling to rows it had not read yet failed with
+  `session expired`. Now you can scroll the result to its end until the
+  next run. The same holds after **Reconnect**, which the **Console**
+  offers when a connection's settings changed.
 - **A connection removed from its file stays while you are using it.**
   PlumeSQL finds connections in the files of your workspace, such as a
   `.env` file. When you removed one from its file while a script was
