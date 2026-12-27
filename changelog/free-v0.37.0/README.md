@@ -17,6 +17,10 @@
   its columns when you get to `select`. PlumeSQL then puts the query in the
   usual order. This was an experiment you had to turn on; now it is on for
   everyone.
+- **Buttons on the rows of a result.** Write a statement under your query,
+  put `-- @button Mark paid` above it, and every row of the result gets that
+  button. A small working tool out of an ordinary script, with nothing to
+  install.
 - **Your AI tool inside PlumeSQL.** Set up Claude Code, or another AI
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
@@ -280,7 +284,60 @@ a **Quick Fix** that rewrites the query so that it works. It also takes
 
 ![A query with where place <= 2 has an error under place. The Quick Fix list offers Filter outside, around a subquery; it rewrites the query, and the result shows the two highest sales of each region](media/window-filter.gif)
 
+## Buttons on the rows of a result
+
+You look at a list of orders and want to mark one as paid, or see everything
+that customer bought. Until now you copied the id into another query. Now you
+write that query once, in the same script, and it becomes a button on every
+row.
+
+```sql
+select id, customer, status, amount from orders order by id;
+
+-- @button Mark paid
+update orders set status = 'paid' where id = $id;
+
+-- @open Customer
+select status, count(*) as orders, sum(amount) as total
+from orders where customer = $customer group by status;
+```
+
+![The script above and its result. A click on Mark paid in Ana's first row changes its status from new to paid. A click on Customer shows Ana's orders by status in the place of the list, and Back returns to the list](media/script-buttons.gif)
+
+Run the script as always. **Run** takes the first query and leaves the two
+statements below it for their buttons. `$id` and `$customer` stand for the
+values of the row you click in.
+
+- **`@button` does something**, then reads the result again, so you see the
+  change. If the query above changes data itself, PlumeSQL does not repeat it.
+- **`@open` shows something.** Its answer takes the place of the result, and
+  **Back** returns you. Such a button has a small arrow, so you know that it
+  only opens. An answer can have buttons of its own.
+- **It asks first when you want it to.** With
+  `-- @confirm Delete order $id?` above a button, PlumeSQL asks before it runs.
+  A button can also ask for a value, for example with
+  `-- @var note "Note"`, which you then use as `{note}`.
+- **You choose where it stands and what shows.** `-- @on status` makes the
+  values of that column the button, `-- @at end` puts it at the end of the row, and `-- @hide id` keeps a
+  column out of the table while the buttons can still use it.
+- **It works as if you ran the statement yourself**: on the same connection, in
+  the same open transaction, and with the same protection against changes. After
+  a `begin;` you can still roll back what the buttons did.
+- **When PostgreSQL refuses it**, its error is in **Messages**, with the name of
+  the button and a link to its SQL. The rows stay on the screen.
+
+These lines worked before only in extensions, which work as they did. In
+other programs they are ordinary comments, but the statements under them are not
+skipped there: psql, for example, would try to run them.
+
 ## Added
+
+- **Find a script by its tag in the Explorer.** A tag is a line such as
+  `-- @owner: sales` in the comment right above a statement. Type `@owner` or
+  `@owner: sales` in the Explorer's find, and only the scripts with such a
+  statement stay, each with that statement under it. The tags your scripts use
+  stand under the field, ready to click. The Explorer's find used to look only
+  at the names of files and folders.
 
 - **Your AI tool inside PlumeSQL.** If you use an AI tool that runs in a
   terminal, such as Claude Code, Codex, Gemini CLI or Copilot CLI, set it
@@ -699,6 +756,12 @@ a **Quick Fix** that rewrites the query so that it works. It also takes
 
 ## Changed
 
+- **Forms that ask for values are easier to read.** When a button of an extension
+  asked for values, each field also showed the name its SQL uses, such as
+  `{status}`. That name is now in the tooltip of the field's label.
+- **A button that opens something has a small arrow**, in extensions and on
+  diagrams too. One without the arrow does something.
+
 - **Functions and procedures stand apart on a diagram.** **Auto Layout**,
   the command that arranges a diagram for you, used to put them in among the
   tables and views, where they were hard to tell from tables. Now it puts
@@ -771,6 +834,17 @@ a **Quick Fix** that rewrites the query so that it works. It also takes
   unchanged.
 
 ## Fixed
+
+- **A button's form no longer writes `$note` into your data.** A button of an
+  extension or on a diagram can ask for a value and offer the one already in the
+  row. When that one was empty (NULL), the form offered the name of the column,
+  such as `$note`, as if it were the text, and sending the form saved it. Now the
+  field starts as NULL. The question a button asks before it runs says NULL too.
+- **A script that makes its table again is not marked as wrong.** When a script
+  drops a table and creates it with other columns, PlumeSQL checked the
+  statements below against the old table, still in the database, and showed
+  errors in **Problems** that were not there. Now it only notes on which line the
+  table is created.
 
 - **A problem in an `@inputs` line is underlined.** An `-- @inputs` line in a
   script gives a chart or another view its options. When something was wrong in

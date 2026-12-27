@@ -754,6 +754,19 @@ implementation draws a chevron on navigations): one click ends a
 stranger's transaction and the other only looks, so the two MUST NOT
 look alike.
 
+**In a file that is not an action.** An implementation MAY read `@button`,
+`@open`, `@on`, `@at`, `@hide`, `@confirm` and `@inline` in a plain SQL
+script. There a command whose header carries `@button` or `@open` is a
+button of the nearest command above it whose header carries neither, and
+that command's result is the one whose rows and columns the button reads.
+Running the script MUST NOT execute the buttons with it; an
+implementation MAY execute one the user chose alone. A button SHOULD
+execute in the session the script ran in. `@hide` and `@confirm` belong to
+the command below them, or to every command when they stand in the file's
+header, set apart from the first command by a blank line. The alias
+`@action` MUST NOT be read there, and a mistake in these lines MUST NOT
+stop the script.
+
 ### 8.20 `@on <column>`
 
 Put this button ON an existing result column instead of a column of its
@@ -773,7 +786,7 @@ stands:
 - **Button scope**: before the button's command runs. `$column`
   references in the text stay LITERAL in the file and are filled in from
   the clicked row when the question is asked: this value is a message,
-  not code. At most once per button header (a repeat is diagnosed).
+  not code. A NULL cell reads `NULL` there. At most once per button header (a repeat is diagnosed).
 - **Action scope** (either kind): before the action's own command runs,
   on every user gesture, including the gesture that opens an
   auto-running view. A `@refresh` timer MUST NOT re-ask: the gesture
@@ -1988,6 +2001,10 @@ Normative requirements:
 - In `@confirm` text the reference stays literal in the file and is
   filled in when the question is asked: that value is a message, not
   code (8.21).
+- An input's default or a declared value that is one reference and
+  nothing else (`@var note "Note", "$note"`) is that cell: where it is
+  NULL the value MUST be NULL, never the reference's own text. Inside a
+  longer text a NULL adds nothing.
 
 ## 11. Placeholders: `{name}`
 
@@ -2203,7 +2220,7 @@ second vocabulary over the lenient dialect: plain SQL files that are
 not actions may declare a presentation profile (`@description`,
 `@color`, the `@format-*` family, `@readonly`, `@confirm-writes`,
 `@parse`, `@extension`, `@include`, and `@connection` with this
-specification's grammar and values) in their first header, where an unknown name is
+specification's grammar and values, and the buttons of 8.19) in their first header, where an unknown name is
 prose rather than a diagnostic, because such files routinely carry
 other tools'
 annotations; there it MAY hint a name one slip from one it reads (as
