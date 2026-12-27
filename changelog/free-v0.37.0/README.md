@@ -1100,6 +1100,13 @@ or close a folder in a list this long takes slightly longer as well.
   its window, if what it knew of the database's objects was older than
   **Recheck when older than** allows (12 hours, unless you changed it).
   It no longer does.
+- **No Write with Siri button over your SQL on macOS 27.** In the desktop
+  app on macOS 27, a small button for Apple's writing help could appear
+  beside the cursor when you stopped typing, or beside selected text.
+  PlumeSQL already switched that help off, but macOS 27 showed the button
+  anyway, now and then. Now PlumeSQL refuses the button itself, in the
+  editor and in every other field of its window. Other apps are not
+  affected.
 - **On macOS, PlumeSQL comes back in front after Restart to Update.**
   In the desktop app on macOS, after an update was downloaded and you
   chose **Restart to Update**, the window closed and the new version
