@@ -1108,6 +1108,12 @@ or close a folder in a list this long takes slightly longer as well.
   drawn there too, a heading is a bold line, and blank lines no longer take
   up room. The tooltips in the **Objects** and **Outline** tabs show the
   words without the marks.
+- **A script with no connection no longer reports missing tables.** While you
+  write, PlumeSQL asks the script's server about your SQL and underlines what
+  it reports, such as a table that does not exist. When you then chose **No
+  Connection** for the script, or its connection was deleted, those red
+  underlines stayed until your next edit. Now they go away with the
+  connection, and come back when the script is on it again.
 - **Names keep their underscores in a connection's tooltip.** A name such as
   `orders_v2` in the description of a connection was shown as `ordersv2` in
   its tooltip.
