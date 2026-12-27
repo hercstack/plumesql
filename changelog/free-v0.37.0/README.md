@@ -878,6 +878,15 @@ or close a folder in a list this long takes slightly longer as well.
   where nothing has a menu of its own has the same **Help** submenu in
   place of the same six rows. The commands of the command palette are
   unchanged.
+- **A table your script creates itself is one press away.** When a query uses a
+  table that does not exist yet, but an earlier statement of the same script
+  creates it, PlumeSQL marks it with a blue line and notes on which line it is
+  created. The list that opens with **Quick Fix** on such a mark (`⌘.` on macOS,
+  `Ctrl+.` on Windows and Linux) now begins with that statement: **Run Line 5:
+  CREATE TABLE orders** runs it alone, and **Select Line 5: CREATE TABLE
+  orders** selects it. The right-click menus in **Problems** and **Outline**
+  have the same two. When the table is already in the database with other
+  columns, only Select is offered.
 
 ## Fixed
 
