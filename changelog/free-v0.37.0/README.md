@@ -60,6 +60,10 @@
 - **When a connection from a file does not answer, the Console takes you
   to it.** A button named after the file, such as **Open .env**, opens it
   at the line where the connection is written.
+- **Quicker with long scripts and big folders.** Opening a folder with
+  6,000 files in it, spread over 30 folders that were left open, takes
+  about half the time in the Explorer, and PlumeSQL has less to do after
+  each pause in typing.
 - **Disable a connection you do not use.** PlumeSQL stops trying to reach
   it on its own, so the Console no longer fills with its errors.
 - **A switch shows its chosen side with a check mark.** On and Off,
@@ -766,6 +770,36 @@ skipped there: psql, for example, would try to run them.
   **Types**. Objects you add later take the same colors. A color you set on
   one object still comes first.
 
+## Speed
+
+### Long scripts and big folders are quicker
+
+When you stop typing for a moment, PlumeSQL checks your script. With a
+database connected, several of those checks used to read the whole
+script again. Now PlumeSQL remembers what it read of each statement, so
+they read only the one you changed. In the Explorer, opening a folder
+used to go through every row already on the screen. Now the rows that
+did not change are left alone.
+
+| What you do | 0.36.0 | 0.37.0 |
+|---|---|---|
+| Press one key and pause, in a file of 300 functions (PlumeSQL's own work) | 132 ms | 108 ms |
+| The same in a script of 1,500 statements | 121 ms | 106 ms |
+| The same in a script of 400 queries on PostgreSQL's own catalog | 137 ms | 108 ms |
+| Open a folder that holds 30 open folders with 6,000 files | 0.76 s | 0.41 s |
+| Open those 30 folders one after another | 7.1 s | 5.2 s |
+| Close one folder of 200 files while all 6,000 are showing | 0.11 s | 0.07 s |
+| Open it again | 0.12 s | 0.11 s |
+
+A ms is a thousandth of a second. Each number was measured in Chrome on
+one computer, by the same test on both versions, and is the middle one
+of several runs. The first three rows are with a database connected.
+
+Not everything is quicker. In a script with hundreds of window function
+queries, the pause takes longer than in 0.36.0, because PlumeSQL now
+checks those queries too. The first scroll of the Explorer after you open
+or close a folder in a list this long takes slightly longer as well.
+
 ## Changed
 
 - **Forms that ask for values are easier to read.** When a button of an extension
@@ -858,6 +892,11 @@ skipped there: psql, for example, would try to run them.
   errors in **Problems** that were not there. Now it only notes on which line the
   table is created.
 
+- **A warning about missing values follows the Run parameters setting.** The
+  line `-- @noask` above a query tells PlumeSQL not to ask for its values, and
+  a warning says when one is missing. After you changed **Run parameters** in
+  the settings, that warning stayed as it was until you edited the script.
+  Now it changes with the setting.
 - **A problem in an `@inputs` line is underlined.** An `-- @inputs` line in a
   script gives a chart or another view its options. When something was wrong in
   it, only the **Problems** tab said so. Now the line itself is underlined in
