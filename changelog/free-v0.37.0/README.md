@@ -20,7 +20,7 @@
 - **Buttons on the rows of a result.** Write a statement under your query,
   put `-- @button Mark paid` above it, and every row of the result gets that
   button. A small working tool out of an ordinary script, with nothing to
-  install.
+  install. **Save as Extension** keeps it as a tool of its own.
 - **Your AI tool inside PlumeSQL.** Set up Claude Code, or another AI
   tool that runs in a terminal, and it gets a place of its own beside
   your scripts, connected to PlumeSQL. Buttons above it ask about the
@@ -326,7 +326,19 @@ values of the row you click in.
 - **When PostgreSQL refuses it**, its error is in **Messages**, with the name of
   the button and a link to its SQL. The rows stay on the screen.
 
-These lines worked before only in extensions, which work as they did. In
+**Keep it as a tool.** When such a script is something you want at hand,
+right-click it in the Explorer, or right-click its tab, and choose **Save as
+Extension…**. PlumeSQL copies it into **My Extensions** and opens the copy. The
+lightning bolt above it (**Run Extension**) opens the rows and their buttons in a
+tab of their own, without the SQL. Your script stays as it was, and saving runs
+nothing.
+
+An extension is one query and its buttons, on its own connection to the
+database. So a script that opens a transaction, makes a temporary table, changes
+a session setting, has a second query or includes another file is not saved as
+one. The **Console** then lists what stands in the way, with the line numbers.
+
+The lines with `@` worked before only in extensions, which work as they did. In
 other programs they are ordinary comments, but the statements under them are not
 skipped there: psql, for example, would try to run them.
 
