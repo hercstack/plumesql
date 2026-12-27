@@ -770,6 +770,15 @@ skipped there: psql, for example, would try to run them.
   **Types**. Objects you add later take the same colors. A color you set on
   one object still comes first.
 
+- **Give one tab of the sidebar its own look.** Right-click a tab such as
+  **Explorer** or **Objects** and open the entry with its name, **Explorer
+  Tab** for example. **Label** shows its name or only its icon, whatever the
+  other tabs show. **Icon…** gives it another icon, and **Color** colors the
+  icon. **Reset to Default** brings the usual look back. The tabs of the bottom
+  panel, the **Console** and the **Terminal** among them, have the same entry.
+  If the icon theme you use has its own picture for a tab, that picture is
+  shown instead of the icon you chose.
+
 ## Speed
 
 ### Long scripts and big folders are quicker
