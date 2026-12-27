@@ -1100,6 +1100,17 @@ or close a folder in a list this long takes slightly longer as well.
   its window, if what it knew of the database's objects was older than
   **Recheck when older than** allows (12 hours, unless you changed it).
   It no longer does.
+- **A comment in the Objects tab is shown formatted.** In PostgreSQL you can
+  describe a table or a column with a comment, and PlumeSQL lets you write
+  it in Markdown, simple marks for formatting such as `**bold**`. A diagram
+  already showed it formatted, but the **Objects** tab showed the marks
+  themselves, `# Title` and `**store**`. Now bold text, lists and code are
+  drawn there too, a heading is a bold line, and blank lines no longer take
+  up room. The tooltips in the **Objects** and **Outline** tabs show the
+  words without the marks.
+- **Names keep their underscores in a connection's tooltip.** A name such as
+  `orders_v2` in the description of a connection was shown as `ordersv2` in
+  its tooltip.
 - **No Write with Siri button over your SQL on macOS 27.** In the desktop
   app on macOS 27, a small button for Apple's writing help could appear
   beside the cursor when you stopped typing, or beside selected text.
