@@ -1108,6 +1108,11 @@ or close a folder in a list this long takes slightly longer as well.
   drawn there too, a heading is a bold line, and blank lines no longer take
   up room. The tooltips in the **Objects** and **Outline** tabs show the
   words without the marks.
+- **A lightbulb that has nothing to offer is not shown.** The lightbulb to
+  the left of a statement opens a list of fixes and rewrites for it. On a
+  statement with none, such as `drop table if exists orders;`, it was there
+  too, and a click only said "No code actions available". Now the next button
+  takes its place, which is **Format** unless you chose other buttons.
 - **A script with no connection no longer reports missing tables.** While you
   write, PlumeSQL asks the script's server about your SQL and underlines what
   it reports, such as a table that does not exist. When you then chose **No
