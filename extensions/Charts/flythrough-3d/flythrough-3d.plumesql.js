@@ -401,11 +401,12 @@ export default {
 
         // Names: the blocks with the most rows over their roofs, the largest
         // boxes over their tops; the rest on the card and in the tooltip (a
-        // hundred names at once only cover one another).
-        if (gi >= 0) for (const g of [...blocks].sort((x, y) => y.items.length - x.items.length).slice(0, NAMED_BLOCKS)) s.addLabel(g.name, g.bx + g.w / 2, g.h + 1.2, g.bz + g.d / 2, { color: th.fg, bold: true, maxWidth: 180, halo: true })
+        // hundred names at once only cover one another). One group, so a name that
+        // would cover one shown before it waits for a view with room.
+        if (gi >= 0) for (const g of [...blocks].sort((x, y) => y.items.length - x.items.length).slice(0, NAMED_BLOCKS)) s.addLabel(g.name, g.bx + g.w / 2, g.h + 1.2, g.bz + g.d / 2, { color: th.fg, bold: true, maxWidth: 180, halo: true, group: 'names' })
         if (ni >= 0) {
           const big = Array.from({ length: n }, (_, i) => i).sort((x, y) => side[y] - side[x]).slice(0, NAMED_BOXES)
-          for (const i of big) s.addLabel(show(rows[i][ni]), px[i], py[i] + side[i] + 0.35, pz[i], { color: th.fg, maxWidth: 120, halo: true })
+          for (const i of big) s.addLabel(show(rows[i][ni]), px[i], py[i] + side[i] + 0.35, pz[i], { color: th.fg, maxWidth: 120, halo: true, group: 'names' })
         }
         if (numeric && Number.isFinite(cLo)) s.legendRamp(cols[ci].name, fmtTick(cLo), fmtTick(cHi), stops)
         else if (ci >= 0) s.legendCategories(cols[ci].name, [...cats.keys()].map((k, i) => ({ name: k, color: th.series[i % th.series.length] })))
