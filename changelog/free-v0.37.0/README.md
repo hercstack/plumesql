@@ -1075,7 +1075,7 @@ or close a folder in a list this long takes slightly longer as well.
     no longer closed by the AI tool's next read: the next read opens a
     tab of its own.
 
-    ![Two AI query tabs, both marked as not saved. The first, in front, holds the AI tool's read of the open orders and a line added by hand below it, -- ask finance about 1003; the second holds the AI tool's next read](media/ai-query-kept.webp)
+    ![Two AI query tabs, both marked as not saved. The first, in front, holds the AI tool's read of the open orders and a line added by hand below it, a comment to ask finance about order 1003; the second holds the AI tool's next read](media/ai-query-kept.webp)
   - **Writing into a script.** An AI tool could not write into a script
     that starts with `-- @readonly`, although you can: that line makes
     the script's connection read only, not its text. It can now. Where
