@@ -899,6 +899,16 @@ or close a folder in a list this long takes slightly longer as well.
 
 ## Fixed
 
+- **The Back and Forward buttons stay when you make the window narrower.** The
+  two arrows at the top of the window used to disappear together with the
+  workspace's name as soon as the middle of the title bar was full, which
+  happened earliest on Windows. Now they move to the free space beside it. When
+  that gets tight too, the zoom buttons and the name go first, and the arrows
+  stay the longest.
+- **One tooltip instead of two.** On Windows, some buttons showed two tooltips at
+  once: PlumeSQL's own and a light one drawn by Windows. The red error count on
+  the Console button was one of them. Now only PlumeSQL's shows, in charts
+  and other result views too.
 - **A button's form no longer writes `$note` into your data.** A button of an
   extension or on a diagram can ask for a value and offer the one already in the
   row. When that one was empty (NULL), the form offered the name of the column,
