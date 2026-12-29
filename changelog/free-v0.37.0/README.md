@@ -1203,6 +1203,28 @@ or close a folder in a list this long takes slightly longer as well.
   Connection** for the script, or its connection was deleted, those red
   underlines stayed until your next edit. Now they go away with the
   connection, and come back when the script is on it again.
+- **Closing a tab warns about an open transaction.** Closing a script's
+  tab ends its connection to the server, so a transaction you had not
+  committed was rolled back without a word. Now PlumeSQL asks first, as
+  it does for **Disconnect**, and also when the script made temporary
+  tables, which are lost with it. Closing many tabs at once asks one
+  question that names them.
+- **`on conflict` works with every unique key.** This part of an `insert`
+  says what to do when a row is already there. The list offered only the
+  table's primary key, often a number the server fills in, so the offered
+  text did not catch a repeated email. Now it offers the unique columns
+  too, the ones your `insert` writes first, and so does the lightbulb.
+  After `excluded.`, the name of the row that was not inserted, the
+  table's columns are listed.
+- **Setting `search_path` from the list is right.** `search_path` is the
+  list of schemas PostgreSQL looks in for a table named without one. After
+  `set search_path =` the list offered a value in quotes that PostgreSQL
+  reads as one schema with a strange name, and tables were no longer
+  found. Now it lists your schemas, one at a time.
+- **The question before a commit counts more.** On a connection that asks
+  before it commits, rows loaded with `copy`, tables made with
+  `create table ... as` and refreshed materialized views were left out of
+  what the transaction did. They are counted now.
 - **A result kept in a tab of its own no longer repeats a change after a
   restart.** **Open the Result in a Tab** keeps a result beside your
   script. After PlumeSQL was closed and opened again, showing that tab ran
