@@ -208,12 +208,16 @@ function withinOfFirstRow(statement, ctx) {
       if (!hex || !/^0[01][0-9a-f]{16,}$/i.test(hex)) continue
       const col = (qualify ? (t.alias ?? t.name) + '.' : '') + ident(c.name)
       const srid = sridOf(hex)
+      // The column's own reference system: what its type says, else the
+      // result's, unless the select list transforms it (then nobody said).
+      const typed = /,\s*(\d+)\s*\)/.exec(c.type)?.[1]
+      const stored = typed ? Number(typed) : /\bst_transform\b/i.test(body) ? null : srid
       // geography is metres already; a geometry goes through WGS 84 first
       // unless it is stored there.
-      const toGeog = (/** @type {string} */ g) =>
-        geo === 'geography' ? g : srid && srid !== 4326 ? `ST_Transform(${g}, 4326)::geography` : `${g}::geography`
-      const here = toGeog(geo === 'geography' ? `'${hex}'::geography` : `'${hex}'::geometry`)
-      const there = toGeog(col)
+      const toGeog = (/** @type {string} */ g, /** @type {number | null} */ from) =>
+        geo === 'geography' ? g : from === 0 || from === 4326 ? `${g}::geography` : `ST_Transform(${g}, 4326)::geography`
+      const here = toGeog(geo === 'geography' ? `'${hex}'::geography` : `'${hex}'::geometry`, srid)
+      const there = toGeog(col, stored)
       offers.push({
         title: `Rows within ${words} of the first row's ${c.name}`,
         edits: [
