@@ -15,26 +15,27 @@ too, on your screen. Free, under 20 MB, no account.
 
 <table>
   <tr>
-    <td width="50%"><a href="https://plumesql.com/tour"><img src="docs/images/tour-video.jpg" alt="PlumeSQL, a PostgreSQL IDE: the full tour, 29 features in use, one chapter each" /></a></td>
-    <td width="50%"><a href="https://youtu.be/5xsEQ5GO6gQ"><img src="docs/images/tour-short.jpg" alt="PlumeSQL, a PostgreSQL IDE, in 90 seconds" /></a></td>
+    <td width="50%"><a href="https://plumesql.com/tour"><img src="docs/images/tour-video.jpg" alt="PlumeSQL, a PostgreSQL IDE: the full tour, 59 features in use, one chapter each" /></a></td>
+    <td width="50%"><a href="https://youtu.be/TzSpeqfxDw0"><img src="docs/images/tour-short.jpg" alt="PlumeSQL, a PostgreSQL IDE, in 90 seconds" /></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://plumesql.com/tour"><b>The full tour</b></a>: 29 features in use, a chapter each, 25 minutes</td>
-    <td align="center"><a href="https://youtu.be/5xsEQ5GO6gQ"><b>PlumeSQL in 90 seconds</b></a></td>
+    <td align="center"><a href="https://plumesql.com/tour"><b>The full tour</b></a>: 59 features in use, a chapter each, 47 minutes</td>
+    <td align="center"><a href="https://youtu.be/TzSpeqfxDw0"><b>PlumeSQL in 90 seconds</b></a></td>
   </tr>
 </table>
 
 What's new, release by release:
-[0.36.0](https://youtu.be/kdgfxSzOQ6Q) (13 minutes) ·
+[0.37.0](https://youtu.be/sF3TwCsA6hQ) (9 minutes) ·
+[0.36.0](https://youtu.be/kdgfxSzOQ6Q) ·
 [0.35.0](https://youtu.be/P5lOZL0gSDg) ·
 [0.34.0](https://youtu.be/-MiFUFIlw5g)
 
 > [!NOTE]
-> **PlumeSQL 0.36.0 is here**: PostgreSQL's documentation and that of 16
-> extensions, inside the app; advice from extensions while you write;
-> psql's options without memorizing them; and a highlighter for what you
-> read.
-> [What's in it](changelog/free-v0.36.0/README.md).
+> **PlumeSQL 0.37.0 is here**: your own AI tool beside your script,
+> window functions picked from a list, buttons on the rows of a result,
+> an editor that suggests what comes next, and one place for your own
+> files.
+> [What's in it](changelog/free-v0.37.0/README.md).
 
 > [!IMPORTANT]
 > **PlumeSQL is in beta.** A new release comes about every week and the
