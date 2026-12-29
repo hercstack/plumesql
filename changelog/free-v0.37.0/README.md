@@ -1,5 +1,11 @@
 # PlumeSQL 0.37.0
 
+[![PlumeSQL 0.37.0: what's new, a tour of the release](media/overview.jpg)](https://youtu.be/sF3TwCsA6hQ)
+
+Nine minutes of what is new: your AI tool inside PlumeSQL, a data model
+designed with it from nothing, window functions picked from a list, buttons
+on the rows of a result, and one place for your own files.
+
 ## Highlights
 
 - **Global Files: one place for your own files.** The Explorer's
@@ -1197,6 +1203,23 @@ or close a folder in a list this long takes slightly longer as well.
   Connection** for the script, or its connection was deleted, those red
   underlines stayed until your next edit. Now they go away with the
   connection, and come back when the script is on it again.
+- **A result kept in a tab of its own no longer repeats a change after a
+  restart.** **Open the Result in a Tab** keeps a result beside your
+  script. After PlumeSQL was closed and opened again, showing that tab ran
+  its statement again to get the rows. For a statement that changes data
+  and returns rows, such as `insert ... returning`, that made the change a
+  second time. Now such a tab waits and says why, and **Refresh** asks
+  before it runs the statement.
+- **Formatted columns follow a refresh.** A result that refreshes itself
+  (`-- @refresh 5s`) brought new rows, but the columns written with
+  `-- @format` and `-- @computed` still showed the values of the old ones.
+  They are now calculated again each time.
+- **A running psql shows the connection it is on.** When you went to a
+  script on another connection and pressed the psql button in the toolbar,
+  the tab of the psql already running took that connection's name and
+  color, although it still worked on the first one. The same held for
+  every command extension with a program running. The tab now keeps its own
+  connection until the program ends.
 - **Names keep their underscores in a connection's tooltip.** A name such as
   `orders_v2` in the description of a connection was shown as `ordersv2` in
   its tooltip.
