@@ -1208,7 +1208,8 @@ or close a folder in a list this long takes slightly longer as well.
   committed was rolled back without a word. Now PlumeSQL asks first, as
   it does for **Disconnect**, and also when the script made temporary
   tables, which are lost with it. Closing many tabs at once asks one
-  question that names them.
+  question that names them. So do quitting the desktop app, **Restart to
+  Update**, and opening another folder in the same window.
 - **`on conflict` works with every unique key.** This part of an `insert`
   says what to do when a row is already there. The list offered only the
   table's primary key, often a number the server fills in, so the offered
