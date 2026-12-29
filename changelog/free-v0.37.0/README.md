@@ -192,12 +192,12 @@ mostly by picking from the list.
   fill in to the next.
 - **Choose which rows count by what you want.** This is the part most people
   look up. Each choice says what it does: a running total, this row and the 6
-  before it, the last 7 days, the whole group.
+  before it, each day together with the 7 days before it, the whole group.
 - **No surprise from `last_value`.** On its own it often returns the current
   row's value rather than the last one. Picked from the list, it comes with
   the words that make it look at the whole group.
 
-![The list after order by sold_on. Beside each choice stands what it does: a running total, row by row; moving, this row and the 6 before it; moving, centered on this row; the whole partition; the last 7 days, by date](media/completion-frames.webp)
+![The list after order by sold_on. Beside each choice stands what it does: a running total, row by row; moving, this row and the 6 before it; moving, centered on this row; the whole partition; each day and the 7 days before it, by date](media/completion-frames.webp)
 
 **Type what you want to calculate.** You do not have to know the function. In
 the list of columns, type the first three letters of what you are after, and
@@ -904,6 +904,56 @@ or close a folder in a list this long takes slightly longer as well.
   row. When that one was empty (NULL), the form offered the name of the column,
   such as `$note`, as if it were the text, and sending the form saved it. Now the
   field starts as NULL. The question a button asks before it runs says NULL too.
+- **Add Call after DROP and CREATE no longer undoes your function.** When you
+  edit a function in a way PostgreSQL cannot replace, such as another return
+  type, **Write DROP and CREATE** writes a script that drops the function and
+  creates the new one. If you then pressed **Add Call** or **Add Test**, the call
+  was written into the middle of that script, and for a function that writes data
+  it ended with a `rollback`. Running the script then took your new function back,
+  with only warnings to show for it. Now the call and the test stand after the
+  function is created and committed.
+- **You can type straight into a NULL field** of the form that edits a row.
+  Until now nothing happened until you switched **NULL** off yourself. Now it
+  goes off with the first character you type, and a click alone changes nothing.
+- **The query the lightbulb writes above yours is the one that runs.** **Find
+  duplicates** and **Profile** write a new query above the columns you selected.
+  Your columns stayed selected, so the next Cmd+Enter (Ctrl+Enter elsewhere) ran
+  only them and failed. Now the cursor goes to the new query.
+- **Pick a value, run, and keep typing.** After you picked a parameter's value
+  from a list of rows and ran the query, the editor no longer took your keys
+  until you clicked into it. Now it does.
+- **`join orders using (` lists only the columns both tables have**, each one
+  once. It listed all the columns of both.
+- **After `join`, your own tables come before PostgreSQL's system tables**, and
+  every table that a foreign key connects says by which column.
+- **COPY completes the columns of its table** from the first one on, and shows
+  only the options your version of PostgreSQL has.
+- **Fewer wrong suggestions.** Functions that only a trigger can call are no
+  longer offered in a query, and your own snippets no longer appear where only a
+  fixed word fits.
+- **No red mark while you type a formula.** An unfinished `-- @format` or
+  `-- @computed` line brought up **Problems** beside the result, and it went away
+  when the line was whole. PlumeSQL now waits until you leave the line.
+- **`-- @connection` is offered above every query of a script.** Until now the
+  list had it only at the top, although the line works above a later query too,
+  which then runs on that connection.
+- **A new check, key or index in a table's Design is not called an error while you
+  fill it in.** The message also moved the form down under your hands. Now it
+  appears only if you leave the row unfinished.
+- **A comment you change counts under its table** in the script of pending
+  changes. It was listed under "other objects", and a column was called a table.
+- **What an AI tool proposes for an existing table shows on the diagram.** Until
+  you ran the changes, only new tables were marked. Now the table is marked too,
+  and a proposed foreign key is a dashed line.
+- **Make Table puts a one-to-one key on the right side.** When two notes on a
+  diagram were joined one to one, the key could land on the table that always has
+  a row instead of the one that may not.
+- **With the diagram minimap switched off, it stays off** on every diagram that
+  does not have a setting of its own.
+- **A new report no longer says "Results read just now"** before any of its
+  queries has run.
+- **A slanted mouse move into a lightbulb submenu** no longer closes it.
+
 - **A script that makes its table again is not marked as wrong.** When a script
   drops a table and creates it with other columns, PlumeSQL checked the
   statements below against the old table, still in the database, and showed
