@@ -95,7 +95,7 @@ At a glance, on macOS with Apple Silicon:
 | Databases | PostgreSQL | Many | PostgreSQL |
 | Tree and completion see your temp and uncommitted tables | By default | With a single shared session switched on | No |
 
-<sub>PlumeSQL's sizes are those of 0.36.0, measured on 20 December 2026; the other tools' prices, terms and sizes as read and measured on 14 October 2026.</sub>
+<sub>PlumeSQL's sizes are those of 0.37.0, measured on 30 December 2026; the other tools' prices, terms and sizes as read and measured on 14 October 2026.</sub>
 
 **When your current tool is still the better choice.** PlumeSQL is young.
 Keep what you have, or keep it beside PlumeSQL, if you need databases

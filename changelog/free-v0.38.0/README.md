@@ -1,0 +1,39 @@
+# PlumeSQL 0.38.0
+
+## Highlights
+
+- **From a customer to their orders.** Right-click a row of a result and
+  choose Rows That Reference This One. PlumeSQL lists the tables that
+  point at that row through a foreign key (the link between two tables,
+  such as an order that names its customer), and opens the matching rows
+  in a new tab. When the row's key is not in the result, the menu says
+  which column is missing.
+
+  ![A right-click on a customer's row: Rows That Reference This One lists orders, review and support_ticket. Below, the tab it opens, with that customer's eight orders](media/rows-that-reference.webp)
+
+- **From the website into the app.** The page of each extension on
+  plumesql.com now has an Open in PlumeSQL button. It opens that
+  extension in the desktop app, where you decide whether to install it.
+  On Windows this needs PlumeSQL installed with the .exe installer.
+- **Large folders open at once.** On macOS, opening a folder with
+  hundreds of files in the desktop app could take several seconds, and
+  longer the more folders were already open. In our test a folder of 200
+  files took almost 5 seconds; now it takes a tenth of a second. The list
+  of files and the list of database objects also need much less memory
+  when a lot is open.
+- **Faster from script to script.** Changing tabs between two large
+  scripts takes less than half the time it did.
+- **Lighter diagrams.** A diagram of 300 tables needs about half the
+  memory and opens sooner. When you drag a table and let go, the window no
+  longer stops for half a second.
+- **A quicker refresh of your files.** With many folders open, PlumeSQL
+  reads again only the folders that changed.
+
+## Fixed
+
+- Double-clicking a file you had not opened before could open the file
+  above it instead, because the list moved between the two clicks.
+- A diagram you closed as your last open tab stayed in memory until you
+  opened another tab.
+- When you selected a line on a diagram, its label could cover the
+  points you drag to shape the line.
