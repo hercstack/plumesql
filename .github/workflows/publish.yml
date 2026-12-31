@@ -4,7 +4,8 @@ name: publish catalog
 # to the orphan branch `catalog`: extensions/catalog.json (the slim search
 # index), locks/<id>.json (one per extension: the hashed file list,
 # dependencies, permissions, discussion, author, license and the commit the
-# files are served from) and changelog.json (the releases whose notes are in
+# files are served from), docs.json (PlumeSQL's documentation, docs/, which the
+# app's Documentation tab downloads) and changelog.json (the releases whose notes are in
 # changelog/, which the app lists without spending GitHub's API limit). Only this workflow ever writes them, so no pull
 # request touches the index and two contributors never collide on it; the
 # branch always holds exactly one commit, force pushed, so its history never
@@ -38,6 +39,10 @@ jobs:
           git fetch origin catalog:refs/remotes/origin/catalog || true
           mkdir -p /tmp/index
           node extensions/tools/catalog.mjs --write --commit "$GITHUB_SHA" --out /tmp/index
+      - name: Build the documentation the app downloads
+        # docs.json: every page of docs/, their contents and their pictures' names
+        # (docs/tools/book.mjs). The pictures are read from docs/media of this commit.
+        run: node docs/tools/book.mjs --commit "$GITHUB_SHA" --out /tmp/index
       - name: List the releases with notes
         # changelog/<tier>-v<version>/ holding a README.md, in the shape of
         # GitHub's contents listing (name and type), sorted.

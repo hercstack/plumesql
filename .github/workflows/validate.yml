@@ -32,3 +32,6 @@ jobs:
         run: |
           git fetch origin catalog:refs/remotes/origin/catalog || true
           node extensions/tools/catalog.mjs --check
+      - name: Check the documentation
+        # Every link, place, picture and video of docs/ is there, and every page is in the contents.
+        run: node docs/tools/book.mjs --out /tmp/book

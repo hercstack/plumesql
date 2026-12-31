@@ -1,0 +1,221 @@
+{
+  "guide": [
+    {
+      "text": "Getting started",
+      "items": [
+        { "text": "What PlumeSQL is", "link": "/guide/" },
+        { "text": "Installation", "link": "/guide/install" },
+        { "text": "Quick start", "link": "/guide/quick-start" },
+        { "text": "Your first connection", "link": "/guide/first-connection" },
+        { "text": "The workspace", "link": "/guide/workspace" }
+      ]
+    },
+    {
+      "text": "Writing SQL",
+      "items": [
+        { "text": "The editor", "link": "/guide/editor" },
+        { "text": "Completion", "link": "/guide/completion" },
+        { "text": "Window functions", "link": "/guide/window-functions" },
+        { "text": "Checks", "link": "/guide/checks" },
+        { "text": "Refactoring", "link": "/guide/refactoring" },
+        { "text": "Navigation", "link": "/guide/navigation" },
+        { "text": "Formatting", "link": "/guide/formatting" },
+        { "text": "Snippets", "link": "/guide/snippets" },
+        { "text": "Annotations", "link": "/guide/annotations" },
+        { "text": "Parameters", "link": "/guide/parameters" },
+        { "text": "Running scripts", "link": "/guide/running-scripts" },
+        { "text": "Functions and procedures", "link": "/guide/routines" },
+        { "text": "PL/V8 and PL/Python", "link": "/guide/procedural-languages" },
+        { "text": "PostgreSQL documentation", "link": "/guide/postgresql-docs" },
+        { "text": "psql", "link": "/guide/psql" }
+      ]
+    },
+    {
+      "text": "Results and data",
+      "items": [
+        { "text": "Results", "link": "/guide/results" },
+        { "text": "Buttons on rows", "link": "/guide/row-buttons" },
+        { "text": "Editing data", "link": "/guide/editing-data" },
+        { "text": "Paste and import", "link": "/guide/paste-and-import" },
+        { "text": "Charts and other views", "link": "/guide/result-views" },
+        { "text": "Query plans", "link": "/guide/query-plans" },
+        { "text": "Compare", "link": "/guide/compare" },
+        { "text": "Excel and CSV files", "link": "/guide/data-files" },
+        { "text": "Reports", "link": "/guide/reports" },
+        { "text": "The result console", "link": "/guide/result-console" }
+      ]
+    },
+    {
+      "text": "The database",
+      "items": [
+        { "text": "Objects", "link": "/guide/objects" },
+        { "text": "Table design", "link": "/guide/table-design" },
+        { "text": "Diagrams", "link": "/guide/diagrams" },
+        { "text": "Data models", "link": "/guide/data-model" },
+        { "text": "Database Dictionary", "link": "/guide/dictionary" },
+        { "text": "Permissions", "link": "/guide/permissions" },
+        { "text": "PostgreSQL extensions", "link": "/guide/postgresql-extensions" }
+      ]
+    },
+    {
+      "text": "AI tools",
+      "items": [
+        { "text": "AI tools", "link": "/guide/ai-tools" },
+        { "text": "The MCP server", "link": "/guide/mcp-server" }
+      ]
+    },
+    {
+      "text": "Extensions",
+      "items": [
+        { "text": "Using extensions", "link": "/guide/extensions" },
+        { "text": "Writing query extensions", "link": "/guide/writing-query-extensions" },
+        { "text": "Writing command extensions", "link": "/guide/writing-command-extensions" },
+        { "text": "Writing grid extensions", "link": "/guide/writing-grid-extensions" },
+        { "text": "Writing result views", "link": "/guide/writing-result-views" },
+        { "text": "Publishing", "link": "/guide/publishing-extensions" }
+      ]
+    },
+    {
+      "text": "The app",
+      "items": [
+        { "text": "Connections", "link": "/guide/connections" },
+        { "text": "Transactions", "link": "/guide/transactions" },
+        { "text": "Safety and production", "link": "/guide/safety" },
+        { "text": "Files and notes", "link": "/guide/files-and-notes" },
+        { "text": "Terminal", "link": "/guide/terminal" },
+        { "text": "Layout", "link": "/guide/layout" },
+        { "text": "Appearance", "link": "/guide/appearance" },
+        { "text": "Highlighter", "link": "/guide/highlighter" },
+        { "text": "Settings and keyboard", "link": "/guide/settings-and-keyboard" },
+        { "text": "The command line", "link": "/guide/command-line" },
+        { "text": "The System page", "link": "/guide/system" },
+        { "text": "Editions", "link": "/guide/editions" },
+        { "text": "FAQ and troubleshooting", "link": "/guide/faq" }
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "text": "Annotations",
+      "items": [
+        { "text": "All annotations", "link": "/annotations/" },
+        { "text": "How they work", "link": "/guide/annotations" }
+      ]
+    },
+    {
+      "text": "Buttons on rows",
+      "items": [
+        { "text": "@button", "link": "/annotations/button" },
+        { "text": "@open", "link": "/annotations/open" },
+        { "text": "@on", "link": "/annotations/on" },
+        { "text": "@at", "link": "/annotations/at" },
+        { "text": "@confirm", "link": "/annotations/confirm" },
+        { "text": "@hide", "link": "/annotations/hide" },
+        { "text": "@inline", "link": "/annotations/inline" }
+      ]
+    },
+    {
+      "text": "Questions and answers",
+      "items": [
+        { "text": "@var", "link": "/annotations/var" },
+        { "text": "@pick", "link": "/annotations/pick" },
+        { "text": "@choices", "link": "/annotations/choices" },
+        { "text": "@help", "link": "/annotations/help" },
+        { "text": "@file", "link": "/annotations/file" },
+        { "text": "@dir", "link": "/annotations/dir" },
+        { "text": "@inputs", "link": "/annotations/inputs" },
+        { "text": "@ask", "link": "/annotations/ask" },
+        { "text": "@noask", "link": "/annotations/noask" }
+      ]
+    },
+    {
+      "text": "How the result looks",
+      "items": [
+        { "text": "@format", "link": "/annotations/format" },
+        { "text": "@computed", "link": "/annotations/computed" },
+        { "text": "@extension", "link": "/annotations/extension" }
+      ]
+    },
+    {
+      "text": "Where and what runs",
+      "items": [
+        { "text": "@connection", "link": "/annotations/connection" },
+        { "text": "@include", "link": "/annotations/include" },
+        { "text": "@refresh", "link": "/annotations/refresh" }
+      ]
+    },
+    {
+      "text": "Safety",
+      "items": [
+        { "text": "@readonly", "link": "/annotations/readonly" },
+        { "text": "@confirm-writes", "link": "/annotations/confirm-writes" }
+      ]
+    },
+    {
+      "text": "The editor",
+      "items": [
+        { "text": "@allow", "link": "/annotations/allow" },
+        { "text": "@parse", "link": "/annotations/parse" },
+        { "text": "@format-keywords", "link": "/annotations/format-keywords" },
+        { "text": "@format-commas", "link": "/annotations/format-commas" },
+        { "text": "@format-indent", "link": "/annotations/format-indent" },
+        { "text": "@format-width", "link": "/annotations/format-width" }
+      ]
+    },
+    {
+      "text": "How a file is shown",
+      "items": [
+        { "text": "@description", "link": "/annotations/description" },
+        { "text": "@color", "link": "/annotations/color" },
+        { "text": "@toolbar", "link": "/annotations/toolbar" },
+        { "text": "@face", "link": "/annotations/face" },
+        { "text": "@for", "link": "/annotations/for" }
+      ]
+    },
+    {
+      "text": "Command extensions",
+      "items": [
+        { "text": "@env", "link": "/annotations/env" },
+        { "text": "@args", "link": "/annotations/args" },
+        { "text": "@open-on-success", "link": "/annotations/open-on-success" },
+        { "text": "@open-on-failure", "link": "/annotations/open-on-failure" },
+        { "text": "@open-on-done", "link": "/annotations/open-on-done" },
+        { "text": "@alert-on-success", "link": "/annotations/alert-on-success" },
+        { "text": "@alert-on-failure", "link": "/annotations/alert-on-failure" },
+        { "text": "@alert-on-done", "link": "/annotations/alert-on-done" }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "text": "Settings",
+      "link": "/reference/settings/"
+    },
+    {
+      "text": "The app",
+      "items": [
+        { "text": "Keyboard shortcuts", "link": "/reference/shortcuts" },
+        { "text": "The console line", "link": "/reference/console" },
+        { "text": "Connection files", "link": "/reference/connection-files" },
+        { "text": "PostgreSQL versions", "link": "/reference/postgresql-versions" }
+      ]
+    },
+    {
+      "text": "Extensions",
+      "items": [
+        { "text": "Query and command extensions", "link": "/reference/actions" },
+        { "text": "Grid rules and formulas", "link": "/reference/grid-rules" },
+        { "text": "Result views", "link": "/reference/result-views" },
+        { "text": "Extension points", "link": "/reference/extension-points" },
+        { "text": "Themes", "link": "/reference/themes" }
+      ]
+    },
+    {
+      "text": "Specifications",
+      "items": [
+        { "text": "Annotations, the specification", "link": "/reference/annotations" },
+        { "text": "Grid extensions, the format", "link": "/reference/grid-extensions" }
+      ]
+    }
+  ]
+}
