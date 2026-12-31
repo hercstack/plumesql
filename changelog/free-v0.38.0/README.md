@@ -42,11 +42,11 @@
   where PostgreSQL's manual already is, now has PlumeSQL's own too: the
   guide, every annotation and every setting, the same pages as on
   plumesql.com. You can search them, pin a page and mark text in them.
-  - PlumeSQL downloads the pages the first time you need them and keeps
-    them, so you can read them without the internet. A picture is
-    downloaded when you open its page. To get everything at once, open the
-    System page, then Documentation, and press Download. You can delete it
-    there too.
+  - PlumeSQL downloads a page the first time you need it and keeps it, so
+    you can read it again without the internet. The list of all pages and
+    the search come when you download everything: press Download It under
+    PlumeSQL in the Documentation tab, or Download on the System page, under
+    Documentation. You can delete it there too.
   - An annotation is a comment that tells PlumeSQL what to do, such as
     `-- @button Refund`. Hold the mouse over one in the editor and you
     read what its page says: how to write it, where the line goes and what
