@@ -105,6 +105,7 @@ Which buttons stand in the title bar. Easiest to change on the title bar itself:
   - `environment`: At the title bar's left end, the active tab's connection: its icon and name, the group it is in ("shop in Production"), its color when it has one (its own or its group's) and its transaction state. A click switches the tab's connection.
   - `discord`: Join Us on Discord: PlumeSQL's community, opened in your browser (plumesql.com/discord). Help and the command palette have it too.
   - `highlighter`: Open or close the Highlighter window: five pens and an eraser. A pen pressed is taken in hand, and what you select next (in a documentation page, a Markdown document or a file's code) is marked. The eraser removes the highlight you click. The Explorer's Highlights lists what was marked.
+  - `zoom`: Zoom Out and Zoom In, in the desktop app. Not in the title bar by default: the shortcuts and the app menu have them. While the window is not at 100%, the percentage stands here either way, and a click on it resets the zoom.
   - `properties`: Open or close the Properties side tab.
   - `sidebar-left`: Show or hide the left sidebar, as in VS Code.
   - `panel`: Show or hide the bottom panel, as in VS Code, whatever it holds, as it was. Not in the title bar by default: it stands at the status bar's right end until the title bar takes it.
