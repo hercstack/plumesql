@@ -7,6 +7,9 @@
 //                                                  the publish workflow: <dir>/docs.json, for the
 //                                                  `catalog` branch, where the app reads it
 //
+// Beside it, pages/<name>.json is each page alone with the pictures it shows: what the app reads when
+// a page is wanted and the whole book is not on disk.
+//
 // It holds every page's Markdown, the contents, and the pictures' names with their SHA-256. The
 // pictures stay in docs/media: the app reads one, of the commit named here, when a page shows it.
 //
@@ -16,7 +19,7 @@
 // to a page, a place or a picture that is not there fails the script, and nothing is written, so
 // this is also the documentation's check (validate.yml).
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join, posix, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SPEC_PAGES, specPage } from './specs.mjs'
@@ -182,5 +185,12 @@ if (problems.length) {
 }
 const sums = Object.fromEntries([...media].sort().map((f) => [f, createHash('sha256').update(readFileSync(join(docs, 'media', f))).digest('hex')]))
 mkdirSync(out, { recursive: true })
-writeFileSync(join(out, 'docs.json'), JSON.stringify({ format: 1, commit: opt('--commit') ?? '', toc, pages: Object.fromEntries(pages), media: sums }) + '\n')
+const commit = opt('--commit') ?? ''
+rmSync(join(out, 'pages'), { recursive: true, force: true })
+mkdirSync(join(out, 'pages'))
+for (const [name, page] of pages) {
+  const shown = Object.fromEntries([...page.matchAll(/\]\(\/media\/([\w.-]+)/g)].filter((m) => sums[m[1]]).map((m) => [m[1], sums[m[1]]]))
+  writeFileSync(join(out, 'pages', `${name}.json`), JSON.stringify({ format: 1, commit, page, media: shown }) + '\n')
+}
+writeFileSync(join(out, 'docs.json'), JSON.stringify({ format: 1, commit, toc, pages: Object.fromEntries(pages), media: sums }) + '\n')
 console.log(`${pages.size} pages, ${media.size} pictures`)

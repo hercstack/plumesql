@@ -5,8 +5,9 @@ from here:
 
 - the site, [plumesql.com/docs](https://plumesql.com/docs/), built from `main`
   at each of its deploys;
-- the app's Documentation tab, which downloads it as one file that a workflow
-  makes of every push to `main`, and its pictures one at a time.
+- the app's Documentation tab, which reads a page when it is opened, or downloads
+  them all as one file. A workflow makes both of every push to `main`. The
+  pictures are read one at a time.
 
 | Where | What |
 | --- | --- |
@@ -16,7 +17,8 @@ from here:
 | `media/` | the pictures the pages show, as `/media/<name>.webp` |
 | `contents.json` | the order of the pages: a new page needs a line here |
 | `videos.json` | the videos a page can show, as `<TourVideo name="..." />` |
-| `tools/` | what makes the app's file of all this |
+| `tools/` | what makes the app's files of all this |
+| `docs.json`, `pages/` | those files, made by `node docs/tools/book.mjs`: a version's branch holds them for the builds of that version |
 
 `ACTIONSPEC.md`, `GRIDJSSPEC.md`, `EXTENSIONPOINTS.md`, `THEMES.md` and
 `CONNECTIONFILES.md` are pages under `reference/` too, on the site and in the app.
