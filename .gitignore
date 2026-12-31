@@ -2,5 +2,3 @@
 # The index is generated (tools/catalog.mjs --write) and published by CI to the catalog branch; never on main.
 extensions/catalog.json
 extensions/locks/
-# The documentation as one file (docs/tools/book.mjs), published by CI to the catalog branch too.
-docs/docs.json

@@ -1,7 +1,8 @@
 // The documentation of this folder as ONE FILE, the book the app's Documentation tab downloads.
 //
-//   node docs/tools/book.mjs                       docs/docs.json (gitignored), which a development
-//                                                  build of the app reads beside its own checkout
+//   node docs/tools/book.mjs                       docs/docs.json, committed on a version branch:
+//                                                  the app's builds of that version read it there
+//                                                  until the version is released
 //   node docs/tools/book.mjs --commit <sha> --out <dir>
 //                                                  the publish workflow: <dir>/docs.json, for the
 //                                                  `catalog` branch, where the app reads it
