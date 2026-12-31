@@ -2,6 +2,23 @@
 
 ## Highlights
 
+- **One Undo for everything you change.** Two new buttons in the title bar,
+  Undo and Redo, take back your latest change, whatever it was: text you
+  typed, a move on a diagram, a cell you edited but did not save, a
+  setting, the theme, a panel you moved, or a file you renamed or deleted.
+  If the change was made in another tab, PlumeSQL shows you that tab first.
+  - Hold the mouse over the button to see what it will take back, such as
+    "Undo: Edits in orders.sql".
+  - The small arrow beside the buttons lists your recent changes. Pick one
+    to take back only that one; the others stay. An older edit of a file
+    can go only after the newer edits of that file.
+  - Ctrl+Z (⌘Z on a Mac) in a script still undoes only that script.
+  - What has run on your database is never undone.
+  - After a restart you can still undo changes to settings and to the
+    window, but not typing or deleted files.
+
+  ![The title bar's Undo and Redo, with the list of recent changes open: edits in two scripts, a renamed file and a change to a diagram](media/one-undo.webp)
+
 - **From a customer to their orders.** Right-click a row of a result and
   choose Rows That Reference This One. PlumeSQL lists the tables that
   point at that row through a foreign key (the link between two tables,
@@ -35,7 +52,20 @@
   public registry of extensions for editors like VS Code), PlumeSQL uses
   that one instead.
 
+## Changed
+
+- In the desktop app, the Zoom Out and Zoom In buttons are no longer in the
+  title bar by default. The shortcuts and the app menu still zoom. To have
+  the buttons back, right-click the title bar. While the window is zoomed,
+  the title bar shows the percentage; click it to return to 100%.
+
 ## Fixed
+
+- Undoing a delete in the file list brought back only text files. Now a
+  deleted folder comes back whole, with its pictures, hidden folders and
+  large files. PlumeSQL keeps what you delete until you close PlumeSQL, so
+  the disk space is free only then, or when you empty Deleted files on the
+  System page.
 
 - Double-clicking a file you had not opened before could open the file
   above it instead, because the list moved between the two clicks.
