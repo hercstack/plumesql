@@ -36,3 +36,12 @@ is lost.
 `node docs/tools/book.mjs` checks every link, place, picture and video.
 
 A mistake? [Open an issue](https://github.com/hercstack/plumesql/issues/new?title=Docs%3A+).
+
+## The editor's help
+
+What PlumeSQL shows when the mouse is over an annotation or a placeholder in the editor is read
+from these pages:
+
+- an annotation: `annotations/<name>.md`, its opening, the table of the kinds of file, and the
+  sections `## Syntax` and `## Behavior`. Keep those three as they are named;
+- a placeholder: its row in the tables of `reference/actions.md`, one row for each.

@@ -38,6 +38,24 @@
 
   ![A connection named shop, opened to show its container shop-db, running, with its buttons. Beside it, the connection's menu with Container open: Stop, Restart, Show Logs, Open Shell, Copy Container ID and Copy Container Name](media/connection-container.webp)
 
+- **PlumeSQL's documentation inside PlumeSQL.** The Documentation tab,
+  where PostgreSQL's manual already is, now has PlumeSQL's own too: the
+  guide, every annotation and every setting, the same pages as on
+  plumesql.com. You can search them, pin a page and mark text in them.
+  - PlumeSQL downloads the pages the first time you need them and keeps
+    them, so you can read them without the internet. A picture is
+    downloaded when you open its page. To get everything at once, open the
+    System page, then Documentation, and press Download. You can delete it
+    there too.
+  - An annotation is a comment that tells PlumeSQL what to do, such as
+    `-- @button Refund`. Hold the mouse over one in the editor and you
+    read what its page says: how to write it, where the line goes and what
+    it does. The links open the pages.
+  - Annotations Reference now opens this documentation. The separate
+    page with that name is gone, and so is its Copy as AI prompt button.
+
+  ![The mouse over an annotation in a script: a card with what it does, where the line goes and how to write it. On the left, PlumeSQL's pages in the Documentation tab](media/documentation.webp)
+
 - **From a customer to their orders.** Right-click a row of a result and
   choose Rows That Reference This One. PlumeSQL lists the tables that
   point at that row through a foreign key (the link between two tables,

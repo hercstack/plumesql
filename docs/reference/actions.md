@@ -165,24 +165,28 @@ In the statement of a button, `$film_id` is the value of the column `film_id` in
 
 | Placeholder | Value |
 |---|---|
-| `{host}`, `{port}` | The server. In a command, the local end of the SSH tunnel if there is one. |
-| `{db}`, `{user}` | Database and user |
+| `{host}` | The host of the connection. In a command through an SSH tunnel, `127.0.0.1`, where the tunnel starts. |
+| `{port}` | The port of the connection. In a command through an SSH tunnel, the tunnel's port on this machine. |
+| `{db}` | The database |
+| `{user}` | The user it connects as |
+| `{password}` | The password. Only in [`@env`](../annotations/env), so the program gets it through its environment and never through its arguments. |
 | `{sslmode}` | The SSL mode, empty when none is set |
 | `{conn}` | The name of the connection |
 | `{server}` | The major version of the server, such as `17` |
-| `{password}` | The password. Only in `@env`. |
 
 ### Date and time
 
-| Placeholder | Example |
+| Placeholder | Value |
 |---|---|
-| `{date}` | `2026-08-07` |
-| `{time}` | `14-05-09` |
-| `{timestamp}` | `2026-08-07_14-05-09` |
-| `{year}`, `{month}`, `{day}` | `2026`, `08`, `07` |
-| `{hour}`, `{minute}`, `{second}` | `14`, `05`, `09` |
-
-The time has dashes because it is often part of a file name.
+| `{date}` | The date, such as `2026-08-07` |
+| `{time}` | The time, such as `14-05-09`. It has dashes because it is often part of a file name. |
+| `{timestamp}` | The date and the time, such as `2026-08-07_14-05-09` |
+| `{year}` | The year, such as `2026` |
+| `{month}` | The month, two digits, such as `08` |
+| `{day}` | The day of the month, two digits, such as `07` |
+| `{hour}` | The hour, two digits, from `00` to `23` |
+| `{minute}` | The minute, two digits |
+| `{second}` | The second, two digits |
 
 ### Object
 
@@ -190,17 +194,19 @@ These need a [`@for`](#attach-to-an-object) line.
 
 | Placeholder | Value |
 |---|---|
-| `{schema}` | The schema. Empty for a role or an extension. |
-| `{name}` | The name as it is in the catalog |
-| `{object}` | The full name, quoted for SQL. A routine has its argument types. |
-| `{type}` | The kind, such as `table` |
+| `{schema}` | The schema of the object the extension was opened on. Empty for a role or an extension. |
+| `{name}` | The name of the object as it is in the catalog |
+| `{object}` | The full name of the object, quoted for SQL. A routine has its argument types. |
+| `{type}` | The kind of the object, such as `table` |
 | `{column}` | The column, with `@for column` and `@for value` |
 | `{value}` | The value of the cell, with `@for value` |
 | `{statement}` | The text of the statement, with `@for statement` |
 
 ### Other
 
-`{mine}` is the directory of **My Extensions**.
+| Placeholder | Value |
+|---|---|
+| `{mine}` | The folder of **My Extensions** |
 
 ### Where braces are read
 
