@@ -28,6 +28,12 @@
   longer stops for half a second.
 - **A quicker refresh of your files.** With many folders open, PlumeSQL
   reads again only the folders that changed.
+- **TypeScript files in color.** Files that end in `.ts`, `.mts` or `.cts`
+  used to open as plain text. Now they open in color, as JavaScript files
+  already did. PlumeSQL only colors them: it does not check the code for
+  errors. If you installed a language for these files from Open VSX (a
+  public registry of extensions for editors like VS Code), PlumeSQL uses
+  that one instead.
 
 ## Fixed
 
