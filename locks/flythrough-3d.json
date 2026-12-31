@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "flythrough-3d",
+  "kind": "grid",
+  "version": "1.0.2",
+  "plumesql": ">=0.21.0",
+  "commit": "2fd043285f46ad8cd94d7a5de88836c2209ac3fb",
+  "path": "Charts/flythrough-3d",
+  "files": [
+    {
+      "path": "flythrough-3d.plumesql.js",
+      "sha256": "e7e143cdf8ed3011a91b80d1978ac20d25767891c58223d778e19a0436ad36ed",
+      "bytes": 46936
+    },
+    {
+      "path": "icon.svg",
+      "sha256": "1e243a9e34cf52a8ddd0798e352872437036200553572360b254b49f8de50437",
+      "bytes": 1031
+    }
+  ],
+  "dependencies": [
+    "three-core"
+  ],
+  "externals": [],
+  "demo": "media/flythrough-3d.webp",
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 205,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "postgis-refactors",
+  "kind": "refactor",
+  "version": "1.1.1",
+  "plumesql": ">=0.24.0",
+  "commit": "2fd043285f46ad8cd94d7a5de88836c2209ac3fb",
+  "path": "PostGIS/postgis-refactors",
+  "files": [
+    {
+      "path": "postgis-refactors.plumesql.js",
+      "sha256": "d78d48e4f1da0cd8dd59f1a195527fcfc953ac957ca079bd4fa3a382011403f3",
+      "bytes": 12456
+    }
+  ],
+  "dependencies": [],
+  "externals": [],
+  "scope": {
+    "for": [
+      "global"
+    ],
+    "query": []
+  },
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 187,
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}
