@@ -2,20 +2,29 @@
 
 ## Highlights
 
-- **One Undo for everything you change.** Two new buttons in the title bar,
-  Undo and Redo, take back your latest change, whatever it was: text you
-  typed, a move on a diagram, a cell you edited but did not save, a
-  setting, the theme, a panel you moved, or a file you renamed or deleted.
-  If the change was made in another tab, PlumeSQL shows you that tab first.
+- **One Undo for scripts, diagrams, settings and files.** The title bar
+  has two new buttons, Undo and Redo. Undo takes back your latest change:
+  text you typed, a move on a diagram, a cell you edited but did not save,
+  a setting, the theme, a panel you moved, or a file you renamed or
+  deleted. If the change was made in another tab, PlumeSQL shows you that
+  tab first.
   - Hold the mouse over the button to see what it will take back, such as
     "Undo: Edits in orders.sql".
   - The small arrow beside the buttons lists your recent changes. Pick one
     to take back only that one; the others stay. An older edit of a file
     can go only after the newer edits of that file.
   - Ctrl+Z (⌘Z on a Mac) in a script still undoes only that script.
-  - What has run on your database is never undone.
+  - These buttons never undo what has run on your database. A row you
+    saved from a grid still has its own Undo in the Console.
+  - How a connection connects (its server, user and password) and the
+    extensions you install are not part of it.
   - After a restart you can still undo changes to settings and to the
-    window, but not typing or deleted files.
+    window, and a renamed file. Typing, diagrams, cells and table changes
+    you did not save, and deleted files cannot be undone then.
+  - If you let an AI tool, such as Claude Code, use PlumeSQL's window, you
+    can ask it to take back its last change. It can do that only while you
+    changed nothing after it, and it never undoes your own changes. Moving
+    a connection to another group is a change that only you can undo.
 
   ![The title bar's Undo and Redo, with the list of recent changes open: edits in two scripts, a renamed file and a change to a diagram](media/one-undo.webp)
 
@@ -44,13 +53,18 @@
   plumesql.com. You can search them, pin a page and mark text in them.
   - PlumeSQL downloads a page the first time you need it and keeps it, so
     you can read it again without the internet. The list of all pages and
-    the search come when you download everything: press Download It under
-    PlumeSQL in the Documentation tab, or Download on the System page, under
-    Documentation. You can delete it there too.
+    the search come when you download the whole documentation: press
+    Download It under PlumeSQL in the Documentation tab. The first time a
+    page is downloaded, the Console offers the whole too.
+  - The whole documentation is about 1 MB. A picture is not in it: it is
+    downloaded when you first open a page that shows it.
   - An annotation is a comment that tells PlumeSQL what to do, such as
     `-- @button Refund`. Hold the mouse over one in the editor and you
     read what its page says: how to write it, where the line goes and what
     it does. The links open the pages.
+  - An AI tool connected to PlumeSQL can read this documentation too, so
+    you can ask it how something in PlumeSQL is done. It can also open the
+    page for you, if you let it use PlumeSQL's window.
   - Annotations Reference now opens this documentation. The separate
     page with that name is gone, and so is its Copy as AI prompt button.
 
