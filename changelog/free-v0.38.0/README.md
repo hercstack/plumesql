@@ -92,3 +92,6 @@
   opened another tab.
 - When you selected a line on a diagram, its label could cover the
   points you drag to shape the line.
+- In the desktop app on macOS, zooming the window spoiled the names on the
+  tabs along the window's sides: the space under a name changed, and a
+  name of two words, such as Claude Code, could break into two lines.
