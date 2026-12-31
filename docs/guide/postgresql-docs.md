@@ -79,7 +79,18 @@ When a database has an extension PlumeSQL knows, the Console offers its document
 - The hover on a function of PostGIS, TimescaleDB or Citus shows what it does.
 - **System ▸ Documentation** also offers manuals of extensions you do not have, to read before you install one.
 
-[AI tools](./ai-tools) connected to PlumeSQL can read the same documentation.
+[AI tools](./ai-tools) connected to PlumeSQL can read the same documentation, PlumeSQL's own too.
+
+## PlumeSQL's own documentation {#plumesql}
+
+The same tab has **PlumeSQL**: this guide, every annotation and every setting, the same pages as on plumesql.com. You can search them, pin a page and mark text in them.
+
+- A page is downloaded when you first need it, and kept.
+- For the contents, the search and reading without a network, press **Download It** under **PlumeSQL**. It has the text of all pages. A picture is downloaded when you first open a page that shows it.
+- When a page was downloaded for the first time, the Console offers **Download** for all of them.
+- Hold the mouse over an [annotation](./annotations) in a script to read what its page says.
+
+**Update** and **Delete** are in **System ▸ Documentation**.
 
 ## Limits
 

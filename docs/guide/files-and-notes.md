@@ -31,7 +31,7 @@ At first the Explorer shows the kinds of files that PlumeSQL works with, and say
 - One click opens a file in a preview tab, which the next file replaces. A double click keeps the tab.
 - Drag files to another folder. A small menu asks: **Move Here** or **Copy Here**.
 - `F2` renames a file.
-- **Delete** has an **Undo** in the Console.
+- **Delete** has an **Undo** in the Console, and [Undo in the title bar](./undo) brings the file back too, until you close PlumeSQL.
 - Right-click for **New Script**, **New Folder**, **New Diagram**, **Copy Path** and **Open in Integrated Terminal**.
 
 A script unfolds to show its statements, and a click goes to one. The icon of the connection it used stands on its row.

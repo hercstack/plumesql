@@ -109,7 +109,7 @@ These read what PlumeSQL has on disk. They need no connection to the database.
 | `describe_object` | One object whole: statistics, what uses it, its DDL, its triggers' functions, the notes attached to it on diagrams. Also several objects in short form, one column and what uses it, or the foreign key path between two tables |
 | `search_ddl` | Finds a text in the DDL of every object, function bodies included |
 | `reference` | PlumeSQL's own reference: settings, annotations, extension points, themes, the Console |
-| `docs` | PostgreSQL's documentation, its extensions' and the wiki's: search it or read a page. A page that is not on your disk is fetched from its website once and kept |
+| `docs` | The documentation of PostgreSQL, of its extensions and of PlumeSQL, and the wiki: search it or read a page. A page that is not on your disk is fetched from its website once and kept |
 
 ### When you allow more
 
@@ -118,7 +118,7 @@ These read what PlumeSQL has on disk. They need no connection to the database.
 | `list_connections` | several connections are served, or **Window** is on | The connections it may use: name, database, server, group, schemas, PostgreSQL extensions, when each was read |
 | `query` | **Run read-only statements** is on for a connection | Runs one `select`, `explain` or `show` in a tab named **AI query** that you see, on a new read-only session each time. Up to 500 rows |
 | `window` | **Window** is on | Reads what the window shows: the tabs, a script's text, problems, a result, the Console, a diagram, a check of a statement |
-| `act` | **Window** is on | Uses the window: opens and writes scripts, changes settings, draws on a diagram, writes changes into your pending changes. It installs an extension only after you agree. Running a script also needs **Run** |
+| `act` | **Window** is on | Uses the window: opens and writes scripts, changes settings, draws on a diagram, writes changes into your pending changes, opens a page of the documentation. It can take back its own last change. It installs an extension only after you agree. Running a script also needs **Run** |
 
 An answer that would be too long is cut, and says how to narrow the question.
 
@@ -171,7 +171,7 @@ The rule goes by the group's name. If you rename **Production**, the group stays
 
 ### What stays yours
 
-An AI tool can never change the defaults on the AI page, show a hidden connection, or change the questions PlumeSQL asks before it runs something, what runs on connect, the terminal's shell or how extensions are reviewed. It cannot close a tab with unsaved changes or an open transaction. Changes of structure that it proposes wait in your pending changes, and **Run Changes** always asks you before they run. Each change it makes to the window is an entry in the Console, and settings have **Undo** there.
+An AI tool can never change the defaults on the AI page, show a hidden connection, or change the questions PlumeSQL asks before it runs something, what runs on connect, the terminal's shell or how extensions are reviewed. It cannot close a tab with unsaved changes or an open transaction. Changes of structure that it proposes wait in your pending changes, and **Run Changes** always asks you before they run. Each change it makes to the window is an entry in the Console, and settings have **Undo** there. [Undo in the title bar](./undo#an-ai-tool-s-changes) takes back what it did too.
 
 ## What is never given out
 
