@@ -19,6 +19,25 @@
 
   ![The title bar's Undo and Redo, with the list of recent changes open: edits in two scripts, a renamed file and a change to a diagram](media/one-undo.webp)
 
+- **Start and stop your Docker database from its connection.** Many people
+  run PostgreSQL on their own computer in Docker, a program that keeps each
+  server in a box of its own, called a container. PlumeSQL now sees when a
+  connection's server runs in such a container on your computer, and marks
+  the connection with a small container icon, grey while the container is
+  stopped.
+  - Right-click the connection and open Container, the first item: Start,
+    Stop, Restart, Show Logs, Open Shell, and copy the container's ID or
+    name. The logs and the shell open in PlumeSQL's terminal.
+  - Open the connection with the arrow beside it to see the container's
+    name, state, image and ID, with buttons for the same actions.
+  - After a start, PlumeSQL waits up to half a minute for the server, and
+    the connection becomes available by itself.
+  - Stop and Restart ask first when a tab is connected to that server.
+  - When a connection fails because its container is stopped, the message
+    in the Console has a Start Container button.
+
+  ![A connection named shop, opened to show its container shop-db, running, with its buttons. Beside it, the connection's menu with Container open: Stop, Restart, Show Logs, Open Shell, Copy Container ID and Copy Container Name](media/connection-container.webp)
+
 - **From a customer to their orders.** Right-click a row of a result and
   choose Rows That Reference This One. PlumeSQL lists the tables that
   point at that row through a foreign key (the link between two tables,
