@@ -2,10 +2,10 @@
   "format": 1,
   "id": "cron-jobs",
   "kind": "query",
-  "version": "1.0.0",
-  "plumesql": ">=0.21.0",
+  "version": "1.1.0",
+  "plumesql": ">=0.38.0",
   "name": "Cron jobs",
-  "description": "Jobs pg_cron has scheduled: their schedule, command, database and whether they are active, and each one's recent runs",
+  "description": "Jobs pg_cron has scheduled, with each one's recent runs; schedule a new one or remove one from the same list",
   "categories": [
     "pg_cron"
   ],

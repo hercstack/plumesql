@@ -2,8 +2,8 @@
   "format": 1,
   "id": "server-setup",
   "kind": "query",
-  "version": "1.0.1",
-  "plumesql": ">=0.25.0",
+  "version": "1.1.0",
+  "plumesql": ">=0.38.0",
   "name": "Server setup",
   "description": "Set the server up for speed, a view of what it does, a stop to runaway sessions and security; every change on its own button",
   "categories": [

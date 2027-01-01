@@ -2,6 +2,7 @@
 // @description One coloured cell per day, weeks across and weekdays down, a row per year (Observable Plot, CDN)
 // @color cyan
 import { P, loadRows, colIndex, parseTime, fmtNum, inkOf, baseStyle, note, usePalette } from '$ext/plot-core/plot-core.plumesql.js'
+import { valueColumn, escapeHtml } from '$ext/stats-core/stats-core.plumesql.js'
 
 /** @type {PlumeSQLExtension} */
 export default {
@@ -17,9 +18,13 @@ export default {
       render: async (root, data, ctx) => {
         const cols = data.columns || []
         const inputs = ctx.inputs || {}
-        const di = colIndex(cols, inputs.date), vi = colIndex(cols, inputs.value)
+        const di = colIndex(cols, inputs.date)
+        let vi = colIndex(cols, inputs.value)
         if (di < 0) { note(root, 'Pick a date or timestamp column (the sliders button in the header).'); return }
         const rows = await loadRows(data, ctx, Math.max(1, Number(inputs.top) || 1000000))
+        const value = valueColumn(cols, rows, vi, [di], { agg: inputs.agg, keyOfRow: (r) => { const d = parseTime(r[di]); return d ? Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) : null } })
+        if (value.ask) { note(root, escapeHtml(value.ask)); return }
+        vi = value.vi
         const dark = usePalette(ctx)
         const agg = vi < 0 ? 'count' : (inputs.agg || 'sum')
         const days = new Map()

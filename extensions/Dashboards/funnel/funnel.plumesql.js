@@ -1,7 +1,7 @@
 // @ts-check
 // @description Stages narrowing from first to last, each with its share of the first and of the previous stage (ECharts, CDN)
 // @color cyan
-import { loadRows, topOf, colIndex, num, round, keyOf } from '$ext/stats-core/stats-core.plumesql.js'
+import { loadRows, topOf, colIndex, num, round, keyOf, valueColumn } from '$ext/stats-core/stats-core.plumesql.js'
 
 /** @type {any} */
 let chart = null
@@ -36,9 +36,13 @@ export default {
         if (!echarts) { note(root, 'ECharts did not load. Allow the CDN host in the Log.'); return }
         const cols = data.columns || []
         const inputs = ctx.inputs || {}
-        const si = colIndex(cols, inputs.stage), vi = colIndex(cols, inputs.value)
+        const si = colIndex(cols, inputs.stage)
+        let vi = colIndex(cols, inputs.value)
         if (si < 0) { note(root, 'Pick the stage column (the sliders button in the header).'); return }
         const rows = await loadRows(data, ctx, topOf(inputs))
+        const value = valueColumn(cols, rows, vi, [si])
+        if (value.ask) { note(root, value.ask); return }
+        vi = value.vi
         /** @type {Map<string, number>} */
         const byStage = new Map()
         for (const r of rows) {

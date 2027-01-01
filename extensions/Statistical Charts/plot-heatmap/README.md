@@ -56,7 +56,7 @@ order by 1, 2;
 |---|---|---|---|
 | X (columns of the grid) | `x` | asked | The category across (an hour, a month, a region) |
 | Y (rows of the grid) | `y` | asked | The category down (a weekday, a product, a store) |
-| Value | `value` | none | The number each cell is coloured by; none counts the rows in each cell |
+| Value | `value` | none | The number each cell is coloured by; none counts the rows in each cell; when each group already stands in one row, the one other numeric column is used, and with several the chart asks which |
 | Per cell | `agg` | mean | How the rows of a cell combine: `mean`, `sum`, `max`, `min` or `count` |
 | Colours | `scheme` | ylgnbu | The colour scale: `ylgnbu`, `blues`, `greens`, `oranges`, `turbo`, `viridis` or `rdylbu` |
 | Title | `title` | none | A title over the chart |

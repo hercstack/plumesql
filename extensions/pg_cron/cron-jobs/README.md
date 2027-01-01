@@ -1,8 +1,8 @@
 # Cron jobs
 
-Every job pg_cron runs on a schedule in this database: when it runs, what it runs and whether it is switched on, with each job's recent runs one click away.
+Every job pg_cron runs on a schedule in this database: when it runs, what it runs and whether it is switched on, with each job's recent runs one click away. New jobs are added and old ones removed from the same list.
 
-![Cron jobs: four jobs, nightly-vacuum at 0 3 * * *, minute-heartbeat every minute, partman-maintenance every hour and refresh-daily-totals every minute, all active](media/cron-jobs-list.webp)
+![Cron jobs: four jobs with their schedule and command, all active, new job above them and remove on each row](media/cron-jobs-list.webp)
 
 Four jobs. `nightly-vacuum` runs `VACUUM ANALYZE` at 03:00 every night; `minute-heartbeat` inserts a row every minute; `partman-maintenance` creates the coming days' partitions every hour (`0 * * * *`: minute 0 of every hour); `refresh-daily-totals` refreshes a summary every minute, and its runs fail (Cron job runs shows why).
 
@@ -33,18 +33,21 @@ Reading a cron schedule: five fields, minute, hour, day of the month, month and 
 
 ![The runs of job 8, minute-heartbeat: one run a minute, each succeeded with the message INSERT 0 1](media/cron-jobs-runs.webp)
 
+## Buttons
+
+Each one asks first, and the list runs again after it.
+
+- **new job**, above the list, asks for a name, a schedule and the command, and schedules it in this database as the current user. A name you already use replaces that job.
+- **remove**, at the end of a row, takes the job off the schedule. Its past runs stay in `cron.job_run_details`.
+
 ## Try it
 
-Run it from the Extensions side tab: its row's **Run**, in the database where pg_cron is installed (`cron.database_name`). Schedule a job to have something to see, with Cron schedule job or in a script:
-
-```sql
-select cron.schedule('nightly-vacuum', '0 3 * * *', 'VACUUM ANALYZE');
-```
+Run it from the Extensions side tab: its row's **Run**, in the database where pg_cron is installed (`cron.database_name`). Press **new job** to have something to see: the form opens on `VACUUM ANALYZE` at 03:00 every day and needs only a name, such as `nightly-vacuum`. **Remove** on its row takes it back.
 
 ## Good to know
 
-Reads only; Cron schedule job and Cron unschedule job are the writing halves, Cron job runs lists every run of every job. A job scheduled for another database (`cron.schedule_in_database`) is listed here too, in the database that holds the extension. The `cron` schema is the extension's own fixed one, so it is qualified.
+The list only reads; the buttons write, with the rights of the role you are connected as. Cron schedule job and Cron unschedule job do the same from a form of their own, and Cron job runs lists every run of every job. A job scheduled for another database (`cron.schedule_in_database`) is listed here too, in the database that holds the extension. The `cron` schema is the extension's own fixed one, so it is qualified.
 
 ## Requirements
 
-PostgreSQL 13 or newer with the `pg_cron` extension installed in the connected database (its jobs are kept where the extension is); without it the run answers with the server's own error. pg_cron must be in the server's `shared_preload_libraries`.
+PlumeSQL 0.38.0 or newer, PostgreSQL 13 or newer with the `pg_cron` extension installed in the connected database (its jobs are kept where the extension is); without it the run answers with the server's own error. pg_cron must be in the server's `shared_preload_libraries`.

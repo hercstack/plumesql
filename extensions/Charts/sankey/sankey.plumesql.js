@@ -2,7 +2,7 @@
 // @description Flows between stages as bands as wide as their value: a from and a to column, or several for a path through stages (ECharts)
 // @color cyan
 import { echartsOf, themeOf, mount, note, NO_ECHARTS, titleOf, tooltipOf, fmtNum, csvOf, esc } from '$ext/echarts-core/echarts-core.plumesql.js'
-import { loadRows, topOf, colIndex, colIndexes, num, keyOf } from '$ext/stats-core/stats-core.plumesql.js'
+import { loadRows, topOf, colIndex, colIndexes, num, keyOf, valueColumn } from '$ext/stats-core/stats-core.plumesql.js'
 
 const MAX_LINKS = 3000
 /** @type {any} */
@@ -28,9 +28,12 @@ export default {
         const cols = data.columns || []
         const inputs = ctx.inputs || {}
         const stages = colIndexes(cols, inputs.path)
-        const vi = colIndex(cols, inputs.value)
+        let vi = colIndex(cols, inputs.value)
         if (stages.length < 2) { note(root, 'Pick two or more stage columns, from and to, in order (the sliders button in the header).'); return }
         const rows = await loadRows(data, ctx, topOf({ top: inputs.top || 100000 }))
+        const value = valueColumn(cols, rows, vi, stages)
+        if (value.ask) { note(root, value.ask); return }
+        vi = value.vi
 
         // A node is a value AT ITS STAGE: the same name in two columns is two
         // nodes, so a flow can never loop back (a Sankey has no cycles), and

@@ -46,7 +46,7 @@ select rental_date from rental;
 | Setting | `@inputs` key | Default | What it does |
 |---|---|---|---|
 | Date | `date` | asked | The date or timestamp each row belongs to |
-| Value | `value` | none | A number to add up per day (sales, minutes, bytes); none counts the rows per day |
+| Value | `value` | none | A number to add up per day (sales, minutes, bytes); none counts the rows per day; when each group already stands in one row, the one other numeric column is used, and with several the chart asks which |
 | Per day | `agg` | sum | How a day's values combine: `sum`, `mean`, `max`, `min` or `count` |
 | Colours | `scheme` | greens | The colour scale: `greens`, `blues`, `oranges`, `purples`, `ylgnbu` or `turbo` |
 

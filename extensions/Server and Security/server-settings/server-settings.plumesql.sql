@@ -48,5 +48,5 @@ alter system reset $name;
 
 -- @button reload
 -- @confirm Ask the server to re-read its configuration files now? Every parameter a reload can apply takes its new value at once; the postmaster ones keep waiting for a restart ("restart pending" shows them).
--- @at end
-select pg_catalog.pg_reload_conf() as reloaded, $name as asked_from;
+-- @at top
+select pg_catalog.pg_reload_conf() as reloaded;

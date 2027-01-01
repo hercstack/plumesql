@@ -20,7 +20,7 @@ The shapes are Natural Earth's countries at 1:110m, which is the right detail fo
 | Input | `@inputs` key | Default | Meaning |
 |---|---|---|---|
 | Country | `region` | none | A country's name or ISO code |
-| Value | `value` | none | The number a country is coloured by; none counts rows |
+| Value | `value` | none | The number a country is coloured by; none counts rows; when each group already stands in one row, the one other numeric column is used, and with several the chart asks which |
 | Fold | `agg` | sum | `sum`, `mean`, `count`, `max`, `min` or `median` |
 | Latitude, Longitude | `lat`, `lon` | none | A point per row |
 | Point size | `size` | none | A number a point grows with |

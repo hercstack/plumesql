@@ -1,7 +1,7 @@
 // @ts-check
 // @description Categories as bars from largest to smallest with a cumulative share line and an 80% mark (ECharts, CDN)
 // @color cyan
-import { loadRows, topOf, colIndex, num, round, keyOf } from '$ext/stats-core/stats-core.plumesql.js'
+import { loadRows, topOf, colIndex, num, round, keyOf, valueColumn } from '$ext/stats-core/stats-core.plumesql.js'
 
 /** @type {any} */
 let chart = null
@@ -29,7 +29,7 @@ export default {
       scripts: ['https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js'],
       inputs: [
         { key: 'category', kind: 'column', label: 'Category' },
-        { key: 'value', kind: 'column', label: 'Value', types: ['numeric'], default: '', description: 'Numeric column summed per category; without one, a count of rows' },
+        { key: 'value', kind: 'column', label: 'Value', types: ['numeric'], default: '', description: 'Numeric column summed per category; without one, a count of rows, or the one numeric column when each category stands in one row' },
         { key: 'n', kind: 'number', label: 'Top categories', default: '30', description: 'How many of the largest categories get a bar of their own; the rest are folded into Other' },
         { key: 'title', kind: 'text', label: 'Title', default: '' },
       ],
@@ -39,9 +39,13 @@ export default {
         if (!echarts) { note(root, 'ECharts did not load. Allow the CDN host in the Log.'); return }
         const cols = data.columns || []
         const inputs = ctx.inputs || {}
-        const ci = colIndex(cols, inputs.category), vi = colIndex(cols, inputs.value)
+        const ci = colIndex(cols, inputs.category)
+        let vi = colIndex(cols, inputs.value)
         if (ci < 0) { note(root, 'Pick the category column (the sliders button in the header).'); return }
         const rows = await loadRows(data, ctx, topOf(inputs))
+        const value = valueColumn(cols, rows, vi, [ci])
+        if (value.ask) { note(root, value.ask); return }
+        vi = value.vi
         /** @type {Map<string, number>} */
         const totals = new Map()
         for (const r of rows) {

@@ -6,7 +6,7 @@ The arithmetic behind PlumeSQL's analysis extensions, shared so each of them com
 
 Import it from `$ext/stats-core/stats-core.plumesql.js` and list `stats-core` in your manifest's `dependencies`. It has no view of its own and loads nothing from the network: plain JavaScript run in the result's sandbox.
 
-- **Rows**: `loadRows(data, ctx, top)` pages a whole result in past the first window; `topOf`, `colIndex`, `colIndexes`, `isNumericCol`, and `ask(message)`, a one-column table that tells the reader what to pick.
+- **Rows**: `loadRows(data, ctx, top)` pages a whole result in past the first window; `topOf`, `colIndex`, `colIndexes`, `isNumericCol`, `ask(message)`, a one-column table that tells the reader what to pick, and `valueColumn`, the number a chart adds up when none was named and every group stands in one row.
 - **Numbers**: `num` reads a number from the server's text, `round`, `keyOf`.
 - **Folds**: `fold(agg, values)` for `count`, `sum`, `mean`, `median`, `min`, `max`, `stdev`, `p90` and `distinct` (`FOLDS` lists them); `sum`, `mean`, `variance`, `stdev`, `sorted`, `quantile`, `median` on their own.
 - **Ranks and links**: `ranks`, `pearson`, `spearman`, `linearFit` (least squares).

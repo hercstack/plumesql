@@ -2,7 +2,7 @@
 // @description Rings of a hierarchy: each level a ring, each slice as wide as its share of the value; click a slice to zoom into it (ECharts)
 // @color cyan
 import { echartsOf, themeOf, mount, note, NO_ECHARTS, titleOf, tooltipOf, fmtNum, csvOf, esc } from '$ext/echarts-core/echarts-core.plumesql.js'
-import { loadRows, topOf, colIndex, colIndexes, num, keyOf } from '$ext/stats-core/stats-core.plumesql.js'
+import { loadRows, topOf, colIndex, colIndexes, num, keyOf, valueColumn } from '$ext/stats-core/stats-core.plumesql.js'
 
 const MAX_LEAVES = 5000
 /** @type {any} */
@@ -29,10 +29,13 @@ export default {
         const cols = data.columns || []
         const inputs = ctx.inputs || {}
         const levels = colIndexes(cols, inputs.path)
-        const vi = colIndex(cols, inputs.value)
+        let vi = colIndex(cols, inputs.value)
         if (!levels.length) { note(root, 'Pick one or more level columns, the innermost first (the sliders button in the header).'); return }
-        const agg = vi < 0 ? 'count' : inputs.agg || 'sum'
         const rows = await loadRows(data, ctx, topOf(inputs))
+        const value = valueColumn(cols, rows, vi, levels, { agg: inputs.agg })
+        if (value.ask) { note(root, value.ask); return }
+        vi = value.vi
+        const agg = vi < 0 ? 'count' : inputs.agg || 'sum'
 
         /** @type {Map<string, { path: string[], sum: number, n: number }>} */
         const leaves = new Map()

@@ -43,7 +43,7 @@ One row per suggestion, grouped by goal:
 | now, set by | The value now, and where it comes from: `default`, `postgresql.conf`, `postgresql.auto.conf` (an earlier ALTER SYSTEM), the role. |
 | suggested | The value suggested. |
 | takes | `reload`, `restart`, or `new sessions` for a role. |
-| apply, apply to role, reset | The buttons (below); **reload** is the last column. |
+| apply, apply to role, reset | The buttons (below); **reload** is above the list. |
 | why | The reason, with this server's numbers where it has some. |
 
 A row shows up only when the suggestion differs from the value now and the server would accept it. A setting that is already fine is not listed, so after applying everything and restarting, the list is empty.
@@ -59,7 +59,7 @@ Each button asks first and names exactly what it writes.
 - **apply** writes the suggested value with ALTER SYSTEM into `postgresql.auto.conf`. The server uses it after a **reload**, or after a restart for the rows that say `restart`.
 - **apply to role** gives the value to the application role (ALTER ROLE ... SET); its new sessions start with it.
 - **reset** takes the setting out of `postgresql.auto.conf` again.
-- **reload** asks the server to read its configuration again. It is a button of its own: applying never reloads.
+- **reload**, above the list, asks the server to read its configuration again. It is a button of its own: applying never reloads.
 
 A restart is never done for you; the **takes** column names the settings that wait for one. After a button the list runs again.
 
@@ -112,4 +112,4 @@ The run only reads. What only some servers have (`pg_stat_checkpointer`, `pg_aut
 
 ## Requirements
 
-PlumeSQL 0.25.0 or newer, PostgreSQL 13 or newer. Reading needs no privilege; a superuser sees more (MD5 passwords, `pg_hba.conf`, certificates, the memory and CPU files). ALTER SYSTEM and `pg_reload_conf()` need a superuser, or a role granted ALTER SYSTEM on the setting (PostgreSQL 15 and newer); ALTER ROLE ... SET needs a superuser or CREATEROLE.
+PlumeSQL 0.38.0 or newer, PostgreSQL 13 or newer. Reading needs no privilege; a superuser sees more (MD5 passwords, `pg_hba.conf`, certificates, the memory and CPU files). ALTER SYSTEM and `pg_reload_conf()` need a superuser, or a role granted ALTER SYSTEM on the setting (PostgreSQL 15 and newer); ALTER ROLE ... SET needs a superuser or CREATEROLE.

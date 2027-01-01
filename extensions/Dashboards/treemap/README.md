@@ -65,7 +65,7 @@ from payment p
 | Setting | `@inputs` key | Default | What it does |
 |---|---|---|---|
 | Levels (outer first) | `path` | every text column | One column per level, the outermost first: department, then item |
-| Value | `value` | none | A number folded into each rectangle; none counts the rows |
+| Value | `value` | none | A number folded into each rectangle; none counts the rows; when each group already stands in one row, the one other numeric column is used, and with several the chart asks which |
 | Fold | `agg` | sum | How the rows of one rectangle combine: `sum`, `mean` or `count` |
 | Title | `title` | none | A title over the chart |
 

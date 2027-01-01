@@ -20,7 +20,7 @@ The 3,000 widest flows are drawn; rows with no positive value are left out, and 
 | Input | `@inputs` key | Default | Meaning |
 |---|---|---|---|
 | Stages (from, to, ...) | `path` | asked | Two or more columns, in order |
-| Value | `value` | none | How wide a flow is, summed; none counts rows |
+| Value | `value` | none | How wide a flow is, summed; none counts rows; when each group already stands in one row, the one other numeric column is used, and with several the chart asks which |
 | Direction | `orient` | left to right | `left to right` or `top down` |
 | Title | `title` | none | A title over the chart |
 | Top rows | `top` | 100000 | How many rows the view reads |

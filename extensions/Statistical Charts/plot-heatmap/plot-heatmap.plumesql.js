@@ -2,6 +2,7 @@
 // @description A grid of two categories coloured by a folded value (Observable Plot, CDN)
 // @color cyan
 import { P, loadRows, colIndex, fmtTick, fmtNum, inkOf, paperOf, baseStyle, note, usePalette } from '$ext/plot-core/plot-core.plumesql.js'
+import { valueColumn, escapeHtml } from '$ext/stats-core/stats-core.plumesql.js'
 
 /** @type {PlumeSQLExtension} */
 export default {
@@ -19,9 +20,13 @@ export default {
       render: async (root, data, ctx) => {
         const cols = data.columns || []
         const inputs = ctx.inputs || {}
-        const xi = colIndex(cols, inputs.x), yi = colIndex(cols, inputs.y), vi = colIndex(cols, inputs.value)
+        const xi = colIndex(cols, inputs.x), yi = colIndex(cols, inputs.y)
+        let vi = colIndex(cols, inputs.value)
         if (xi < 0 || yi < 0) { note(root, 'Pick the X and Y columns of the grid (the sliders button in the header).'); return }
         const rows = await loadRows(data, ctx, Math.max(1, Number(inputs.top) || 1000000))
+        const value = valueColumn(cols, rows, vi, [xi, yi], { agg: inputs.agg })
+        if (value.ask) { note(root, escapeHtml(value.ask)); return }
+        vi = value.vi
         const dark = usePalette(ctx)
         const agg = vi < 0 ? 'count' : (inputs.agg || 'mean')
         const xs = [], ys = [], xseen = new Set(), yseen = new Set()

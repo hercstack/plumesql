@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "search-matches",
+  "version": "1.0.0",
+  "plumesql": ">=0.38.0",
+  "name": "Search matches",
+  "description": "Marks what you searched for in every text column: the values a query's fields were given, in any case",
+  "categories": [
+    "Formatting"
+  ],
+  "tags": [
+    "formatting",
+    "search",
+    "find",
+    "matches",
+    "highlight",
+    "ilike",
+    "parameters"
+  ],
+  "requires": {
+    "pgExtensions": [],
+    "pgVersion": ">=13"
+  },
+  "files": [
+    "search-matches.plumesql.js",
+    "icon.svg"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "fork": true
+  },
+  "discussion": 0,
+  "externals": [],
+  "icon": "icon.svg",
+  "demo": "media/search-matches.webp",
+  "author": {
+    "name": "PlumeSQL",
+    "url": "https://plumesql.com"
+  },
+  "license": "MIT"
+}

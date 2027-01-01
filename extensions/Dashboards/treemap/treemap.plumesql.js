@@ -1,7 +1,7 @@
 // @ts-check
 // @description Nested rectangles sized by a value over one or more hierarchy levels, with drill-down and a breadcrumb (ECharts, CDN)
 // @color cyan
-import { loadRows, topOf, colIndex, colIndexes, num, keyOf } from '$ext/stats-core/stats-core.plumesql.js'
+import { loadRows, topOf, colIndex, colIndexes, num, keyOf, valueColumn } from '$ext/stats-core/stats-core.plumesql.js'
 
 /** @type {any} */
 let chart = null
@@ -33,10 +33,13 @@ export default {
         const cols = data.columns || []
         const inputs = ctx.inputs || {}
         const levels = colIndexes(cols, inputs.path)
-        const vi = colIndex(cols, inputs.value)
+        let vi = colIndex(cols, inputs.value)
         if (!levels.length) { note(root, 'Pick one or more level columns (the sliders button in the header).'); return }
-        const agg = vi < 0 ? 'count' : inputs.agg || 'sum'
         const rows = await loadRows(data, ctx, topOf(inputs))
+        const value = valueColumn(cols, rows, vi, levels, { agg: inputs.agg })
+        if (value.ask) { note(root, value.ask); return }
+        vi = value.vi
+        const agg = vi < 0 ? 'count' : inputs.agg || 'sum'
 
         // One accumulator per full path; a parent is sized by its children's
         // total whatever the fold, which is what an area can show.

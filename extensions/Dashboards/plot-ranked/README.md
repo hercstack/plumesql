@@ -57,7 +57,7 @@ from (select (array['/login', '/search', '/checkout', '/cart', '/profile', '/pro
 | Setting | `@inputs` key | Default | What it does |
 |---|---|---|---|
 | Category (one bar each) | `category` | asked | The column whose values become the bars |
-| Value | `value` | none | A number folded per category; none counts the rows |
+| Value | `value` | none | A number folded per category; none counts the rows; when each group already stands in one row, the one other numeric column is used, and with several the chart asks which |
 | Per category | `agg` | sum | How a category's values combine: `sum`, `mean`, `max`, `min` or `count` |
 | Top N | `n` | 25 | How many bars are kept after sorting |
 | Order | `order` | largest first | `largest first` or `smallest first` |

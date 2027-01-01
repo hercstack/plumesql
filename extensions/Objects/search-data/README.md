@@ -2,7 +2,7 @@
 
 Where a value appears in your data: you type a name, an email or an order number, and it finds every table and column that holds it, with a count, a sample and the query that lists the rows.
 
-![Search data for grace in dvdrental: two film titles, one actor first name, one customer email and one customer first name, each with a sample value and a ready select statement](media/search-data-grace.webp)
+![Search data for grace in Pagila: two film titles, one actor first name, one customer email and one customer first name, each with a sample value where grace is marked, and a ready select statement](media/search-data-grace.webp)
 
 Searching the [dvdrental](https://neon.com/postgresql/postgresql-getting-started/postgresql-sample-database) sample for `grace`, with no idea where it might be: two film titles (`Bear Graceland` is one), an actor called Grace, and a customer whose first name and email both hold it. The last column, cut off here, is the query that lists those rows, ready to copy into a script.
 
@@ -23,7 +23,7 @@ One row per column that holds the term, the columns with the most hits first:
 | type | The column's type. |
 | matches | How many rows hold it, counted up to the limit you set. Click it to open those rows (below). |
 | note | `counted up to N` when there may be more than the limit. |
-| sample | One matching value, cut to 200 characters. |
+| sample | One matching value, cut to 200 characters, with the term marked where it stands. |
 | query | The `SELECT` that lists the matching rows, to copy into a script. |
 
 Tables larger than the size limit are not searched; each gets one row at the end saying so, with its size. Lower the limit for a quick look, raise it (and wait) for a thorough one.
@@ -48,7 +48,7 @@ On dvdrental, search for `grace` with the rest left as it is: the picture above.
 
 ## Good to know
 
-What is searched: every column of a text type (`text`, `varchar`, `char`, `citext`, a domain over one of them), every enum, `uuid`, `json` and `jsonb` (as their text), in every table, partitioned table and materialized view the current role may read. When the term is a number, integer, `numeric` and floating point columns are searched too, as numbers, so `42` finds `42` and not `142`.
+What is searched: every column of a text type (`text`, `varchar`, `char`, `citext`, a domain over one of them), every enum, `uuid`, `json` and `jsonb` (as their text), in every table, partitioned table and materialized view the current role may read. A materialized view that was never refreshed is left out: it holds nothing yet. When the term is a number, integer, `numeric` and floating point columns are searched too, as numbers, so `42` finds `42` and not `142`.
 
 It reads every searched column of every table up to the count limit, with no index to help (`ILIKE '%term%'` cannot use one), so on a large database pick a schema, keep the size limit, and expect it to take a while. It runs as one read-only statement on your connection: Cancel stops it.
 
@@ -58,4 +58,4 @@ What you type never goes into the SQL text as it is: the server quotes it (`form
 
 ## Requirements
 
-PostgreSQL 13 or newer. It searches only the columns the current role may select; the rest are left out without an error. Each column is read through `query_to_xml`, which needs a server built with XML support, as every common distribution is.
+PlumeSQL 0.38.0 or newer, PostgreSQL 13 or newer. It searches only the columns the current role may select; the rest are left out without an error. Each column is read through `query_to_xml`, which needs a server built with XML support, as every common distribution is.

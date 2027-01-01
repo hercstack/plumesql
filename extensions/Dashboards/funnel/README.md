@@ -63,7 +63,7 @@ select * from (values ('Applied', 420), ('Passed screening', 180), ('Interviewed
 | Setting | `@inputs` key | Default | What it does |
 |---|---|---|---|
 | Stage | `stage` | asked | The column that names each row's step |
-| Value | `value` | none | A number added up per step; none counts the rows of each step |
+| Value | `value` | none | A number added up per step; none counts the rows of each step; when each group already stands in one row, the one other numeric column is used, and with several the chart asks which |
 | Stage order | `sort` | as seen | `as seen`: the steps in the order they first appear in the result (order your query); `descending`: largest first |
 | Title | `title` | none | A title over the chart |
 

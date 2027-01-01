@@ -30,6 +30,20 @@ export const colIndexes = (/** @type {any[]} */ cols, /** @type {string} */ csv)
 export const NUMERIC = /^(smallint|integer|bigint|numeric|decimal|real|double|float|int|money|serial)/i
 export const TEMPORAL = /^(date|timestamp)/i
 export const isNumericCol = (/** @type {any} */ c) => NUMERIC.test(String(c && c.type))
+// The column a chart adds up, for one that counts the rows when none was named. Counting says
+// nothing where every group stands in one row (a query that grouped already: each count is 1), so
+// there the one numeric column left is taken, and with several `ask` is the sentence that names
+// them. `taken` are the columns the chart uses already, the group's first; an id is no measure.
+// `keyOfRow` says what makes one group when it is more than the taken columns' text (a day).
+export const valueColumn = (/** @type {any[]} */ cols, /** @type {any[][]} */ rows, /** @type {number} */ vi, /** @type {number[]} */ taken, /** @type {{ agg?: string, keyOfRow?: (r: any[]) => unknown }} */ more = {}) => {
+  if (vi >= 0 || more.agg === 'count' || rows.length < 2) return { vi, ask: '' }
+  const key = more.keyOfRow || ((/** @type {any[]} */ r) => taken.map((i) => keyOf(r[i])).join('\u0000'))
+  const seen = new Set()
+  for (const r of rows) { const k = key(r); if (seen.has(k)) return { vi, ask: '' }; seen.add(k) }
+  const left = cols.map((_, i) => i).filter((i) => !taken.includes(i) && isNumericCol(cols[i]) && !/^money|\[\]$/i.test(String(cols[i].type)) && !/(^|_)id$/i.test(String(cols[i].name)))
+  if (left.length === 1) return { vi: left[0], ask: '' }
+  return { vi, ask: left.length ? 'Each group stands in one row, so counting the rows says nothing. Pick the value column (the sliders button in the header): ' + left.map((i) => cols[i].name).join(', ') + '.' : '' }
+}
 // A table the view hands the grid when it cannot answer yet: one column
 // whose header says what to do.
 export const ask = (/** @type {string} */ msg) => ({ columns: [{ name: msg, type: 'text' }], rows: [] })

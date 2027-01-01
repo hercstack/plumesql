@@ -8,6 +8,7 @@
 -- @var max_rows "Count up to (rows per column)", "1000"
 -- @var max_mb "Skip tables larger than (MB)", "1024"
 -- @hide pattern, cap, numeric, number
+-- @format sample = fmt.mark(value, ctx.params.term)
 -- Every column is searched by its own statement, run through query_to_xml,
 -- so the search stays one read-only SELECT with nothing created. The term
 -- reaches those statements only through format()'s %L, quoted by the
@@ -35,6 +36,8 @@ with params as (
            s.bytes > pat.max_mb * 1024 * 1024 as big
     from pat
          join pg_catalog.pg_class c on c.relkind in ('r', 'p', 'm') and not c.relispartition
+              -- a materialized view never refreshed cannot be read
+              and c.relispopulated
          join pg_catalog.pg_namespace n on n.oid = c.relnamespace
          join pg_catalog.pg_attribute a on a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
          join pg_catalog.pg_type t on t.oid = a.atttypid

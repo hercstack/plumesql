@@ -54,11 +54,11 @@ export const FORMAT = 1
 // aliases, for the structural check of rule 11: an unknown `@word` opening a
 // header line is a typo the app would report, so the catalog refuses it first.
 export const ANNOTATIONS = new Set([
-  'description', 'desc', 'refresh', 'hide', 'toolbar', 'color', 'face', 'connection', 'extension',
+  'description', 'desc', 'refresh', 'hide', 'noedit', 'toolbar', 'color', 'face', 'remember', 'connection', 'extension',
   'inputs', 'ask', 'noask', 'format', 'computed', 'for', 'env', 'file', 'dir', 'var', 'open-on-success', 'open-on-failure',
   'open-on-done', 'alert-on-success', 'alert-on-failure', 'alert-on-done', 'format-keywords', 'format-commas',
   'format-indent', 'format-width', 'readonly', 'confirm-writes', 'parse', 'button', 'row-action', 'action',
-  'open', 'on', 'confirm', 'at', 'inline', 'pick', 'choices', 'help', 'allow', 'include', 'args'
+  'open', 'on', 'confirm', 'at', 'inline', 'pick', 'choices', 'help', 'allow', 'include', 'link', 'args'
 ])
 // Names a script reads and an extension never does: known (so a script's own word is no typo),
 // and refused in an extension with the reason the app gives (docs/ACTIONSPEC.md 8.38).

@@ -20,7 +20,7 @@ A treemap shows the same data as nested rectangles, better for comparing sizes; 
 | Input | `@inputs` key | Default | Meaning |
 |---|---|---|---|
 | Levels (inner first) | `path` | asked | One column per level, the innermost first |
-| Value | `value` | none | The number a slice is as wide as |
+| Value | `value` | none | The number a slice is as wide as; none counts the rows; when each group already stands in one row, the one other numeric column is used, and with several the chart asks which |
 | Fold | `agg` | sum | `sum`, `count` or `mean` |
 | Title | `title` | none | A title over the chart |
 | Top rows | `top` | 1000000 | How many rows the view reads |

@@ -2,7 +2,7 @@
 // @description Countries coloured by a value, and points from latitude and longitude, on a world map drawn offline, no PostGIS needed (ECharts)
 // @color cyan
 import { echartsOf, themeOf, mount, note, NO_ECHARTS, titleOf, tooltipOf, fmtNum, csvOf, esc } from '$ext/echarts-core/echarts-core.plumesql.js'
-import { loadRows, topOf, colIndex, num, keyOf, fold } from '$ext/stats-core/stats-core.plumesql.js'
+import { loadRows, topOf, colIndex, num, keyOf, fold, valueColumn } from '$ext/stats-core/stats-core.plumesql.js'
 import { topology, countries } from './lib/world.js'
 
 const MAP = 'plumesql-world'
@@ -133,11 +133,18 @@ export default {
         if (!echarts) { note(root, NO_ECHARTS); return }
         const cols = data.columns || []
         const inputs = ctx.inputs || {}
-        const ri = colIndex(cols, inputs.region), vi = colIndex(cols, inputs.value), lai = colIndex(cols, inputs.lat), loi = colIndex(cols, inputs.lon)
+        let vi = colIndex(cols, inputs.value)
+        const ri = colIndex(cols, inputs.region), lai = colIndex(cols, inputs.lat), loi = colIndex(cols, inputs.lon)
         const zi = colIndex(cols, inputs.size), li = colIndex(cols, inputs.label)
         const points = lai >= 0 && loi >= 0
         if (ri < 0 && !points) { note(root, 'Pick a Country column, or Latitude and Longitude for points (the sliders button in the header).'); return }
         const rows = await loadRows(data, ctx, topOf({ top: inputs.top || 200000 }))
+        if (ri >= 0) {
+          const value = valueColumn(cols, rows, vi, [ri, lai, loi, zi, li].filter((i) => i >= 0), { agg: inputs.agg, keyOfRow: (r) => keyOf(r[ri]) })
+          // With points to draw the map has something to show whatever the countries' colour.
+          if (value.ask && !points) { note(root, value.ask); return }
+          vi = value.vi
+        }
         echarts.registerMap(MAP, decode())
         const drawn = new Set(world.features.map((/** @type {any} */ f) => f.properties.name))
 

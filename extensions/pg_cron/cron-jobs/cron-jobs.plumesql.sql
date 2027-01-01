@@ -1,4 +1,4 @@
--- @description Jobs pg_cron has scheduled: their schedule, command, database and whether they are active, and each one's recent runs
+-- @description Jobs pg_cron has scheduled, with each one's recent runs; schedule a new one or remove one from the same list
 -- @face result
 select j.jobid as id,
        j.jobname as job,
@@ -21,4 +21,17 @@ select r.runid as run,
   from cron.job_run_details r
  where r.jobid = $id
  order by r.start_time desc nulls last
- limit 200
+ limit 200;
+
+-- @button new job
+-- @at top
+-- @var job "Job name", ""
+-- @var schedule "Schedule (cron syntax, or an interval such as '30 seconds')", "0 3 * * *"
+-- @var command "Command", "VACUUM ANALYZE"
+-- @confirm "Schedule job", "Schedule {job} to run {command} on {schedule}, in this database, as the current user? A job of that name you already have is replaced."
+select cron.schedule({job}, {schedule}, {command}) as jobid;
+
+-- @button remove
+-- @at end
+-- @confirm "Remove job", "Remove job $id, which runs $command on $schedule? Its run history stays."
+select cron.unschedule($id::bigint) as removed

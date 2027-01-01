@@ -2,8 +2,8 @@
   "format": 1,
   "id": "server-settings",
   "kind": "query",
-  "version": "1.1.1",
-  "plumesql": ">=0.25.0",
+  "version": "1.2.0",
+  "plumesql": ">=0.38.0",
   "name": "Server settings",
   "description": "Every server configuration parameter, its value and what changing it takes; set one through ALTER SYSTEM and reload",
   "categories": [

@@ -764,5 +764,5 @@ alter system reset $setting;
 
 -- @button reload
 -- @confirm Ask the server to re-read its configuration files now? Every setting a reload can apply takes its new value at once; the ones that need a restart keep waiting for it.
--- @at end
-select pg_catalog.pg_reload_conf() as reloaded, $setting as asked_from;
+-- @at top
+select pg_catalog.pg_reload_conf() as reloaded;

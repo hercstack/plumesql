@@ -56,7 +56,7 @@ In the dvdrental sample database, four tables of fifteen hold four fifths of the
 | Setting | `@inputs` key | Default | What it does |
 |---|---|---|---|
 | Category | `category` | asked | The column whose values become the bars |
-| Value | `value` | none | A number added up per category; none counts the rows |
+| Value | `value` | none | A number added up per category. None counts the rows; when each category stands in one row already, the one other numeric column is added up, and with several the chart asks which |
 | Top categories | `n` | 30 | How many of the largest get a bar of their own; the rest are folded into Other |
 | Title | `title` | none | A title over the chart |
 
