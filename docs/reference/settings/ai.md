@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # AI
 
-14 settings, under **Settings > AI** in the app. How settings work is in [Settings and keyboard](/guide/settings-and-keyboard).
+15 settings, under **Settings > AI** in the app. How settings work is in [Settings and keyboard](/guide/settings-and-keyboard).
 
 ### AI features {#ai-enabled}
 
@@ -53,6 +53,19 @@ Whether a question a button writes for your AI tool (Explain, Fix This Error, Wr
 - **Since:** 0.37.0
 
 Also the checkbox under the prompt box. A question still waits for you when you have to finish it (Write a Query), when the box holds something you have not sent, when the tool asks you something, and when the press has just started the tool. With the prompt box hidden, every question waits in the tool's own prompt.
+
+### Tell the tool what is on screen {#ai-screen}
+
+`ai.screen`
+
+Whether the AI tool running in PlumeSQL is told with each message you send it what you have in front: the active tab and its connection, the statement at the cursor and its error. Claude Code gets the text you selected too (2,000 characters at most).
+
+- **Default:** `on`
+- **Values:** `on`, `off`
+- **Scope:** global only
+- **Since:** 0.38.0
+
+Needs the MCP server and Window on. Rows of a result are never in it, and of a connection hidden from AI tools only that it is hidden. The eye under the prompt box turns this on and off, and beside it you read what the tool is told or leave it out of one message. Claude Code hears it unseen, from wherever you write; for any other tool, and Claude Code with a `--settings` of your own, it stands as a line at the end of a message you send from the prompt box.
 
 ### AI button at a comment {#ai-buttons-comments}
 

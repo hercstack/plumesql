@@ -445,6 +445,7 @@ Scopes, files and which one wins are in [Settings and keyboard](/guide/settings-
 | [`ai.tools`](/reference/settings/ai#ai-tools) | AI tools |
 | [`ai.tool`](/reference/settings/ai#ai-tool) | AI tool in use |
 | [`ai.sendAtOnce`](/reference/settings/ai#ai-sendatonce) | Send questions at once |
+| [`ai.screen`](/reference/settings/ai#ai-screen) | Tell the tool what is on screen |
 | [`ai.buttons.comments`](/reference/settings/ai#ai-buttons-comments) | AI button at a comment |
 | [`ai.buttons.results`](/reference/settings/ai#ai-buttons-results) | AI buttons in results |
 | [`ai.buttons.messages`](/reference/settings/ai#ai-buttons-messages) | AI buttons in Messages and Problems |

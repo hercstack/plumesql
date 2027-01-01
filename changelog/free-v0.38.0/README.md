@@ -67,6 +67,26 @@
   window, it writes the script into a new tab, PlumeSQL tells it about
   mistakes in those comments, and you read the script before you run it.
 
+- **Your AI tool knows what you are looking at.** When you run an AI tool
+  inside PlumeSQL, such as Claude Code, you can now write "why is this
+  slow?" without saying which script you mean. Each message you send also
+  tells the tool which tab you have open, its connection, the statement at
+  the cursor, and its error if it has one.
+  - Under the box where you write, you see what the tool is told. Press the
+    name to read the exact text, press × to leave it out of one message, or
+    press the eye to turn it off.
+  - It works while the MCP server (what lets an AI tool ask PlumeSQL about
+    your database) and Window (what lets it see PlumeSQL's window) are on.
+    You find both on the AI page.
+  - Claude Code gets it with every message, and the text you selected too,
+    up to 2,000 characters. For other tools it is a line at the end of a
+    message you send from that box, with the numbers of the selected lines.
+  - The rows of a result are not in it. For a connection hidden from AI
+    tools, the tool learns only that the tab is on such a connection, and
+    the name of the script.
+
+  ![A script with the cursor in its first statement. Beside it, Claude Code with the question "Why is this slow?", and above the question the text that goes with it: the open tab, the statement's lines and the cursor's line](media/ai-screen.png)
+
 - **One Undo for scripts, diagrams, settings and files.** The title bar
   has two new buttons, Undo and Redo. Undo takes back your latest change:
   text you typed, a move on a diagram, a cell you edited but did not save,

@@ -11,7 +11,7 @@ PlumeSQL works with the AI tool you already use: Claude Code, Codex, Gemini CLI,
 PlumeSQL has no AI model of its own and sends nothing to one. You need the tool installed, and an account for it. Everything here can be turned off with one setting, `ai.enabled`.
 
 ::: warning What leaves your computer
-What an AI tool reads, it sends to the company whose tool you use. That is your questions with the statement, its error or its plan, the structure of your database, and rows of your data if you turn on **Result rows** or **Run read-only statements**. An error message or a plan can hold a value from your data. The tool runs in the workspace's folder with your own rights, so it can also read the files there.
+What an AI tool reads, it sends to the company whose tool you use. That is your questions with the statement, its error or its plan, what you have in front if **Window** is on, the structure of your database, and rows of your data if you turn on **Result rows** or **Run read-only statements**. An error message or a plan can hold a value from your data. The tool runs in the workspace's folder with your own rights, so it can also read the files there.
 :::
 
 ## Set up a tool
@@ -70,6 +70,23 @@ While the tool runs, a bar above it shows what you are on, with the questions th
 **Chart the Result** needs **Window**. **Explain the Result** also needs **Result rows**.
 
 The same questions are under **Ask Claude Code** (or your tool's name) above the statement, in right-click menus, in the lightbulb, on a row of Messages and Problems, and on an error in the Console. **Write My Own Question** sends the statement with your words.
+
+### It knows what you are looking at
+
+With **Window** on, each message you send also tells the tool what you have in front: the active tab and its connection, the statement at the cursor, and its error. So you can write "why is this slow?" without saying which script you mean.
+
+Under the box you see what it is told, such as `orders.sql, Statement, lines 2 to 7`:
+
+- Press the name to read the exact text.
+- Press × to leave it out of this message.
+- Press the eye to turn it off or on.
+
+| Tool | How it is told |
+|---|---|
+| Claude Code | Unseen, with every message, also one you type into its own prompt. The text you selected goes along, up to 2,000 characters |
+| The others | As a line at the end of a message you send from the box. It names the lines you selected, not their text |
+
+It is sent again only when it changed. The whole script and the rows of a result are never in it: the tool asks for them when it needs them. Of a connection hidden from AI tools, it is told only that the tab is on one.
 
 ### What goes with the question
 
@@ -156,6 +173,7 @@ An AI tool outside PlumeSQL, such as Cursor, connects to the [MCP server](./mcp-
 | [`ai.tools`](../reference/settings/ai#ai-tools) | none | The tools you set up |
 | [`ai.tool`](../reference/settings/ai#ai-tool) | none | The one that is used |
 | [`ai.sendAtOnce`](../reference/settings/ai#ai-sendatonce) | `off` | A button's question is sent without `Enter` |
+| [`ai.screen`](../reference/settings/ai#ai-screen) | `on` | The tool is told what is on screen with each message |
 | [`ai.mcp`](../reference/settings/ai#ai-mcp) | `off` | The MCP server and its switches |
 
 **Show AI buttons in** on the AI page chooses the places with buttons: the editor, comments, results, messages and problems, the Console and diagrams.
