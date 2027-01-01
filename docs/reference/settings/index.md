@@ -364,6 +364,12 @@ Scopes, files and which one wins are in [Settings and keyboard](/guide/settings-
 | [`files.treeConnections`](/reference/settings/files#files-treeconnections) | Connections in the Explorer |
 | [`files.treeDescriptions`](/reference/settings/files#files-treedescriptions) | File descriptions in the Explorer |
 | [`files.treeStatements`](/reference/settings/files#files-treestatements) | Statements in the Explorer |
+| [`files.treeHistory`](/reference/settings/files#files-treehistory) | History in the Explorer |
+| [`history.enabled`](/reference/settings/files#history-enabled) | Keep versions of files |
+| [`history.maxVersions`](/reference/settings/files#history-maxversions) | Versions of a file |
+| [`history.maxDays`](/reference/settings/files#history-maxdays) | Days a version is kept |
+| [`history.maxFileSize`](/reference/settings/files#history-maxfilesize) | Largest file with a history (KB) |
+| [`history.exclude`](/reference/settings/files#history-exclude) | Files without a history |
 | [`files.icons`](/reference/settings/files#files-icons) | Icons of rows |
 | [`files.treeMetrics`](/reference/settings/files#files-treemetrics) | Statistics in the Explorer |
 | [`files.bigSize`](/reference/settings/files#files-bigsize) | Mark a file as big above |

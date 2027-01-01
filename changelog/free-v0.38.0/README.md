@@ -85,13 +85,39 @@
     extensions you install are not part of it.
   - After a restart you can still undo changes to settings and to the
     window, and a renamed file. Typing, diagrams, cells and table changes
-    you did not save, and deleted files cannot be undone then.
+    you did not save, and deleted files cannot be undone then. For a
+    deleted file, see Deleted Files… below.
   - If you let an AI tool, such as Claude Code, use PlumeSQL's window, you
     can ask it to take back its last change. It can do that only while you
     changed nothing after it, and it never undoes your own changes. Moving
     a connection to another group is a change that only you can undo.
 
   ![The title bar's Undo and Redo, with the list of recent changes open: edits in two scripts, a renamed file and a change to a diagram](media/one-undo.webp)
+
+- **Earlier versions of your files.** PlumeSQL now keeps the older text of
+  a file when you save over it, with or without Git. In the Explorer, click
+  the arrow beside a file and then History: you see its versions, and a
+  click on one shows what it changed.
+  - Right-click a version and choose Restore Contents to put its text back
+    into the editor. The file changes only when you save, and Undo takes it
+    back. You can also compare a version with the file as it is now, or
+    give it a name.
+  - When another program changes a file you have open, such as Git or an AI
+    tool working in the terminal, PlumeSQL keeps the text from before that
+    change too. A save that holds text an AI tool wrote into PlumeSQL's
+    editor says so.
+  - Deleted Files…, in the Explorer's menu and in the Command Palette, lists
+    the deleted files PlumeSQL has a version of. Restore File writes the
+    file back, after a restart too.
+  - At first PlumeSQL keeps up to 50 versions of a file for 90 days, of text
+    files up to 256 KB. You can change that, or turn it off, in Settings,
+    Files, History. A version you named stays until you delete it.
+  - The versions are on your computer, outside your project's folder. Files
+    that usually hold passwords, such as `.env`, have no versions. A
+    password you wrote into another file is in its versions too, unless you
+    add that file to Files without a history.
+
+  ![A script opened in the Explorer with its four versions under History. One of them, named "sent to Ana", is chosen, and the editor shows the two lines it changed](media/file-history.png)
 
 - **Start and stop your Docker database from its connection.** Many people
   run PostgreSQL on their own computer in Docker, a program that keeps each

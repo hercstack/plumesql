@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Files
 
-29 settings, under **Settings > Files** in the app. How settings work is in [Settings and keyboard](/guide/settings-and-keyboard).
+35 settings, under **Settings > Files** in the app. How settings work is in [Settings and keyboard](/guide/settings-and-keyboard).
 
 ## Click
 
@@ -301,6 +301,19 @@ Lets a SQL file of two or more statements unfold in the Explorer into one row pe
 
 Only the top level: what is inside a statement is the Outline's. An open file's rows follow its unsaved text. Also in the Explorer menu, under Statements.
 
+### History in the Explorer {#files-treehistory}
+
+`files.treeHistory`
+
+Lets a file with two or more kept versions unfold in the Explorer into a History row, and that row into the versions. Click a version to see what it changed.
+
+- **Default:** `on`
+- **Values:** `on`, `off`
+- **Scope:** global or workspace
+- **Since:** 0.38.0
+
+Also in the Explorer menu, under Show on Rows. Off, a file's versions are still on the History page of Properties.
+
 ### Icons of rows {#files-icons}
 
 `files.icons`
@@ -354,6 +367,67 @@ Files at least this large show their size in red in the Explorer: they open, but
 - **Since:** 0.21.0
 
 `off` marks nothing. Keep it above `files.bigSize`, or the amber mark never shows. Like the amber mark, it needs `size` in `files.treeMetrics`.
+
+## History
+
+### Keep versions of files {#history-enabled}
+
+`history.enabled`
+
+Keeps the earlier texts of your files: each time PlumeSQL saves one, and when it finds that another program has changed one since. They stay on this computer, in PlumeSQL's own folder, never in the workspace.
+
+- **Default:** `on`
+- **Values:** `on`, `off`
+- **Scope:** global or workspace
+- **Since:** 0.38.0
+
+Off, no new version is kept; the ones already kept stay until you delete them (System, Storage, or Delete History in the menu of a file's History).
+
+### Versions of a file {#history-maxversions}
+
+`history.maxVersions`
+
+The most versions kept of one file. The oldest goes first.
+
+- **Default:** `50`
+- **Scope:** global or workspace
+- **Since:** 0.38.0
+
+A version you gave a name is not counted and is never removed on its own.
+
+### Days a version is kept {#history-maxdays}
+
+`history.maxDays`
+
+A version older than this many days is removed when its file is next saved or PlumeSQL next starts. 0 keeps them whatever their age.
+
+- **Default:** `90`
+- **Scope:** global or workspace
+- **Since:** 0.38.0
+
+A version you gave a name stays, and so does the newest version of each file.
+
+### Largest file with a history (KB) {#history-maxfilesize}
+
+`history.maxFileSize`
+
+A file larger than this, in kilobytes, keeps no versions. Files that are not text, such as Excel workbooks and pictures, never do.
+
+- **Default:** `256`
+- **Scope:** global or workspace
+- **Since:** 0.38.0
+
+### Files without a history {#history-exclude}
+
+`history.exclude`
+
+Files whose versions are not kept, by name pattern. The default leaves out the files that usually hold passwords and keys.
+
+- **Default:** `**/.env*;**/*.env;**/.pgpass;**/pgpass.conf;**/pg_service.conf;**/.pg_service.conf;**/*.pem;**/*.key;**/id_rsa*;**/id_ed25519*`
+- **Scope:** global or workspace
+- **Since:** 0.38.0
+
+Separate patterns with `;`; `**/` matches any folder. A password written in any other file, such as a compose file or `appsettings.json`, is in its versions too: add such a file here.
 
 ## Open files
 

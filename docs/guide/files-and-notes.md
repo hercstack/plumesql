@@ -31,7 +31,7 @@ At first the Explorer shows the kinds of files that PlumeSQL works with, and say
 - One click opens a file in a preview tab, which the next file replaces. A double click keeps the tab.
 - Drag files to another folder. A small menu asks: **Move Here** or **Copy Here**.
 - `F2` renames a file.
-- **Delete** has an **Undo** in the Console, and [Undo in the title bar](./undo) brings the file back too, until you close PlumeSQL.
+- **Delete** has an **Undo** in the Console, and [Undo in the title bar](./undo) brings the file back too, until you close PlumeSQL. After that, [Deleted Files](./file-history#bring-back-a-deleted-file) has the text files.
 - Right-click for **New Script**, **New Folder**, **New Diagram**, **Copy Path** and **Open in Integrated Terminal**.
 
 A script unfolds to show its statements, and a click goes to one. The icon of the connection it used stands on its row.
@@ -134,6 +134,10 @@ The search stops at 2,000 results. Change that with [`search.maxResults`](../ref
 ## Compare two files
 
 Select two files, right-click and choose **Compare Selected**. Or choose **Select for Compare** on the first and **Compare with Selected** on the second. Files and database objects can be compared with each other. See [Compare](./compare).
+
+## Earlier versions of a file
+
+PlumeSQL keeps the versions of a file as you save it. The arrow beside the file opens them under **History**: see [File history](/guide/file-history).
 
 ## Settings
 

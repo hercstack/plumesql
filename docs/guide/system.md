@@ -64,6 +64,7 @@ Which versions of PostgreSQL's manual are downloaded for reading offline. See [P
 Everything PlumeSQL keeps, with its size and folder. It is outside your project, in one folder of your user:
 
 - **Your data**: the Vault, settings, Global Files, sessions of your workspaces, extensions. PlumeSQL never offers to delete these.
+- **File history**: the earlier versions of your files. **Clean** deletes all of them for good, and leaves the files. See [File history](./file-history).
 - **Results on disk**: big results, while a tab holds them. They are deleted when the tab runs again or closes.
 - **Caches**: the objects read from your databases, downloaded documentation, libraries and map tiles. **Clean** deletes one. PlumeSQL reads or downloads it again when it needs it. Only the history of the Console does not come back.
 

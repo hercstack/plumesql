@@ -85,6 +85,7 @@
         { "text": "Transactions", "link": "/guide/transactions" },
         { "text": "Safety and production", "link": "/guide/safety" },
         { "text": "Files and notes", "link": "/guide/files-and-notes" },
+        { "text": "File history", "link": "/guide/file-history" },
         { "text": "Undo and Redo", "link": "/guide/undo" },
         { "text": "Terminal", "link": "/guide/terminal" },
         { "text": "Layout", "link": "/guide/layout" },
