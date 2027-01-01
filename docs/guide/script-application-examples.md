@@ -6,7 +6,12 @@ description: "Ready scripts to copy and change: search and edit, entry forms, re
 
 # Example applications
 
-Each script here is a whole [small application](./script-applications). Copy one into a new `.sql` file, change the tables and columns, and open it with a click. The first twelve run on the sample database [Pagila](https://github.com/devrimgunduz/pagila), a chain of film rental shops. The last two run on any database.
+Each script here is a whole [small application](./script-applications). Copy one into a new `.sql` file, change the tables and columns, and open it with a click.
+
+> [!IMPORTANT]
+> The first twelve need the sample database [Pagila](https://github.com/devrimgunduz/pagila), a chain of film rental shops. Without its tables they stop with an error. PlumeSQL can get it for you in Docker: open **System**, then **Servers**, **Get a server**, **A sample database**. The last two run on any database.
+
+To have all 28 as files, from this page and the one with charts, run **Add Example Applications…** from the Command Palette. It puts them in Global Files, in the folder `script-applications`, and runs nothing. Files that are already there stay as they are. Their buttons change the rows of Pagila for real, each when you press it.
 
 | To make | Start from |
 |---|---|
@@ -31,7 +36,7 @@ An AI tool connected to PlumeSQL can read both pages too. Tell it which example 
 
 ## Search and edit
 
-Fields narrow the list. Buttons change the clicked row, and **Rentals** opens [the next script](#one-record) for that customer. [`@noedit`](../annotations/noedit) leaves the changes to these buttons. Save it as `customers.sql`.
+Fields narrow the list. Buttons change the clicked row, and **Rentals** opens [the next script](#one-record) for that customer. [`@noedit`](../annotations/noedit) leaves the changes to these buttons. Save it as `search-and-edit.sql`.
 
 ```sql
 -- @description Customers by name
@@ -48,7 +53,7 @@ where first_name || ' ' || last_name ilike '%' || $search || '%'
   and ($status = 'all' or activebool = ($status = 'active'))
 order by last_name, first_name;
 
--- @link rentals.sql $customer=$customer_id as Rentals
+-- @link one-record.sql $customer=$customer_id as Rentals
 
 -- @button Edit
 -- @var first "First name", "$first_name"
@@ -64,7 +69,7 @@ update customer set activebool = false where customer_id = $customer_id;
 
 ## One record
 
-A script that others open with [`@link`](../annotations/link). Its field has no default, so it is needed, and it can also be picked from a list. Several queries stand one under another and share the field. Save it as `rentals.sql`.
+A script that others open with [`@link`](../annotations/link). Its field has no default, so it is needed, and it can also be picked from a list. Several queries stand one under another and share the field. Save it as `one-record.sql`.
 
 ```sql
 -- @description One customer: details and rentals
@@ -365,8 +370,8 @@ A menu of other scripts, with a few numbers beside it. A [`@link`](../annotation
 -- @description The film shops
 -- @face run
 -- @toolbar Film shops
--- @link customers.sql as Customers
--- @link rentals.sql as One customer
+-- @link search-and-edit.sql as Customers
+-- @link one-record.sql as One customer
 select (select count(*) from customer where activebool) as active_customers,
        (select count(*) from film) as films,
        (select count(*) from rental where return_date is null) as rented_out;

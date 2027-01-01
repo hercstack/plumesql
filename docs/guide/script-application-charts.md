@@ -27,7 +27,10 @@ The charts are extensions from the [Marketplace](./extensions). Install the ones
 | A small chart in every row | [Trends in rows](#trends-in-rows) | `sparklines` |
 | Bars, tags and colors in cells | [Formats in the cells](#formats-in-the-cells) | none |
 
-The examples run on the sample database [Pagila](https://github.com/devrimgunduz/pagila), except [Disk use](#disk-use), which runs on any database.
+> [!IMPORTANT]
+> The examples need the sample database [Pagila](https://github.com/devrimgunduz/pagila), except [Disk use](#disk-use), which runs on any database. PlumeSQL can get it for you in Docker: open **System**, then **Servers**, **Get a server**, **A sample database**.
+
+**Add Example Applications…** in the Command Palette adds these and [the others](./script-application-examples) to Global Files as ready scripts.
 
 ## Cards
 

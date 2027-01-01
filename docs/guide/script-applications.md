@@ -56,6 +56,10 @@ With `@face run` the script also runs when you open it. The first time PlumeSQL 
 
 It still waits for **Run** when it could change something, on the [Production group](./safety#the-production-group), when a needed field is empty and after a restart.
 
+## Extensions it needs
+
+A script can use [extensions](../annotations/extension) from the Marketplace, for a chart or a map. When one is not installed, **Run** first asks to install it, one question for each, and then runs the script. If you say no, the script runs without it and does not ask again. You can still install it from the **Problems** tab.
+
 ## A button in the toolbar
 
 [`@toolbar`](../annotations/toolbar) puts a button for it in the extensions toolbar. A script in Global Files gets it when you save it. One in the workspace's folder asks first, in the Console.
