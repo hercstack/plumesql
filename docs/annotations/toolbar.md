@@ -1,16 +1,16 @@
 ---
 outline: [2, 3]
 title: "@toolbar"
-description: "A button for an extension in the extensions toolbar, over the editor or on a result."
+description: "A button for a script or an extension in the extensions toolbar, over the editor or on a result."
 ---
 
 # @toolbar
 
-Give the extension a button that is always one click away.
+Give the file a button that is always one click away.
 
 | Kind of file | Works | Where the line goes |
 |---|---|---|
-| Script, `.sql` | no |  |
+| Script, `.sql` | **yes** | at the top of the file, beside [`@face result`](./face) or `run` |
 | [Query extension](../guide/writing-query-extensions), `.plumesql.sql` | **yes** | above the query, not above a button's statement |
 | [Command extension](../guide/writing-command-extensions), `.plumesql.run` | **yes** | at the top of the file |
 | [JavaScript extension](../guide/writing-grid-extensions), `.plumesql.js` | no |  |
@@ -61,7 +61,8 @@ select pg_size_pretty(pg_total_relation_size({object}::regclass)) as total;
 
 ## Behavior
 
-- The button runs the extension.
+- The button runs the extension. A script's button opens the script, as a click on it does.
+- A script's button stands in the extensions toolbar only. A script in the workspace's folder asks first, in the Console: **Add Button** or **Don't Add**.
 - Of an SVG only plain shapes and drawing attributes are kept: `g`, `path`, `circle`, `ellipse`, `rect`, `line`, `polyline`, `polygon`. Scripts, styles and links are taken out.
 - `currentColor` follows the theme.
 - A label that starts with a place word is written after an icon.

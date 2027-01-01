@@ -38,7 +38,7 @@ The field's label gets a **?**. Point at it to read the text, or click it to ope
 
 - Several lines for one input are joined into one text, in the order written.
 - The name is an input asked with [`@var`](./var), [`@file`](./file) or [`@dir`](./dir). Without one, `@help` declares the input itself, as `@var` would.
-- In a script, write the name the way the query writes the parameter, as in the example.
+- In a script the name is the parameter's, with its mark (`$ram_gb`, `{ram_gb}`) or without it.
 - A command extension accepts the line, but its form does not show the text. Put the explanation in the prompt of `@var`.
 - Placeholders are filled in as text.
 - A line without a text is reported.

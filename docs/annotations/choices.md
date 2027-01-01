@@ -45,7 +45,7 @@ A value or a description with a comma or an `=` is written in double quotes:
 - The server is not asked for anything.
 - There are at least two values, and each is written once.
 - If the input has a default, it has to be one of the values.
-- In a script, write the name the way the query writes the parameter, as in the first example.
+- In a script the name is the parameter's, with its mark (`$rating`, `{rating}`) or without it.
 - A command extension accepts the line, but its form shows an ordinary text field.
 - Without a [`@var`](./var) for the name, `@choices` declares the input itself.
 

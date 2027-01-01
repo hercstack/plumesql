@@ -314,9 +314,10 @@ MUST behave exactly as described.
 | `@description` | `@desc` | `@description <text>` | action | query, command | no description: the tab and the tree row show the file name alone |
 | `@refresh` | | `@refresh <interval>` | action | query | no timer: the action runs when opened and on Run again |
 | `@hide` | | `@hide <column> [, <column> ...]` | action | query | every column the query selects is shown |
+| `@noedit` | | `@noedit` | action | query | the implementation's own editing of a result's rows is offered wherever it can be |
 | `@toolbar` | | `@toolbar [place] [icon] [label]` | action | query, command | no button of its own |
 | `@color` | | `@color <name>` | action | query, command | no color: every mark of the action wears the ordinary chrome |
-| `@face` | | `@face result\|source` | action | query, command | `source`: a click on the file's row opens the file, as for any file |
+| `@face` | | `@face result\|run\|source` | action | query, command | `source`: a click on the file's row opens the file, as for any file |
 | `@connection` | | `@connection <id, name or url>` | action | query, command | the action runs on the connection the gesture came with, and the user may pick another |
 | `@extension` | | `@extension <id>[:<tab>] [\| <id>[:<tab>] ...] [as <title>] [open\|only\|beside] [, ...]` | action | query | this file's results carry only what an implementation's result-shaping extensions scope to them on their own; where the line sits MAY narrow it to one query |
 | `@inputs` | | `@inputs [<id>:] <key>=<value> [, <key>=<value> ...]` | action | query | a result view's inputs take the view's own defaults, and the implementation MAY ask for one that has none |
@@ -345,11 +346,12 @@ MUST behave exactly as described.
 | `@parse` | | `@parse off\|markers\|outline\|both` | action | query | the implementation's own live validation configuration applies unchanged |
 | `@allow` | | `@allow <check> [, <check> ...]` | action | query | every check the implementation offers marks what it finds |
 | `@include` | | `@include <path> [<key>=<value> [, <key>=<value> ...]]` | action | query | the file runs the statements written in it and no others |
+| `@link` | | `@link <path> [<parameter>=<value> [, <parameter>=<value> ...]] [as <title>]` | action | query | the result opens no other file |
 | `@button` | `@row-action`, `@action` | `@button <label>` | button | query | the command is not a button, which is why a second command without it is reported |
 | `@open` | | `@open <label>` | button | query | the command ACTS (`@button`) rather than navigating |
 | `@on` | | `@on <column>` | button | query | the button gets a column of its own, placed by `@at` |
 | `@confirm` | | `@confirm <text> or "<title>", "<text>"` | action, button | query, command | no question: the action and its buttons run on the click |
-| `@at` | | `@at start\|end\|before <column>\|after <column>` | button | query | `start` |
+| `@at` | | `@at start\|end\|before <column>\|after <column>\|top` | button | query | `start` |
 | `@inline` | | `@inline <name> literal\|identifier\|list` | action, button | query | every value travels bound; a utility statement then refuses to run |
 | `@pick` | | `@pick <name> <query> or @pick <name> <table> [(<column>)]` | action, button | query, command | the field is typed: no list of values is offered |
 | `@choices` | | `@choices <name> <value> [= <description>] [, ...]` | action, button | query, command | the field is typed: any value is accepted and the server judges it |
@@ -570,15 +572,11 @@ shape alone (6.4).
 
 **In a file that is not an action.** An implementation that reads these
 lines in a plain SQL script, to describe the parameters its statements
-carry, MUST compare each line's name with the statements the line
-reaches (the statement it stands above, or every statement for the
-file's header): a line that names one of their parameters in any other
-way than they write it (the bare `since` for `$since`, `$who` for
-`:who`) MUST NOT be read, and SHOULD be diagnosed with the spelling to
-write, so a line reads as the query it describes. A name none of them
-writes is read as it stands. In an action the bare name stays the
-input's own and is never refused for it, and a file meant for
-implementations that predate this revision writes the bare name.
+carry, MUST take a bare name and a spelled one as the same declaration
+there too: `@var since`, `@var $since` and `@var :since` each describe
+the parameter the statements write as `$since`, `:since` or `{since}`
+(the statement the line stands above, or every statement for the file's
+header). A name none of them writes SHOULD be diagnosed.
 `@file` and `@dir` MUST NOT be read in such a file: its statements go
 to the server, to which a path picked where the file is edited means
 nothing. A line there that carries one is prose.
@@ -755,13 +753,13 @@ stranger's transaction and the other only looks, so the two MUST NOT
 look alike.
 
 **In a file that is not an action.** An implementation MAY read `@button`,
-`@open`, `@on`, `@at`, `@hide`, `@confirm` and `@inline` in a plain SQL
+`@open`, `@on`, `@at`, `@hide`, `@noedit`, `@confirm` and `@inline` in a plain SQL
 script. There a command whose header carries `@button` or `@open` is a
 button of the nearest command above it whose header carries neither, and
 that command's result is the one whose rows and columns the button reads.
 Running the script MUST NOT execute the buttons with it; an
 implementation MAY execute one the user chose alone. A button SHOULD
-execute in the session the script ran in. `@hide` and `@confirm` belong to
+execute in the session the script ran in. `@hide`, `@noedit` and `@confirm` belong to
 the command below them, or to every command when they stand in the file's
 header, set apart from the first command by a blank line. The alias
 `@action` MUST NOT be read there, and a mistake in these lines MUST NOT
@@ -804,14 +802,18 @@ write; the secret is never among them (11.3).
 Declining the question MUST leave everything exactly as it was: nothing
 runs, nothing changes face.
 
-### 8.22 `@at start|end|before <column>|after <column>`
+### 8.22 `@at start|end|before <column>|after <column>|top`
 
 Where the button's own column sits in the grid. `start` (the default)
 and `end` are the grid's edges and stay pinned while the grid scrolls
 sideways; `before <column>` and `after <column>` name a result column
 and travel with it. Buttons that ask for the same place share one
-column. Exact value grammar: one keyword, where `before` and `after`
-take exactly one column name and `start`/`end` take nothing; anything
+column. `top` is no column: the button stands ABOVE the result, belongs
+to no row, and MUST be offered over a result with no rows too (a button
+that adds the first one). Its command MUST NOT reference a `$column`
+(section 10) and it MUST NOT navigate (`@open`); either is diagnosed.
+Exact value grammar: one keyword, where `before` and `after`
+take exactly one column name and the others take nothing; anything
 else MUST be diagnosed and the button keeps its default place.
 Dependencies and conflicts: section 9.3.
 
@@ -827,7 +829,7 @@ file, so the choice follows the file. A
 value outside the vocabulary MUST NOT apply and SHOULD be diagnosed.
 Implementations without live validation MUST accept and ignore it.
 
-### 8.24 `@face result|source`
+### 8.24 `@face result|run|source`
 
 What a click on the file's row opens in a presenting application that
 lists action files among other files: `source`, the file itself,
@@ -842,6 +844,31 @@ program, which the file asks for in so many words; a file that does so
 SHOULD carry a `@confirm` (8.21). A value outside the vocabulary MUST
 be diagnosed and reads as `source`. Implementations that list no files
 MUST accept and ignore it.
+
+`run` belongs to a file that is not an action, below; in an action it is
+diagnosed.
+
+**In a file that is not an action.** An implementation MAY read `@face`
+in a plain SQL script's header, which makes the script an application:
+
+- `result`: a click opens the script's `@description`, one field for each
+  of its parameters (8.9, 8.26, 8.33, 8.34), a Run control and the result,
+  in place of the SQL, which MUST stay one gesture away. Nothing runs
+  until the user asks for the run.
+- `run`: the same, and the script runs as it opens. An implementation MUST
+  NOT do that before the user has allowed it, having been shown the whole
+  text, included files (8.38) with it. The permission belongs to that text:
+  a changed one MUST be asked about again. The question MUST be put when
+  the script is opened, never when it is saved, and no program acting for
+  the user may answer it. An allowed script MUST still wait for the user's
+  own run when any of its statements may write, when a required input has
+  no answer, and when the file is brought back by a restart rather than
+  opened by a gesture.
+- `source`, the default: a click opens the SQL.
+
+`@toolbar` (8.4) MAY be read beside `result` or `run` there. Its button
+does exactly what the click does. A script without such a face has no
+button, and the places over an editor or a result belong to actions.
 
 ### 8.25 `@connection <id, name or url>`
 
@@ -1790,6 +1817,56 @@ Requirements:
   another program could have written.
 - A refusal MUST name the argument and why, and MUST run nothing.
 
+### 8.40 `@link <path> [<parameter>=<value> [, <parameter>=<value> ...]] [as <title>]`
+
+A door from a script's result to another file. It is read in a plain SQL
+script alone; in an action it MUST be diagnosed.
+
+```sql
+-- @face result
+select customer_id, name, city from customer order by name;
+
+-- @link customer.sql $id=$customer_id as Details
+-- @link new-customer.sql as New customer
+```
+
+- The path is written and resolved as `@include`'s (8.38). It names a
+  `.sql` file.
+- Each pair gives one of that file's parameters its value, named as either
+  file spells it. A value `$column` is the clicked row's; any other is the
+  text as it stands (6.4), an unquoted `NULL` the null value. A name the
+  file does not ask for SHOULD be reported when the link is followed.
+- The line belongs to the query it stands above, or to the nearest one
+  before it when it stands after a query, among that query's buttons or
+  after them.
+- A link with a `$column` stands on every row, in the column of the
+  buttons at `start` (8.22). One without stands above the result, as `@at
+  top`.
+- The title after `as` is the button's word; without it, the file's name
+  without its extension.
+- Following it opens the file with those parameters filled in, on the
+  connection the row came from unless the file names its own (8.25). It
+  MUST NOT run anything itself: whether the opened file runs is that file's
+  own `@face` (8.24).
+
+### 8.41 `@noedit`
+
+The result's rows are changed by the file's own buttons alone. It takes no
+value.
+
+- An implementation that lets a person change, add, paste or delete rows
+  in the presented grid MUST NOT offer it on this result. The buttons
+  (8.18, 8.19), links (8.40), copying and export are untouched.
+- In a plain SQL script the line belongs to the command below it, or to
+  every result of the file when it stands in the header, set apart from the
+  first command by a blank line.
+- Above a button's command it has no meaning and SHOULD be diagnosed, and
+  so SHOULD a value.
+- It is presentation, not protection: nothing is refused by the server.
+  `@readonly` (8.17) is the line that lets a file change nothing, its
+  buttons included.
+- An implementation whose grid edits nothing MUST accept and ignore it.
+
 ## 9. Dependencies between annotations
 
 Several annotations exist only in relation to another, and several
@@ -1807,7 +1884,7 @@ their own sections):
 - `@description`, `@toolbar`, `@color`, `@face`, `@connection`,
   `@confirm`: both kinds, action scope (`@confirm` is also legal in the
   button scope; it means the same thing in either, "ask this first").
-- `@refresh`, `@hide`: query kind, action scope only.
+- `@refresh`, `@hide`, `@noedit`: query kind, action scope only.
 - `@env`, `@args` and the completion hooks (the `@open-on-*` and
   `@alert-on-*` families, six annotations): command kind, action scope
   only (a command action has only that scope).
@@ -1822,6 +1899,7 @@ their own sections):
 - `@inline`: query kind, both scopes (8.27), and only naming a value the
   same header's command binds (9.9).
 - `@button`, `@open`, `@on`, `@at`: query kind, button scope only.
+- `@link`: no action; a plain SQL script's queries (8.40).
 
 A violation is diagnosed by axis: wrong scope says which header the
 annotation wants ("belongs above a BUTTON's own command" / "belongs

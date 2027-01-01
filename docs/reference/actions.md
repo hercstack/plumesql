@@ -103,6 +103,7 @@ The comment directly above a statement or a command is its header. Annotations i
 |---|---|
 | [`@refresh`](../annotations/refresh) | Runs the query again on a timer |
 | [`@hide`](../annotations/hide) | Hides columns that only the buttons need |
+| [`@noedit`](../annotations/noedit) | Leaves changes to the buttons: the grid edits no row |
 | [`@extension`](../annotations/extension) | Applies a chart, a table view or formats to the rows |
 | [`@inputs`](../annotations/inputs) | Answers the inputs of that extension |
 | [`@ask`](../annotations/ask), [`@noask`](../annotations/noask) | Always or never open the view's form first |

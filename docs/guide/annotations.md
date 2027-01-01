@@ -60,8 +60,8 @@ Completion lists the annotations after `-- @`, and pointing at one shows what it
 
 | File | Comments | Reads |
 |---|---|---|
-| A script, `.sql` | `--` and `/* */` | buttons, inputs, formats, connections, safety and the editor's own |
-| A query extension, `.plumesql.sql` | `--` and `/* */` | the same, except `@include`, and also [`@toolbar`](../annotations/toolbar), [`@for`](../annotations/for), [`@face`](../annotations/face), [`@refresh`](../annotations/refresh), [`@file`](../annotations/file) and [`@dir`](../annotations/dir) |
+| A script, `.sql` | `--` and `/* */` | buttons, inputs, formats, connections, safety, the editor's own, and [`@face`](../annotations/face) and [`@toolbar`](../annotations/toolbar) that make it [an application](./script-applications) |
+| A query extension, `.plumesql.sql` | `--` and `/* */` | the same, except `@include` and `@link`, and also [`@for`](../annotations/for), [`@refresh`](../annotations/refresh), [`@file`](../annotations/file) and [`@dir`](../annotations/dir) |
 | A command extension, `.plumesql.run` | `#` | [`@description`](../annotations/description), [`@color`](../annotations/color), [`@connection`](../annotations/connection), [`@confirm`](../annotations/confirm), [`@toolbar`](../annotations/toolbar), [`@for`](../annotations/for), [`@face`](../annotations/face), the inputs, the environment, and what happens after the command |
 | A JavaScript extension, `.plumesql.js` | `//` | [`@description`](../annotations/description) and [`@color`](../annotations/color), and lines of [its own](./writing-grid-extensions) |
 

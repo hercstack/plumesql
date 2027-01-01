@@ -28,7 +28,9 @@ update payment set amount = 0 where payment_id = $payment_id;
 - [`@on`](./on) - put the button on an existing column
 - [`@at`](./at) - where the button's own column stands
 - [`@confirm`](./confirm) - ask before it runs
+- [`@link`](./link) - open another script with this row's values
 - [`@hide`](./hide) - keep a column out of the grid
+- [`@noedit`](./noedit) - the buttons are the only way to change rows
 - [`@inline`](./inline) - for statements that take no parameters
 
 ## Questions and answers
@@ -79,8 +81,8 @@ update payment set amount = 0 where payment_id = $payment_id;
 
 - [`@description`](./description) - one line about it
 - [`@color`](./color) - its color
-- [`@toolbar`](./toolbar) - a button for an extension
-- [`@face`](./face) - what a click on an extension opens
+- [`@toolbar`](./toolbar) - a button for a script or an extension
+- [`@face`](./face) - what a click on it opens
 - [`@for`](./for) - the things an extension is offered on
 
 ## Command extensions
@@ -107,6 +109,7 @@ Themes, icon themes, diagram styles and packs are not SQL or programs, and read 
 | [`@at`](./at) | yes | yes |  |  |
 | [`@confirm`](./confirm) | yes | yes | yes |  |
 | [`@hide`](./hide) | yes | yes |  |  |
+| [`@noedit`](./noedit) | yes | yes |  |  |
 | [`@inline`](./inline) | yes | yes |  |  |
 | [`@var`](./var) | yes | yes | yes |  |
 | [`@pick`](./pick) | yes | yes | yes |  |
@@ -121,6 +124,7 @@ Themes, icon themes, diagram styles and packs are not SQL or programs, and read 
 | [`@computed`](./computed) | yes | yes |  |  |
 | [`@extension`](./extension) | yes | yes |  |  |
 | [`@connection`](./connection) | yes | yes | yes |  |
+| [`@link`](./link) | yes |  |  |  |
 | [`@include`](./include) | yes |  |  |  |
 | [`@refresh`](./refresh) |  | yes |  |  |
 | [`@readonly`](./readonly) | yes | yes |  |  |
@@ -133,8 +137,8 @@ Themes, icon themes, diagram styles and packs are not SQL or programs, and read 
 | [`@format-width`](./format-width) | yes | yes |  |  |
 | [`@description`](./description) | yes | yes | yes | yes |
 | [`@color`](./color) | yes | yes | yes | yes |
-| [`@toolbar`](./toolbar) |  | yes | yes |  |
-| [`@face`](./face) |  | yes | yes |  |
+| [`@toolbar`](./toolbar) | yes | yes | yes |  |
+| [`@face`](./face) | yes | yes | yes |  |
 | [`@for`](./for) |  | yes | yes | its own |
 | [`@env`](./env) |  |  | yes |  |
 | [`@args`](./args) |  |  | yes |  |

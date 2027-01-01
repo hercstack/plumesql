@@ -70,6 +70,7 @@ Each is one comment line above the statement it is about.
 | [`-- @on status`](../annotations/on) | Makes the values of that column the button |
 | [`-- @at end`](../annotations/at) | Puts the button at the end of the row. Also `start`, `before` and `after` a column |
 | [`-- @hide id`](../annotations/hide) | Keeps a column out of the grid. The buttons can still use it |
+| [`-- @noedit`](../annotations/noedit) | Takes the grid's own editing away, so the buttons are the only way to change a row |
 
 A `@button` or `@open` belongs to the nearest query above it. A script can have several queries, each with its own buttons.
 
@@ -121,6 +122,12 @@ When PostgreSQL refuses the statement, the error is in **Messages**, with the bu
 If the query above changes data itself, it is not run again after a button.
 
 The Console records what each `@button` ran, with its SQL, unless [`actions.logQuery`](../reference/settings/extensions#actions-logquery) is off.
+
+## Buttons above the result
+
+[`-- @at top`](../annotations/at) puts a button above the result, for what belongs to no row, such as a new customer. [`-- @link`](../annotations/link) opens another script with the row's values in its fields.
+
+With [`-- @face result`](../annotations/face) at the top, the script opens as [a small application](./script-applications), without its SQL.
 
 ## Keep it as a tool
 

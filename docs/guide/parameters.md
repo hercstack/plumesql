@@ -70,7 +70,7 @@ With `@noask`, a parameter without a value stops the run with a message. It is n
 
 <TourVideo name="annotations-ask" />
 
-Comment lines above the query give the fields labels, defaults and lists. Write each name as the query writes it.
+Comment lines above the query give the fields labels, defaults and lists. The name is the parameter's, with its `$` or without it.
 
 ```sql
 -- @var $customer "Customer"

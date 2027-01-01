@@ -148,7 +148,7 @@ The query has to read one table, so that a row of the result is one row of the t
 
 The result also needs the table's key: the primary key, or a unique index over NOT NULL columns. A table without any key can be edited in the form when the result has all its columns; the row is then found by all its values, and refused if two rows are the same.
 
-Views are not editable. Neither is anything on a connection or in a file that is read only, or where data changes are blocked.
+Views are not editable. Neither is anything on a connection or in a file that is read only, or where data changes are blocked. A script turns editing off for its own results with [`@noedit`](../annotations/noedit).
 
 If the buttons are missing, right-click a cell: **Paste** says why, for example `Paste (this query joins film with film_actor)`.
 

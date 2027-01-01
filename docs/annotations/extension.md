@@ -65,7 +65,23 @@ from payment;
 
 The first extension turns the result into a table, and the next one draws that table. Up to four can stand in a row.
 
+### A page of charts
+
+```sql
+-- @extension bar-chart as "By rating" open
+-- @inputs label=rating, value=films
+select rating, count(*) as films from film group by rating;
+
+-- @extension bar-chart as "By length" beside
+-- @inputs label=hours, value=films
+select length / 60 as hours, count(*) as films from film group by 1 order by 1;
+```
+
+Run both, and each chart stands in its own result, one under the other. See the [dashboard of charts](/guide/script-application-charts#dashboard-of-charts).
+
 ## Behavior
+
+- In a run with several results, `open` and `only` draw the view in the place of that result's rows, and `beside` next to them. The button with the bars in the result's header switches between the view, the rows and both.
 
 - It applies JavaScript extensions only: those that change a result (formats, columns, views) and those that offer refactors in the editor. A query or command extension is run, not applied.
 - The id is the extension's name in the Marketplace or in My Extensions. Completion lists the ones you have.

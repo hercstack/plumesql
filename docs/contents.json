@@ -35,6 +35,9 @@
       "items": [
         { "text": "Results", "link": "/guide/results" },
         { "text": "Buttons on rows", "link": "/guide/row-buttons" },
+        { "text": "A script as an application", "link": "/guide/script-applications" },
+        { "text": "Example applications", "link": "/guide/script-application-examples" },
+        { "text": "Examples with charts and formats", "link": "/guide/script-application-charts" },
         { "text": "Editing data", "link": "/guide/editing-data" },
         { "text": "Paste and import", "link": "/guide/paste-and-import" },
         { "text": "Charts and other views", "link": "/guide/result-views" },
@@ -108,10 +111,12 @@
       "items": [
         { "text": "@button", "link": "/annotations/button" },
         { "text": "@open", "link": "/annotations/open" },
+        { "text": "@link", "link": "/annotations/link" },
         { "text": "@on", "link": "/annotations/on" },
         { "text": "@at", "link": "/annotations/at" },
         { "text": "@confirm", "link": "/annotations/confirm" },
         { "text": "@hide", "link": "/annotations/hide" },
+        { "text": "@noedit", "link": "/annotations/noedit" },
         { "text": "@inline", "link": "/annotations/inline" }
       ]
     },

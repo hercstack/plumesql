@@ -68,6 +68,8 @@ For each extension the menu says why it applies, how its view shows, and has an 
 | **Beside the Grid** | `beside` | Both, side by side |
 | **Instead of the Grid** | `only` | The view alone |
 
+In a script with several queries each one draws its own view in its own result, one under another, so a script can be a whole page of charts: see the [dashboard of charts](./script-application-charts#dashboard-of-charts). The button with the bars in the result's header switches between the view, the rows and both.
+
 `as` gives the tab a name of your own:
 
 ```sql

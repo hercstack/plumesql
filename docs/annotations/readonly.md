@@ -44,5 +44,6 @@ In PostgreSQL, a read-only transaction may still write to temporary tables.
 
 ## Related
 
+- [`@noedit`](./noedit) - your buttons may change rows, the grid may not
 - [`@confirm-writes`](./confirm-writes)
 - [Safety and production](../guide/safety)

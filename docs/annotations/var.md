@@ -38,7 +38,7 @@ where i.store_id = $1
   and r.rental_date > $2;
 ```
 
-The form that asks for the parameters now says "Store" and "Rented after", with the defaults filled in. In a script, write the name the way the query writes the parameter: `$1`, `$since`, `:since` or `{since}`.
+The form that asks for the parameters now says "Store" and "Rented after", with the defaults filled in. In a script the name is the parameter's: `$1`, or `since` with or without the query's mark (`$since`, `:since`, `{since}`).
 
 ### Ask in an extension
 
