@@ -2,6 +2,71 @@
 
 ## Highlights
 
+- **A SQL script can be a small application.** Write one line at the top of
+  a script, `-- @face result`, and a click on the file no longer shows SQL.
+  It shows a small form: a field for each value the script asks for, a Run
+  button, and the result below. You can give it to somebody who does not
+  write SQL. Result and SQL, at the start of the toolbar, switch between the
+  form and the text.
+  - The rest is written as comments too, so it is still one `.sql` file. A
+    field can be a text, a list of choices, or a value picked from a table.
+  - A button can stand on every row, as before, and now also above the
+    result, such as New customer.
+  - `-- @noedit` takes away editing in the table itself, so that your
+    buttons are the only way to change a row there. Somebody who opens the
+    SQL can still remove that line: it makes the form simpler, it does not
+    protect the data.
+  - `-- @link` opens another script with its fields filled in, such as the
+    rentals of the customer you clicked.
+  - `-- @toolbar` adds a button that opens the script to the extensions
+    toolbar. For a script in your workspace's folder, PlumeSQL asks you
+    first, in the Console.
+  - When a script needs an extension you do not have, for a chart or a map,
+    Run first asks to install it, then runs the script.
+  - With `-- @remember` the fields open with the values you gave them the
+    last time the script ran. They are kept on your computer, not in the
+    script. Reset puts the script's own values back.
+  - With `-- @face run` the script also runs as it opens. PlumeSQL asks you
+    the first time, and Show SQL lets you read the script before you
+    answer. It asks again when the text changes.
+    A script with a statement that may change something waits for you to
+    press Run, and so does every script on a connection in the Production
+    group.
+
+  ![A script opened as a form: a name to search for, a status to choose and Run. Below, the customers, with New customer above them and Rentals and Deactivate on each row](media/script-application.webp)
+
+- **A script can be a dashboard.** When a script has several queries, each
+  can now draw its own chart, one under another on the same page. Before,
+  only the first query's chart was drawn. The charts are extensions from the
+  Marketplace, such as [KPI cards](https://github.com/hercstack/plumesql/tree/main/extensions/Dashboards/kpi-cards),
+  [Echarts](https://github.com/hercstack/plumesql/tree/main/extensions/Charts/echarts) and [World map](https://github.com/hercstack/plumesql/tree/main/extensions/Charts/world-map). A button in
+  a result's header switches between the chart, the rows and both.
+
+  ![A dashboard made by one script: cards with the totals, a chart of the takings by week, and a world map beside the rows for each country](media/script-application-dashboard.webp)
+
+- **See why a row was found.** A search can mark, in the result, the text you
+  typed, as Find does in the editor. One line above the query is enough:
+  `-- @format name = fmt.mark(value, ctx.params.words)`, where `words` is the
+  name of the search field. Or install the extension Search matches, which
+  marks it in every text column. A copy of the cells has no marks.
+- **28 examples to copy.** PlumeSQL's documentation has two new pages,
+  Example applications and Examples with charts and formats. Each example is
+  a whole script: search and edit, a form for new records, a report for a
+  period, a list of things to do, a pivot table, a map, a forecast and more.
+  Most need Pagila, a free sample database, which PlumeSQL can get for you
+  (System, Get a server). Copy one and change the table and column names.
+  - **Add Example Applications…** in the Command Palette puts all of them in
+    Global Files as scripts, ready to open. It tells you first which
+    connection they will use, and it never replaces a file you have there.
+  - In the documentation, every block of SQL has a button that opens it in a
+    new script, without running it.
+- **Ask an AI tool for an application.** An AI tool connected to PlumeSQL,
+  such as Claude Code, now gets a short description of how such a script is
+  written, and the list of the examples, so it can start from the one closest
+  to what you asked for. If you let it use PlumeSQL's
+  window, it writes the script into a new tab, PlumeSQL tells it about
+  mistakes in those comments, and you read the script before you run it.
+
 - **One Undo for scripts, diagrams, settings and files.** The title bar
   has two new buttons, Undo and Redo. Undo takes back your latest change:
   text you typed, a move on a diagram, a cell you edited but did not save,
@@ -105,6 +170,16 @@
 
 ## Changed
 
+- When a script returns several results and its first query asks for a chart
+  with `open`, `only` or `beside`, that chart now stands on the page with the
+  other results. Before, `open` and `only` showed it in a tab of its own. A
+  script with one result works as before.
+
+- Five extensions from the Marketplace do more in place. Server settings and
+  Server setup have a Reload button above the list, Cron jobs can add and
+  remove a job, Installed extensions can update or install one, and Search
+  data marks the text it found.
+
 - In the desktop app, the Zoom Out and Zoom In buttons are no longer in the
   title bar by default. The shortcuts and the app menu still zoom. To have
   the buttons back, right-click the title bar. While the window is zoomed,
@@ -112,6 +187,20 @@
 
 ## Fixed
 
+- Nine charts could draw the wrong thing when you did not say which column
+  holds the numbers: Pareto, Treemap, Sunburst, Sankey, Funnel, World map,
+  Plot ranked, Plot heatmap and Plot calendar. For a result with one row for
+  each city, for example, they counted rows, so every city got a 1. Now they
+  use the number in the result, and when there are several, they ask you to
+  pick one. Update these extensions to get this.
+- When a script named an extension you had not installed, the Problems tab
+  could also warn about every setting written for it. Now it shows only
+  that the extension is missing.
+- The extension Search data stopped with an error when the database had a
+  materialized view (a stored result of a query) that was never filled.
+  Now it skips such a view.
+- In the preview of a Markdown file, a link to another file did nothing when
+  clicked. Now it opens the file.
 - Undoing a delete in the file list brought back only text files. Now a
   deleted folder comes back whole, with its pictures, hidden folders and
   large files. PlumeSQL keeps what you delete until you close PlumeSQL, so
