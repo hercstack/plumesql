@@ -187,9 +187,10 @@
 
 ## Fixed
 
-- Nine charts could draw the wrong thing when you did not say which column
-  holds the numbers: Pareto, Treemap, Sunburst, Sankey, Funnel, World map,
-  Plot ranked, Plot heatmap and Plot calendar. For a result with one row for
+- Nine charts and the Pivot table could show the wrong thing when you did
+  not say which column holds the numbers. The charts are Pareto, Treemap,
+  Sunburst, Sankey, Funnel, World map, Plot ranked, Plot heatmap and Plot
+  calendar. For a result with one row for
   each city, for example, they counted rows, so every city got a 1. Now they
   use the number in the result, and when there are several, they ask you to
   pick one. Update these extensions to get this.
