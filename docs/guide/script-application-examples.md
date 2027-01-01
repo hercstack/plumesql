@@ -32,7 +32,7 @@ To have all 28 as files, from this page and the one with charts, run **Add Examp
 
 For charts, maps, forecasts and cells with bars and colors, see [Examples with charts and formats](./script-application-charts).
 
-An AI tool connected to PlumeSQL can read both pages too. Tell it which example is the closest and what should be different.
+An AI tool connected to PlumeSQL can read both pages too. Ask it for an application, and it starts from the closest example and changes the tables. You can also name the example yourself. If the documentation is not downloaded yet, PlumeSQL offers the download in the Console.
 
 ## Search and edit
 
@@ -67,6 +67,8 @@ where customer_id = $customer_id;
 update customer set activebool = false where customer_id = $customer_id;
 ```
 
+![Fields for a name and a status, and the customers with Rentals, Edit and Deactivate on each row; the letters searched for are marked](/media/example-search-and-edit.webp)
+
 ## One record
 
 A script that others open with [`@link`](../annotations/link). Its field has no default, so it is needed, and it can also be picked from a list. Several queries stand one under another and share the field. Save it as `one-record.sql`.
@@ -96,6 +98,8 @@ limit 200;
 update rental set return_date = now()
 where rental_id = $rental_id and return_date is null;
 ```
+
+![One customer's details, and below them the rentals with Mark returned on each row](/media/example-one-record.webp)
 
 ## Entry form
 
@@ -129,6 +133,8 @@ values ({title}, {language}::int, {rating}::mpaa_rating, {rate}::numeric);
 delete from film where film_id = $film_id;
 ```
 
+![The form of New film over the list: title, language, rating and rental rate](/media/example-entry-form.webp)
+
 ## Report for a period
 
 Two dates and a choice of the step. The formulas show money and add a running total; PostgreSQL's own values stay as they are.
@@ -153,11 +159,13 @@ group by 1
 order by 1;
 ```
 
+![Takings by month between two dates, with a running total and an average](/media/example-report-for-a-period.webp)
+
 With the [Bar Chart](./script-application-charts) extension installed, add `-- @extension bar-chart beside` and `-- @inputs label=period, value=total` above the query, and the chart stands beside the rows.
 
 ## Dashboard
 
-Several queries, one field for all of them. With [`@face run`](../annotations/face) it fills in as you open it, once you allow it, and [`@toolbar`](../annotations/toolbar) keeps it one click away.
+Several queries, one field for all of them. With [`@face run`](../annotations/face) it fills in as you open it, once you allow it, and [`@toolbar`](../annotations/toolbar) keeps it one click away. [`@allow`](../annotations/allow) says that the last join repeats rows on purpose: a film counts in each of its categories.
 
 ```sql
 -- @description The shops at a glance
@@ -183,6 +191,7 @@ group by f.film_id, f.title
 order by rentals desc
 limit 10;
 
+-- @allow join-repeats
 select c.name as category, count(*) as films
 from inventory i
 join film_category fc on fc.film_id = i.film_id
@@ -192,6 +201,8 @@ group by c.name
 order by films desc;
 ```
 
+![Three results one under another: totals, the most rented films and the films by category](/media/example-dashboard.webp)
+
 ## Drill-down
 
 [`@open`](../annotations/open) answers in the same place, with **Back**. A step under another step reads the row clicked in it.
@@ -200,6 +211,7 @@ order by films desc;
 -- @description From categories to films to copies
 -- @face result
 -- @hide category_id
+-- @allow join-repeats
 select c.category_id, c.name as category, count(*) as films
 from category c
 join film_category fc on fc.category_id = c.category_id
@@ -208,6 +220,7 @@ order by c.name;
 
 -- @open Films
 -- @on category
+-- @allow join-repeats
 select f.film_id, f.title, f.rating, f.rental_rate, f.length
 from film f
 join film_category fc on fc.film_id = f.film_id
@@ -222,6 +235,8 @@ from inventory i
 where i.film_id = $film_id
 order by i.store_id, i.inventory_id;
 ```
+
+![Categories as links, with the number of films in each](/media/example-drill-down.webp)
 
 ## Find anywhere
 
@@ -247,6 +262,8 @@ where first_name || ' ' || last_name ilike '%' || $words || '%'
 order by what, name
 limit 200;
 ```
+
+![Actors, customers and films whose name has the word, with the word marked](/media/example-find-anywhere.webp)
 
 ## Work queue
 
@@ -283,6 +300,8 @@ update rental set return_date = now()
 where return_date is null and rental_date < now() - make_interval(days => {older}::int);
 ```
 
+![Rentals not returned, each with Returned, and Close the old ones above them](/media/example-work-queue.webp)
+
 ## What if
 
 The query calculates and changes nothing. A button writes the calculated value of the row you agree with.
@@ -306,6 +325,8 @@ order by title;
 -- @confirm $title: from $rental_rate to $new_rate?
 update film set rental_rate = $new_rate where film_id = $film_id;
 ```
+
+![Films with the rate they have and the rate after the change, and Apply on each row](/media/example-what-if.webp)
 
 ## Data checks
 
@@ -333,6 +354,8 @@ from (select from customer group by first_name, last_name having count(*) > 1) d
 order by found desc, rule;
 ```
 
+![A list of rules with how many rows break each: none in green, a number in red](/media/example-data-checks.webp)
+
 ## Lookup table
 
 Add, rename and delete in a small table. The query counts where each row is used, and the delete leaves a used one alone.
@@ -340,6 +363,7 @@ Add, rename and delete in a small table. The query counts where each row is used
 ```sql
 -- @description Film categories
 -- @face result
+-- @allow join-repeats
 select c.category_id, c.name, count(fc.film_id) as films
 from category c
 left join film_category fc on fc.category_id = c.category_id
@@ -362,6 +386,8 @@ where c.category_id = $category_id
   and not exists (select from film_category fc where fc.category_id = c.category_id);
 ```
 
+![Film categories with Rename and Delete on each row, and New category above them](/media/example-lookup-table.webp)
+
 ## Start page
 
 A menu of other scripts, with a few numbers beside it. A [`@link`](../annotations/link) without a `$column` stands above the result. The names are those of the files, in the same folder.
@@ -376,6 +402,8 @@ select (select count(*) from customer where activebool) as active_customers,
        (select count(*) from film) as films,
        (select count(*) from rental where return_date is null) as rented_out;
 ```
+
+![Buttons that open the other scripts, above three totals](/media/example-start-page.webp)
 
 ## Connected sessions
 
@@ -406,6 +434,8 @@ select pg_cancel_backend($pid);
 select pg_terminate_backend($pid);
 ```
 
+![Three sessions with what each runs and waits for, and Cancel query and Disconnect on each row](/media/example-connected-sessions.webp)
+
 ## Table care
 
 For any database. It lists the tables with the most dead rows. `VACUUM` takes a table's name and no parameter, so [`@inline`](../annotations/inline) writes the names into it, quoted by the server.
@@ -414,7 +444,7 @@ For any database. It lists the tables with the most dead rows. `VACUUM` takes a 
 -- @description Tables with the most dead rows
 -- @face result
 -- @var min_rows "At least this many dead rows", "0"
--- @format size = fmt.number(value / 1048576, { maximumFractionDigits: 1 }) + ' MB'
+-- @format size = fmt.number(value / 1048576, { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 })
 select schemaname as schema, relname as name, n_live_tup as live_rows, n_dead_tup as dead_rows,
        pg_total_relation_size(relid) as size,
        greatest(last_vacuum, last_autovacuum) as last_vacuum,
@@ -428,6 +458,8 @@ order by n_dead_tup desc, relname;
 -- @inline name identifier
 vacuum analyze $schema.$name;
 ```
+
+![Tables with their dead rows, size and last vacuum, and Vacuum on each row](/media/example-table-care.webp)
 
 ## Change one for your tables
 

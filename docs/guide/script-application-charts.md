@@ -52,6 +52,8 @@ group by 1
 order by 1;
 ```
 
+![Weeks with their takings, and beside them cards with the last week and its change](/media/example-cards.webp)
+
 ## Dashboard of charts
 
 Several queries, and each draws its own chart in its own place on the page. The period is asked once for all of them.
@@ -129,6 +131,8 @@ group by co.country
 order by takings desc;
 ```
 
+![Countries as bars from the largest, with a line for their share of the total](/media/example-largest-first.webp)
+
 ## Pivot table
 
 The query gives one row for each rating and month. The extension turns the months into columns and adds the totals.
@@ -152,6 +156,8 @@ group by 1, 2
 order by month, rating;
 ```
 
+![Ratings down, months across, and totals on both sides](/media/example-pivot-table.webp)
+
 ## World map
 
 The map stands beside the rows. It knows a country by its name or its ISO code. **Customers** opens the country's customers.
@@ -164,6 +170,7 @@ The map stands beside the rows. It knows a country by its name or its ISO code. 
 -- @hide country_id
 -- @extension world-map beside
 -- @inputs region=country, value=value
+-- @allow join-repeats
 select co.country_id, co.country,
        case $show when 'customers' then count(distinct c.customer_id) else sum(p.amount) end as value
 from country co
@@ -206,6 +213,8 @@ group by 1, 2
 order by 1, 2;
 ```
 
+![Days of the week by hours, darker where more was rented](/media/example-heatmap.webp)
+
 `ID` puts the number of the day before its name, so Monday comes first.
 
 ## Calendar
@@ -222,6 +231,8 @@ where extract(year from payment_date) = $year::int
 group by 1
 order by 1;
 ```
+
+![A square for every day of the year, darker where the takings were higher](/media/example-calendar.webp)
 
 ## Forecast
 
@@ -242,6 +253,8 @@ group by 1
 order by 1;
 ```
 
+![Weekly takings as a line, then the forecast with its low and high](/media/example-forecast.webp)
+
 End on a whole week: a week with half of its days reads as a fall.
 
 ## Customer groups
@@ -260,6 +273,8 @@ from payment p
 join customer c on c.customer_id = p.customer_id
 where p.payment_date >= $since::date;
 ```
+
+![A ring of customer groups, from Champions to Lost](/media/example-customer-groups.webp)
 
 For the list of the customers with their scores, take out `| chartjs`, its `@inputs` line and `output=segments`.
 
@@ -284,6 +299,8 @@ group by 1, 2, 3
 order by rentals desc;
 ```
 
+![Bands from the ratings through the two shops to their staff](/media/example-flows.webp)
+
 ## Distribution
 
 An average hides the extremes. A box plot shows the middle half of the values, the median and the ones far away.
@@ -295,6 +312,7 @@ An average hides the extremes. A box plot shows the middle half of the values, t
 -- @choices rating all, G, PG, PG-13, R, NC-17
 -- @extension plot-boxplot open
 -- @inputs value=length, group=category
+-- @allow join-repeats
 select c.name as category, f.title, f.length
 from film f
 join film_category fc on fc.film_id = f.film_id
@@ -302,6 +320,8 @@ join category c on c.category_id = fc.category_id
 where $rating = 'all' or f.rating::text = $rating
 order by c.name, f.length;
 ```
+
+![A box for each category: the shortest film, the longest and the middle half](/media/example-distribution.webp)
 
 ## Disk use
 
@@ -324,6 +344,8 @@ where c.relkind in ('r', 'm') and n.nspname not in ('pg_catalog', 'information_s
 order by total_size desc
 limit $top::int;
 ```
+
+![Tables with their sizes, and beside them each as a rectangle of that size](/media/example-disk-use.webp)
 
 ## Trends in rows
 
@@ -348,6 +370,8 @@ group by f.film_id, f.title
 order by rentals desc
 limit 100;
 ```
+
+![Films with a small line in each row for the rentals by month](/media/example-trends-in-rows.webp)
 
 ## Formats in the cells
 
@@ -376,6 +400,8 @@ left join (
 where f.title ilike '%' || $word || '%'
 order by f.title;
 ```
+
+![Titles with categories, ratings as tags, lengths as bars and rates in colors](/media/example-formats-in-the-cells.webp)
 
 [Grid rules and formulas](../reference/grid-rules) lists the helpers, the classes and what a formula reads.
 
