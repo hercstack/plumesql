@@ -733,6 +733,10 @@ export interface GridContext {
   // IntervalStyle, bytea_output, lc_monetary) is here. Absent before
   // PlumeSQL 0.29.0: a formula that reads it MUST check that it is there.
   settings?: (names: string[]) => Record<string, ServerSetting>
+  // spec: the values the result's statement ran with, by parameter name
+  // ($words and {words} are 'words', $1 is '$1'), null for NULL; empty when
+  // it has none. Absent before PlumeSQL 0.38.0.
+  params?: Record<string, string | null>
 }
 
 // spec: what a formula returns. A plain value shows as text; a descriptor also
@@ -1033,7 +1037,11 @@ ctx)`:
   (`DateStyle` the order of a date's day and month, `IntervalStyle` an
   interval's form, `bytea_output` hex or escape, `lc_monetary` a money
   value's symbol and separators). A host computes them only when a rule's
-  code asks. `settings` is absent before PlumeSQL 0.29.0.
+  code asks. `settings` is absent before PlumeSQL 0.29.0. `params` holds the values
+  the result's statement ran with, by parameter name (`words` for `$words`,
+  `{words}` and `:words`, `$1` for `$1`), `null` for NULL and an empty object
+  when it has none: those of the run that gave the rows, not what a form shows
+  since. It is absent before PlumeSQL 0.38.0.
   - `prev` threads over the rows the host computes together. When the result is
     small enough to compute at once, that is the WHOLE result, so a value that
     accumulates down the rows (a running total) is correct end to end. On a large
@@ -1093,6 +1101,7 @@ read UNCHANGED, and NULL above all, so a NULL cell keeps showing NULL:
 | `fmt.yesNo(value, yes = 'Yes', no = 'No')` | a boolean in words, `fmt-ok` for true and `fmt-bad` for false |
 | `fmt.upper(value)`, `fmt.lower(value)` | the text in capitals, in small letters |
 | `fmt.tag(value)` | the value in a rounded tag, its text escaped |
+| `fmt.mark(value, words)` | the value with every place `words` (one text or a list of them) stands in it marked, in any case; the words are plain text, never a pattern, and the cell's value stays as it was. Since PlumeSQL 0.38.0 |
 | `fmt.dimNull(value, text = '(null)')` | NULL as a dimmed word |
 | `fmt.escape(text)` | the text made safe to put into a descriptor's `html` |
 

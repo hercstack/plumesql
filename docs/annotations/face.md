@@ -54,7 +54,7 @@ order by 2 desc;
 ## Behavior
 
 - In a script, **Result** and **SQL** on the toolbar switch between the two.
-- `run` asks before the first time and shows the whole script. Your yes is for that text: after any change it asks again and shows what changed.
+- `run` asks before the first time. **Show SQL** opens the script's text to read first, and **Result** then asks again. Your yes is for that text: after any change it asks again, with **Show changes**.
 - Even when allowed, a script waits for **Run** when it could change something, on the [Production group](/guide/safety#the-production-group), when a needed field is empty and after a restart.
 - In an extension it is only about the click on the row. **Run Extension**, **View Source** and a toolbar button do what they say.
 - A command extension with `@face result` starts a program on a single click, so give it a [`@confirm`](./confirm).
@@ -62,4 +62,5 @@ order by 2 desc;
 ## Related
 
 - [A script as an application](/guide/script-applications)
+- [`@remember`](./remember) - open the fields with their last values
 - [`@toolbar`](./toolbar), [`@link`](./link), [`@var`](./var)

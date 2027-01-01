@@ -149,6 +149,7 @@ Every value is the text the server sent, or `null`. Use `Number(value)` to compu
 | `ctx.column` | `name`, `type` and `index` of the column |
 | `ctx.prev` | What this rule returned for the row above |
 | `ctx.inputs` | The answers to the inputs, as text |
+| `ctx.params` | The values the query ran with, by parameter name: `ctx.params.words` for `$words` (PlumeSQL 0.38.0) |
 | `ctx.key` | In a spread, the key of this column |
 | `ctx.log(...)` | Writes to the Console. `console.log` does too. |
 | `ctx.settings(names)` | Server settings of the session, such as `DateStyle` |
@@ -205,6 +206,7 @@ A helper returns the value unchanged when it cannot read it, and `null` stays `n
 | `yesNo(value, yes?, no?)` | `fmt.yesNo('t')` | `Yes` in green |
 | `upper(value)`, `lower(value)` | `fmt.upper('pg-13')` | `PG-13` |
 | `tag(value)` | `fmt.tag('PG')` | The value in a rounded tag |
+| `mark(value, words)` | `fmt.mark(value, ctx.params.words)` | The value with the words marked where they stand, in any case (PlumeSQL 0.38.0) |
 | `dimNull(value, text?)` | `fmt.dimNull(null)` | `(null)` in gray |
 | `escape(text)` | `fmt.escape('<b>')` | Text that is safe in `html` |
 

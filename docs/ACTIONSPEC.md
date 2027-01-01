@@ -318,6 +318,7 @@ MUST behave exactly as described.
 | `@toolbar` | | `@toolbar [place] [icon] [label]` | action | query, command | no button of its own |
 | `@color` | | `@color <name>` | action | query, command | no color: every mark of the action wears the ordinary chrome |
 | `@face` | | `@face result\|run\|source` | action | query, command | `source`: a click on the file's row opens the file, as for any file |
+| `@remember` | | `@remember [<parameter> [, <parameter> ...]]` | action | query | a file opened again asks for its parameters from what the file itself says |
 | `@connection` | | `@connection <id, name or url>` | action | query, command | the action runs on the connection the gesture came with, and the user may pick another |
 | `@extension` | | `@extension <id>[:<tab>] [\| <id>[:<tab>] ...] [as <title>] [open\|only\|beside] [, ...]` | action | query | this file's results carry only what an implementation's result-shaping extensions scope to them on their own; where the line sits MAY narrow it to one query |
 | `@inputs` | | `@inputs [<id>:] <key>=<value> [, <key>=<value> ...]` | action | query | a result view's inputs take the view's own defaults, and the implementation MAY ask for one that has none |
@@ -856,8 +857,8 @@ in a plain SQL script's header, which makes the script an application:
   in place of the SQL, which MUST stay one gesture away. Nothing runs
   until the user asks for the run.
 - `run`: the same, and the script runs as it opens. An implementation MUST
-  NOT do that before the user has allowed it, having been shown the whole
-  text, included files (8.38) with it. The permission belongs to that text:
+  NOT do that before the user has allowed it, having been offered the
+  whole text to read, what it includes (8.38) named with it. The permission belongs to that text:
   a changed one MUST be asked about again. The question MUST be put when
   the script is opened, never when it is saved, and no program acting for
   the user may answer it. An allowed script MUST still wait for the user's
@@ -1526,7 +1527,7 @@ reads `value` (the cell), `row` (the row by column name and by position),
 result, the result's row count, the column, the value this column showed
 on the row above) and `fmt`, the formatting helpers (`fmt.number`,
 `fmt.currency`, `fmt.percent`, `fmt.date`, `fmt.ago`, `fmt.yesNo`,
-`fmt.upper`, `fmt.lower`, `fmt.tag`, `fmt.dimNull`, `fmt.escape`), and
+`fmt.upper`, `fmt.lower`, `fmt.tag`, `fmt.mark`, `fmt.dimNull`, `fmt.escape`), and
 returns what the cell shows: a value, or a descriptor that also
 decorates it (`{ value, class, style, title, align, html }`). The
 formula and the helpers are specified with the result-shaping
@@ -1867,6 +1868,40 @@ value.
   buttons included.
 - An implementation whose grid edits nothing MUST accept and ignore it.
 
+### 8.42 `@remember [<parameter> [, <parameter> ...]]`
+
+The script's parameters open with the values it last ran with. It is read
+in the header of a plain SQL script alone; in an action it MUST be
+diagnosed.
+
+```sql
+-- @face result
+-- @remember status
+-- @var search "Name contains", ""
+-- @var status "Status", "active"
+```
+
+- Alone it is about every parameter of the script; with names, about those,
+  each spelled as the script spells it or bare. A name the script does not
+  ask for SHOULD be diagnosed, and so SHOULD the line in a script that asks
+  for none.
+- What is remembered is what a RUN was given, never what was only typed.
+  The values are the reader's own: they MUST NOT be written into the file,
+  and they SHOULD stay on the computer they were given on.
+- A value equal to the script's own answer SHOULD NOT be remembered, so a
+  default its author changes later is seen.
+- On a script's own face (8.24) a value a `@link` (8.40) gives wins over a
+  remembered one, which wins over `@inputs` (8.30) and over a declaration's
+  default. In a form that opens before a run, `@inputs` answers first and a
+  remembered value fills in what it leaves.
+- The implementation MUST offer a way back to the script's own values,
+  which also forgets what was remembered.
+- It changes nothing of when a script runs. One under `@face run` runs as
+  it opens with the remembered values, under the same conditions.
+- The inputs of a button's command are never remembered: they describe the
+  clicked row.
+- An implementation that keeps nothing MUST accept and ignore it.
+
 ## 9. Dependencies between annotations
 
 Several annotations exist only in relation to another, and several
@@ -1877,8 +1912,8 @@ below, with the stated diagnostics and outcomes.
 
 Each annotation belongs to these headers and kinds and nowhere else
 (the annotations added after this matrix, `@for`, `@extension`,
-`@inputs`, `@ask`, `@noask`, `@format`, `@computed`, the `@format-*`
-family, `@readonly`, `@confirm-writes` and `@parse`, state their scope in
+`@inputs`, `@ask`, `@noask`, `@format`, `@computed`, `@remember`, the
+`@format-*` family, `@readonly`, `@confirm-writes` and `@parse`, state their scope in
 their own sections):
 
 - `@description`, `@toolbar`, `@color`, `@face`, `@connection`,

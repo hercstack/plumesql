@@ -175,6 +175,7 @@
         { "text": "@color", "link": "/annotations/color" },
         { "text": "@toolbar", "link": "/annotations/toolbar" },
         { "text": "@face", "link": "/annotations/face" },
+        { "text": "@remember", "link": "/annotations/remember" },
         { "text": "@for", "link": "/annotations/for" }
       ]
     },

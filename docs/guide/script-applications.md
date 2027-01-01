@@ -48,9 +48,11 @@ For more to copy, from an entry form to a dashboard, see [Example applications](
 
 A field whose [`@var`](../annotations/var) line has no default must be filled in before it runs.
 
+A script opened again starts with its defaults. [`@remember`](../annotations/remember) makes it start with what you gave it the last time, and **Reset** takes it back.
+
 ## Run it as it opens
 
-With `@face run` the script also runs when you open it. The first time PlumeSQL asks and shows you the whole script; **Allow and Run** counts until the text changes.
+With `@face run` the script also runs when you open it. The first time PlumeSQL asks, and **Show SQL** lets you read the script before you answer. **Allow and Run** counts until the text changes.
 
 It still waits for **Run** when it could change something, on the [Production group](./safety#the-production-group), when a needed field is empty and after a restart.
 

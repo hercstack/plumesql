@@ -48,6 +48,10 @@ interface GridContext {
    * bytea_output, lc_monetary) is here. Absent before PlumeSQL 0.29.0:
    * check it is there. */
   settings?(names: string[]): Record<string, ServerSetting>;
+  /** The values the result's statement ran with, by parameter name: words for
+   * $words and {words}, $1 for $1; null for NULL, empty when it has none.
+   * Absent before PlumeSQL 0.38.0: check it is there. */
+  params?: Record<string, string | null>;
 }
 
 /** The formatting helpers a formula reaches as ctx.fmt (and as fmt on a
@@ -77,6 +81,10 @@ interface GridFmt {
   lower(value: GridValue): GridResult;
   /** The value in a rounded tag. */
   tag(value: GridValue): GridResult;
+  /** The value with every place the words stand in it marked, as a find marks
+   * it, in any case. words is one text or a list of them; nothing to look for
+   * leaves the value as it is. Since PlumeSQL 0.38.0. */
+  mark(value: GridValue, words: string | null | undefined | (string | null | undefined)[]): GridResult;
   /** NULL as a dimmed word ((null) by default), so it stands apart from an
    * empty string. */
   dimNull(value: GridValue, text?: string): GridResult;

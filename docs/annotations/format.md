@@ -42,6 +42,18 @@ from rental
 order by rental_date desc;
 ```
 
+### Mark what a search found
+
+```sql
+-- @var words "Find"
+-- @format title, description = fmt.mark(value, ctx.params.words)
+select title, description
+from film
+where title ilike '%' || $words || '%' or description ilike '%' || $words || '%';
+```
+
+Upper and lower case do not matter. `%` and `_` are marked only as themselves, not as wildcards. The extension [Search matches](https://plumesql.com/extensions/search-matches/) does this for every text column.
+
 ### With more than one step
 
 ```sql
@@ -58,8 +70,8 @@ It is JavaScript. A formula without `return` is one expression. One with `return
 | `value` | the cell |
 | `row` | the whole row, by column name: `row.rental_rate` |
 | `prevRow` | the row above, or null |
-| `ctx` | `ctx.i`, the row's index from 0; `ctx.count`, the number of rows; `ctx.column`, the column's name, type and index; `ctx.prev`, the value shown on the row above |
-| `fmt` | the helpers: `number`, `currency`, `percent`, `date`, `ago`, `yesNo`, `upper`, `lower`, `tag`, `dimNull`, `escape` |
+| `ctx` | `ctx.i`, the row's index from 0; `ctx.count`, the number of rows; `ctx.column`, the column's name, type and index; `ctx.prev`, the value shown on the row above; `ctx.params`, the values the query ran with, by parameter name |
+| `fmt` | the helpers: `number`, `currency`, `percent`, `date`, `ago`, `yesNo`, `upper`, `lower`, `tag`, `mark`, `dimNull`, `escape` |
 
 It returns the text to show, or an object that also styles the cell: `{ value, class, style, title, align, html }`. [Grid rules and formulas](../reference/grid-rules) describes the helpers and the classes.
 

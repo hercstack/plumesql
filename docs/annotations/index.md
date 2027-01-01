@@ -83,6 +83,7 @@ update payment set amount = 0 where payment_id = $payment_id;
 - [`@color`](./color) - its color
 - [`@toolbar`](./toolbar) - a button for a script or an extension
 - [`@face`](./face) - what a click on it opens
+- [`@remember`](./remember) - open a script's fields with their last values
 - [`@for`](./for) - the things an extension is offered on
 
 ## Command extensions
@@ -139,6 +140,7 @@ Themes, icon themes, diagram styles and packs are not SQL or programs, and read 
 | [`@color`](./color) | yes | yes | yes | yes |
 | [`@toolbar`](./toolbar) | yes | yes | yes |  |
 | [`@face`](./face) | yes | yes | yes |  |
+| [`@remember`](./remember) | yes |  |  |  |
 | [`@for`](./for) |  | yes | yes | its own |
 | [`@env`](./env) |  |  | yes |  |
 | [`@args`](./args) |  |  | yes |  |

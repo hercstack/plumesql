@@ -40,6 +40,7 @@ Fields narrow the list. Buttons change the clicked row, and **Rentals** opens [t
 -- @var status "Status", "active"
 -- @choices status active, inactive, all
 -- @hide customer_id
+-- @format first_name, last_name = fmt.mark(value, ctx.params.search)
 -- @noedit
 select customer_id, first_name, last_name, email, store_id, activebool as active
 from customer
@@ -219,12 +220,14 @@ order by i.store_id, i.inventory_id;
 
 ## Find anywhere
 
-One field, several tables. Every part of the `union all` gives the same columns.
+One field, several tables. Every part of the `union all` gives the same columns. [`@format`](../annotations/format) marks what was found: `ctx.params.words` is what the field **Find** was given. With [`@remember`](../annotations/remember) the field opens with the last search.
 
 ```sql
 -- @description Customers, films and actors by any part of a name
 -- @face result
+-- @remember
 -- @var words "Find"
+-- @format name, more = fmt.mark(value, ctx.params.words)
 select 'customer' as what, customer_id as id, first_name || ' ' || last_name as name, email as more
 from customer
 where first_name || ' ' || last_name ilike '%' || $words || '%' or email ilike '%' || $words || '%'
