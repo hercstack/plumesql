@@ -48,7 +48,7 @@ from rental r join inventory i using (inventory_id) join film f using (film_id);
 |---|---|---|---|
 | Row field | `rows` | asked | The column whose values go down the side |
 | Column field | `cols` | none | The column whose values go across the top; without one, a single total column |
-| Value field | `value` | none | The number added up in each cell; without one, the rows are counted |
+| Value field | `value` | none | The number added up in each cell; without one, the rows are counted; when each cell would hold one row already, the one other numeric column is used, and with several the view asks which |
 | Fold | `agg` | sum | How a cell combines its values: `sum`, `count`, `mean`, `min` or `max` |
 | Row order | `order` | by total | `by total`: the biggest row first; `as seen`: the order of the result |
 

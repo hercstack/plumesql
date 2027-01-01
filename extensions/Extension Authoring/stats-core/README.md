@@ -50,7 +50,7 @@ export default {
 
 ## Who uses it
 
-Group by, Histogram, Correlation, Frequencies, Outliers, Duplicates, Data quality, Cohorts, Clusters, RFM segments, Period over period, Resample, Forecast, Sample, Unpivot, the Calculations (Change, Rank, Moving average, Percent of total, Totals and subtotals), Conditional format, the Dashboards (KPI cards, Gauge, Funnel, Pareto, Treemap, Waterfall), the ECharts charts and Explain plan.
+Group by, Histogram, Correlation, Frequencies, Outliers, Duplicates, Data quality, Cohorts, Clusters, RFM segments, Period over period, Resample, Forecast, Sample, Unpivot, Pivot, the Calculations (Change, Rank, Moving average, Percent of total, Totals and subtotals), Conditional format, the Dashboards (KPI cards, Gauge, Funnel, Pareto, Treemap, Waterfall), the ECharts charts and Explain plan.
 
 ## Good to know
 

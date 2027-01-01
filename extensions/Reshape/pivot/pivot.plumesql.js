@@ -1,6 +1,8 @@
 // @ts-check
 // @description Rows by columns with a folded value and totals, over the whole result, in the grid (hand written)
 // @color orange
+import { ask, valueColumn } from '$ext/stats-core/stats-core.plumesql.js'
+
 // Plain numbers, two decimals at most: the grid aligns them by the column's
 // type, and a copy into a spreadsheet parses them whatever the locale.
 const fmt = (v) => (v == null ? null : Math.round(Number(v) * 100) / 100)
@@ -22,7 +24,8 @@ export default {
       table: async (data, ctx) => {
         const cols = data.columns || []
         const inputs = ctx.inputs || {}
-        const ri = cols.findIndex((c) => c.name === inputs.rows), ci = cols.findIndex((c) => c.name === inputs.cols), vi = cols.findIndex((c) => c.name === inputs.value)
+        const ri = cols.findIndex((c) => c.name === inputs.rows), ci = cols.findIndex((c) => c.name === inputs.cols)
+        let vi = cols.findIndex((c) => c.name === inputs.value)
         if (ri < 0) return { columns: [{ name: 'Pick the Row field (the sliders button in the header)', type: 'text' }], rows: [] }
         const top = Math.max(1, Number(inputs.top) || 1000000)
         let rows = data.rows || []
@@ -34,6 +37,9 @@ export default {
           } catch (e) { ctx.log('ctx.rows: ' + e) }
         }
         rows = rows.slice(0, top)
+        const value = valueColumn(cols, rows, vi, ci < 0 ? [ri] : [ri, ci], { agg: inputs.agg })
+        if (value.ask) return ask(value.ask)
+        vi = value.vi
         const agg = vi < 0 ? 'count' : (inputs.agg || 'sum')
         const fold = (b) => (agg === 'count' ? b.n : agg === 'sum' ? b.sum : agg === 'mean' ? b.sum / b.n : agg === 'max' ? b.max : b.min)
         const rkeys = [], ckeys = []

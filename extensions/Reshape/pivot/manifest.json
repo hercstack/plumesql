@@ -2,7 +2,7 @@
   "format": 1,
   "id": "pivot",
   "kind": "grid",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "plumesql": ">=0.21.0",
   "name": "Pivot",
   "description": "Rows by columns with a folded value and totals, over the whole result, in the grid",
@@ -25,7 +25,9 @@
     "pivot.plumesql.js",
     "icon.svg"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "stats-core"
+  ],
   "permissions": {
     "fork": true
   },
