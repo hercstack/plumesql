@@ -22,11 +22,26 @@ You can get a server from here. The first two need Docker.
 
 | Choice | What you get |
 |---|---|
-| **A sample database** | Pagila, Chinook, Airlines or pgbench. Press **Get** |
+| **A sample database** | One of ten databases with data in it. Press **Get** |
 | **An empty server** | A server of the version, name and port you choose, with PL/Python if you want it. Press **Create server** |
 | **Install natively** | The ways to install PostgreSQL on this system |
 
 All samples share one container named `plumesql-samples`. It listens on `127.0.0.1`, on port 5440 or the next free one. Its connection is saved in the Vault.
+
+| Sample | What it holds | Extensions |
+|---|---|---|
+| Pagila | A DVD rental store | none |
+| Chinook | A digital music store | none |
+| Airlines | Flights, bookings and tickets | btree_gist, cube, earthdistance |
+| Streaming | A video service: catalog, plans, what was watched | **pgvector**, btree_gist, pg_trgm |
+| Stays | Short-term rentals, with places on a map | **PostGIS**, btree_gist, pg_trgm |
+| EV charging | Chargers for electric cars and their sessions | **PostGIS**, btree_gist |
+| Ticketing | Tickets for events, every seat sold once | btree_gist |
+| Micromobility | Shared bikes and e-scooters, with routes | **PostGIS**, btree_gist |
+| Aerly | Trip planning and flight tracking, 44 tables | none |
+| pgbench | PostgreSQL's own benchmark tables | none |
+
+PostGIS and pgvector do not come with PostgreSQL, so PlumeSQL installs them in the samples container when you get a database that needs them. If that brings a newer release of PostgreSQL 18, the container is restarted, which closes the connections open to it. The other extensions are part of PostgreSQL.
 
 To remove the samples, choose **Remove…** on their server under **Local servers**. After a question, PlumeSQL deletes the container and its data. The connections stay in the Vault, so delete them yourself.
 

@@ -148,6 +148,20 @@
   plumesql.com now has an Open in PlumeSQL button. It opens that
   extension in the desktop app, where you decide whether to install it.
   On Windows this needs PlumeSQL installed with the .exe installer.
+- **Six more sample databases.** A sample database is one with data already
+  in it, to try things on. The System page, under Servers, Get a server,
+  now offers ten of them: press Get, and PlumeSQL puts the database in a
+  PostgreSQL server in Docker on your computer. New are Streaming (a video
+  service), Stays (short-term rentals), EV charging (chargers for electric
+  cars), Ticketing (tickets for events), Micromobility (shared bikes and
+  e-scooters) and Aerly (trips and flights). They come from the open source
+  project pg_fil, whose author made them with AI.
+  - Each one says which PostgreSQL extensions it uses. When it needs
+    PostGIS (for maps) or pgvector (for searching by similarity), PlumeSQL
+    installs that in the samples server too.
+  - That can bring a newer release of PostgreSQL 18. The samples server is
+    then restarted, which closes the connections open to it. PlumeSQL says
+    so before you start.
 - **Large folders open at once.** On macOS, opening a folder with
   hundreds of files in the desktop app could take several seconds, and
   longer the more folders were already open. In our test a folder of 200
@@ -194,6 +208,9 @@
   each city, for example, they counted rows, so every city got a 1. Now they
   use the number in the result, and when there are several, they ask you to
   pick one. Update these extensions to get this.
+- The sample database Airlines could not be installed, because its publisher
+  had replaced the files. PlumeSQL saw that they were not the files it
+  expected and stopped. It now gets the new ones.
 - When a script named an extension you had not installed, the Problems tab
   could also warn about every setting written for it. Now it shows only
   that the extension is missing.
